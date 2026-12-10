@@ -1,19 +1,30 @@
-# IceLines — NHL Analytics Platform
+# ICELINES
 
-IceLines is an offline-first NHL analytics application built in Rust. It combines
-depth charts, pace-adjusted rankings, historical comparisons, fantasy tools, and
-explainable season forecasts in one binary with CLI, TUI, and web interfaces.
+Start with tonight's lineup, then go back twenty years to see how another
+team was built. ICELINES brings depth charts, pace-adjusted rankings,
+historical comparisons, fantasy tools, and explainable forecasts together
+in a Rust application with command-line, terminal, and web views.
 
-Thirty-eight seasons—from 1987-88 through 2025-26, excluding the 2004-05
-lockout—ship with the application. Core queries work without an account,
-database, or initial data download.
+The application ships with 38 NHL seasons from 1987–88 through 2025–26,
+excluding the 2004–05 lockout. Core historical queries work offline as soon
+as you open the application.
+
+## Try a player's season in RINKCRAFT
+
+<a href="https://rinkcraft-nhl-preview.ivoryorchid34.chatgpt.site/?player=8477492&amp;season=20242025&amp;theme=ice"><img src="docs/images/rinkcraft-mackinnon-2024-25.png" alt="Nathan MacKinnon RINKCRAFT card for 2024–25, with measured rates, skating speed, deployment, and evidence gaps" width="680"></a>
+
+*Open Nathan MacKinnon's 2024–25 card to see scoring rates, skating speed,
+and ice time together. Change the season or player to compare the available
+records.*
+
+The public preview opens captured player-season records. It labels the
+selected season, source evidence, and gaps. The [historical comparison guide](docs/guides/05-comps-history.md)
+shows how to explore the wider history bundled with the native application.
 
 [Live site](https://giodl73-repo.github.io/ICELINES/) ·
 [Latest release](https://github.com/giodl73-repo/ICELINES/releases/latest) ·
-[Showcase](SHOWCASE.md) ·
 [Getting started](docs/guides/00-getting-started.md) ·
-[Command reference](COMMANDS.md) ·
-[Contributing](CONTRIBUTING.md)
+[Showcase](SHOWCASE.md)
 
 > IceLines is an independent analytics project. It is not affiliated with or
 > endorsed by the NHL, and forecasts are evidence-backed scenarios rather than
