@@ -24,7 +24,7 @@ shows how to explore the wider history bundled with the native application.
 [Live site](https://giodl73-repo.github.io/ICELINES/) ·
 [Latest release](https://github.com/giodl73-repo/ICELINES/releases/latest) ·
 [Getting started](docs/guides/00-getting-started.md) ·
-[Showcase](SHOWCASE.md)
+[Showcase](SHOWCASE.md) · [Profile acceptance](ACCEPTANCE.md)
 
 > IceLines is an independent analytics project. It is not affiliated with or
 > endorsed by the NHL, and forecasts are evidence-backed scenarios rather than
