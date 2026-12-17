@@ -10,7 +10,7 @@ use icelines_core::{
     model::{Position, Season},
     scoring::sort_views_by_pace,
     season_stats::SeasonType,
-    stats_repository::PlayerView,
+    stats_repository::{PlayerView, StatsRepository},
     CrossTeamMetrics, TeamAbbr, TeamDepthView,
 };
 use icelines_fetch::{snapshot::SnapshotStore, stats_loader::load_into_repo};
@@ -92,7 +92,12 @@ impl SiteBuilder {
         let season = Season(self.config.season);
         let outcome = load_into_repo(season, SeasonType::Regular, &store)
             .map_err(|e| SiteError::Snapshot(e.to_string()))?;
-        let repo = &outcome.repo;
+        self.build_from_repository(&outcome.repo)
+    }
+
+    /// Render the configured season from statistics already loaded by the caller.
+    pub fn build_from_repository(&self, repo: &StatsRepository) -> Result<Vec<String>, SiteError> {
+        let season = Season(self.config.season);
         let mut all_views: Vec<PlayerView<'_>> =
             repo.skaters(season, SeasonType::Regular).collect();
         sort_views_by_pace(&mut all_views);
@@ -367,6 +372,27 @@ mod tests {
             repo.upsert_stats(stats).unwrap();
         }
         repo
+    }
+
+    #[test]
+    fn builds_site_from_a_supplied_repository_without_snapshots() {
+        let temp = tempfile::tempdir().unwrap();
+        let docs_dir = temp.path().join("docs");
+        let mkdocs_yml = temp.path().join("mkdocs.yml");
+        std::fs::write(&mkdocs_yml, "site_name: IceLines\n").unwrap();
+        let builder = SiteBuilder::new(SiteConfig {
+            docs_dir: docs_dir.clone(),
+            mkdocs_yml,
+            snapshot_dir: temp.path().join("absent-snapshots"),
+            season: 20252026,
+        });
+        let repo = build_repo(&[(8478402, "EDM", Position::Center, 100.0)]);
+
+        let written = builder.build_from_repository(&repo).unwrap();
+
+        assert_eq!(written, ["docs/teams/EDM.md", "docs/index.md"]);
+        assert!(docs_dir.join("teams/EDM.md").is_file());
+        assert!(docs_dir.join("index.md").is_file());
     }
 
     #[test]
