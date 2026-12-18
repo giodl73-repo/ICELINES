@@ -13,7 +13,6 @@ use icelines_core::{
     stats_repository::{PlayerView, StatsRepository},
     CrossTeamMetrics, TeamAbbr, TeamDepthView,
 };
-use icelines_fetch::{snapshot::SnapshotStore, stats_loader::load_into_repo};
 
 use crate::{
     error::SiteError,
@@ -71,7 +70,6 @@ fn team_full_name(abbrev: &str) -> &'static str {
 pub struct SiteConfig {
     pub docs_dir: PathBuf,
     pub mkdocs_yml: PathBuf,
-    pub snapshot_dir: PathBuf,
     pub season: u32,
 }
 
@@ -82,17 +80,6 @@ pub struct SiteBuilder {
 impl SiteBuilder {
     pub fn new(config: SiteConfig) -> Self {
         Self { config }
-    }
-
-    /// Build all docs/ markdown files from snapshot data.
-    pub fn build(&self) -> Result<Vec<String>, SiteError> {
-        // Hart.5c.1: load directly into a StatsRepository, take views
-        // through every downstream call. No more flat_view_legacy.
-        let store = SnapshotStore::new(&self.config.snapshot_dir);
-        let season = Season(self.config.season);
-        let outcome = load_into_repo(season, SeasonType::Regular, &store)
-            .map_err(|e| SiteError::Snapshot(e.to_string()))?;
-        self.build_from_repository(&outcome.repo)
     }
 
     /// Render the configured season from statistics already loaded by the caller.
@@ -383,7 +370,6 @@ mod tests {
         let builder = SiteBuilder::new(SiteConfig {
             docs_dir: docs_dir.clone(),
             mkdocs_yml,
-            snapshot_dir: temp.path().join("absent-snapshots"),
             season: 20252026,
         });
         let repo = build_repo(&[(8478402, "EDM", Position::Center, 100.0)]);
@@ -438,7 +424,6 @@ mod tests {
         let builder = SiteBuilder::new(SiteConfig {
             docs_dir: PathBuf::new(),
             mkdocs_yml: PathBuf::new(),
-            snapshot_dir: PathBuf::new(),
             season: 20252026,
         });
         let html = builder.render_team_page("SEA", 1, &view, &HashMap::new(), 100.0);
