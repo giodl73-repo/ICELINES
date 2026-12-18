@@ -380,3 +380,9 @@ import paths. The fetch store still owns disk reads and writes.
 The server supplies the cache reader through the query contract. All
 analytics HTML and JSON routes use the same reader and error mapping.
 Embedded routers retain the existing local data-root lookup.
+
+## Boxscore position profiles
+
+The domain kit owns the deterministic position-eligibility rules and
+the `PositionProfile` record. Fetch aggregates boxscore appearances
+using the kit. Core retains its previous `PositionProfile` imports.
