@@ -9,6 +9,7 @@ use crate::templates::{
     WatchRuleTemplateRow, WatchlistAlertRow, WatchlistPlayerRow, WatchlistTeamRow,
     WatchlistTemplate,
 };
+use crate::WebState;
 use askama::Template;
 use icelines_query_contract::player_directory::{PlayerCandidate, PlayerDirectory};
 use axum::extract::{Form, Query, State};
@@ -72,7 +73,7 @@ pub async fn get_favorites(
     // tonight's stat line. Best-effort: missing bundle bios
     // → row drops to "no resolved pid"; missing boxscore →
     // dash row.
-    let stat_lines = compute_player_stat_lines(state.players(), &members).await;
+    let stat_lines = compute_player_stat_lines(&state, &members).await;
     let view = FavoritesView::from_members(
         context,
         group.clone(),
@@ -154,7 +155,7 @@ pub async fn get_favorites_json(
 ) -> Response {
     let group = selected_group(query.group.as_deref());
     let members = read_group_members(&group);
-    let stat_lines = compute_player_stat_lines(state.players(), &members).await;
+    let stat_lines = compute_player_stat_lines(&state, &members).await;
     let view = FavoritesView::from_members(
         ViewContext::new(ViewWindow::new(
             Season(icelines_core::CURRENT_SEASON),
@@ -515,97 +516,25 @@ fn read_watch_rule_rows() -> Vec<WatchRuleTemplateRow> {
 /// drops in below the player's name. Empty when no boxscore
 /// data is on disk yet — caller falls back to plain listing.
 pub(super) async fn compute_player_stat_lines(
-    players: &dyn PlayerDirectory,
+    state: &WebState,
     members: &[(String, String)],
 ) -> std::collections::HashMap<String, String> {
-    use std::collections::HashMap;
-    let mut out = HashMap::new();
-
-    let today = chrono::Utc::now()
-        .date_naive()
-        .format("%Y-%m-%d")
-        .to_string();
-    let Some(data_root) = data_root_from_env() else {
-        return out;
-    };
-    if !data_root.exists() {
-        return out;
-    }
-    let cached_boxscores = cached_boxscores_for_date(&data_root, &today);
-    if cached_boxscores.is_empty() {
-        return out;
+    let players: Vec<_> = members
+        .iter()
+        .filter(|(kind, _)| kind == "player")
+        .filter_map(|(_, name)| state.players().first_named_id(name).map(|id| (id, name)))
+        .collect();
+    if players.is_empty() {
+        return std::collections::HashMap::new();
     }
 
-    for (kind, name) in members {
-        if kind != "player" {
-            continue;
-        }
-        let Some(pid) = players.first_named_id(name) else {
-            continue;
-        };
-        for (game_id, raw) in &cached_boxscores {
-            let parsed = icelines_fetch::nhl_api::parse_boxscore(raw, *game_id);
-            if let Some(line) =
-                icelines_fetch::boxscore_to_night_line::extract_skater_line(&parsed, pid)
-            {
-                out.insert(name.clone(), format_skater_line_html(&line));
-                break;
-            }
-        }
-    }
-    out
-}
-
-fn data_root_from_env() -> Option<std::path::PathBuf> {
-    std::env::var_os("ICELINES_DATA_ROOT")
-        .map(std::path::PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("USERPROFILE").map(|home| {
-                std::path::PathBuf::from(home)
-                    .join(".icelines")
-                    .join("data")
-            })
-        })
-        .or_else(|| {
-            std::env::var_os("HOME").map(|home| {
-                std::path::PathBuf::from(home)
-                    .join(".icelines")
-                    .join("data")
-            })
-        })
-}
-
-fn cached_boxscores_for_date(
-    data_root: &std::path::Path,
-    date: &str,
-) -> Vec<(u64, serde_json::Value)> {
-    let manifest_path = data_root
-        .join("manifest")
-        .join(icelines_fetch::manifest::DataKind::Boxscore.shard_filename());
-    let Ok(bytes) = std::fs::read(&manifest_path) else {
-        return Vec::new();
-    };
-    let Ok(shard) = serde_json::from_slice::<icelines_fetch::manifest::ShardFile>(&bytes) else {
-        return Vec::new();
-    };
-    shard
-        .datasets
+    let today = chrono::Utc::now().date_naive().format("%Y-%m-%d").to_string();
+    let ids: Vec<_> = players.iter().map(|(id, _)| *id).collect();
+    let lines = state.favorites_evidence().skater_lines(&today, &ids);
+    players
         .into_iter()
-        .filter_map(|entry| {
-            let icelines_fetch::manifest::DataKey::Game(game_id) = entry.key else {
-                return None;
-            };
-            if !entry.path.components().any(|component| {
-                component
-                    .as_os_str()
-                    .to_str()
-                    .is_some_and(|part| part == date)
-            }) {
-                return None;
-            }
-            let bytes = std::fs::read(&entry.path).ok()?;
-            let raw = serde_json::from_slice::<serde_json::Value>(&bytes).ok()?;
-            Some((game_id.0, raw))
+        .filter_map(|(id, name)| {
+            lines.get(&id).map(|line| (name.clone(), format_skater_line_html(line)))
         })
         .collect()
 }
@@ -698,7 +627,11 @@ pub struct FavoritesMutation {
     pub return_to: Option<String>,
 }
 
-pub async fn post_add(headers: HeaderMap, Form(req): Form<FavoritesMutation>) -> Response {
+pub async fn post_add(
+    State(state): State<WebState>,
+    headers: HeaderMap,
+    Form(req): Form<FavoritesMutation>,
+) -> Response {
     // Snapshot the resolved key + display name BEFORE mutate
     // so we can fire the career-history augment off in the
     // background after the redirect is queued. Augment is
@@ -723,7 +656,7 @@ pub async fn post_add(headers: HeaderMap, Form(req): Form<FavoritesMutation>) ->
     // newly-favorited players. Mirrors the CLI `group add`
     // behavior so favoriting from either surface populates
     // the local store identically. Skip on team adds.
-    spawn_career_augment_if_player(display, kind_hint.as_deref());
+    spawn_career_augment_if_player(&state, display, kind_hint.as_deref());
     response
 }
 
@@ -743,6 +676,7 @@ pub async fn post_remove(headers: HeaderMap, Form(req): Form<FavoritesMutation>)
 }
 
 pub async fn post_add_json(
+    State(state): State<WebState>,
     headers: HeaderMap,
     axum::Json(req): axum::Json<FavoritesMutation>,
 ) -> Response {
@@ -756,7 +690,7 @@ pub async fn post_add_json(
         MutateOp::Add,
     ) {
         Ok(view) => {
-            spawn_career_augment_if_player(display, kind_hint.as_deref());
+            spawn_career_augment_if_player(&state, display, kind_hint.as_deref());
             axum::Json(view).into_response()
         }
         Err(msg) => json_error_response(&msg),
@@ -779,7 +713,7 @@ pub async fn post_remove_json(
     }
 }
 
-fn spawn_career_augment_if_player(display: String, kind_hint: Option<&str>) {
+fn spawn_career_augment_if_player(state: &WebState, display: String, kind_hint: Option<&str>) {
     let is_player = match kind_hint {
         Some("team") => false,
         Some("player") => true,
@@ -787,13 +721,9 @@ fn spawn_career_augment_if_player(display: String, kind_hint: Option<&str>) {
     };
     if is_player && !display.is_empty() {
         let normalized = icelines_core::name::normalize_name(&display);
+        let evidence = state.favorites_evidence();
         tokio::spawn(async move {
-            icelines_fetch::career_landing::augment_career_history_for_player(
-                &display,
-                &normalized,
-                true,
-            )
-            .await;
+            evidence.augment_player(&display, &normalized).await;
         });
     }
 }
