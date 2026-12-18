@@ -1,5 +1,3 @@
-use std::path::PathBuf;
-
 use askama::Template;
 use axum::{
     extract::{Query, State},
@@ -9,12 +7,12 @@ use axum::{
 };
 use icelines_query_contract::{
     analytics_cache::{
-        analytics_cache_consumer_envelope, AnalyticsCacheConsumerKind, MetricUnit, MetricValue,
-        StatKey, ValuePrecision, ANALYTICS_CACHE_CONSUMER_CONTRACT_VERSION,
+        analytics_cache_consumer_envelope, AnalyticsCacheConsumerKind, AnalyticsCacheStoreError,
+        MetricUnit, MetricValue, StatKey, ValuePrecision,
+        ANALYTICS_CACHE_CONSUMER_CONTRACT_VERSION,
     },
     analytics_cache_consumer::{AnalyticsCacheConsumerMetricRow, AnalyticsCacheConsumerView},
 };
-use icelines_fetch::analytics_cache_store::{AnalyticsCacheStore, AnalyticsCacheStoreError};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -89,23 +87,28 @@ pub async fn analytics_cache_report(
     Query(query): Query<AnalyticsCacheReportQuery>,
 ) -> impl IntoResponse {
     let active_label = state.config.read().await.active_label.clone();
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::CoachDashboard) {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                GENERIC_REPORT_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Analytics Cache Report",
-                active_label,
-                &query,
-                err,
-                GENERIC_REPORT_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::CoachDashboard,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            GENERIC_REPORT_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Analytics Cache Report",
+            active_label,
+            &query,
+            err,
+            GENERIC_REPORT_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -129,23 +132,28 @@ pub async fn coach_dashboard(
         "coach_dashboard",
         DEFAULT_COACH_DASHBOARD_METRICS,
     );
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::CoachDashboard) {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                COACH_DASHBOARD_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Coach Game-Day Dashboard",
-                active_label,
-                &query,
-                err,
-                COACH_DASHBOARD_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::CoachDashboard,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            COACH_DASHBOARD_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Coach Game-Day Dashboard",
+            active_label,
+            &query,
+            err,
+            COACH_DASHBOARD_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -170,10 +178,12 @@ pub async fn opponent_scout(
         DEFAULT_OPPONENT_SCOUT_METRICS,
     );
     let template = match load_analytics_cache_report(
+        &state,
         &query,
         AnalyticsCacheConsumerKind::OpponentScoutReport,
     ) {
         Ok(payload) => template_from_payload(
+            &state,
             active_label,
             payload,
             query.metrics.as_deref(),
@@ -181,6 +191,7 @@ pub async fn opponent_scout(
             OPPONENT_SCOUT_JSON_PATH,
         ),
         Err(err) => unavailable_template(
+            &state,
             "Opponent Scout Report",
             active_label,
             &query,
@@ -211,23 +222,28 @@ pub async fn player_evidence_card(
         "player_evidence_card",
         DEFAULT_PLAYER_EVIDENCE_CARD_METRICS,
     );
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::PlayerEvidenceCard) {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                PLAYER_EVIDENCE_CARD_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Player Evidence Card",
-                active_label,
-                &query,
-                err,
-                PLAYER_EVIDENCE_CARD_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::PlayerEvidenceCard,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            PLAYER_EVIDENCE_CARD_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Player Evidence Card",
+            active_label,
+            &query,
+            err,
+            PLAYER_EVIDENCE_CARD_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -252,10 +268,12 @@ pub async fn line_combination_explorer(
         DEFAULT_LINE_COMBINATION_EXPLORER_METRICS,
     );
     let template = match load_analytics_cache_report(
+        &state,
         &query,
         AnalyticsCacheConsumerKind::LineCombinationExplorer,
     ) {
         Ok(payload) => template_from_payload(
+            &state,
             active_label,
             payload,
             query.metrics.as_deref(),
@@ -263,6 +281,7 @@ pub async fn line_combination_explorer(
             LINE_COMBINATION_EXPLORER_JSON_PATH,
         ),
         Err(err) => unavailable_template(
+            &state,
             "Line Combination Explorer",
             active_label,
             &query,
@@ -293,23 +312,28 @@ pub async fn goalie_readiness(
         "goalie_readiness",
         DEFAULT_GOALIE_READINESS_METRICS,
     );
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::GoalieReadiness) {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                GOALIE_READINESS_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Goalie Readiness & Workload View",
-                active_label,
-                &query,
-                err,
-                GOALIE_READINESS_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::GoalieReadiness,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            GOALIE_READINESS_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Goalie Readiness & Workload View",
+            active_label,
+            &query,
+            err,
+            GOALIE_READINESS_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -334,10 +358,12 @@ pub async fn practice_focus(
         DEFAULT_PRACTICE_FOCUS_METRICS,
     );
     let template = match load_analytics_cache_report(
+        &state,
         &query,
         AnalyticsCacheConsumerKind::PracticeFocusReport,
     ) {
         Ok(payload) => template_from_payload(
+            &state,
             active_label,
             payload,
             query.metrics.as_deref(),
@@ -345,6 +371,7 @@ pub async fn practice_focus(
             PRACTICE_FOCUS_JSON_PATH,
         ),
         Err(err) => unavailable_template(
+            &state,
             "Practice Focus Report",
             active_label,
             &query,
@@ -375,24 +402,28 @@ pub async fn postgame_review(
         "postgame_review",
         DEFAULT_POSTGAME_REVIEW_METRICS,
     );
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::PostgameReviewReport)
-        {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                POSTGAME_REVIEW_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Postgame Review Report",
-                active_label,
-                &query,
-                err,
-                POSTGAME_REVIEW_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::PostgameReviewReport,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            POSTGAME_REVIEW_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Postgame Review Report",
+            active_label,
+            &query,
+            err,
+            POSTGAME_REVIEW_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -416,24 +447,28 @@ pub async fn postgame_adjustments(
         "postgame_adjustments",
         DEFAULT_POSTGAME_ADJUSTMENTS_METRICS,
     );
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::PostgameReviewReport)
-        {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                POSTGAME_ADJUSTMENTS_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Postgame Adjustment Review",
-                active_label,
-                &query,
-                err,
-                POSTGAME_ADJUSTMENTS_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::PostgameReviewReport,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            POSTGAME_ADJUSTMENTS_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Postgame Adjustment Review",
+            active_label,
+            &query,
+            err,
+            POSTGAME_ADJUSTMENTS_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -457,23 +492,28 @@ pub async fn agent_evidence(
         "agent_evidence",
         DEFAULT_AGENT_EVIDENCE_METRICS,
     );
-    let template =
-        match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::AgentEvidence) {
-            Ok(payload) => template_from_payload(
-                active_label,
-                payload,
-                query.metrics.as_deref(),
-                None,
-                AGENT_EVIDENCE_JSON_PATH,
-            ),
-            Err(err) => unavailable_template(
-                "Agent Evidence Summary",
-                active_label,
-                &query,
-                err,
-                AGENT_EVIDENCE_JSON_PATH,
-            ),
-        };
+    let template = match load_analytics_cache_report(
+        &state,
+        &query,
+        AnalyticsCacheConsumerKind::AgentEvidence,
+    ) {
+        Ok(payload) => template_from_payload(
+            &state,
+            active_label,
+            payload,
+            query.metrics.as_deref(),
+            None,
+            AGENT_EVIDENCE_JSON_PATH,
+        ),
+        Err(err) => unavailable_template(
+            &state,
+            "Agent Evidence Summary",
+            active_label,
+            &query,
+            err,
+            AGENT_EVIDENCE_JSON_PATH,
+        ),
+    };
 
     match template.render() {
         Ok(body) => Html(body).into_response(),
@@ -486,9 +526,10 @@ pub async fn agent_evidence(
 }
 
 pub async fn analytics_cache_report_json(
+    State(state): State<WebState>,
     Query(query): Query<AnalyticsCacheReportQuery>,
 ) -> impl IntoResponse {
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::CoachDashboard) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::CoachDashboard) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -515,7 +556,7 @@ pub async fn coach_dashboard_json(
         "coach_dashboard",
         DEFAULT_COACH_DASHBOARD_METRICS,
     );
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::CoachDashboard) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::CoachDashboard) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -542,8 +583,7 @@ pub async fn opponent_scout_json(
         "opponent_scout",
         DEFAULT_OPPONENT_SCOUT_METRICS,
     );
-    match load_analytics_cache_report(
-        &query,
+    match load_analytics_cache_report(&state, &query,
         AnalyticsCacheConsumerKind::OpponentScoutReport,
     ) {
         Ok(payload) => Json(json!(payload)).into_response(),
@@ -572,8 +612,7 @@ pub async fn player_evidence_card_json(
         "player_evidence_card",
         DEFAULT_PLAYER_EVIDENCE_CARD_METRICS,
     );
-    match load_analytics_cache_report(
-        &query,
+    match load_analytics_cache_report(&state, &query,
         AnalyticsCacheConsumerKind::PlayerEvidenceCard,
     ) {
         Ok(payload) => Json(json!(payload)).into_response(),
@@ -602,8 +641,7 @@ pub async fn line_combination_explorer_json(
         "line_combination_explorer",
         DEFAULT_LINE_COMBINATION_EXPLORER_METRICS,
     );
-    match load_analytics_cache_report(
-        &query,
+    match load_analytics_cache_report(&state, &query,
         AnalyticsCacheConsumerKind::LineCombinationExplorer,
     ) {
         Ok(payload) => Json(json!(payload)).into_response(),
@@ -632,7 +670,7 @@ pub async fn goalie_readiness_json(
         "goalie_readiness",
         DEFAULT_GOALIE_READINESS_METRICS,
     );
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::GoalieReadiness) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::GoalieReadiness) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -659,7 +697,7 @@ pub async fn practice_focus_json(
         "practice_focus",
         DEFAULT_PRACTICE_FOCUS_METRICS,
     );
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::PracticeFocusReport) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::PracticeFocusReport) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -686,7 +724,7 @@ pub async fn postgame_review_json(
         "postgame_review",
         DEFAULT_POSTGAME_REVIEW_METRICS,
     );
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::PostgameReviewReport) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::PostgameReviewReport) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -713,7 +751,7 @@ pub async fn postgame_adjustments_json(
         "postgame_adjustments",
         DEFAULT_POSTGAME_ADJUSTMENTS_METRICS,
     );
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::PostgameReviewReport) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::PostgameReviewReport) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -740,7 +778,7 @@ pub async fn agent_evidence_json(
         "agent_evidence",
         DEFAULT_AGENT_EVIDENCE_METRICS,
     );
-    match load_analytics_cache_report(&query, AnalyticsCacheConsumerKind::AgentEvidence) {
+    match load_analytics_cache_report(&state, &query, AnalyticsCacheConsumerKind::AgentEvidence) {
         Ok(payload) => Json(json!(payload)).into_response(),
         Err(err) => (
             err.status,
@@ -763,13 +801,14 @@ struct AnalyticsCacheReportError {
 }
 
 fn load_analytics_cache_report(
+    state: &WebState,
     query: &AnalyticsCacheReportQuery,
     consumer: AnalyticsCacheConsumerKind,
 ) -> Result<AnalyticsCacheReportPayload, AnalyticsCacheReportError> {
     let cache_key = normalized_cache_key(query)?;
     let supported_metric_keys = supported_metric_keys(query)?;
-    let store = AnalyticsCacheStore::under_data_root(data_root());
-    let read = store
+    let read = state
+        .analytics_cache()
         .read_record(&cache_key, &supported_metric_keys, chrono::Utc::now())
         .map_err(report_error_from_store)?;
     let envelope = analytics_cache_consumer_envelope(
@@ -949,6 +988,7 @@ fn surface_query(
 }
 
 fn unavailable_template(
+    state: &WebState,
     title: impl Into<String>,
     active_label: String,
     query: &AnalyticsCacheReportQuery,
@@ -968,7 +1008,7 @@ fn unavailable_template(
         methodology_version: "not loaded".to_string(),
         quality: "not loaded".to_string(),
         sample_size: "not loaded".to_string(),
-        data_root: data_root().display().to_string(),
+        data_root: analytics_data_root(state),
         error: err.message,
         metrics: Vec::new(),
         sources: Vec::new(),
@@ -983,6 +1023,7 @@ fn unavailable_template(
 }
 
 fn template_from_payload(
+    state: &WebState,
     active_label: String,
     payload: AnalyticsCacheReportPayload,
     metrics_query: Option<&str>,
@@ -1032,7 +1073,7 @@ fn template_from_payload(
             .sample_size
             .map(|value| value.to_string())
             .unwrap_or_else(|| "not recorded".to_string()),
-        data_root: data_root().display().to_string(),
+        data_root: analytics_data_root(state),
         error: error.unwrap_or_default(),
         metrics,
         sources,
@@ -1111,13 +1152,10 @@ fn percent_encode_query_component(value: &str) -> String {
     encoded
 }
 
-fn data_root() -> PathBuf {
-    if let Some(root) = std::env::var_os("ICELINES_DATA_ROOT") {
-        return PathBuf::from(root);
-    }
-
-    let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"));
-    home.map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join(".icelines")
+fn analytics_data_root(state: &WebState) -> String {
+    state
+        .analytics_cache()
+        .data_root()
+        .map(|path| path.display().to_string())
+        .unwrap_or_else(|| "provided by server".to_string())
 }
