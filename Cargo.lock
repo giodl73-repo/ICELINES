@@ -1787,6 +1787,7 @@ dependencies = [
  "chrono-tz",
  "csv",
  "icelines-query-contract",
+ "icelines-site-contract",
  "icelines-source-contract",
  "once_cell",
  "proptest",
@@ -1863,11 +1864,19 @@ name = "icelines-site"
 version = "0.26.0"
 dependencies = [
  "icelines-core",
+ "icelines-site-contract",
  "regex",
  "serde",
  "serde_json",
  "tempfile",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "icelines-site-contract"
+version = "0.26.0"
+dependencies = [
+ "serde",
 ]
 
 [[package]]

@@ -10,6 +10,7 @@ members = [
     "icelines-source-contract",
     "icelines-fetch",
     "icelines-site",
+    "icelines-site-contract",
     "icelines-web",
     "icelines-cli",
 ]
