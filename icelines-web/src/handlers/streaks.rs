@@ -4,8 +4,9 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    Completeness, PlayerStreaksView, SourceKind, SourceState, ViewContext, ViewWindow,
+use icelines_core::PlayerStreaksView;
+use icelines_query_contract::view_context::{
+    Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
 
 #[derive(Debug, Clone, serde::Serialize)]

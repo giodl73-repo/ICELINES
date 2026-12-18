@@ -20,12 +20,13 @@ use icelines_core::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model, CareerView,
     DepthLeagueView, DepthTeamStrengthRow, FavoriteMemberInput, FavoritesView, HomeView,
     MetricCell, MetricValue, PlayerCardView, PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
-    TeamDepthView, TeamSeasonView, ViewContext, ViewWindow, WatchlistView, WorkbenchEntry,
-    WorkbenchExperience, WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary,
-    WorkbenchGroup, WorkbenchId, WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding,
-    WorkbenchPaneBindingId, WorkbenchPaneInteraction, WorkbenchPaneKind, WorkbenchPaneModelId,
-    WorkbenchValueKind, WorkbenchZone, WORKBENCH_EXPERIENCES,
+    TeamDepthView, TeamSeasonView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
+    WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
+    WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding, WorkbenchPaneBindingId,
+    WorkbenchPaneInteraction, WorkbenchPaneKind, WorkbenchPaneModelId, WorkbenchValueKind,
+    WorkbenchZone, WORKBENCH_EXPERIENCES,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 const DASHBOARD_PREVIEW_N: usize = 10;
@@ -4003,15 +4004,15 @@ mod tests {
     #[test]
     fn l0_dashboard_poach_report_summary_projects_viewmodel() {
         let report = PoachReportView {
-            context: icelines_core::ReportContext {
-                kind: icelines_core::ReportKind::Weekly,
+            context: icelines_query_contract::view_context::ReportContext {
+                kind: icelines_query_contract::view_context::ReportKind::Weekly,
                 view_context: ViewContext::new(ViewWindow::new(
                     Season(20252026),
                     SeasonType::Regular,
                 )),
                 report_id: "weekly-main".to_string(),
                 title: "Weekly fantasy prep".to_string(),
-                sections: vec![icelines_core::ReportSectionRef {
+                sections: vec![icelines_query_contract::view_context::ReportSectionRef {
                     id: "streamers".to_string(),
                     title: "Streamers".to_string(),
                 }],

@@ -6,9 +6,9 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    Completeness, GoaliesView, MetricValue, SortDirection, SortKey, SortState, SourceKind,
-    ViewContext, ViewWindow,
+use icelines_core::{GoaliesView, MetricValue};
+use icelines_query_contract::view_context::{
+    Completeness, SortDirection, SortKey, SortState, SourceKind, ViewContext, ViewWindow,
 };
 use serde::Deserialize;
 

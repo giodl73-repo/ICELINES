@@ -9,9 +9,9 @@ use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::{
     ConfigEntryInput, ConfigMutationIntent, ConfigView, DataMutationIntent, DataMutationOperation,
     DataStatusEntryInput, DataStatusView, Season, SnapshotEntryInput, SnapshotMutationIntent,
-    SnapshotMutationOperation, SnapshotView, ViewContext, ViewWarning, ViewWindow, WarningKind,
-    CURRENT_SEASON,
+    SnapshotMutationOperation, SnapshotView, CURRENT_SEASON,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWarning, ViewWindow, WarningKind};
 use icelines_fetch::datastore::DataStore;
 use icelines_fetch::game_cache::{
     FavoriteGameCacheLoadRequest, GameCacheArtifact, GameCacheLoadRequest,

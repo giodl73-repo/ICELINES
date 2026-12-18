@@ -7,7 +7,8 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::{Season, TeamAbbr};
 use icelines_core::season_stats::SeasonType;
 use icelines_core::transactions::{TransactionKind, TRANSACTIONS_EARLIEST_SEASON};
-use icelines_core::{TransactionViewRow, TransactionsView, ViewContext, ViewWindow};
+use icelines_core::{TransactionViewRow, TransactionsView};
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 /// Query params accepted by `/transactions`.

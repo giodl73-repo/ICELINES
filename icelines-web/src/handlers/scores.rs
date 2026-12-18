@@ -7,7 +7,8 @@ use axum::response::{Html, IntoResponse, Response};
 use chrono::{Duration, NaiveDate, Utc};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::{ScheduledGameInput, ScoresDayView, ScoresView, ViewContext, ViewWindow};
+use icelines_core::{ScheduledGameInput, ScoresDayView, ScoresView};
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]

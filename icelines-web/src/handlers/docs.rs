@@ -6,7 +6,8 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::{DocsView, ViewContext, ViewWindow};
+use icelines_core::DocsView;
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use std::sync::OnceLock;
 
 /// COMMANDS.md is embedded at compile time. Same source the

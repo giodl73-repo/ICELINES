@@ -13,7 +13,8 @@ use icelines_core::view_model::{
     DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView, TeamPlayerStreaksView,
     TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
 };
-use icelines_core::{Completeness, MetricCell, MetricValue, SourceKind, SourceState};
+use icelines_core::{MetricCell, MetricValue};
+use icelines_query_contract::view_context::{Completeness, SourceKind, SourceState};
 
 #[derive(Debug, Clone, serde::Serialize)]
 struct TeamStreakSourceAuthority {
@@ -604,7 +605,7 @@ async fn build_team_season_view(
         Err(e) => (Vec::new(), Some(e.to_string())),
     };
     let view = TeamSeasonView::from_games_and_standings(
-        icelines_core::ViewContext::new(icelines_core::ViewWindow::new(season, season_type)),
+        icelines_query_contract::view_context::ViewContext::new(icelines_query_contract::view_context::ViewWindow::new(season, season_type)),
         season_str,
         team.0.to_string(),
         games,
@@ -1018,7 +1019,8 @@ fn metric_f64(metrics: &[MetricCell], key: &str) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{ScheduledGameInput, Season, ViewContext, ViewWindow};
+    use icelines_core::{ScheduledGameInput, Season};
+    use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
     #[test]
     fn l0_team_season_template_projects_viewmodel_summary() {
