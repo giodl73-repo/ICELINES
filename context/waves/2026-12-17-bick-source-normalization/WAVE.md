@@ -71,3 +71,11 @@ Core keeps its existing exports and profile-specific derivation.
 On the stack based on 57763268, BICK reports eight blocking edges and
 five source adapter files referencing core. The locked offline
 deployment and pressure exposure tests are running locally.
+
+## Observed unit reconstruction
+
+The Rinkcraft kit owns the shared shift reconstruction functions. Core
+preserves its public imports, and the source pressure exposure adapter calls
+the kit directly. All eight kit reconstruction tests and seven source
+pressure exposure integration tests passed with locked offline Cargo.
+The source adapter still has four files referencing core, down from five.

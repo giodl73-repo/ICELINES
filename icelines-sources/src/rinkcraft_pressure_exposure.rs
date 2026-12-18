@@ -223,7 +223,7 @@ pub fn analyze(
                 windows.push(((w[0] - 2400) as u32, (w[1] - 2400) as u32));
             }
         }
-        let report = icelines_core::observed_units::reconstruct_segments(&b, &s, team)
+        let report = icelines_rinkcraft_kit::observed_units::reconstruct_segments(&b, &s, team)
             .map_err(|e| e.to_string())?;
         segments.insert(
             team,
