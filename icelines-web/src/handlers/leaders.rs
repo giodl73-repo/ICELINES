@@ -93,7 +93,7 @@ pub struct LeadersQuery {
     )]
     pub rank_to: Option<usize>,
     #[serde(default, rename = "points-mode")]
-    pub points_mode: icelines_query::PointsMode,
+    pub points_mode: icelines_query_contract::points::PointsMode,
 
     // Sasq.9 — bio filters. All optional. Empty = no constraint.
     // The dashes-vs-underscores split on `?age-min=` happens
@@ -348,7 +348,7 @@ pub struct LeadersMeta {
     pub season: String,
     pub season_type: String,
     pub sort: String,
-    pub points_mode: icelines_query::PointsMode,
+    pub points_mode: icelines_query_contract::points::PointsMode,
     pub position_filter: Option<String>,
     pub active_filters: Vec<String>,
     pub completeness: Completeness,
@@ -1250,7 +1250,7 @@ pub async fn get_leaders_json(
 ) -> Response {
     let raw_query = uri.query().unwrap_or("");
     if q.date_from.is_some() || q.date_to.is_some() {
-        if q.points_mode != icelines_query::PointsMode::All
+        if q.points_mode != icelines_query_contract::points::PointsMode::All
             || q.rank_from.is_some()
             || q.rank_to.is_some()
         {
@@ -1364,7 +1364,7 @@ pub async fn get_leaders(
     uri: axum::http::Uri,
 ) -> Response {
     if q.date_from.is_some() || q.date_to.is_some() {
-        if q.points_mode != icelines_query::PointsMode::All
+        if q.points_mode != icelines_query_contract::points::PointsMode::All
             || q.rank_from.is_some()
             || q.rank_to.is_some()
         {
@@ -1775,26 +1775,26 @@ pub async fn build_leaders_template(
             url_token: k.url_token().to_owned(),
             label: match k {
                 SortKey::Games => "GP".to_owned(),
-                SortKey::Goals => if q.points_mode == icelines_query::PointsMode::EvenStrength {
+                SortKey::Goals => if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
                     "All G"
                 } else {
                     "G"
                 }
                 .to_owned(),
-                SortKey::Assists => if q.points_mode == icelines_query::PointsMode::EvenStrength {
+                SortKey::Assists => if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
                     "All A"
                 } else {
                     "A"
                 }
                 .to_owned(),
-                SortKey::Points => if q.points_mode == icelines_query::PointsMode::EvenStrength {
+                SortKey::Points => if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
                     "EV P"
                 } else {
                     "P"
                 }
                 .to_owned(),
                 SortKey::PointsPerGame => {
-                    if q.points_mode == icelines_query::PointsMode::EvenStrength {
+                    if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
                         "EV P/GP"
                     } else {
                         "P/G"

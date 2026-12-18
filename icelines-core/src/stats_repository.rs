@@ -697,6 +697,17 @@ pub struct ReadPlayerView<'a, R: SeasonStatsRead> {
 /// unannotated struct literals, preserving mutable/Box/Arc deref coercions.
 pub type PlayerView<'a> = ReadPlayerView<'a, &'a SeasonStats>;
 
+impl<R: SeasonStatsRead> icelines_query_contract::points::PlayerPoints for ReadPlayerView<'_, R> {
+    fn points_by_situation(&self) -> icelines_query_contract::points::SituationPoints {
+        let totals = self.stats.totals();
+        icelines_query_contract::points::SituationPoints {
+            total: self.points(),
+            power_play: totals.pp_points,
+            shorthanded: totals.sh_points,
+        }
+    }
+}
+
 impl<R: SeasonStatsRead> ReadPlayerView<'_, R> {
     pub fn id(&self) -> PlayerId {
         self.identity.id

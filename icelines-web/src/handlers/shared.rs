@@ -25,7 +25,7 @@ pub(crate) fn build_headshot_url_for_display(
 pub(crate) fn project_leader_row_with_points_mode(
     v: &icelines_core::stats_repository::PlayerView,
     prior_points: Option<u32>,
-    mode: icelines_query::PointsMode,
+    mode: icelines_query_contract::points::PointsMode,
 ) -> LeaderRow {
     let gp = v.gp();
     let points = mode.points(v);
@@ -33,7 +33,7 @@ pub(crate) fn project_leader_row_with_points_mode(
         .goals()
         .saturating_sub(v.stats.totals.pp_goals)
         .saturating_sub(v.stats.totals.sh_goals);
-    let ev_assists = icelines_query::PointsMode::EvenStrength
+    let ev_assists = icelines_query_contract::points::PointsMode::EvenStrength
         .points(v)
         .saturating_sub(ev_goals);
     let ppg_str = if gp > 0 {
@@ -90,7 +90,7 @@ pub(crate) fn project_leader_row_with_points_mode(
     };
     let goals_per_60 = per_60(v.goals() as f64);
     let assists_per_60 = per_60(v.assists() as f64);
-    let points_per_60 = if mode == icelines_query::PointsMode::All {
+    let points_per_60 = if mode == icelines_query_contract::points::PointsMode::All {
         per_60(points as f64)
     } else {
         None

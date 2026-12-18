@@ -74,39 +74,7 @@ pub use url::{combine_filter_exprs, parse_filters_from_query};
 
 use icelines_core::stats_repository::PlayerView;
 
-/// Which season points a leaderboard counts. Other explicitly named metrics
-/// retain their own definitions; the source repository is never rewritten.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum PointsMode {
-    #[default]
-    All,
-    EvenStrength,
-}
-
-impl PointsMode {
-    pub fn points(self, view: &PlayerView<'_>) -> u32 {
-        match self {
-            Self::All => view.points(),
-            Self::EvenStrength => view
-                .points()
-                .saturating_sub(view.stats.totals.pp_points)
-                .saturating_sub(view.stats.totals.sh_points),
-        }
-    }
-    pub fn token(self) -> &'static str {
-        match self {
-            Self::All => "all",
-            Self::EvenStrength => "even-strength",
-        }
-    }
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::All => "All situations",
-            Self::EvenStrength => "Even strength",
-        }
-    }
-}
+pub use icelines_query_contract::points::PointsMode;
 
 pub use icelines_query_contract::bio_input::{
     compute_age, extract_bio, split_top_level_and, try_parse_bio_atom, BioAtom,
