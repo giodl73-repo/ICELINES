@@ -3,9 +3,8 @@ use icelines_core::{
     contract::PlayerContract,
     identity::PlayerIdentity,
     model::{Position, TeamAbbr},
-    season_stats::SeasonStats,
-    SeasonStatsRead,
 };
+use icelines_query_contract::{season_read::SeasonStatsRead, season_stats::SeasonStats};
 
 /// Additive query view that does not require an assembled `SeasonStats`.
 ///

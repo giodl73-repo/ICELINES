@@ -116,3 +116,15 @@ BICK still reports seven blocking edges. The query edge also carries
 catalog and season read APIs. The data crate retains its documented
 normalization compatibility exports.
 Ten core freshness tests and six query provider tests passed with locked offline Cargo.
+
+## Season records and borrowed reads
+
+The query contract owns the normalized season row, optional typed payloads,
+pace projections, and borrowed season-read interface. Query uses the shared
+trait directly. Core retains its public imports, row builder, sparse and
+repository adapters, and catalog computations.
+
+BICK reports seven blocking edges across 14 packages and 32 normal
+workspace dependencies. The query edge still includes the stat catalog
+and concrete player view and identity APIs.
+Core and query compiled, and 12 season-read, sparse-season, and player-read integration tests passed with locked offline Cargo.
