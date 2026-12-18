@@ -17,8 +17,9 @@ use icelines_core::SeasonStatsRead;
 type PackageRepository = StatsRepository;
 #[cfg(feature = "sparse-storage")]
 type PackageRepository = SparseSeasonRepository;
-use icelines_data::{
+use icelines_core::source_normalization::{
     build_goalie_identity, build_goalie_season_stats, build_identity, build_skater_stats,
+    NormalizationError,
 };
 use icelines_query::{
     DataProvider, EvalCtx, FetchError, FetchEvent, FilterInput, PlanRequirement, StrictMode,
@@ -46,7 +47,7 @@ pub enum EngineError {
     #[error("missing data: {0}")]
     MissingData(String),
     #[error(transparent)]
-    Normalize(#[from] icelines_data::NormalizationError),
+    Normalize(#[from] NormalizationError),
     #[error(transparent)]
     Repository(#[from] icelines_core::stats_repository::RepoError),
     #[cfg(feature = "sparse-storage")]

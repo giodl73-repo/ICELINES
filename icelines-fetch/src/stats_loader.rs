@@ -9,8 +9,9 @@
 //! both can run from the same snapshot store. Hart.4 sub-phases migrate
 //! consumers commit-by-commit; Hart.5 deletes the legacy path.
 
-use icelines_data::{
+use icelines_core::source_normalization::{
     build_goalie_identity, build_goalie_season_stats, build_identity, build_skater_stats,
+    NormalizationError,
 };
 use std::collections::HashMap;
 
@@ -96,10 +97,10 @@ pub enum LoadError {
     // I/O-vs-Parse-vs-NotBundled error fidelity.
 }
 
-impl From<icelines_data::NormalizationError> for LoadError {
-    fn from(error: icelines_data::NormalizationError) -> Self {
+impl From<NormalizationError> for LoadError {
+    fn from(error: NormalizationError) -> Self {
         match error {
-            icelines_data::NormalizationError::SeasonStatsBuild { player_id, source } => {
+            NormalizationError::SeasonStatsBuild { player_id, source } => {
                 Self::SeasonStatsBuild { player_id, source }
             }
         }

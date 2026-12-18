@@ -1804,9 +1804,6 @@ name = "icelines-data"
 version = "0.26.0"
 dependencies = [
  "icelines-core",
- "icelines-source-contract",
- "serde_json",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -1821,7 +1818,6 @@ dependencies = [
  "fletch-core",
  "httpmock",
  "icelines-core",
- "icelines-data",
  "icelines-query-contract",
  "icelines-sources",
  "icelines-wasm",
@@ -1903,7 +1899,6 @@ version = "0.26.0"
 dependencies = [
  "chrono",
  "icelines-core",
- "icelines-data",
  "icelines-query",
  "icelines-sources",
  "serde",
