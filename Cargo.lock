@@ -1965,6 +1965,7 @@ dependencies = [
  "icelines-fetch",
  "icelines-query",
  "icelines-query-contract",
+ "icelines-source-contract",
  "pulldown-cmark",
  "rusqlite",
  "serde",

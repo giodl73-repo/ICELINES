@@ -194,3 +194,14 @@ the same functions.
 Cargo's normal data dependency tree excludes core. BICK reports four
 blocking edges across 14 packages and 30 internal normal dependencies.
 The domain kit has no internal normal dependencies.
+
+## Schedule and playoff record ownership
+
+The source contract owns NHL schedule games, playoff brackets, and their
+portable interpretation methods. NHL parsers construct those records, and
+web handlers consume the contract types directly. Sources and fetch
+preserve their existing record imports.
+
+Fetch still supplies the schedule requests and playoff bundle fallback.
+The record move leaves the four blocking BICK edges in place.
+All 38 focused NHL source tests passed with locked offline Cargo.

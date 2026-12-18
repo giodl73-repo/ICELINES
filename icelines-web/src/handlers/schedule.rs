@@ -166,7 +166,7 @@ pub(super) async fn build_schedule_result(state: &WebState, q: &ScheduleQuery) -
 }
 
 pub(crate) fn scheduled_game_input(
-    game: icelines_fetch::nhl_api::ScheduledGame,
+    game: icelines_source_contract::schedule::ScheduledGame,
 ) -> ScheduledGameInput {
     ScheduledGameInput {
         game_id: game.game_id,

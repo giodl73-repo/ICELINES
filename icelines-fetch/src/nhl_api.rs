@@ -7,7 +7,7 @@ use crate::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
 use crate::teams::nhl_teams_for_season;
 use icelines_core::season_stats::SeasonType;
 pub use icelines_sources::nhl::player_landing::parse_player_landing_contract;
-pub use icelines_sources::nhl::schedule::ScheduledGame;
+pub use icelines_source_contract::schedule::ScheduledGame;
 pub use icelines_sources::nhl::standings::{parse_standings, NhlStandingsRow};
 use std::time::Duration;
 
@@ -576,10 +576,10 @@ impl NhlApiClient {
     }
 }
 
-pub use icelines_sources::nhl::playoff_bracket::{
-    parse_playoff_bracket, PlayoffBracket, PlayoffGameResult, PlayoffGoal, PlayoffRound,
-    PlayoffSeries,
+pub use icelines_source_contract::playoff_bracket::{
+    PlayoffBracket, PlayoffGameResult, PlayoffGoal, PlayoffRound, PlayoffSeries,
 };
+pub use icelines_sources::nhl::playoff_bracket::parse_playoff_bracket;
 
 impl NhlApiClient {
     /// Fetch the playoff bracket for a given playoff year (the second year of the
