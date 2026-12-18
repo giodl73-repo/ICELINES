@@ -29,6 +29,8 @@ pub mod records;
 pub mod rinkcraft;
 pub mod recall_camp;
 pub mod scoring;
+pub mod schedule;
+pub mod scores;
 pub mod season;
 pub mod season_read;
 pub mod season_stats;
