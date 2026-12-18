@@ -1,3 +1,4 @@
+pub use icelines_query::url::partition_new_pipeline_filters;
 use crate::state::WebState;
 use crate::templates::{LeaderRow, LeadersTemplate, RecoveryLink, TemplateWarning};
 use askama::Template;
@@ -2014,56 +2015,6 @@ pub async fn build_leaders_template(
         bio_active,
         bio_query_suffix,
     })
-}
-
-/// Wave 17 fix — partition raw filter strings into the
-/// new-pipeline plans (handled by `parse_query`) vs
-/// legacy-residue (handled by `combine_filter_exprs` →
-/// `parse_filter_expr`). Mirrors the CLI's dispatch.
-///
-/// Returns `(new_plans, legacy_residue, helpful_errors)`:
-///   - `new_plans`: parsed via the new pipeline; eval via
-///     `Constraint::matches`.
-///   - `legacy_residue`: filter strings the new parser
-///     rejected for non-helpful reasons; pass to legacy.
-///   - `helpful_errors`: parse errors with helpful
-///     diagnostics (IncompatiblePredicate / EmptySet /
-///     FeatureNotYet / UnknownWindowUnit / ZeroWindowSize
-///     / WindowSizeOutOfRange) — surface these instead
-///     of falling through to the legacy parser which
-///     would give a worse "no op" error.
-pub fn partition_new_pipeline_filters(
-    raw: &[String],
-) -> (Vec<icelines_query::QueryPlan>, Vec<String>, Vec<String>) {
-    let mut plans: Vec<icelines_query::QueryPlan> = Vec::new();
-    let mut legacy: Vec<String> = Vec::new();
-    let mut helpful: Vec<String> = Vec::new();
-    for raw_str in raw {
-        match icelines_query::parse_query(icelines_query::FilterInput::Cli(raw_str.clone())) {
-            Ok(plan) => plans.push(plan),
-            Err(es) => {
-                let prefer_new = es.iter().any(|e| {
-                    matches!(
-                        e,
-                        icelines_query::ParseError::IncompatiblePredicate { .. }
-                            | icelines_query::ParseError::EmptySet { .. }
-                            | icelines_query::ParseError::FeatureNotYet { .. }
-                            | icelines_query::ParseError::UnknownWindowUnit { .. }
-                            | icelines_query::ParseError::ZeroWindowSize { .. }
-                            | icelines_query::ParseError::WindowSizeOutOfRange { .. }
-                    )
-                });
-                if prefer_new {
-                    for e in es {
-                        helpful.push(format!("--filter {raw_str:?}: {e}"));
-                    }
-                } else {
-                    legacy.push(raw_str.clone());
-                }
-            }
-        }
-    }
-    (plans, legacy, helpful)
 }
 
 /// What `?pos=X` means after parsing.
