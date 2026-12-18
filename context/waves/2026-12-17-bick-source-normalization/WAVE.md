@@ -448,3 +448,10 @@ The server supplies the favorites evidence adapter for cached game
 lines and background career enrichment. Fetch reads and parses the
 boxscores. Web resolves the favorite names and formats the selected
 lines. The cache lookup and first-matching-game behavior are retained.
+
+## CapWages normalization contract
+
+The source contract owns CapWages response records and the deterministic
+conversion to a normalized player contract. Fetch owns credentials, HTTP
+requests, pagination, and batching. The original sources module re-exports
+the shared records and functions for existing callers.
