@@ -1,5 +1,5 @@
 //! Public five-on-five team results while a skater is on/off ice, not isolated impact.
-use icelines_core::view_model::rinkcraft_stat_scores::Player;
+use icelines_rinkcraft_kit::rinkcraft_stat_inputs::Player;
 use std::{
     collections::{BTreeMap, BTreeSet},
     io::Read,

@@ -1,5 +1,5 @@
 //! Public goalie and skater inputs for repeatable stat-estimate refreshes.
-use icelines_core::view_model::rinkcraft_stat_scores::Player;
+use icelines_rinkcraft_kit::rinkcraft_stat_inputs::Player;
 use serde_json::Value;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -8,7 +8,7 @@ use std::{
 
 #[derive(Debug)]
 pub struct Observation {
-    pub shot_context: Option<icelines_core::view_model::rinkcraft_goalie_shots::Data>,
+    pub shot_context: Option<icelines_rinkcraft_kit::rinkcraft_goalie_shots::Data>,
     pub player: Player,
     pub notes: Vec<String>,
 }
@@ -45,7 +45,7 @@ fn rows_by_id(rows: &[Value], season: u32) -> Result<BTreeMap<u32, &Value>, Stri
 }
 #[derive(Default, Debug)]
 struct Shots {
-    context: icelines_core::view_model::rinkcraft_goalie_shots::Data,
+    context: icelines_rinkcraft_kit::rinkcraft_goalie_shots::Data,
     context_available: bool,
     on: u32,
     goals: u32,
