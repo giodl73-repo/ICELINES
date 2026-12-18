@@ -166,15 +166,25 @@ impl NhlApiClient {
 
     // ── Paginated bulk fetch helper ──────────────────────────────────────────
 
-    async fn fetch_all_paged<T>(&self, endpoint: &str) -> Result<Vec<T>, FetchError>
+    async fn fetch_season_report<T>(
+        &self,
+        report: &str,
+        season: &str,
+        season_type: SeasonType,
+    ) -> Result<Vec<T>, FetchError>
     where
         T: serde::de::DeserializeOwned,
     {
+        let game_type = game_type_id(season_type);
         let mut all: Vec<T> = Vec::new();
         let mut start = 0usize;
         let limit = 100usize;
         loop {
-            let url = format!("{endpoint}&limit={limit}&start={start}");
+            // Match the NHL stats site's query parameter and filter order.
+            let url = format!(
+                "{}/{report}?isAggregate=false&isGame=false&sort=%5B%7B%22property%22:%22playerId%22,%22direction%22:%22ASC%22%7D%5D&start={start}&limit={limit}&cayenneExp=gameTypeId={game_type}%20and%20seasonId%3C={season}%20and%20seasonId%3E={season}",
+                self.base_stats
+            );
             let page: PagedResponse<T> = self.get_json(&url).await?;
             let page_len = page.data.len();
             all.extend(page.data);
@@ -194,12 +204,8 @@ impl NhlApiClient {
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<SkaterBio>, FetchError> {
-        let gt = game_type_id(season_type);
-        let endpoint = format!(
-            "{}/skater/bios?cayenneExp=seasonId%3D{season}%20and%20gameTypeId%3D{gt}",
-            self.base_stats
-        );
-        self.fetch_all_paged(&endpoint).await
+        self.fetch_season_report("skater/bios", season, season_type)
+            .await
     }
 
     /// Fetch all skater season stats for a season + season-type (paginated).
@@ -208,12 +214,8 @@ impl NhlApiClient {
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<SkaterStats>, FetchError> {
-        let gt = game_type_id(season_type);
-        let endpoint = format!(
-            "{}/skater/summary?cayenneExp=seasonId%3D{season}%20and%20gameTypeId%3D{gt}",
-            self.base_stats
-        );
-        self.fetch_all_paged(&endpoint).await
+        self.fetch_season_report("skater/summary", season, season_type)
+            .await
     }
 
     /// Fetch the roster for one team.
@@ -247,7 +249,7 @@ impl NhlApiClient {
     /// Phase Lindsay L.1.6 — generic Tier-1/Tier-2 fetcher.
     ///
     /// Builds the URL from `kind.url_path()` + season-aware cayenneExp,
-    /// paginates via `fetch_all_paged`, and returns the rows as raw
+    /// paginates via `fetch_season_report`, and returns the rows as raw
     /// `serde_json::Value`s. Callers that want typed deserialization
     /// (Tier-1) can `serde_json::from_value::<R>` over the slice.
     ///
@@ -262,13 +264,8 @@ impl NhlApiClient {
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<serde_json::Value>, FetchError> {
-        let gt = game_type_id(season_type);
-        let endpoint = format!(
-            "{}/{}?cayenneExp=seasonId%3D{season}%20and%20gameTypeId%3D{gt}",
-            self.base_stats,
-            kind.url_path(),
-        );
-        self.fetch_all_paged(&endpoint).await
+        self.fetch_season_report(kind.url_path(), season, season_type)
+            .await
     }
 
     /// Fetch all skater realtime stats for a season (paginated).
@@ -279,11 +276,8 @@ impl NhlApiClient {
         &self,
         season: &str,
     ) -> Result<Vec<SkaterRealtime>, FetchError> {
-        let endpoint = format!(
-            "{}/skater/realtime?cayenneExp=seasonId%3D{season}%20and%20gameTypeId%3D2",
-            self.base_stats
-        );
-        self.fetch_all_paged(&endpoint).await
+        self.fetch_season_report("skater/realtime", season, SeasonType::Regular)
+            .await
     }
 
     /// Fetch all goalie season stats for a season + season-type (paginated).
@@ -294,12 +288,8 @@ impl NhlApiClient {
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<crate::schema::GoalieStats>, FetchError> {
-        let gt = game_type_id(season_type);
-        let endpoint = format!(
-            "{}/goalie/summary?cayenneExp=seasonId%3D{season}%20and%20gameTypeId%3D{gt}",
-            self.base_stats
-        );
-        self.fetch_all_paged(&endpoint).await
+        self.fetch_season_report("goalie/summary", season, season_type)
+            .await
     }
 
     /// Fetch all goalie bios for a season. Unlike `/goalie/summary`, this
@@ -310,12 +300,8 @@ impl NhlApiClient {
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<GoalieBio>, FetchError> {
-        let gt = game_type_id(season_type);
-        let endpoint = format!(
-            "{}/goalie/bios?cayenneExp=seasonId%3D{season}%20and%20gameTypeId%3D{gt}",
-            self.base_stats
-        );
-        self.fetch_all_paged(&endpoint).await
+        self.fetch_season_report("goalie/bios", season, season_type)
+            .await
     }
 
     /// Fetch a URL as raw text (used for CSV downloads such as MoneyPuck).

@@ -1298,7 +1298,7 @@ async fn l1_hart6_1_fetch_all_bios_emits_gametypeid_3_for_playoff() {
     let _mock = server.mock(|when, then| {
         when.method(GET)
             .path_contains("/skater/bios")
-            .query_param("cayenneExp", "seasonId=20242025 and gameTypeId=3");
+            .query_param("cayenneExp", "gameTypeId=3 and seasonId<=20242025 and seasonId>=20242025");
         then.status(200)
             .header("content-type", "application/json")
             .body(FIXTURE_BIOS_JSON);
@@ -1321,7 +1321,7 @@ async fn l1_hart6_1_fetch_all_stats_emits_gametypeid_2_for_regular() {
     let _mock = server.mock(|when, then| {
         when.method(GET)
             .path_contains("/skater/summary")
-            .query_param("cayenneExp", "seasonId=20242025 and gameTypeId=2");
+            .query_param("cayenneExp", "gameTypeId=2 and seasonId<=20242025 and seasonId>=20242025");
         then.status(200)
             .header("content-type", "application/json")
             .body(FIXTURE_STATS_JSON);
@@ -1341,7 +1341,7 @@ async fn l1_hart6_1_fetch_all_goalies_emits_gametypeid_3_for_playoff() {
     let _mock = server.mock(|when, then| {
         when.method(GET)
             .path_contains("/goalie/summary")
-            .query_param("cayenneExp", "seasonId=20242025 and gameTypeId=3");
+            .query_param("cayenneExp", "gameTypeId=3 and seasonId<=20242025 and seasonId>=20242025");
         then.status(200)
             .header("content-type", "application/json")
             .body(FIXTURE_GOALIES_JSON);
