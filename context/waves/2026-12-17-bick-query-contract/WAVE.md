@@ -20,3 +20,11 @@ The web career handler and dashboard consume the career leaderboard view,
 rows, and sort keys directly from the query contract. The existing core
 paths re-export these types. Filtering, ordering, and recovery text are
 shared across the existing CLI and web entry points.
+
+## Poach watch-rule contract
+
+The query contract now owns the persisted watch-rule record, trigger and
+mutation intent used by the SQLite store and web adapters. Core continues
+to own Poach scoring and report assembly, and re-exports the shared types.
+The BICK scan clears the SQLite Poach store from the fetch-to-core
+production references.

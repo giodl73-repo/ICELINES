@@ -121,7 +121,7 @@ pub struct WebState {
     /// Cached game lines and career enrichment for favorites.
     pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
     /// Poach watch rules and imported roster availability.
-    pub poach_store: Option<Arc<dyn PoachStore<icelines_core::view_model::WatchRule>>>,
+    pub poach_store: Option<Arc<dyn PoachStore>>,
     /// Rinkcraft snapshots and evidence profiles.
     pub rinkcraft_reader: Option<Arc<WebRinkcraftReader>>,
     /// Read-only scoring and schedule projections.
@@ -238,7 +238,7 @@ impl WebState {
             .expect("router requires rinkcraft_reader")
     }
 
-    pub(crate) fn poach_store(&self) -> &dyn PoachStore<icelines_core::view_model::WatchRule> {
+    pub(crate) fn poach_store(&self) -> &dyn PoachStore {
         self.poach_store
             .as_deref()
             .expect("router requires poach_store")
