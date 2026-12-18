@@ -227,16 +227,54 @@ impl CareerHistory {
     }
 }
 
+/// Phase Calder.3 — pure filter for "pre-NHL development tier"
+/// stints (Pro / Junior / College, regular season only). Used by
+/// every player-card surface (CLI scouting + query player, TUI
+/// player screen, Web /player/:id HTML + JSON twin) so they all
+/// agree on what "pre-NHL career" means.
+///
+/// Drops:
+/// - NHL stints (those land in the existing NHL career section)
+/// - International tournaments (WJC/WC/OG/4 Nations) — interesting
+///   but not part of the "road to the NHL" arc
+/// - Other / youth (GTHL/CSSHL/Brick — too noisy for the card)
+/// - Playoff stints (development arc focuses on regular-season pace)
+pub fn extract_pre_nhl_stints(
+    history: &CareerHistory,
+) -> Vec<CareerStint> {
+    history
+        .stints
+        .iter()
+        .filter(|s| {
+            s.league.0 != "NHL"
+                && matches!(
+                    s.league.tier(),
+                    LeagueTier::Pro | LeagueTier::Junior | LeagueTier::College
+                )
+                && matches!(s.game_type, CareerGameType::Regular)
+        })
+        .cloned()
+        .collect()
+}
+
 /// Local career histories and the bundled display names for those players.
 pub struct CareerCohort {
     pub histories: Vec<(u32, CareerHistory)>,
     pub names: std::collections::HashMap<u32, String>,
 }
 
-/// Supplies the inputs used by the career leaderboard.
+/// Supplies career histories for player cards and the leaderboard.
 pub trait CareerCohortProvider: Send + Sync {
     /// Returns `None` when the local career store has no histories.
     fn career_cohort(&self) -> Option<CareerCohort>;
+
+    /// Returns the career history for this exact NHL player ID.
+    fn player_history(&self, id: u32) -> Option<CareerHistory> {
+        self.career_cohort()?
+            .histories
+            .into_iter()
+            .find_map(|(pid, history)| (pid == id).then_some(history))
+    }
 }
 
 #[cfg(test)]

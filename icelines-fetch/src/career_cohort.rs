@@ -1,10 +1,14 @@
 //! Local store and bundled names for the career leaderboard.
 
-use icelines_query_contract::career_history::{CareerCohort, CareerCohortProvider};
+use icelines_query_contract::career_history::{CareerCohort, CareerCohortProvider, CareerHistory};
 
 pub struct LocalCareerCohorts;
 
 impl CareerCohortProvider for LocalCareerCohorts {
+    fn player_history(&self, id: u32) -> Option<CareerHistory> {
+        crate::career_landing::load_local_store().get(id).cloned()
+    }
+
     fn career_cohort(&self) -> Option<CareerCohort> {
         let store = crate::career_landing::load_local_store();
         if store.is_empty() {

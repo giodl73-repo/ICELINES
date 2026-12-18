@@ -3372,6 +3372,68 @@ async fn l1_player_html_includes_career_trend_svg() {
 }
 
 #[tokio::test]
+async fn l1_player_and_scouting_use_injected_career_history() {
+    use icelines_query_contract::career_history::{CareerCohort, CareerCohortProvider};
+
+    struct FixtureCohort;
+
+    impl CareerCohortProvider for FixtureCohort {
+        fn career_cohort(&self) -> Option<CareerCohort> {
+            Some(CareerCohort {
+                histories: vec![(
+                    8478402,
+                    career_history(
+                        8478402,
+                        vec![
+                            career_stint(20142015, "OHL", "Fixture Otters", 60, 40, 50),
+                            career_stint(20152016, "NHL", "Fixture NHL", 40, 20, 30),
+                        ],
+                    ),
+                )],
+                names: HashMap::new(),
+            })
+        }
+    }
+
+    let app = router(WebState {
+        career_cohort_provider: Some(std::sync::Arc::new(FixtureCohort)),
+        ..WebState::with_repo(repo_with_mcdavid())
+    });
+
+    for (path, expected) in [
+        ("/player/8478402", "Fixture Otters"),
+        ("/scouting/8478402", "OHL: 90 points in 60 GP"),
+    ] {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body = axum::body::to_bytes(response.into_body(), 512 * 1024)
+            .await
+            .unwrap();
+        let body = std::str::from_utf8(&body).unwrap();
+        assert!(body.contains(expected), "{path}");
+        assert!(!body.contains("Fixture NHL"), "{path}");
+    }
+
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/player/8478402")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 512 * 1024).await;
+    assert_eq!(json["meta"]["pre_nhl_career_rows"], 1);
+    assert_eq!(json["data"]["pre_nhl_career"][0]["team"], "Fixture Otters");
+}
+
+#[tokio::test]
 async fn l1_player_json_bad_active_season_uses_shared_envelope_shape() {
     let state = WebState::new();
     {

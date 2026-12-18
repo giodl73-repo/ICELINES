@@ -82,14 +82,7 @@ async fn build_scouting_report(state: &WebState, id: u32) -> Result<ReportView, 
             ))
         })?
     };
-    let pre_nhl_stints = {
-        let store = icelines_fetch::career_landing::load_local_store();
-        store
-            .get(id)
-            .map(icelines_fetch::career_landing::extract_pre_nhl_stints)
-            .unwrap_or_default()
-    };
-    card = card.with_pre_nhl_stints(&pre_nhl_stints);
+    card = card.with_pre_nhl_stints(&state.pre_nhl_stints(id));
 
     Ok(scouting_report_from_card(card, season, season_type))
 }

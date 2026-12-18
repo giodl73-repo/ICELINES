@@ -5,6 +5,7 @@ use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::identity::PlayerId;
+use icelines_query_contract::career_history::CareerStint;
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::stats_repository::StatsRepository;
@@ -188,6 +189,7 @@ pub async fn build_player_template(state: &WebState, id: u32) -> Result<PlayerTe
         season,
         season_type,
         compare_suggestions,
+        &state.pre_nhl_stints(id),
     ))
 }
 
@@ -232,22 +234,15 @@ fn player_local_repo(shared: &StatsRepository, pid: PlayerId) -> StatsRepository
 // Shared player page projectors.
 
 fn player_template_from_view(
-    mut view: PlayerCardView,
+    view: PlayerCardView,
     active_label: String,
     id: u32,
     season: Season,
     season_type: SeasonType,
     compare_suggestions: Vec<(String, u32)>,
+    pre_nhl_stints: &[CareerStint],
 ) -> PlayerTemplate {
-    let pre_nhl_stints = {
-        let store = icelines_fetch::career_landing::load_local_store();
-        store
-            .get(id)
-            .map(icelines_fetch::career_landing::extract_pre_nhl_stints)
-            .unwrap_or_default()
-    };
-    view = view.with_pre_nhl_stints(&pre_nhl_stints);
-
+    let view = view.with_pre_nhl_stints(pre_nhl_stints);
     let active = view.active.as_ref();
     let (gp, goals, assists, points, position, team, team_link) = active_summary(active);
     let active_metrics = active
@@ -279,7 +274,7 @@ fn player_template_from_view(
         delta_int(assists as i64, prior_assists, prior_exists);
     let (points_delta, points_delta_class) = delta_int(points as i64, prior_points, prior_exists);
 
-    let pre_nhl_career = crate::templates::project_pre_nhl_html_rows(&pre_nhl_stints);
+    let pre_nhl_career = crate::templates::project_pre_nhl_html_rows(pre_nhl_stints);
     let career_trend_svg = render_player_career_trend_svg(&view);
 
     PlayerTemplate {
@@ -667,14 +662,7 @@ pub async fn get_player_json(State(state): State<WebState>, Path(id): Path<u32>)
         }
     };
 
-    let pre_nhl_stints = {
-        let store = icelines_fetch::career_landing::load_local_store();
-        store
-            .get(id)
-            .map(icelines_fetch::career_landing::extract_pre_nhl_stints)
-            .unwrap_or_default()
-    };
-    view = view.with_pre_nhl_stints(&pre_nhl_stints);
+    view = view.with_pre_nhl_stints(&state.pre_nhl_stints(id));
 
     let active = view.active.as_ref();
     let (gp, goals, assists, points, position, team) = match active {

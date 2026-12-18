@@ -298,3 +298,15 @@ contract types directly, and their projections still use core.
 The locked offline query-contract suite passed 28 tests. CLI, web,
 and fetch test targets compiled. BICK still reports four blocking
 production edges.
+
+## Shared player career reads
+
+Player HTML, player JSON, and scouting read historical stints through
+the career provider. The local adapter reads the same career store by
+player ID. The query contract owns the shared regular-season pre-NHL
+filter, and fetch retains its existing filter import.
+
+Eleven career-related HTTP tests passed. The injected provider case
+covers both player views and scouting, including filtering out the NHL
+stint. Locked offline CLI, web, and fetch test targets compiled. BICK
+still reports the four blocking production edges.
