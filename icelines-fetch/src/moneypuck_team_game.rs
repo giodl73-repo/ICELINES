@@ -10,8 +10,9 @@ use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+pub use icelines_source_contract::moneypuck::MoneyPuckTeamGameRow;
 pub use icelines_sources::moneypuck_team_game::{
-    parse_moneypuck_team_games, MoneyPuckTeamGameError, MoneyPuckTeamGameRow,
+    parse_moneypuck_team_games, MoneyPuckTeamGameError,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
