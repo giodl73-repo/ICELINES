@@ -9,6 +9,8 @@ pub mod contracts_csv;
 pub mod current_player_state;
 pub mod date_range;
 pub mod draft_pick_ownership;
+pub mod draft_pick_ownership_csv;
+pub mod espn_transactions;
 pub mod fragment;
 pub mod game_boxscore;
 pub mod game_outcome;
