@@ -2,6 +2,7 @@
 
 pub mod bio_input;
 pub mod career_history;
+pub mod clock;
 pub mod points;
 pub mod query_provider;
 pub mod season;

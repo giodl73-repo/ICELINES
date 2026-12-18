@@ -105,3 +105,14 @@ BICK reports seven blocking edges, down from eight, across 14 packages and
 32 internal normal edges. The source crate now lists core only as a dev
 dependency for integration tests and examples.
 Six source tests and four fetch integration tests passed with locked offline Cargo. The normal Cargo dependency tree for the sources package excludes core.
+
+## Query clock ownership
+
+The query contract owns the clock interface used to anchor evaluation.
+Query imports it directly. Core continues to export it and provides the
+system and test clocks, preserving the type used by existing callers.
+
+BICK still reports seven blocking edges. The query edge also carries
+catalog and season read APIs. The data crate retains its documented
+normalization compatibility exports.
+Ten core freshness tests and six query provider tests passed with locked offline Cargo.
