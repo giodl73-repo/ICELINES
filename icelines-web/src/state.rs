@@ -40,6 +40,7 @@ use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStint,
 };
 use icelines_query_contract::player_directory::PlayerDirectory;
+use icelines_query_contract::streaks::StreakProvider;
 use icelines_source_contract::calendar::CalendarProvider;
 use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
@@ -57,6 +58,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Boxscore and play-by-play reads for streak views.
+    pub streak_provider: Option<Arc<dyn StreakProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
     /// Transaction rows supplied by the server.
@@ -103,6 +106,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn streaks(&self) -> &dyn StreakProvider {
+        self.streak_provider
+            .as_deref()
+            .unwrap_or(&icelines_fetch::streaks_provider::CachedStreaks)
+    }
+
     pub(crate) fn players(&self) -> &dyn PlayerDirectory {
         self.player_directory
             .as_deref()
@@ -164,6 +173,7 @@ impl WebState {
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
             transaction_provider: None,
+            streak_provider: None,
             player_directory: None,
             career_cohort_provider: None,
             calendar_provider: None,
@@ -183,6 +193,7 @@ impl WebState {
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
             transaction_provider: None,
+            streak_provider: None,
             player_directory: None,
             career_cohort_provider: None,
             calendar_provider: None,

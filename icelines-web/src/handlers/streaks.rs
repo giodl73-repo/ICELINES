@@ -5,6 +5,7 @@ use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::PlayerStreaksView;
+use icelines_query_contract::streaks::{StreakInputs, StreakSelection};
 use icelines_query_contract::view_context::{
     Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
@@ -100,23 +101,22 @@ async fn build_streaks_view(
             )
         })?;
     let data_root = home.join(".icelines").join("data");
-    let (lines, shot_lines, play_by_play_source_loaded) = if data_root.join("manifest").is_dir() {
-        let store = icelines_fetch::datastore::DataStore::open(&data_root).map_err(|err| {
+    let StreakInputs {
+        lines,
+        shot_lines,
+        play_by_play_source_loaded,
+    } = state
+        .streaks()
+        .load(&data_root, StreakSelection::Player(id))
+        .map_err(|err| {
             crate::api::json_error_meta(
                 StatusCode::INTERNAL_SERVER_ERROR,
                 "player-streaks",
                 serde_json::json!({ "player_id": id }),
                 serde_json::json!({ "data_root": data_root.display().to_string() }),
-                err.to_string(),
+                err,
             )
         })?;
-        let lines = icelines_fetch::streaks_provider::load_player_game_lines(&store, id);
-        let (shot_lines, source_loaded) =
-            icelines_fetch::streaks_provider::load_player_shot_lines(&store, id);
-        (lines, shot_lines, source_loaded)
-    } else {
-        (Vec::new(), Vec::new(), false)
-    };
     let player_name = lines
         .first()
         .map(|line| line.player_name.clone())

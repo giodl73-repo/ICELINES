@@ -1,12 +1,50 @@
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;
-use icelines_core::view_model::{PlayerGameLineInput, PlayerShotLineInput};
+use icelines_query_contract::streaks::{
+    PlayerGameLineInput, PlayerShotLineInput, StreakInputs, StreakProvider, StreakSelection,
+};
 
 use crate::datastore::DataStore;
 use crate::manifest::{DataKey, DataKind, ManifestEntry};
 use crate::nhl_api::{parse_boxscore, parse_play_by_play, Boxscore, PlayByPlay, SkaterLine};
 use icelines_domain_kit::identity::GameId;
 use std::collections::BTreeMap;
+
+/// Reads existing boxscore and play-by-play data for streak views.
+pub struct CachedStreaks;
+
+impl StreakProvider for CachedStreaks {
+    fn load(
+        &self,
+        data_root: &std::path::Path,
+        selection: StreakSelection<'_>,
+    ) -> Result<StreakInputs, String> {
+        if !data_root.join("manifest").is_dir() {
+            return Ok(StreakInputs::default());
+        }
+
+        let store = DataStore::open(data_root).map_err(|error| error.to_string())?;
+        let (lines, (shot_lines, play_by_play_source_loaded)) = match selection {
+            StreakSelection::Player(id) => (
+                load_player_game_lines(&store, id),
+                load_player_shot_lines(&store, id),
+            ),
+            StreakSelection::Team {
+                team,
+                season,
+                season_type,
+            } => (
+                load_team_game_lines(&store, team, season, season_type),
+                load_team_shot_lines(&store, team, season, season_type),
+            ),
+        };
+        Ok(StreakInputs {
+            lines,
+            shot_lines,
+            play_by_play_source_loaded,
+        })
+    }
+}
 
 pub fn load_player_game_lines(store: &DataStore, player_id: u32) -> Vec<PlayerGameLineInput> {
     let mut lines = Vec::new();

@@ -3684,6 +3684,63 @@ async fn l1_team_streaks_json_empty_state_uses_shared_envelope() {
 }
 
 #[tokio::test]
+async fn l1_team_streaks_uses_injected_inputs() {
+    use icelines_query_contract::streaks::{
+        PlayerGameLineInput, StreakInputs, StreakProvider, StreakSelection,
+    };
+
+    struct FixtureStreaks;
+
+    impl StreakProvider for FixtureStreaks {
+        fn load(
+            &self,
+            data_root: &std::path::Path,
+            selection: StreakSelection<'_>,
+        ) -> Result<StreakInputs, String> {
+            assert!(!data_root.exists());
+            assert!(matches!(selection, StreakSelection::Team { team: "EDM", .. }));
+            Ok(StreakInputs {
+                lines: vec![PlayerGameLineInput {
+                    game_id: 2025020001,
+                    date: Some("2025-10-08".to_owned()),
+                    player_id: 990001,
+                    player_name: "Fixture Skater".to_owned(),
+                    team: "EDM".to_owned(),
+                    opponent: "CGY".to_owned(),
+                    goals: 1,
+                    assists: 0,
+                }],
+                ..StreakInputs::default()
+            })
+        }
+    }
+
+    let _guard = home_env_lock().await;
+    let _home = HomeEnvFixture::new();
+    let app = router(WebState {
+        streak_provider: Some(std::sync::Arc::new(FixtureStreaks)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/team/EDM/streaks")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 512 * 1024).await;
+    assert_eq!(json["data"]["games_loaded"], 1);
+    assert!(json["data"]["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|row| row["player_name"] == "Fixture Skater"));
+}
+
+#[tokio::test]
 async fn l1_watchlist_route_returns_200_html() {
     let _guard = home_env_lock().await;
     let app = router(WebState::new());
@@ -7144,6 +7201,7 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        streak_provider: None,
         player_directory: None,
         career_cohort_provider: None,
         calendar_provider: None,
@@ -7183,6 +7241,7 @@ async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usabl
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        streak_provider: None,
         player_directory: None,
         career_cohort_provider: None,
         calendar_provider: None,
