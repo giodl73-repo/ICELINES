@@ -182,3 +182,15 @@ router accepts legacy stat filters.
 Cargo's normal web dependency tree excludes the query implementation.
 BICK reports five blockers across 14 packages and 30 normal workspace
 dependencies. The web and CLI compile checks passed.
+
+## Portable normalization ownership
+
+The domain kit owns the pure source-to-season normalization, its input
+and output values, and the season builder. The source and query contracts
+continue to export their shared record names. Core and data retain the
+existing normalization imports, so native fetch and WASM still invoke
+the same functions.
+
+Cargo's normal data dependency tree excludes core. BICK reports four
+blocking edges across 14 packages and 30 internal normal dependencies.
+The domain kit has no internal normal dependencies.

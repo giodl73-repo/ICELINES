@@ -1806,7 +1806,7 @@ dependencies = [
 name = "icelines-data"
 version = "0.26.0"
 dependencies = [
- "icelines-core",
+ "icelines-domain-kit",
 ]
 
 [[package]]
@@ -1817,6 +1817,7 @@ dependencies = [
  "proptest",
  "regex",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-icelines-core = { path = "../icelines-core" }
+icelines-domain-kit = { path = "../icelines-domain-kit" }
 
 [package.metadata.bick]
 role = "implementation"

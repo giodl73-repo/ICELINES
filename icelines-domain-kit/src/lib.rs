@@ -4,6 +4,10 @@
 pub mod error;
 pub mod identity;
 pub mod name;
+pub mod player_identity;
+pub mod season_stats;
+pub mod source_normalization;
+pub mod source_records;
 pub mod season;
 pub mod teams;
 pub mod transactions;
