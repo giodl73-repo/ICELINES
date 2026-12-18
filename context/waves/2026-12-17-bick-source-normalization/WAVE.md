@@ -79,3 +79,16 @@ preserves its public imports, and the source pressure exposure adapter calls
 the kit directly. All eight kit reconstruction tests and seven source
 pressure exposure integration tests passed with locked offline Cargo.
 The source adapter still has four files referencing core, down from five.
+
+## Transaction records and classification
+
+The source contract owns the persisted transaction record. The domain kit
+owns the transaction kinds, classification rules, and prose normalization.
+Core preserves the existing transaction exports. The ESPN converter and
+bundled transaction loader consume the shared APIs directly.
+
+The 48 domain kit transaction tests and two source contract serialization
+tests passed with locked offline Cargo. The domain kit has no internal
+normal dependencies. BICK still reports eight blocking edges, and two
+source adapter files reference core, down from four.
+The 16 source transaction tests and four bundled artifact tests also passed.

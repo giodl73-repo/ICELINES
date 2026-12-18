@@ -1813,6 +1813,9 @@ dependencies = [
 name = "icelines-domain-kit"
 version = "0.26.0"
 dependencies = [
+ "once_cell",
+ "proptest",
+ "regex",
  "serde",
  "thiserror 2.0.21",
 ]
