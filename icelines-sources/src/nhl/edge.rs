@@ -1,6 +1,6 @@
 //! Source-bound parsing of captured regular-season NHL EDGE detail.
 //! Invalid shot locations do not erase independent valid observations.
-use icelines_core::view_model::rinkcraft_edge::{
+use icelines_source_contract::rinkcraft_edge::{
     EdgeEvidence, EdgeLocation, EdgeMeasure, EdgeSource,
 };
 use serde_json::Value;

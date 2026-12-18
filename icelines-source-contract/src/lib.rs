@@ -2,6 +2,7 @@
 #![deny(unsafe_code)]
 
 pub mod official_identity_candidates;
+pub mod rinkcraft_edge;
 pub mod source_facts;
 pub mod standings;
 pub mod teams;

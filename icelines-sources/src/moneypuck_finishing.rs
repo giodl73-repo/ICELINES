@@ -1,5 +1,5 @@
 //! Exact-scope f64 parsing for the finishing pilot; no source-local defaults.
-use icelines_core::view_model::{rinkcraft_finishing::Position, rinkcraft_finishing_fit::Row};
+use icelines_rinkcraft_kit::{rinkcraft_finishing::Position, rinkcraft_finishing_fit::Row};
 use serde::Deserialize;
 use std::collections::BTreeSet;
 #[derive(Debug)]

@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "icelines-core",
     "icelines-domain-kit",
+    "icelines-rinkcraft-kit",
     "icelines-data",
     "icelines-wasm",
     "icelines-query",
