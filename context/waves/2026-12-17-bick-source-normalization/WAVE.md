@@ -486,3 +486,10 @@ for schedules, standings, playoff brackets, gamecenter, and player landing
 contract hints. The NHL HTTP client now imports those functions directly.
 The sources modules retain their public import paths, and the browser
 schedule golden fixture still exercises its existing entry point.
+
+## Shared CSV import contracts
+
+The source contract now owns the contract-overlay and Yahoo eligibility
+CSV records, validation errors, and byte decoders. Fetch continues to
+own file reads and player identity joins. Existing sources import paths
+continue to expose the same decoders and records.
