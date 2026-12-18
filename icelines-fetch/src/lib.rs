@@ -188,7 +188,7 @@ pub use icelines_sources::moneypuck_skater_game::{
     moneypuck_skater_career_game_url, parse_moneypuck_skater_games, MoneyPuckSkaterGameError,
     MoneyPuckSkaterGameRow,
 };
-pub use icelines_sources::prospect_population::ProspectPopulationSourceFamily;
+pub use icelines_source_contract::prospect_population::ProspectPopulationSourceFamily;
 pub use identity_review_workboard::build_identity_review_workboard_from_source_package;
 pub use line_chemistry_outcome::{
     build_shift_adjusted_chemistry_evidence, ShiftAdjustedChemistryAdapterView,

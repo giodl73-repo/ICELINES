@@ -29,7 +29,7 @@ use icelines_sources::nhl::draft_picks::OfficialNhlDraftPicksAdapter;
 use icelines_sources::nhl::player_landing::OfficialNhlDraftAdapter;
 use icelines_sources::nhl::roster::OfficialNhlRosterAdapter;
 use icelines_sources::nhl::trade_tracker::NhlTradeTrackerAdapter;
-use icelines_sources::prospect_population::{
+use icelines_source_contract::prospect_population::{
     PopulationObjectResult, ProspectPopulationScope, ProspectPopulationSourceFamily,
 };
 use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
