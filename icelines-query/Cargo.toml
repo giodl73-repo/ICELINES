@@ -8,7 +8,6 @@ path = "src/lib.rs"
 
 [dependencies]
 icelines-query-contract = { path = "../icelines-query-contract" }
-icelines-core = { path = "../icelines-core" }
 thiserror.workspace = true
 chrono.workspace = true
 serde_json.workspace = true
@@ -16,6 +15,7 @@ serde.workspace = true
 slice-core.workspace = true
 
 [dev-dependencies]
+icelines-core = { path = "../icelines-core" }
 proptest.workspace = true
 
 [package.metadata.bick]

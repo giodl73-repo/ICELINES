@@ -12,7 +12,6 @@
 
 use crate::PlayerRead;
 use icelines_query_contract::stats_catalog::StatUnit;
-use icelines_core::stats_repository::PlayerView;
 use icelines_query_contract::season_read::SeasonStatsRead;
 
 use crate::compute_age;
@@ -42,15 +41,8 @@ impl Constraint {
     /// parser today rejects the atom shapes that would construct
     /// them — so these branches are unreachable from user input.
     /// The match arms return false (silent over-match was the bug).
-    pub fn matches(&self, v: &PlayerView<'_>, ctx: &EvalCtx<'_>) -> bool {
-        self.matches_read(
-            &PlayerRead {
-                identity: v.identity,
-                stats: v.stats,
-                contract: v.contract,
-            },
-            ctx,
-        )
+    pub fn matches<'a>(&self, view: impl Into<PlayerRead<'a>>, ctx: &EvalCtx<'_>) -> bool {
+        self.matches_read(&view.into(), ctx)
     }
 
     /// Evaluate all constraint variants against independently borrowed season data.

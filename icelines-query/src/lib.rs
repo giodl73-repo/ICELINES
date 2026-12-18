@@ -72,7 +72,6 @@ pub use slice_selectors::{
 };
 pub use url::{combine_filter_exprs, parse_filters_from_query};
 
-use icelines_core::stats_repository::PlayerView;
 
 pub use icelines_query_contract::points::PointsMode;
 
@@ -168,8 +167,9 @@ impl BioConstraints {
     /// when the player fails any constraint OR when a constraint
     /// is set but the matching bio field is missing on the player
     /// (e.g. age filter on a player without a birth date).
-    pub fn matches(&self, v: &PlayerView<'_>, season: u32) -> bool {
-        let bio = &v.identity.bio;
+    pub fn matches<'a>(&self, view: impl Into<PlayerRead<'a>>, season: u32) -> bool {
+        let view = view.into();
+        let bio = &view.identity.bio;
         if self.age_min.is_some() || self.age_max.is_some() {
             let age = bio
                 .birth_date
