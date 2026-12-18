@@ -6951,6 +6951,7 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
     let state = WebState {
         leaderboard_query: None,
         calendar_provider: None,
+        date_range_provider: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
         ..WebState::new()
     };
@@ -6986,6 +6987,7 @@ async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usabl
     let state = WebState {
         leaderboard_query: None,
         calendar_provider: None,
+        date_range_provider: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
         ..WebState::new()
     };

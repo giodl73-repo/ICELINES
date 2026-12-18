@@ -1912,6 +1912,7 @@ dependencies = [
 name = "icelines-source-contract"
 version = "0.26.0"
 dependencies = [
+ "anyhow",
  "chrono",
  "icelines-domain-kit",
  "serde",

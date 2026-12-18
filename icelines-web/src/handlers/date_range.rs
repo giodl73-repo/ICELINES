@@ -10,7 +10,7 @@ use chrono::{NaiveDate, Utc};
 use icelines_core::date_range::{
     scoring_rows, select_scoring_rows, ScoringFilter, ScoringRow, SCORING_COLUMNS,
 };
-use icelines_fetch::date_range::{self, CurrentRosterCapture, DateRangeCapture, DateRangeQuery};
+use icelines_source_contract::date_range::{self, CurrentRosterCapture, DateRangeCapture, DateRangeQuery};
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize, Default)]
@@ -200,7 +200,7 @@ struct ResultSet {
 }
 fn cached(state: &WebState, p: &Params) -> anyhow::Result<ResultSet> {
     let q = p.query()?;
-    let c = date_range::load(root(state)?, &q)?;
+    let c = state.date_ranges().load_date_range(root(state)?, &q)?;
     let rows = scoring_rows(
         &c.games,
         &q.team,
@@ -214,7 +214,7 @@ fn cached(state: &WebState, p: &Params) -> anyhow::Result<ResultSet> {
     let roster = if filter.roster_scope == "all" {
         None
     } else {
-        Some(date_range::load_current_roster(root(state)?, &q.team)?)
+        Some(state.date_ranges().load_current_roster(root(state)?, &q.team)?)
     };
     let mut rows = select_scoring_rows(rows, &filter, roster.as_ref().map(|r| &r.player_ids))
         .map_err(anyhow::Error::msg)?;
@@ -517,7 +517,7 @@ pub async fn refresh(State(state): State<WebState>, Form(p): Form<Params>) -> Re
     }
     let result = async {
         if p.date_from.is_none() && p.date_to.is_none() && p.filter().roster_scope != "all" {
-            date_range::refresh_current_roster(root(&state)?, &p.team.to_ascii_uppercase()).await?;
+            state.date_ranges().refresh_current_roster(root(&state)?, &p.team.to_ascii_uppercase()).await?;
             return Ok::<_, anyhow::Error>(format!(
                 "/leaders?team={}&pos={}&sort={}&order={}&then={}&roster={}&top={}&bio-column={}&selected={}",
                 crate::query_report::encode(&p.team),
@@ -533,9 +533,9 @@ pub async fn refresh(State(state): State<WebState>, Form(p): Form<Params>) -> Re
         }
         let q = p.query()?;
         if p.filter().roster_scope != "all" {
-            date_range::refresh_current_roster(root(&state)?, &q.team).await?;
+            state.date_ranges().refresh_current_roster(root(&state)?, &q.team).await?;
         }
-        date_range::refresh(root(&state)?, &q).await?;
+        state.date_ranges().refresh_date_range(root(&state)?, &q).await?;
         Ok::<_, anyhow::Error>(format!("/leaders?{}", p.link(&q)))
     }
     .await;
@@ -695,7 +695,7 @@ mod tests {
     }
     #[tokio::test]
     async fn date_range_exports_filter_membership_positions_and_rates_with_evidence() {
-        use icelines_fetch::date_range::CapturedSource;
+        use icelines_source_contract::date_range::CapturedSource;
         use sha2::{Digest, Sha256};
         use std::collections::BTreeSet;
         let root = tempfile::tempdir().unwrap();

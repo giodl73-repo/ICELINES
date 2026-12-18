@@ -52,6 +52,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Historical date-window and roster capture operations.
+    pub date_range_provider: Option<Arc<dyn icelines_source_contract::date_range::DateRangeProvider>>,
     /// Calendar data adapter supplied by the server.
     pub calendar_provider: Option<Arc<dyn CalendarProvider>>,
     /// Optional full query parser supplied by the server composition root.
@@ -90,6 +92,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn date_ranges(&self) -> &dyn icelines_source_contract::date_range::DateRangeProvider {
+        self.date_range_provider
+            .as_deref()
+            .unwrap_or(&icelines_fetch::date_range::NhlDateRangeProvider)
+    }
+
     pub(crate) fn calendar(&self) -> &dyn CalendarProvider {
         static DEFAULT: std::sync::OnceLock<icelines_fetch::calendar::NhlCalendar> =
             std::sync::OnceLock::new();
@@ -115,6 +123,7 @@ impl WebState {
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
             calendar_provider: None,
+            date_range_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
             goal_analysis_root: Arc::new(None),
@@ -130,6 +139,7 @@ impl WebState {
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
             calendar_provider: None,
+            date_range_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
             goal_analysis_root: Arc::new(None),

@@ -82,7 +82,7 @@ impl BioDisplay {
             .snapshots_root
             .as_ref()
             .as_deref()
-            .and_then(|root| icelines_fetch::date_range::load_current_roster(root, team).ok())
+            .and_then(|root| state.date_ranges().load_current_roster(root, team).ok())
             .and_then(|r| serde_json::from_str::<serde_json::Value>(&r.source.body).ok());
         let repo = state.repo.read().await;
         for id in ids {
