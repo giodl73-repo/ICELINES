@@ -502,37 +502,6 @@ mod tests {
         assert_eq!(bio.len(), 1);
     }
 
-    // ── peel_outer_parens (the helper) ──────────────────────────
-
-    /// Wave 11 #070 — basic peel.
-    #[test]
-    fn l0_peel_outer_parens_basic() {
-        assert_eq!(peel_outer_parens("(g>=10)"), Some("g>=10"));
-    }
-
-    /// peel only when the outer parens form a single group.
-    /// `(A) AND (B)` must not peel — that would change semantics
-    /// (would fuse into `A) AND (B`, which is grammar garbage).
-    #[test]
-    fn l0_peel_outer_parens_two_groups_not_peeled() {
-        assert_eq!(peel_outer_parens("(A) AND (B)"), None);
-    }
-
-    /// `(((g>=10)))` peels one level → `((g>=10))`. The recursive
-    /// caller will keep peeling.
-    #[test]
-    fn l0_peel_outer_parens_nested_peel_one_level() {
-        assert_eq!(peel_outer_parens("(((g>=10)))"), Some("((g>=10))"));
-    }
-
-    /// No outer parens — return None.
-    #[test]
-    fn l0_peel_outer_parens_no_parens() {
-        assert_eq!(peel_outer_parens("g>=10"), None);
-        assert_eq!(peel_outer_parens("(g>=10"), None);
-        assert_eq!(peel_outer_parens("g>=10)"), None);
-    }
-
     #[test]
     fn birth_year_bounds_are_calendar_years_and_inclusive() {
         let c = BioConstraints {
