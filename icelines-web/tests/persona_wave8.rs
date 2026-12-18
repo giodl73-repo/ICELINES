@@ -8,7 +8,9 @@ use std::sync::OnceLock;
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tokio::sync::Mutex;
 use tower::util::ServiceExt;
 

@@ -6,7 +6,9 @@
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::util::ServiceExt;
 
 async fn get(uri: &str) -> axum::http::Response<Body> {

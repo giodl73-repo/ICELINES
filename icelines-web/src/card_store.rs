@@ -2,7 +2,6 @@
 
 use std::{
     collections::BTreeMap,
-    path::{Path, PathBuf},
     sync::OnceLock,
 };
 
@@ -20,7 +19,6 @@ use icelines_core::{
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use icelines_query_contract::card_publication::MatchupCardReader;
 
-use crate::state::local_matchup_card_reader;
 use thiserror::Error;
 
 const NYR: &str = include_str!("../../examples/team-prognosis-card-alp-2026-27.json");
@@ -145,26 +143,8 @@ pub fn forecast_history_card(season: u32, team: &str) -> Result<CardDocumentView
     }
 }
 
-pub fn player_line_matchup_card(
-    season: u32,
-    game_id: u64,
-    team: &str,
-) -> Result<CardDocumentView, CardStoreError> {
-    let data_root = publication_data_root();
-    player_line_matchup_card_from_data_root(season, game_id, team, data_root.as_deref())
-}
-
-pub fn player_line_matchup_card_from_data_root(
-    season: u32,
-    game_id: u64,
-    team: &str,
-    data_root: Option<&Path>,
-) -> Result<CardDocumentView, CardStoreError> {
-    let reader = data_root.map(local_matchup_card_reader);
-    player_line_matchup_card_with_reader(season, game_id, team, reader.as_deref())
-}
-
-pub(crate) fn player_line_matchup_card_with_reader(
+/// Read a matchup card from an injected publication reader or the bundled example.
+pub fn player_line_matchup_card_with_reader(
     season: u32,
     game_id: u64,
     team: &str,
@@ -189,16 +169,6 @@ pub(crate) fn player_line_matchup_card_with_reader(
         return Err(CardStoreError::UnsupportedPlayerLineMatchupTeam(team));
     }
     Ok(nyr_vs_sea_player_line_matchup_card().clone())
-}
-
-fn publication_data_root() -> Option<PathBuf> {
-    std::env::var_os("ICELINES_DATA_ROOT")
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("USERPROFILE")
-                .or_else(|| std::env::var_os("HOME"))
-                .map(|home| PathBuf::from(home).join(".icelines").join("data"))
-        })
 }
 
 pub fn prospect_arrival_card(season: u32, team: &str) -> Result<CardDocumentView, CardStoreError> {
@@ -600,15 +570,15 @@ mod tests {
             sea_history.context.simulation.parameter_fingerprint
         );
         assert_eq!(nyr_history.provenance, sea_history.provenance);
-        let matchup = player_line_matchup_card(20262027, 2026020001, "nyr").unwrap();
+        let matchup = player_line_matchup_card_with_reader(20262027, 2026020001, "nyr", None).unwrap();
         assert_eq!(matchup.context.joins.game_ids, ["2026020001"]);
         assert_eq!(matchup.context.joins.team_ids, ["SEA", "NYR"]);
         assert!(matches!(
-            player_line_matchup_card(20262027, 2026020002, "NYR"),
+            player_line_matchup_card_with_reader(20262027, 2026020002, "NYR", None),
             Err(CardStoreError::UnsupportedPlayerLineMatchupGame(2026020002))
         ));
         assert!(matches!(
-            player_line_matchup_card(20262027, 2026020001, "SEA"),
+            player_line_matchup_card_with_reader(20262027, 2026020001, "SEA", None),
             Err(CardStoreError::UnsupportedPlayerLineMatchupTeam(_))
         ));
         let nyr_arrival = prospect_arrival_card(20262027, "NYR").unwrap();
@@ -697,11 +667,11 @@ mod tests {
             )
             .unwrap();
 
-        let loaded = player_line_matchup_card_from_data_root(
+        let loaded = player_line_matchup_card_with_reader(
             20262027,
             2026020001,
             "NYR",
-            Some(directory.path()),
+            Some(&store),
         )
         .unwrap();
 

@@ -4,7 +4,9 @@ use axum::{
     http::{Request, StatusCode},
 };
 use icelines_core::{fixtures, stats_repository::StatsRepository, CURRENT_SEASON};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::ServiceExt;
 
 async fn get(uri: &str) -> (StatusCode, String) {

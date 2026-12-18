@@ -6,8 +6,23 @@
 
 use axum::body::Body;
 use axum::http::{header, Request, StatusCode};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::util::ServiceExt;
+
+#[tokio::test]
+async fn unconfigured_router_reports_missing_providers() {
+    let response = icelines_web::router(WebState::new())
+        .oneshot(Request::new(Body::empty()))
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+    let body = axum::body::to_bytes(response.into_body(), 8192).await.unwrap();
+    let message = std::str::from_utf8(&body).unwrap();
+    assert!(message.contains("IceLines web providers are missing"));
+    assert!(message.contains("game_boxscore_provider"));
+}
 
 async fn fire(path: &str) -> axum::http::Response<Body> {
     let app = router(WebState::new());

@@ -9,7 +9,8 @@
 //! ```ignore
 //! use icelines_web::{router, WebState};
 //!
-//! let state = WebState::new(/* config, repo, ... */);
+//! // Supply the required adapters through WebState at the application entry point.
+//! # let state: WebState = todo!();
 //! let app   = router(state);
 //! axum::serve(listener, app).await?;
 //! ```
@@ -48,6 +49,12 @@ pub mod static_assets;
 pub mod templates;
 pub mod workbench;
 
+#[cfg(test)]
+extern crate self as icelines_web;
+#[cfg(test)]
+#[path = "../../icelines-cli/src/commands/serve/local_web.rs"]
+mod test_support;
+
 use axum::{
     routing::{get, post},
     Router,
@@ -58,6 +65,9 @@ pub use error::{Wants, WebError};
 pub use state::WebState;
 
 /// Build the axum router for the IceLines web dashboard.
+///
+/// The application supplies the local adapters in `state`. If a required
+/// adapter is absent, the router returns HTTP 503 with the missing providers.
 ///
 /// Routes mounted today:
 /// - `GET /` — placeholder home (King.1.1)
@@ -71,6 +81,14 @@ pub use state::WebState;
 /// mkdocs-frontend cut. If a future sub-phase wants optional disk
 /// directory mounts, reintroduce a `RouterConfig` then.
 pub fn router(state: WebState) -> Router {
+    let missing = state.missing_providers();
+    if !missing.is_empty() {
+        let message = format!("IceLines web providers are missing: {}", missing.join(", "));
+        return Router::new().fallback(move || async move {
+            (axum::http::StatusCode::SERVICE_UNAVAILABLE, message)
+        });
+    }
+
     Router::new()
         .route("/goal-analysis", get(handlers::goal_analysis::page))
         .route("/api/v1/goal-analysis", get(handlers::goal_analysis::json))

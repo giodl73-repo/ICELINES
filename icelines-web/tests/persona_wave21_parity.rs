@@ -20,7 +20,9 @@ use icelines_query::data_provider::{
     DataProvider, EvalCtx, FetchError, FetchEvent, PlanRequirement,
 };
 use icelines_query::{parse_query, FilterInput, StrictMode};
-use icelines_web::{router, WebConfig, WebState};
+mod support;
+use support::router;
+use icelines_web::{WebConfig, WebState};
 use tower::util::ServiceExt;
 
 const SAMPLE_PIDS: &[(u32, &str)] = &[

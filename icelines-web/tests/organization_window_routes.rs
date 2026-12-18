@@ -3,7 +3,9 @@ use axum::{
     http::{header, Request, StatusCode},
 };
 use icelines_core::{CardKind, OrganizationWindowBoardView, CANONICAL_TEAMS};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::ServiceExt;
 
 #[tokio::test]

@@ -740,10 +740,12 @@ mod tests {
         let roster_path = date_range::current_roster_path(root.path(), "AAA").unwrap();
         std::fs::create_dir_all(roster_path.parent().unwrap()).unwrap();
         std::fs::write(roster_path, serde_json::to_vec(&roster).unwrap()).unwrap();
-        let state = WebState {
+        let mut state = WebState {
+            date_range_provider: Some(std::sync::Arc::new(icelines_fetch::date_range::NhlDateRangeProvider)),
             snapshots_root: std::sync::Arc::new(Some(root.path().to_owned())),
             ..Default::default()
         };
+        crate::test_support::configure_local_providers(&mut state);
         let result = cached(&state, &p).unwrap();
         assert_eq!(result.rows.len(), 1);
         assert_eq!(result.rows[0].points_rank, 1);
@@ -811,7 +813,11 @@ mod tests {
             date_to: Some("2026-11-01".parse().unwrap()),
             ..Default::default()
         };
-        let response = get_export(State(WebState::default()), Query(p)).await;
+        let state = WebState {
+            date_range_provider: Some(std::sync::Arc::new(icelines_fetch::date_range::NhlDateRangeProvider)),
+            ..WebState::new()
+        };
+        let response = get_export(State(state), Query(p)).await;
         assert_eq!(response.status(), StatusCode::BAD_REQUEST);
         let state = WebState::default();
         state.config.write().await.date_range_refresh_enabled = false;
