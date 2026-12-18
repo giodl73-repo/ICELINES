@@ -350,7 +350,7 @@ pub fn build_prospect_league_context_draft(
         let normalized_names = candidate
             .names
             .iter()
-            .map(|name| icelines_core::normalize_name(name))
+            .map(|name| icelines_domain_kit::name::normalize_name(name))
             .collect::<BTreeSet<_>>();
         if normalized_names.len() != 1 || candidate.birth_dates.len() > 1 {
             return Err(format!(
@@ -593,8 +593,8 @@ pub fn build_prospect_league_discovery(
             continue;
         };
         if player_identities.iter().any(|identity| {
-            icelines_core::normalize_name(&identity.display_name)
-                != icelines_core::normalize_name(&player.player)
+            icelines_domain_kit::name::normalize_name(&identity.display_name)
+                != icelines_domain_kit::name::normalize_name(&player.player)
         }) {
             return Err(format!(
                 "reviewed AHL identity name conflicts with context for player {}",

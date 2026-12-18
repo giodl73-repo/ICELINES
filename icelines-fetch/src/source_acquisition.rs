@@ -2,7 +2,7 @@
 
 use crate::{NhlApiClient, SourcePackageStore, SourcePackageStoreError};
 use chrono::{DateTime, Utc};
-use icelines_core::source_facts::{ContentHash, OrganizationId, SourceObjectState, SourceUrl};
+use icelines_source_contract::source_facts::{ContentHash, OrganizationId, SourceObjectState, SourceUrl};
 use icelines_sources::prospect_population::PopulationObjectResult;
 use std::collections::{BTreeMap, BTreeSet};
 

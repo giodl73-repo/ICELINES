@@ -329,7 +329,7 @@ mod tests {
             schema: TEAM_PLAYER_MATCHUP_ROLE_EVIDENCE_SCHEMA.to_owned(),
             team: "SEA".to_owned(),
             season: 20252026,
-            season_type: icelines_core::season_stats::SeasonType::Regular,
+            season_type: icelines_domain_kit::season_stats::SeasonType::Regular,
             roster_skaters: 0,
             rated_skaters: 0,
             league_forward_peers: 0,
@@ -405,7 +405,7 @@ mod tests {
             .values()
             .map(|player| PlayerRoleSeasonFactsInput {
                 player_id: player.player_id,
-                is_defenseman: player.primary_position == icelines_core::model::Position::Defense,
+                is_defenseman: player.primary_position == icelines_domain_kit::teams::Position::Defense,
                 games_played: 82,
                 even_strength_toi_seconds: 60_000,
                 short_handed_toi_seconds: 1_000,
@@ -421,7 +421,7 @@ mod tests {
             schema: TEAM_PLAYER_MATCHUP_ROLE_EVIDENCE_SCHEMA.to_owned(),
             team: "NYR".to_owned(),
             season: 20252026,
-            season_type: icelines_core::season_stats::SeasonType::Regular,
+            season_type: icelines_domain_kit::season_stats::SeasonType::Regular,
             roster_skaters: 18,
             rated_skaters: 18,
             league_forward_peers: 12,

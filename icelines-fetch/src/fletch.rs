@@ -9,7 +9,7 @@ use fletch_core::{
     FletchRegistry, FreshnessPolicy, GraphNodeKind, PagedJsonOptions, SourceKind, SourceSpec,
     FLETCH_CACHE_INDEX_SCHEMA, FLETCH_REGISTRY_SCHEMA,
 };
-use icelines_core::stats_catalog::ReportKind;
+use icelines_query_contract::stats_catalog::ReportKind;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;

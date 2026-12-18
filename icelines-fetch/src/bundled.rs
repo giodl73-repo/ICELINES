@@ -367,8 +367,8 @@ pub const MODERN_BUNDLED_SEASONS: &[&str] =
 /// (season, season_type, kind), or `None` when not bundled.
 pub fn report_for_lindsay(
     _season: &str,
-    _season_type: icelines_core::season_stats::SeasonType,
-    _kind: icelines_core::stats_catalog::ReportKind,
+    _season_type: icelines_domain_kit::season_stats::SeasonType,
+    _kind: icelines_query_contract::stats_catalog::ReportKind,
 ) -> Option<Vec<u8>> {
     // L.7 will replace this with a per-(season, season_type, kind)
     // dispatch returning `Some(include_bytes!(…).to_vec())`.
@@ -803,7 +803,7 @@ fn read_chunked_active(
             name: format!("{active}/chunked.json"),
         });
     }
-    store.read_chunked_stats(active, icelines_core::season_stats::SeasonType::Regular)
+    store.read_chunked_stats(active, icelines_domain_kit::season_stats::SeasonType::Regular)
 }
 
 /// Hart.6.2 — same as `read_chunked_active` but for the playoff
@@ -834,7 +834,7 @@ fn read_chunked_active_playoff_for_season(
             name: format!("{active}/chunked.json"),
         });
     }
-    store.read_chunked_stats(active, icelines_core::season_stats::SeasonType::Playoff)
+    store.read_chunked_stats(active, icelines_domain_kit::season_stats::SeasonType::Playoff)
 }
 
 #[cfg(test)]
@@ -1200,8 +1200,8 @@ mod tests {
     /// validating that the embedded bytes deserialize cleanly.
     #[test]
     fn l1_lindsay_l7_each_tier1_report_parses_for_all_bundled_seasons() {
-        use icelines_core::season_stats::SeasonType;
-        use icelines_core::stats_catalog::{ReportKind, Tier};
+        use icelines_domain_kit::season_stats::SeasonType;
+        use icelines_query_contract::stats_catalog::{ReportKind, Tier};
 
         let tier1_kinds: Vec<ReportKind> = ReportKind::all()
             .iter()

@@ -580,7 +580,7 @@ mod tests {
     use super::*;
     use crate::prospect_discovery::{ProspectLeagueContextAuthority, ProspectLeaguePlayerContext};
     use icelines_query_contract::career_history::{CareerStint, LeagueAbbrev};
-    use icelines_core::model::Season;
+    use icelines_domain_kit::season::Season;
     use icelines_core::{
         ProspectAvailabilityStatus, ProspectOpportunityStatus, ProspectTrajectory,
     };

@@ -6,8 +6,9 @@
 //! lives in `icelines_core::series_momentum`.
 
 use chrono::NaiveDate;
-use icelines_core::identity::GameId;
-use icelines_core::model::{Season, TeamAbbr};
+use icelines_domain_kit::identity::GameId;
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::teams::TeamAbbr;
 #[cfg_attr(not(test), allow(unused_imports))]
 use icelines_core::series_momentum::{SeriesGameResult, SeriesLeader, SeriesMomentum};
 

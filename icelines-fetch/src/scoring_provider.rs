@@ -1,6 +1,6 @@
 use anyhow::Result;
-use icelines_core::identity::GameId;
-use icelines_core::season_stats::SeasonType;
+use icelines_domain_kit::identity::GameId;
+use icelines_domain_kit::season_stats::SeasonType;
 use icelines_core::{
     GameScoringReportView, PlayerScoringProfileView, ScoringEventInput, ScoringEventSummary,
     TeamScoringProfileView, TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow,
@@ -268,8 +268,8 @@ mod tests {
 
     use chrono::Utc;
     use icelines_core::freshness::{FetchSource, Freshness, Ttl};
-    use icelines_core::model::Season;
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::season::Season;
+    use icelines_domain_kit::season_stats::SeasonType;
     use icelines_core::ShotEventKind;
     use icelines_core::{Completeness, SourceKind, ViewWindow};
     use serde_json::json;

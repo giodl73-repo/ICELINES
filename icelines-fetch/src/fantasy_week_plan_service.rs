@@ -46,7 +46,7 @@ mod tests {
                 fantasy_team_id: "team".to_owned(),
                 fantasy_team_name: "Team".to_owned(),
                 stats_season: "20252026".to_owned(),
-                season_type: icelines_core::season_stats::SeasonType::Regular,
+                season_type: icelines_domain_kit::season_stats::SeasonType::Regular,
                 competition_mode: "points".to_owned(),
                 week_start: chrono::NaiveDate::from_ymd_opt(2026, 11, 10).unwrap(),
                 week_end: chrono::NaiveDate::from_ymd_opt(2026, 11, 16).unwrap(),

@@ -1,6 +1,6 @@
 //! Projection of sealed source-package proposals into the UI-neutral review queue.
 
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     PlayerOrganizationEvent, SourceFact, SourcePackage, StagedPlayerAssertion,
 };
 use icelines_core::{
@@ -162,9 +162,9 @@ fn organization_context(event: &PlayerOrganizationEvent) -> IdentityReviewContex
 mod tests {
     use super::*;
     use chrono::{TimeZone, Utc};
-    use icelines_core::identity::PlayerId;
-    use icelines_core::model::Season;
-    use icelines_core::source_facts::*;
+    use icelines_domain_kit::identity::PlayerId;
+    use icelines_domain_kit::season::Season;
+    use icelines_source_contract::source_facts::*;
 
     fn evidence() -> SourceEvidence {
         SourceEvidence::new(

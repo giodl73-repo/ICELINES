@@ -16,8 +16,8 @@
 
 use icelines_core::entity::EntityRef;
 use icelines_core::favorites::{GameResult, GameState, GoalieNightLine, HomeAway, SkaterNightLine};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::TeamAbbr;
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::teams::TeamAbbr;
 
 use crate::nhl_api::Boxscore;
 

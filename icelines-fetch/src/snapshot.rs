@@ -11,8 +11,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
-use icelines_core::season_stats::SeasonType;
-use icelines_core::stats_catalog::ReportKind;
+use icelines_domain_kit::season_stats::SeasonType;
+use icelines_query_contract::stats_catalog::ReportKind;
 use serde::{de::DeserializeOwned, Deserialize, Deserializer, Serialize, Serializer};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
@@ -1068,7 +1068,7 @@ impl SnapshotStore {
     pub fn write_chunked_stats(
         &self,
         snapshot_name: &str,
-        season_type: icelines_core::season_stats::SeasonType,
+        season_type: icelines_domain_kit::season_stats::SeasonType,
         bios: &[crate::schema::SkaterBio],
         stats: &[crate::schema::SkaterStats],
     ) -> Result<ChunkedManifest, SnapshotError> {
@@ -1123,7 +1123,7 @@ impl SnapshotStore {
     pub fn read_chunked_stats(
         &self,
         snapshot_name: &str,
-        season_type: icelines_core::season_stats::SeasonType,
+        season_type: icelines_domain_kit::season_stats::SeasonType,
     ) -> Result<
         (
             Vec<crate::schema::SkaterBio>,
@@ -1330,7 +1330,7 @@ impl SnapshotStore {
             self.read(snapshot_name, &SnapshotTier::Stats, "stats.json")?;
         self.write_chunked_stats(
             snapshot_name,
-            icelines_core::season_stats::SeasonType::Regular,
+            icelines_domain_kit::season_stats::SeasonType::Regular,
             &bios,
             &stats,
         )
@@ -2255,7 +2255,7 @@ mod tests {
         let manifest = store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2265,7 +2265,7 @@ mod tests {
         assert!(store.is_chunked("a"));
 
         let (got_bios, got_stats) = store
-            .read_chunked_stats("a", icelines_core::season_stats::SeasonType::Regular)
+            .read_chunked_stats("a", icelines_domain_kit::season_stats::SeasonType::Regular)
             .unwrap();
         assert_eq!(got_bios.len(), 2);
         assert_eq!(got_stats.len(), 2);
@@ -2292,7 +2292,7 @@ mod tests {
         let manifest = store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Playoff,
+                icelines_domain_kit::season_stats::SeasonType::Playoff,
                 &bios,
                 &stats,
             )
@@ -2304,7 +2304,7 @@ mod tests {
         assert_eq!(manifest.stats().len(), 0);
 
         let (got_bios, got_stats) = store
-            .read_chunked_stats("a", icelines_core::season_stats::SeasonType::Playoff)
+            .read_chunked_stats("a", icelines_domain_kit::season_stats::SeasonType::Playoff)
             .unwrap();
         assert_eq!(got_bios.len(), 1);
         assert_eq!(got_bios[0].player_id, 101);
@@ -2325,14 +2325,14 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
             .unwrap();
 
         let err = store
-            .read_chunked_stats("a", icelines_core::season_stats::SeasonType::Playoff)
+            .read_chunked_stats("a", icelines_domain_kit::season_stats::SeasonType::Playoff)
             .expect_err("playoff read must miss when only regular was written");
         assert!(matches!(err, SnapshotError::NotFound { .. }));
     }
@@ -2350,7 +2350,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &[fixture_bio(1, "Reg A")],
                 &[fixture_stats(1, 10)],
             )
@@ -2359,17 +2359,17 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Playoff,
+                icelines_domain_kit::season_stats::SeasonType::Playoff,
                 &[fixture_bio(101, "Po A")],
                 &[fixture_stats(101, 5)],
             )
             .unwrap();
 
         let (reg_b, _reg_s) = store
-            .read_chunked_stats("a", icelines_core::season_stats::SeasonType::Regular)
+            .read_chunked_stats("a", icelines_domain_kit::season_stats::SeasonType::Regular)
             .unwrap();
         let (po_b, _po_s) = store
-            .read_chunked_stats("a", icelines_core::season_stats::SeasonType::Playoff)
+            .read_chunked_stats("a", icelines_domain_kit::season_stats::SeasonType::Playoff)
             .unwrap();
         assert_eq!(reg_b.len(), 1);
         assert_eq!(reg_b[0].player_id, 1);
@@ -2467,7 +2467,7 @@ mod tests {
         let m_a = store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats_a,
             )
@@ -2475,7 +2475,7 @@ mod tests {
         let m_b = store
             .write_chunked_stats(
                 "b",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats_b,
             )
@@ -2515,7 +2515,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2542,7 +2542,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2550,7 +2550,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "b",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2604,7 +2604,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "chunked",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2634,7 +2634,7 @@ mod tests {
             )
             .unwrap();
         let err = store
-            .read_chunked_stats("legacy", icelines_core::season_stats::SeasonType::Regular)
+            .read_chunked_stats("legacy", icelines_domain_kit::season_stats::SeasonType::Regular)
             .unwrap_err();
         assert!(matches!(err, SnapshotError::NotFound { .. }));
     }
@@ -2652,7 +2652,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2687,7 +2687,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2726,7 +2726,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2734,7 +2734,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "b",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2761,7 +2761,7 @@ mod tests {
         let m1 = store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2903,7 +2903,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2911,7 +2911,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "b",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -2937,7 +2937,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &[fixture_bio(1, "A"), fixture_bio(2, "B")],
                 &[fixture_stats(1, 10), fixture_stats(2, 20)],
             )
@@ -2945,7 +2945,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "b",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &[fixture_bio(2, "B"), fixture_bio(3, "C")],
                 &[fixture_stats(2, 20), fixture_stats(3, 30)],
             )
@@ -2972,7 +2972,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &[fixture_stats(1, 10), fixture_stats(2, 20)],
             )
@@ -2980,7 +2980,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "b",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &[fixture_stats(1, 10), fixture_stats(2, 25)],
             )
@@ -3017,7 +3017,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "chunked",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &[fixture_bio(1, "A")],
                 &[fixture_stats(1, 10)],
             )
@@ -3045,7 +3045,7 @@ mod tests {
         store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -3069,7 +3069,7 @@ mod tests {
         let cm = store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -3109,7 +3109,7 @@ mod tests {
         let cm = store
             .write_chunked_stats(
                 "a",
-                icelines_core::season_stats::SeasonType::Regular,
+                icelines_domain_kit::season_stats::SeasonType::Regular,
                 &bios,
                 &stats,
             )
@@ -3164,7 +3164,7 @@ mod tests {
 
         // Read-back works
         let (got_bios, got_stats) = store
-            .read_chunked_stats("a", icelines_core::season_stats::SeasonType::Regular)
+            .read_chunked_stats("a", icelines_domain_kit::season_stats::SeasonType::Regular)
             .unwrap();
         assert_eq!(got_bios.len(), 1);
         assert_eq!(got_stats[0].goals, 10);

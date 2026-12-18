@@ -217,7 +217,7 @@ pub fn load_improvement_map() -> HashMap<u32, f64> {
 mod tests {
     use super::*;
 
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::season_stats::SeasonType;
 
     #[test]
     fn l0_aggregate_into_repo_1_season_matches_bundled_player_count() {

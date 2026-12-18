@@ -104,11 +104,11 @@ pub async fn fetch_team_behavior_league_evidence(
         let (bios, stats, realtime) = tokio::try_join!(
             client.fetch_all_bios(
                 &season_text,
-                icelines_core::season_stats::SeasonType::Regular
+                icelines_domain_kit::season_stats::SeasonType::Regular
             ),
             client.fetch_all_stats(
                 &season_text,
-                icelines_core::season_stats::SeasonType::Regular
+                icelines_domain_kit::season_stats::SeasonType::Regular
             ),
             client.fetch_all_realtime(&season_text),
         )?;

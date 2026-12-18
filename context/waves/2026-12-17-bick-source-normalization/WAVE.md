@@ -259,3 +259,16 @@ historical source errors, and the current-season cold start. Locked
 offline CLI and web test-target compilation passed. BICK reports four
 blocking production edges. Its web-to-fetch reference list no longer
 includes the transaction handler.
+
+## Fetch imports from owning crates
+
+Fetch now imports shared identity, season, name, and normalization types
+and helpers from the domain kit, catalog types from the query contract,
+and evidence records and the raw row interface from the source contract.
+Seven fewer fetch source files reference core. The existing repository
+and product behavior still require the core edge, and four BICK blockers
+remain.
+
+The fetch module inventory now covers the calendar, career cohort, and
+RinkCraft stat refresh modules. The locked offline inventory and stats
+loader suites passed 45 tests. Fetch, CLI, and web test targets compiled.

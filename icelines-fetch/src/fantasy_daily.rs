@@ -2,11 +2,11 @@ use std::collections::HashMap;
 
 use anyhow::{Context, Result};
 use chrono::NaiveDate;
-use icelines_core::identity::GameId;
-use icelines_core::model::Season;
-use icelines_core::name::normalize_name;
+use icelines_domain_kit::identity::GameId;
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::name::normalize_name;
 use icelines_core::scheme::Scheme;
-use icelines_core::season_stats::SeasonType;
+use icelines_domain_kit::season_stats::SeasonType;
 use icelines_core::view_model::{
     FantasyDailyDeltaInput, FantasyDailyDeltaView, FantasyDailyLineInput, FantasyDailyPlayerInput,
     FantasyDailyTeamInput, SourceKind, SourceState,

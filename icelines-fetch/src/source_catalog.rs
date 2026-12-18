@@ -1,7 +1,7 @@
 //! Versioned, data-driven expansion of prospect-population source objects.
 
 use crate::source_acquisition::SourceAcquisitionRequest;
-use icelines_core::source_facts::{OrganizationId, SourceUrl};
+use icelines_source_contract::source_facts::{OrganizationId, SourceUrl};
 use icelines_sources::prospect_population::{
     ProspectPopulationScope, ProspectPopulationSourceFamily,
 };

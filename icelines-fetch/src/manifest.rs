@@ -22,9 +22,9 @@ use std::path::{Path, PathBuf};
 use std::sync::RwLock;
 
 use icelines_core::freshness::Freshness;
-use icelines_core::identity::{GameId, PlayerId};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_domain_kit::identity::{GameId, PlayerId};
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::SeasonType;
 use serde::{Deserialize, Serialize};
 
 use crate::atomic_write::{write_bytes_atomic, write_json_atomic};
