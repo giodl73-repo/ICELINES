@@ -3,7 +3,7 @@ use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, PlayerOrganizationEvent, ProviderId, SourceEvidence, SourceFact,
     SourceId, SourceUrl,
 };
-use icelines_core::OfficialIdentityDraftCoordinates;
+use icelines_source_contract::official_identity_candidates::OfficialIdentityDraftCoordinates;
 use sha2::{Digest, Sha256};
 
 use crate::adapter::{SourceAdapter, SourceInput};

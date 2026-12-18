@@ -319,7 +319,7 @@ mod tests {
 pub struct SeasonPackage {
     pub schema_version: u32,
     pub season: u32,
-    pub season_type: icelines_core::season_stats::SeasonType,
+    pub season_type: icelines_domain_kit::season::SeasonType,
     pub source: String,
     pub observed_at: Option<String>,
     pub fetched_at: Option<String>,

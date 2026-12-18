@@ -30,38 +30,7 @@ use crate::model::{PaceScore, Position, Season, TeamAbbr};
 /// value without auditing both call sites.
 pub const SYNTHETIC_DATE_PREFIX: &str = "AAAA";
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum SeasonType {
-    Regular,
-    Playoff,
-}
-
-impl SeasonType {
-    pub fn parse_lossy(value: &str) -> Self {
-        match value.to_ascii_lowercase().as_str() {
-            "playoff" | "playoffs" => Self::Playoff,
-            _ => Self::Regular,
-        }
-    }
-
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Regular => "regular",
-            Self::Playoff => "playoff",
-        }
-    }
-}
-
-impl std::fmt::Display for SeasonType {
-    /// User-facing form (lowercase). Matches `label()` and the JSON
-    /// wire shape — keeps CLI/TUI banners consistent with persisted
-    /// data and avoids the Debug-format `Regular`/`Playoff` PascalCase
-    /// leaking into error messages.
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.label())
-    }
-}
+pub use icelines_domain_kit::season::SeasonType;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct StatTotals {

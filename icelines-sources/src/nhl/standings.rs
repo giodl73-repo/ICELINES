@@ -1,4 +1,4 @@
-use icelines_core::TeamStandingInput;
+use icelines_source_contract::standings::TeamStandingInput;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct NhlStandingsRow {

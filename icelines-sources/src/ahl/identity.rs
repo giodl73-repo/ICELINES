@@ -30,7 +30,7 @@ pub struct AhlCanonicalIdentityCandidate {
 }
 
 pub fn normalize_ahl_identity_name(name: &str) -> String {
-    let normalized = icelines_core::normalize_name(name);
+    let normalized = icelines_domain_kit::name::normalize_name(name);
     let mut identity = String::with_capacity(normalized.len());
     let mut pending_boundary = false;
     for character in normalized.chars() {
