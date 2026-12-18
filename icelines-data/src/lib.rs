@@ -9,9 +9,8 @@ use icelines_core::season_stats::{
     AdvancedStats, GoalieSeasonStats, RealtimeStats, SeasonStatsBuildError, SeasonStatsBuilder,
     SeasonType, StatTotals, TeamStint, TimeOnIceStats, SYNTHETIC_DATE_PREFIX,
 };
-use icelines_sources::moneypuck::MoneyPuckStats;
-use icelines_sources::schema::{
-    GoalieStats, SkaterBio, SkaterRealtime, SkaterStats, SkaterTimeOnIce,
+use icelines_source_contract::{
+    GoalieStats, MoneyPuckStats, SkaterBio, SkaterRealtime, SkaterStats, SkaterTimeOnIce,
 };
 use thiserror::Error;
 

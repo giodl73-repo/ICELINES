@@ -1,6 +1,7 @@
 //! MoneyPuck skater CSV parsing and source-local metric normalization.
 
-use serde::{Deserialize, Serialize};
+pub use icelines_source_contract::MoneyPuckStats;
+use serde::Deserialize;
 use std::collections::HashMap;
 
 const REQUIRED_COLUMNS: &[&str] = &[
@@ -44,18 +45,6 @@ pub struct MoneyPuckRow {
     pub on_ice_fenwick_for: f32,
     #[serde(rename = "onIce_fenwickAgainst", default)]
     pub on_ice_fenwick_against: f32,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct MoneyPuckStats {
-    pub player_id: u32,
-    pub xg_all: f32,
-    pub xg_per_60: f32,
-    pub cf_pct_5v5: f32,
-    pub ff_pct_5v5: f32,
-    pub on_ice_xg_for_5v5: f32,
-    pub on_ice_xg_against_5v5: f32,
-    pub xgf_pct_5v5: f32,
 }
 
 pub fn parse_csv(csv_text: &str) -> HashMap<u32, MoneyPuckStats> {
