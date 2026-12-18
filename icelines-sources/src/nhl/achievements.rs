@@ -1,5 +1,5 @@
 //! Read complete, explicitly regular-season NHL report assemblies for stat feats.
-use icelines_core::view_model::rinkcraft_achievements::{Input, PlayerInput};
+use icelines_source_contract::rinkcraft_achievements::{Input, PlayerInput};
 use serde::Deserialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};

@@ -1,12 +1,13 @@
 //! NHL credited draw outcomes and named defensive actions with pre-event score context.
+use icelines_source_contract::rinkcraft_pressure::{ActionCounts, Draws};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Default, Clone)]
 pub struct Counts {
-    pub strengths: BTreeMap<String, icelines_core::view_model::rinkcraft_under_pressure::Draws>,
-    pub actions: icelines_core::view_model::rinkcraft_under_pressure::ActionCounts,
+    pub strengths: BTreeMap<String, Draws>,
+    pub actions: ActionCounts,
     pub roster_games: u32,
-    pub late_states: BTreeMap<String, icelines_core::view_model::rinkcraft_under_pressure::Draws>,
+    pub late_states: BTreeMap<String, Draws>,
     pub taken: u32,
     pub won: u32,
     pub late_taken: u32,

@@ -39,3 +39,14 @@ contract, where those types already live. The 107 source library tests and
 the player landing integration tests passed with locked offline Cargo.
 BICK still reports eight blocked edges, with ten possible source references
 from the source adapter to core.
+
+## Rinkcraft observation input ownership
+
+The source contract now owns the credited draw and defensive action
+counts and the seasonal inputs to the achievement rules. NHL parsers
+construct those records directly and core retains its public exports.
+Presentation and achievement rule evaluation continue to live in core.
+
+BICK still reports eight blocking edges. Possible source references from
+the source adapter to core fell from ten files to eight. Locked offline
+source tests are running locally.
