@@ -510,11 +510,14 @@ pub async fn post_dashboard_command(
                 player, trigger, ..
             },
         )) => {
-            super::poach::post_watch_rule_create_form(Form(super::poach::WatchRuleCreateForm {
-                player,
-                trigger,
-                return_to: Some(dashboard_workspace_href(&current_workspace)),
-            }))
+            super::poach::post_watch_rule_create_form(
+                State(state),
+                Form(super::poach::WatchRuleCreateForm {
+                    player,
+                    trigger,
+                    return_to: Some(dashboard_workspace_href(&current_workspace)),
+                }),
+            )
             .await
         }
         Ok(crate::dashboard_command::DashboardCommand::Mutation(
@@ -1522,7 +1525,7 @@ async fn poach_report_workspace_summary(
     let report = if weekly {
         let league = q.league.as_deref().unwrap_or("default");
         let top = q.top.unwrap_or(DASHBOARD_PREVIEW_N as u16).clamp(1, 100);
-        let watched = super::poach::read_watchlist_player_keys();
+        let watched = state.poach_store().watchlist_player_keys();
         weekly_poach_report_from_board_with_watched(result.view, league, top, &watched)
     } else {
         poach_report_from_board(result.view)
