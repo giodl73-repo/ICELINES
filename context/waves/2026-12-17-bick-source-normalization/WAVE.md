@@ -61,3 +61,13 @@ seven source adapter files referencing core, down from eight.
 
 Changed-file formatting and diff checks passed. The locked offline
 Gamecenter and scoring tests are running locally.
+
+## Rinkcraft unit links and deployment
+
+The source contract now owns the co-deployment records and the portable
+deployment evidence builder. The parser imports those records directly.
+Core keeps its existing exports and profile-specific derivation.
+
+On the stack based on 57763268, BICK reports eight blocking edges and
+five source adapter files referencing core. The locked offline
+deployment and pressure exposure tests are running locally.

@@ -1,10 +1,9 @@
 //! Strict selection of one seasonal workload row from a captured NHL report.
-use icelines_core::{
+use icelines_domain_kit::{
     identity::PlayerId,
-    model::Season,
-    season_stats::SeasonType,
-    view_model::rinkcraft_deployment::{self, DeploymentEvidence, UsageInput},
+    season::{Season, SeasonType},
 };
+use icelines_source_contract::rinkcraft_deployment::{self, DeploymentEvidence, UsageInput};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 pub fn parse(
