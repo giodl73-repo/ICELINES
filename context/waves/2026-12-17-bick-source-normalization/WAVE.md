@@ -420,3 +420,10 @@ The server supplies a request-scoped query provider factory through web
 state. Both leaderboard paths construct their provider once for advanced
 filters. Requests without a prepared query plan skip provider construction.
 Embedded routers keep the previous local cache path and lookup order.
+
+## Published matchup reader
+
+The server supplies the published matchup reader to the card routes.
+Missing catalog entries keep the bundled fallback. Invalid publications
+still fail before rendering. The disk adapter retains the catalog and
+document fingerprint validation, and existing data-root callers remain usable.

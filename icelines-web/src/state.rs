@@ -35,8 +35,12 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use icelines_core::stats_repository::{RepoError, StatsRepository};
+use icelines_core::{
+    stats_repository::{RepoError, StatsRepository},
+    CardDocumentView,
+};
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
+use icelines_query_contract::card_publication::MatchupCardReader;
 use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
@@ -112,6 +116,8 @@ pub struct WebState {
     /// Local sealed-card publication data root. Matchup handlers resolve the
     /// fingerprinted catalog here without rebuilding card values.
     pub card_data_root: Arc<Option<PathBuf>>,
+    /// Reader for the published local matchup catalog.
+    pub matchup_card_reader: Option<Arc<dyn MatchupCardReader<CardDocumentView>>>,
     // Future fields land alongside the routes that need them:
     //   pub fantasy_db: Arc<FantasyDb>,                 // King.9
     //   pub group_db: Arc<GroupDb>,                     // King.8
@@ -119,6 +125,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn matchup_card_reader(&self) -> Option<Arc<dyn MatchupCardReader<CardDocumentView>>> {
+        self.matchup_card_reader
+            .clone()
+            .or_else(|| self.card_data_root.as_deref().map(local_matchup_card_reader))
+    }
+
     pub(crate) fn leaderboard_data(&self) -> Box<dyn DataProvider + Send> {
         self.leaderboard_data_factory
             .unwrap_or(icelines_fetch::query_provider::local_leaderboard_data)()
@@ -221,6 +233,7 @@ impl WebState {
             date_range_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
+            matchup_card_reader: None,
             goal_analysis_root: Arc::new(None),
             goal_analysis_live: false,
         }
@@ -246,10 +259,17 @@ impl WebState {
             date_range_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
+            matchup_card_reader: None,
             goal_analysis_root: Arc::new(None),
             goal_analysis_live: false,
         }
     }
+}
+
+pub(crate) fn local_matchup_card_reader(
+    data_root: &std::path::Path,
+) -> Arc<dyn MatchupCardReader<CardDocumentView>> {
+    Arc::new(icelines_fetch::CardPublicationStore::under_data_root(data_root))
 }
 
 #[cfg(test)]
