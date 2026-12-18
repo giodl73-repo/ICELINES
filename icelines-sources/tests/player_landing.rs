@@ -1,4 +1,4 @@
-use icelines_core::career_history::CareerGameType;
+use icelines_query_contract::career_history::CareerGameType;
 use icelines_sources::nhl::player_landing::{
     parse_career_history, parse_official_nhl_organization_fact,
 };

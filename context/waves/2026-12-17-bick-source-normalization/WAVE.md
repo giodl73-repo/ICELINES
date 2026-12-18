@@ -29,3 +29,13 @@ and the view's sorting and presentation behavior. Both locked offline
 `icelines-sources` player landing tests passed. Changed-file formatting and
 `git diff --check` passed. BICK still reports eight blocking edges because
 the source adapter has other uses of core.
+
+## Draft pick and career record ownership
+
+The draft-pick ownership CSV parser and trade views share the existing record
+shape through the source contract. Core preserves the prior export paths.
+The player landing adapter now imports career records directly from the query
+contract, where those types already live. The 107 source library tests and
+the player landing integration tests passed with locked offline Cargo.
+BICK still reports eight blocked edges, with ten possible source references
+from the source adapter to core.

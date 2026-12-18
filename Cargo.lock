@@ -1924,6 +1924,7 @@ dependencies = [
  "html-escape",
  "icelines-core",
  "icelines-domain-kit",
+ "icelines-query-contract",
  "icelines-rinkcraft-kit",
  "icelines-source-contract",
  "serde",

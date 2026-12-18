@@ -2,7 +2,9 @@
 
 use std::collections::HashSet;
 
-use icelines_core::{TradeDraftPickOwnershipInput, TradeDraftPickOwnershipStatus};
+use icelines_source_contract::draft_pick_ownership::{
+    TradeDraftPickOwnershipInput, TradeDraftPickOwnershipStatus,
+};
 use serde::Deserialize;
 
 #[derive(Debug, thiserror::Error)]
