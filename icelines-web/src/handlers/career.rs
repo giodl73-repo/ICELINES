@@ -3,9 +3,11 @@ use axum::extract::Query;
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
+use icelines_query_contract::career::{
+    CareerRow, CareerSortKey, CareerView, CAREER_HISTORY_MISSING_STORE_MESSAGE,
+};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{CareerRow, CareerSortKey, CareerView, CAREER_HISTORY_MISSING_STORE_MESSAGE};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
