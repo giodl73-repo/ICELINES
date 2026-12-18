@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
 use chrono::NaiveDate;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use thiserror::Error;
 
 const REQUIRED_COLUMNS: &[&str] = &[
@@ -18,19 +18,7 @@ const REQUIRED_COLUMNS: &[&str] = &[
     "scoreVenueAdjustedxGoalsAgainst",
 ];
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct MoneyPuckTeamGameRow {
-    pub season: u32,
-    pub game_id: u64,
-    pub date: NaiveDate,
-    pub team: String,
-    pub opponent: String,
-    pub home: bool,
-    pub situation: String,
-    pub ice_time_seconds: f64,
-    pub score_venue_adjusted_xg_for: f64,
-    pub score_venue_adjusted_xg_against: f64,
-}
+pub use icelines_source_contract::moneypuck::MoneyPuckTeamGameRow;
 
 #[derive(Debug, Error)]
 pub enum MoneyPuckTeamGameError {
