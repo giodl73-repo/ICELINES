@@ -36,6 +36,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::stats_repository::{RepoError, StatsRepository};
+use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
@@ -67,6 +68,8 @@ pub struct WebState {
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
     /// Cached match evidence supplied by the server for records routes.
     pub records_provider: Option<Arc<dyn icelines_query_contract::records::RecordsProvider>>,
+    /// Prepared analytics records supplied by the server.
+    pub analytics_cache_reader: Option<Arc<dyn AnalyticsCacheReader>>,
     /// Transaction rows supplied by the server.
     pub transaction_provider: Option<Arc<dyn TransactionProvider>>,
     /// Local history inputs for the career leaderboard.
@@ -113,6 +116,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn analytics_cache(&self) -> &dyn AnalyticsCacheReader {
+        self.analytics_cache_reader
+            .as_deref()
+            .unwrap_or(&icelines_fetch::analytics_cache_store::LocalAnalyticsCache)
+    }
+
     pub(crate) fn career_stats(&self) -> &dyn CareerStatsProvider<RepoError> {
         self.career_stats_provider
             .as_deref()
@@ -196,6 +205,7 @@ impl WebState {
             streak_provider: None,
             player_directory: None,
             records_provider: None,
+            analytics_cache_reader: None,
             career_cohort_provider: None,
             career_stats_provider: None,
             calendar_provider: None,
@@ -219,6 +229,7 @@ impl WebState {
             streak_provider: None,
             player_directory: None,
             records_provider: None,
+            analytics_cache_reader: None,
             career_cohort_provider: None,
             career_stats_provider: None,
             calendar_provider: None,

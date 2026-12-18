@@ -93,6 +93,9 @@ pub async fn run(
 
     let snapshots_root = cfg.snapshot_dir();
     let state = WebState {
+        analytics_cache_reader: Some(std::sync::Arc::new(
+            icelines_fetch::analytics_cache_store::LocalAnalyticsCache,
+        )),
         career_stats_provider: Some(std::sync::Arc::new(
             icelines_fetch::stats_loader::LocalCareerStats,
         )),

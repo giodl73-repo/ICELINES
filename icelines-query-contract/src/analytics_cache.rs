@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use chrono::{DateTime, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -421,6 +423,44 @@ fn validate_no_live_sources(sources: &[SourceState]) -> Result<(), AnalyticsCach
     }
 
     Ok(())
+}
+
+#[derive(Debug, Error)]
+pub enum AnalyticsCacheStoreError {
+    #[error("analytics cache key is empty")]
+    EmptyCacheKey,
+    #[error("analytics cache invalidation key is empty")]
+    EmptyInvalidationKey,
+    #[error("analytics cache entry is missing: {cache_key}")]
+    MissingCache { cache_key: String },
+    #[error("analytics cache store IO at {path}: {source}")]
+    Io {
+        path: PathBuf,
+        #[source]
+        source: std::io::Error,
+    },
+    #[error(transparent)]
+    Contract(#[from] AnalyticsCacheError),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct AnalyticsCacheRead {
+    pub record: AnalyticsCacheRecord,
+    pub disposition: AnalyticsCacheReadDisposition,
+}
+
+/// Read-only access to prepared analytics cache records.
+pub trait AnalyticsCacheReader: Send + Sync {
+    fn data_root(&self) -> Option<PathBuf> {
+        None
+    }
+
+    fn read_record(
+        &self,
+        cache_key: &str,
+        supported_metric_keys: &[StatKey],
+        now: DateTime<Utc>,
+    ) -> Result<AnalyticsCacheRead, AnalyticsCacheStoreError>;
 }
 
 #[cfg(test)]

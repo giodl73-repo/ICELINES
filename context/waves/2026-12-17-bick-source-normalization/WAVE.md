@@ -376,3 +376,7 @@ envelopes, validation, and read disposition. The domain kit supplies
 the portable metric and semantic token values shared by the query and
 site contracts. Core and the site contract retain their existing
 import paths. The fetch store still owns disk reads and writes.
+
+The server supplies the cache reader through the query contract. All
+analytics HTML and JSON routes use the same reader and error mapping.
+Embedded routers retain the existing local data-root lookup.
