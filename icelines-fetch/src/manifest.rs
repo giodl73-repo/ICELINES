@@ -21,7 +21,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::RwLock;
 
-use icelines_core::freshness::Freshness;
+use icelines_query_contract::freshness::Freshness;
 use icelines_domain_kit::identity::{GameId, PlayerId};
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;
@@ -405,7 +405,7 @@ pub enum ManifestError {
 mod tests {
     use super::*;
     use chrono::Utc;
-    use icelines_core::freshness::{FetchSource, Ttl};
+    use icelines_query_contract::freshness::{FetchSource, Ttl};
     use std::time::Duration;
 
     fn fresh_now() -> Freshness {

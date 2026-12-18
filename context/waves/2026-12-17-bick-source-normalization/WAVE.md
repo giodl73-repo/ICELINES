@@ -361,3 +361,10 @@ The server supplies the local career hydrator through the query contract.
 Player, scouting, awards, compare, records, streaks, and signals routes
 consume that interface. Embedded routers keep the existing local default.
 Rinkcraft retains its explicit snapshot-store selection and profile hydration.
+
+## Cache freshness contract
+
+The query contract owns cache provenance, TTL serialization, and the
+staleness check against an injected clock. Core retains the original
+import paths and clock implementations. Fetch manifests and game-cache
+records consume the contract directly.
