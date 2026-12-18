@@ -1,8 +1,22 @@
+use std::{future::Future, pin::Pin};
+
 use serde::{Deserialize, Serialize};
 
 use crate::view_context::{Completeness, SourceKind, SourceState, ViewContext};
 
 pub use icelines_domain_kit::player_awards::{PlayerAwardRow, PlayerAwardSeasonRow};
+
+pub type PlayerAwardsResponse<'a> =
+    Pin<Box<dyn Future<Output = Result<PlayerAwardsView, String>> + Send + 'a>>;
+
+pub trait PlayerAwardsProvider: Send + Sync {
+    fn player_awards<'a>(
+        &'a self,
+        player_id: u32,
+        player_name: &'a str,
+        context: ViewContext,
+    ) -> PlayerAwardsResponse<'a>;
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlayerAwardsView {

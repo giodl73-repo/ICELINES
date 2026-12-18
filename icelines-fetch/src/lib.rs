@@ -74,6 +74,7 @@ pub mod moneypuck_line_baseline;
 pub mod moneypuck_line_chemistry;
 pub mod moneypuck_team_game;
 pub mod nhl_api;
+pub mod player_awards;
 pub mod nhl_goalie_translation;
 pub mod official_identity_acquisition;
 pub mod opposition_geometry;

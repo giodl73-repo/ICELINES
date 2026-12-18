@@ -868,15 +868,6 @@ mod handlers {
 
     // ── King.7 — live NHL data ────────────────────────────────────────
 
-    /// Build a fresh `NhlApiClient` per request. Cheap (just
-    /// constructs the reqwest client) and avoids holding a long-lived
-    /// HTTP client in `WebState` until we have a concrete reason to
-    /// (cookie pool, custom retry, etc.). Lindsay L.1.5 retry policy
-    /// fires inside the client.
-    fn nhl_client() -> icelines_fetch::nhl_api::NhlApiClient {
-        icelines_fetch::nhl_api::NhlApiClient::production()
-    }
-
     /// `/scores` — King.7.1. Live NHL schedule for one game-week.
     pub mod scores;
 

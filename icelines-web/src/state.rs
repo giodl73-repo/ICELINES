@@ -47,6 +47,7 @@ use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
 use icelines_query_contract::poach::PoachStore;
+use icelines_query_contract::player_awards::PlayerAwardsProvider;
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
 use icelines_query_contract::rinkcraft::RinkcraftReader;
@@ -92,6 +93,8 @@ pub struct WebState {
     pub game_boxscore_provider: Option<Arc<dyn GameBoxscoreProvider>>,
     /// Boxscore and play-by-play reads for streak views.
     pub streak_provider: Option<Arc<dyn StreakProvider>>,
+    /// Player awards from official NHL landing evidence.
+    pub player_awards_provider: Option<Arc<dyn PlayerAwardsProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
     /// Cached game lines and career enrichment for favorites.
@@ -157,6 +160,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn awards(&self) -> &dyn PlayerAwardsProvider {
+        self.player_awards_provider
+            .as_deref()
+            .unwrap_or(&icelines_fetch::player_awards::NhlPlayerAwards)
+    }
+
     pub(crate) fn rinkcraft_reader(&self) -> Arc<WebRinkcraftReader> {
         self.rinkcraft_reader.clone().unwrap_or_else(|| {
             Arc::new(icelines_fetch::rinkcraft_reader::LocalRinkcraftReader)
@@ -292,6 +301,7 @@ impl WebState {
             transaction_provider: None,
             game_boxscore_provider: None,
             streak_provider: None,
+            player_awards_provider: None,
             player_directory: None,
             favorites_evidence_provider: None,
             poach_store: None,
@@ -323,6 +333,7 @@ impl WebState {
             transaction_provider: None,
             game_boxscore_provider: None,
             streak_provider: None,
+            player_awards_provider: None,
             player_directory: None,
             favorites_evidence_provider: None,
             poach_store: None,
