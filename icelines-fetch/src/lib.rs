@@ -1,5 +1,6 @@
 #![deny(unsafe_code)]
 
+pub mod admin_data;
 pub mod aggregate;
 pub mod ahl;
 pub mod ahl_cross_league_value;
