@@ -1,27 +1,10 @@
-use icelines_core::stats_catalog::{parse_filter_expr, FilterExpr, FilterParseError};
-
+pub use icelines_core::stats_catalog::combine_filter_exprs;
 pub use icelines_query_contract::url_input::parse_filters_from_query;
-
-/// Combine multiple filter strings into one catalog `FilterExpr`.
-///
-/// Each string is parsed independently, then repeated filters are joined with
-/// top-level AND. This mirrors repeated CLI `--filter` semantics.
-pub fn combine_filter_exprs(raw: &[String]) -> Result<Option<FilterExpr>, FilterParseError> {
-    let mut combined: Option<FilterExpr> = None;
-    for raw_str in raw {
-        let parsed = parse_filter_expr(raw_str)?;
-        combined = Some(match combined {
-            None => parsed,
-            Some(existing) => FilterExpr::And(Box::new(existing), Box::new(parsed)),
-        });
-    }
-    Ok(combined)
-}
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::stats_catalog::{FilterOp, StatId};
+    use icelines_core::stats_catalog::{FilterExpr, FilterOp, StatId};
 
     #[test]
     fn repeated_filters_preserve_order_and_decode_form_values() {

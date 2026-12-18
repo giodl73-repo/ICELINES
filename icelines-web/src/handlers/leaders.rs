@@ -7,6 +7,7 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::{Position, Season};
 use icelines_core::season_stats::SeasonType;
+use icelines_core::stats_catalog::combine_filter_exprs;
 use icelines_core::view_model::context::RecoveryActionKind;
 use icelines_core::{
     Completeness, EmptyKind, EmptyState, LeaderKind, LeadersView, MetricCell, MetricUnit,
@@ -947,36 +948,20 @@ async fn build_leader_result(
         ));
     }
 
-    if let Err(e) = icelines_query::combine_filter_exprs(&legacy_residue) {
-        let hint = e
-            .hint()
-            .unwrap_or("see `icelines docs` for the filter grammar");
-        return Err(leaders_json_error(
-            StatusCode::BAD_REQUEST,
-            q,
-            season_str.clone(),
-            season_type,
-            raw_filters.clone(),
-            format!("{e}. Hint: {hint}"),
-        ));
-    }
-
-    let filter_expr = icelines_query::combine_filter_exprs(&legacy_residue).map_err(|e| {
-        let hint = e
-            .hint()
-            .unwrap_or("see `icelines docs` for the filter grammar");
-        (
-            StatusCode::BAD_REQUEST,
-            Html(format!(
-                "<!doctype html><html><body>\
-                         <h1>Bad filter</h1><p>{e}</p>\
-                         <p style=\"color:#b71c1c\"><strong>Hint:</strong> {hint}</p>\
-                         <p><a href=\"/leaders\">← back to leaders</a></p>\
-                         </body></html>",
-            )),
-        )
-            .into_response()
-    })?;
+    let filter_expr = combine_filter_exprs(&legacy_residue)
+        .map_err(|e| {
+            let hint = e
+                .hint()
+                .unwrap_or("see `icelines docs` for the filter grammar");
+            leaders_json_error(
+                StatusCode::BAD_REQUEST,
+                q,
+                season_str.clone(),
+                season_type,
+                raw_filters.clone(),
+                format!("{e}. Hint: {hint}"),
+            )
+        })?;
 
     let sort_key = SortKey::from_query(q.sort.as_deref());
     let pos_filter = q.pos.as_deref().and_then(parse_position_filter);
@@ -1439,7 +1424,7 @@ pub async fn build_leaders_template(
         return Err((StatusCode::BAD_REQUEST, Html(body)).into_response());
     }
 
-    let filter_expr_result = icelines_query::combine_filter_exprs(&legacy_residue);
+    let filter_expr_result = combine_filter_exprs(&legacy_residue);
     // Resolve active (season, season_type) from config.
     let (season_str, season_type, active_label) = {
         let cfg = state.config.read().await;
@@ -2033,7 +2018,7 @@ pub async fn build_leaders_template(
 
 /// Wave 17 fix — partition raw filter strings into the
 /// new-pipeline plans (handled by `parse_query`) vs
-/// legacy-residue (handled by `icelines_query::combine_filter_exprs` →
+/// legacy-residue (handled by `combine_filter_exprs` →
 /// `parse_filter_expr`). Mirrors the CLI's dispatch.
 ///
 /// Returns `(new_plans, legacy_residue, helpful_errors)`:

@@ -2237,6 +2237,22 @@ fn atom_matches<R: SeasonStatsRead + ?Sized>(f: &StatFilter, v: &R) -> bool {
     }
 }
 
+/// Combine multiple filter strings into one catalog `FilterExpr`.
+///
+/// Each string is parsed independently, then repeated filters are joined with
+/// top-level AND. This mirrors repeated CLI `--filter` semantics.
+pub fn combine_filter_exprs(raw: &[String]) -> Result<Option<FilterExpr>, FilterParseError> {
+    let mut combined: Option<FilterExpr> = None;
+    for raw_str in raw {
+        let parsed = parse_filter_expr(raw_str)?;
+        combined = Some(match combined {
+            None => parsed,
+            Some(existing) => FilterExpr::And(Box::new(existing), Box::new(parsed)),
+        });
+    }
+    Ok(combined)
+}
+
 /// Parse a boolean filter expression with AND / OR / NOT / parens.
 ///
 /// Grammar (precedence: NOT > AND > OR; standard left-associativity):
