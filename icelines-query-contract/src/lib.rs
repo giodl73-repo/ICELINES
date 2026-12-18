@@ -1,5 +1,7 @@
 #![deny(unsafe_code)]
 
+pub mod analytics_cache;
+pub mod analytics_cache_consumer;
 pub mod bio_input;
 pub mod career_history;
 pub mod clock;
