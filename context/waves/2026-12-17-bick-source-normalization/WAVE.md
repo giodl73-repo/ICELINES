@@ -245,3 +245,17 @@ local-store parity coverage. The CLI and web test targets compiled with
 the locked dependencies offline. BICK still reports four implementation
 edges. The career handler no longer reads fetch directly, and other
 handlers and the default web adapters still require that dependency.
+
+## Transaction read provider
+
+The source contract defines transaction reads. The CLI provides the
+snapshot-backed adapter to the server, and the HTML, JSON, and dashboard
+routes share it. Embedded routers still use their configured snapshot
+root or the existing default. The adapter delegates bundle fallback and
+stale-row reclassification to the existing loader.
+
+Four transaction HTTP tests passed, including an injected provider,
+historical source errors, and the current-season cold start. Locked
+offline CLI and web test-target compilation passed. BICK reports four
+blocking production edges. Its web-to-fetch reference list no longer
+includes the transaction handler.
