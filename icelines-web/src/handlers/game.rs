@@ -5,10 +5,7 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    GameBoxscoreInput, GameGoalInput, GameGoalRow, GameGoalieInput, GameGoalieRow,
-    GameSkaterInput, GameSkaterRow, GameView,
-};
+use icelines_core::{GameGoalRow, GameGoalieRow, GameSkaterRow, GameView};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 #[derive(Template)]
@@ -93,11 +90,10 @@ pub(super) async fn build_game_detail(state: &WebState, id: u64) -> Result<GameD
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
-    let client = icelines_fetch::nhl_api::NhlApiClient::production();
-    let boxscore = client.fetch_boxscore(id).await.map_err(|e| e.to_string())?;
+    let boxscore = state.game_boxscores().fetch_boxscore(id).await?;
     Ok(game_detail_from_view(&GameView::from_boxscore(
         ViewContext::new(ViewWindow::new(season, season_type)),
-        boxscore_input(boxscore),
+        boxscore,
     )))
 }
 
@@ -147,72 +143,6 @@ pub async fn get_game_json(State(state): State<WebState>, Path(id): Path<u64>) -
             source_error,
         },
     )
-}
-
-fn boxscore_input(boxscore: icelines_fetch::nhl_api::Boxscore) -> GameBoxscoreInput {
-    GameBoxscoreInput {
-        game_id: boxscore.game_id,
-        away_abbrev: boxscore.away_abbrev,
-        home_abbrev: boxscore.home_abbrev,
-        away_score: boxscore.away_score,
-        home_score: boxscore.home_score,
-        game_state: boxscore.game_state,
-        last_period: boxscore.last_period,
-        goals: boxscore
-            .goals
-            .into_iter()
-            .map(|goal| GameGoalInput {
-                period: goal.period,
-                period_type: goal.period_type,
-                time_in_period: goal.time_in_period,
-                scorer_team: goal.scorer_team,
-                scorer_name: goal.scorer_name,
-                assist1_name: goal.assist1_name,
-                assist2_name: goal.assist2_name,
-                away_score: goal.away_score,
-                home_score: goal.home_score,
-            })
-            .collect(),
-        goalies: boxscore
-            .goalies
-            .into_iter()
-            .map(|goalie| GameGoalieInput {
-                player_id: goalie.player_id,
-                player_name: goalie.player_name,
-                team_abbrev: goalie.team_abbrev,
-                saves: goalie.saves,
-                shots: goalie.shots,
-                decision: goalie.decision,
-            })
-            .collect(),
-        away_skaters: boxscore
-            .away_skaters
-            .into_iter()
-            .map(skater_input)
-            .collect(),
-        home_skaters: boxscore
-            .home_skaters
-            .into_iter()
-            .map(skater_input)
-            .collect(),
-    }
-}
-
-fn skater_input(skater: icelines_fetch::nhl_api::SkaterLine) -> GameSkaterInput {
-    GameSkaterInput {
-        player_id: skater.player_id,
-        player_name: skater.player_name,
-        position: skater.position,
-        toi_seconds: skater.toi_seconds,
-        sog: skater.sog,
-        hits: skater.hits,
-        blocked_shots: skater.blocked_shots,
-        takeaways: skater.takeaways,
-        giveaways: skater.giveaways,
-        goals: skater.goals,
-        assists: skater.assists,
-        plus_minus: skater.plus_minus,
-    }
 }
 
 pub(super) fn game_detail_from_view(view: &GameView) -> GameDetailView {

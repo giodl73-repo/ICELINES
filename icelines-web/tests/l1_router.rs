@@ -7201,6 +7201,7 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        game_boxscore_provider: None,
         streak_provider: None,
         player_directory: None,
         career_cohort_provider: None,
@@ -7241,6 +7242,7 @@ async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usabl
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        game_boxscore_provider: None,
         streak_provider: None,
         player_directory: None,
         career_cohort_provider: None,
@@ -7775,6 +7777,56 @@ async fn l1_conn_smythe_c3_game_json_envelope_shape() {
         .as_object()
         .is_some_and(|meta| meta.contains_key("source_error")));
     assert!(json["data"].is_object() || json["data"].is_null());
+}
+
+#[tokio::test]
+async fn l1_conn_smythe_c3_game_uses_injected_boxscore() {
+    use icelines_source_contract::game_boxscore::{
+        BoxscoreResponse, GameBoxscoreInput, GameBoxscoreProvider,
+    };
+
+    struct FixtureBoxscores;
+
+    impl GameBoxscoreProvider for FixtureBoxscores {
+        fn fetch_boxscore(&self, game_id: u64) -> BoxscoreResponse<'_> {
+            assert_eq!(game_id, 2025020342);
+            Box::pin(async move {
+                Ok(GameBoxscoreInput {
+                    game_id,
+                    away_abbrev: "SEA".to_owned(),
+                    home_abbrev: "NYR".to_owned(),
+                    away_score: 2,
+                    home_score: 3,
+                    game_state: Some("FINAL".to_owned()),
+                    last_period: None,
+                    goals: Vec::new(),
+                    goalies: Vec::new(),
+                    away_skaters: Vec::new(),
+                    home_skaters: Vec::new(),
+                })
+            })
+        }
+    }
+
+    let app = router(WebState {
+        game_boxscore_provider: Some(std::sync::Arc::new(FixtureBoxscores)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/game/2025020342")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 256 * 1024).await;
+    assert_eq!(json["meta"]["source_error"], serde_json::Value::Null);
+    assert_eq!(json["data"]["home_score"], 3);
+    assert_eq!(json["data"]["away_abbrev"], "SEA");
+    assert_eq!(json["data"]["is_live"], false);
 }
 
 #[tokio::test]

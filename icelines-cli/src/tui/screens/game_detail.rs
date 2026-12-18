@@ -18,10 +18,10 @@ use crate::tui::tonight::{lookup_boxscore, BoxscoreState};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::{
-    GameBoxscoreInput, GameGoalInput, GameGoalRow, GameGoalieInput, GameGoalieRow, GameSkaterInput,
-    GameView, ViewContext, ViewWindow,
+    GameGoalRow, GameGoalieRow, GameView, ViewContext, ViewWindow,
 };
-use icelines_fetch::nhl_api::{Boxscore, ScheduledGame, SkaterLine};
+use icelines_fetch::game_boxscore::game_boxscore_input;
+use icelines_fetch::nhl_api::{Boxscore, ScheduledGame};
 
 pub fn render(f: &mut Frame, app: &App, area: Rect, game_id: u64) {
     // Look up the schedule entry for this game (gives us series context).
@@ -387,74 +387,8 @@ fn game_view_from_boxscore(boxscore: Boxscore) -> GameView {
             Season(icelines_core::CURRENT_SEASON),
             SeasonType::Regular,
         )),
-        boxscore_input(boxscore),
+        game_boxscore_input(boxscore),
     )
-}
-
-fn boxscore_input(boxscore: Boxscore) -> GameBoxscoreInput {
-    GameBoxscoreInput {
-        game_id: boxscore.game_id,
-        away_abbrev: boxscore.away_abbrev,
-        home_abbrev: boxscore.home_abbrev,
-        away_score: boxscore.away_score,
-        home_score: boxscore.home_score,
-        game_state: boxscore.game_state,
-        last_period: boxscore.last_period,
-        goals: boxscore
-            .goals
-            .into_iter()
-            .map(|goal| GameGoalInput {
-                period: goal.period,
-                period_type: goal.period_type,
-                time_in_period: goal.time_in_period,
-                scorer_team: goal.scorer_team,
-                scorer_name: goal.scorer_name,
-                assist1_name: goal.assist1_name,
-                assist2_name: goal.assist2_name,
-                away_score: goal.away_score,
-                home_score: goal.home_score,
-            })
-            .collect(),
-        goalies: boxscore
-            .goalies
-            .into_iter()
-            .map(|goalie| GameGoalieInput {
-                player_id: goalie.player_id,
-                player_name: goalie.player_name,
-                team_abbrev: goalie.team_abbrev,
-                saves: goalie.saves,
-                shots: goalie.shots,
-                decision: goalie.decision,
-            })
-            .collect(),
-        away_skaters: boxscore
-            .away_skaters
-            .into_iter()
-            .map(skater_input)
-            .collect(),
-        home_skaters: boxscore
-            .home_skaters
-            .into_iter()
-            .map(skater_input)
-            .collect(),
-    }
-}
-
-fn skater_input(skater: SkaterLine) -> GameSkaterInput {
-    GameSkaterInput {
-        player_id: skater.player_id,
-        player_name: skater.player_name,
-        position: skater.position,
-        toi_seconds: skater.toi_seconds,
-        sog: skater.sog,
-        hits: skater.hits,
-        blocked_shots: skater.blocked_shots,
-        takeaways: skater.takeaways,
-        giveaways: skater.giveaways,
-        goals: skater.goals,
-        assists: skater.assists,
-        plus_minus: skater.plus_minus,
-    }
 }
 
 fn ordinal(n: u8) -> String {

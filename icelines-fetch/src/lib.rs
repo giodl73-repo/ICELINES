@@ -41,6 +41,7 @@ pub mod fantasy_today_service;
 pub mod fantasy_week_plan_service;
 pub mod fetch_lock;
 pub mod fletch;
+pub mod game_boxscore;
 pub mod game_cache;
 pub mod game_prediction_edge_assembler;
 pub mod game_prediction_edge_package;

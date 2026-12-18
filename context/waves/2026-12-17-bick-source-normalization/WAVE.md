@@ -322,3 +322,15 @@ the adapter, and embedded routers retain the same default.
 Locked offline CLI, web, and fetch test targets compiled. The team
 handler no longer references fetch directly. BICK still reports four
 blocking production edges.
+
+## Game boxscore provider
+
+The source contract owns boxscore inputs for game detail. The web
+HTML, JSON, and dashboard paths call the NHL adapter through web
+state. The TUI uses the same conversion for its cached boxscores.
+The core game projection and its previous input imports are retained.
+
+Locked offline CLI, web, and fetch test targets compiled. The shared
+conversion matches the previous TUI converter. BICK still reports
+four blocking production edges. The game handler has no direct
+fetch references.
