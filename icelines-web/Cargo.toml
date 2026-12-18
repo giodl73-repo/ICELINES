@@ -11,6 +11,7 @@ path = "src/lib.rs"
 # we can hold `Arc<RwLock<StatsRepository>>` in axum's State<_>. King.1.2.
 icelines-core = { path = "../icelines-core", features = ["send-sync"] }
 icelines-query = { path = "../icelines-query" }
+icelines-query-contract = { path = "../icelines-query-contract" }
 icelines-fetch = { path = "../icelines-fetch" }
 axum = { workspace = true }
 tower-http = { workspace = true }

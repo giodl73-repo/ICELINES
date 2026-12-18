@@ -802,7 +802,8 @@ mod handlers {
     // crate so the CLI can share them. The web handlers reach in via
     // `super::extract_bio` / `super::BioConstraints`; the CLI's
     // `query --filter` will share these in a follow-up wiring.
-    pub(crate) use icelines_query::{extract_bio, BioConstraints};
+    pub(crate) use icelines_query::BioConstraints;
+    pub(crate) use icelines_query_contract::bio_input::extract_bio;
     pub mod shared;
 
     /// `/leaders` — King.2.1 minimum viable real-data leaderboard.
