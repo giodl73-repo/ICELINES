@@ -118,6 +118,7 @@ pub async fn run(
         )),
         calendar_provider: Some(std::sync::Arc::new(icelines_fetch::calendar::NhlCalendar::default())),
         leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        leaderboard_data_factory: Some(icelines_fetch::query_provider::local_leaderboard_data),
         goal_analysis_root: std::sync::Arc::new(Some(
             icelines_fetch::goal_analysis::default_data_root(),
         )),

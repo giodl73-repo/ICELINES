@@ -3,6 +3,9 @@
 use crate::career_history::CareerHistory;
 use chrono::NaiveDate;
 
+/// Constructs a provider for a single query request.
+pub type DataProviderFactory = fn() -> Box<dyn DataProvider + Send>;
+
 /// Where the planner asks the surface to ensure data is local.
 /// Surfaces yield `FetchEvent`s as work progresses; the library
 /// never writes to stdout/stderr.
