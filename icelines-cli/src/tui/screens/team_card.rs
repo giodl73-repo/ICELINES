@@ -1225,7 +1225,9 @@ mod tests {
     #[tokio::test]
     async fn l2_matchup_web_and_tui_use_the_identical_document() {
         let expected = card("MATCHUP-NYR").clone();
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let response = app
             .oneshot(
                 Request::builder()
@@ -1960,7 +1962,9 @@ mod tests {
         assert_eq!(cli_card.document_id, expected_card.document_id);
         assert_eq!(cli_card.fingerprint, expected_card.fingerprint);
 
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let board_response = app
             .clone()
             .oneshot(
@@ -2053,7 +2057,9 @@ mod tests {
             serde_json::from_slice(&std::fs::read(cli_path).unwrap()).unwrap();
         assert_eq!(cli_card, expected);
 
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let response = app
             .oneshot(
                 Request::builder()
@@ -2097,7 +2103,9 @@ mod tests {
             serde_json::from_slice(&std::fs::read(cli_path).unwrap()).unwrap();
         assert_eq!(cli_board, expected);
 
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let response = app
             .oneshot(
                 Request::builder()
@@ -2129,7 +2137,9 @@ mod tests {
     #[tokio::test]
     async fn l2_prospect_census_readiness_golden_parity_across_tui_and_web() {
         let expected = prospect_census_readiness_board().clone();
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let response = app
             .oneshot(
                 Request::builder()
@@ -2162,7 +2172,9 @@ mod tests {
     #[tokio::test]
     async fn l2_prospect_authority_progress_golden_parity_across_tui_and_web() {
         let expected = prospect_authority_progress().clone();
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let response = app
             .oneshot(
                 Request::builder()
@@ -2200,7 +2212,9 @@ mod tests {
     #[tokio::test]
     async fn l2_prospect_authority_closure_golden_parity_across_tui_and_web() {
         let expected = prospect_authority_closure_board().clone();
-        let app = icelines_web::router(icelines_web::WebState::new());
+        let mut state = icelines_web::WebState::new();
+        crate::commands::serve::local_web::configure_local_providers(&mut state);
+        let app = icelines_web::router(state);
         let response = app
             .oneshot(
                 Request::builder()
