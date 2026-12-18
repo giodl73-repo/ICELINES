@@ -15,9 +15,11 @@ use icelines_core::view_model::prospect_census::{
 use icelines_core::{
     ProspectDevelopmentStudyView, ProspectGoalieDevelopmentStudyView, ProspectProgramBoardView,
 };
+use icelines_source_contract::current_player_state::{
+    IdentityReplayMode, ReplayCutoffs, RightsStatus, CURRENT_PLAYER_STATE_POLICY_VERSION,
+};
 use icelines_sources::current_state::{
-    reconcile_staged_player_assertions, resolve_player_current_state, IdentityReplayMode,
-    ReplayCutoffs, RightsStatus, CURRENT_PLAYER_STATE_POLICY_VERSION,
+    reconcile_staged_player_assertions, resolve_player_current_state,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};

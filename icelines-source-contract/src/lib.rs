@@ -3,6 +3,7 @@
 
 pub mod adapter;
 pub mod calendar;
+pub mod current_player_state;
 pub mod date_range;
 pub mod draft_pick_ownership;
 pub mod fragment;
@@ -15,6 +16,7 @@ pub mod official_identity_candidates;
 pub mod playoff_bracket;
 pub mod player_awards;
 pub mod position_boxscore;
+pub mod prospect_population;
 pub mod rinkcraft_achievements;
 pub mod rinkcraft_deployment;
 pub mod rinkcraft_edge;
