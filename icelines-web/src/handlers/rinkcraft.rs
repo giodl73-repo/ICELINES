@@ -6,7 +6,7 @@ use axum::{
     response::{Html, IntoResponse, Response},
 };
 use icelines_core::view_model::rinkcraft_profile::{
-    build_rinkcraft_stat_profile, ProfileMetric, RinkcraftProfileRequest, RinkcraftStatProfile,
+    ProfileMetric, RinkcraftProfileRequest, RinkcraftStatProfile,
 };
 use icelines_core::{identity::PlayerId, model::Season, season_stats::SeasonType};
 use serde::Deserialize;
@@ -226,7 +226,7 @@ struct ComparisonIdentityView {
     sheet: Option<icelines_core::view_model::rinkcraft_character::CharacterSheet>,
     unavailable_label: String,
 }
-fn comparison_character_catalog() -> (
+fn comparison_character_catalog(state: &WebState) -> (
     Option<icelines_core::view_model::rinkcraft_character::CharacterCatalog>,
     String,
 ) {
@@ -236,7 +236,7 @@ fn comparison_character_catalog() -> (
             "No documentary class catalog loaded. Statistics do not assign classes.".into(),
         );
     };
-    match icelines_fetch::rinkcraft_character::load_character_catalog(std::path::Path::new(&path)) {
+    match state.rinkcraft_reader().character_catalog(std::path::Path::new(&path)) {
         Ok(c) => (Some(c), "Documentary class hypotheses are selected for this source season. Numerical differences do not establish class fit.".into()),
         Err(_) => (None, "Documentary class catalog unavailable. The numerical comparison remains available.".into()),
     }
@@ -302,6 +302,7 @@ struct NumberRow {
     meaning: String,
 }
 fn numerical_source(
+    state: &WebState,
 ) -> Result<icelines_core::view_model::rinkcraft_history::NumericalHistory, WebError> {
     let path = std::env::var_os("ICELINES_RINKCRAFT_HISTORY")
         .or_else(|| std::env::var_os("ICELINES_RINKCRAFT_NUMBERS"))
@@ -309,12 +310,13 @@ fn numerical_source(
             what: "No numerical evidence source loaded".into(),
             hint: None,
         })?;
-    icelines_fetch::rinkcraft_history::load(std::path::Path::new(&path)).map_err(WebError::Internal)
+    state.rinkcraft_reader().numerical_history(std::path::Path::new(&path)).map_err(WebError::Internal)
 }
 fn numerical_catalog(
+    state: &WebState,
     season: Option<u32>,
 ) -> Result<icelines_core::view_model::rinkcraft_history::CatalogView, WebError> {
-    numerical_source()?
+    numerical_source(state)?
         .catalog_view(season)
         .map_err(|message| WebError::BadParam {
             param: "season".into(),
@@ -322,8 +324,11 @@ fn numerical_catalog(
             hint: None,
         })
 }
-pub async fn get_numbers_json(Query(params): Query<NumberParams>) -> Result<Response, WebError> {
-    let view = numerical_catalog(params.season)?;
+pub async fn get_numbers_json(
+    State(state): State<WebState>,
+    Query(params): Query<NumberParams>,
+) -> Result<Response, WebError> {
+    let view = numerical_catalog(&state, params.season)?;
     Ok(crate::api::json_data_meta(
         "rinkcraft-numbers",
         view.catalog,
@@ -331,6 +336,7 @@ pub async fn get_numbers_json(Query(params): Query<NumberParams>) -> Result<Resp
     ))
 }
 pub async fn get_numerical_comparison(
+    State(state): State<WebState>,
     Query(params): Query<NumberParams>,
 ) -> Result<Response, WebError> {
     let bad = |message: &str| WebError::BadParam {
@@ -344,7 +350,7 @@ pub async fn get_numerical_comparison(
     let right = params
         .right
         .ok_or_else(|| bad("right player id is required"))?;
-    let comparison = numerical_catalog(params.season)?
+    let comparison = numerical_catalog(&state, params.season)?
         .catalog
         .compare(left, right)
         .map_err(|message| bad(&message))?;
@@ -358,9 +364,9 @@ pub async fn get_numbers(
     State(state): State<WebState>,
     Query(params): Query<NumberParams>,
 ) -> Result<Response, WebError> {
-    let view = numerical_catalog(params.season)?;
+    let view = numerical_catalog(&state, params.season)?;
     let catalog = view.catalog;
-    let (characters, identity_note) = comparison_character_catalog();
+    let (characters, identity_note) = comparison_character_catalog(&state);
     if [params.left, params.right]
         .into_iter()
         .flatten()
@@ -655,7 +661,7 @@ pub async fn get_atlas(State(state): State<WebState>) -> Result<Response, WebErr
     let mut title = "Rinkcraft player atlas".to_string();
     let mut notes = "No character catalog configured.".to_string();
     if let Some(path) = std::env::var_os("ICELINES_RINKCRAFT_SHEETS") {
-        let catalog = icelines_fetch::rinkcraft_character::load_character_catalog(
+        let catalog = state.rinkcraft_reader().character_catalog(
             std::path::Path::new(&path),
         )
         .map_err(|e| WebError::Internal(anyhow::anyhow!(e)))?;
@@ -746,70 +752,8 @@ async fn profile(
             }
         }
     }
-    tokio::task::spawn_blocking(move || -> anyhow::Result<RinkcraftStatProfile> {
-        let root = root.unwrap_or_else(icelines_fetch::snapshot::SnapshotStore::default_root);
-        let store = icelines_fetch::snapshot::SnapshotStore::new(root);
-        icelines_fetch::stats_loader::load_player_career_into_repo_with_store(
-            &mut repo,
-            req.player_id,
-            &store,
-        )?;
-        let sources = icelines_fetch::rinkcraft_profile::hydrate_profile_reports(
-            &mut repo,
-            req.player_id,
-            req.season_type,
-            req.first_season,
-            req.last_season,
-            &store,
-        )?;
-        let mut profile = build_rinkcraft_stat_profile(&repo, req)?;
-        profile.source_windows = sources;
-        icelines_fetch::rinkcraft_profile::attach_attribute_seasons(&mut profile, &store)?;
-        if req.season_type == SeasonType::Regular {
-            if let Some(path) = std::env::var_os("ICELINES_RINKCRAFT_HISTORY")
-                .or_else(|| std::env::var_os("ICELINES_RINKCRAFT_NUMBERS"))
-            {
-                let history = icelines_fetch::rinkcraft_history::load(std::path::Path::new(&path))?;
-                let ceiling = character_season
-                    .map(|s| s.0)
-                    .or(req.last_season.map(|s| s.0))
-                    .unwrap_or(icelines_core::CURRENT_SEASON);
-                let ceiling = ceiling.min(req.last_season.map(|s| s.0).unwrap_or(ceiling));
-                profile.numerical_history = history
-                    .card(
-                        req.player_id.0,
-                        req.first_season.map(|s| s.0),
-                        Some(ceiling),
-                    )
-                    .map_err(anyhow::Error::msg)?;
-                let selected = history
-                    .snapshot(
-                        req.player_id.0,
-                        req.first_season.map(|s| s.0),
-                        Some(ceiling),
-                        character_season.map(|s| s.0),
-                    )
-                    .map_err(anyhow::Error::msg)?;
-                profile.numerical_evidence = selected.card;
-                profile.numerical_snapshot = Some(selected.selection);
-            }
-        }
-        if let Some(path) = std::env::var_os("ICELINES_RINKCRAFT_SHEETS") {
-            if let Ok(catalog) = icelines_fetch::rinkcraft_character::load_character_catalog(
-                std::path::Path::new(&path),
-            ) {
-                let season = character_season
-                    .or(req.last_season)
-                    .or(profile.latest_available.as_ref().map(|s| s.season))
-                    .unwrap_or(Season(icelines_core::CURRENT_SEASON));
-                profile.character_sheet = catalog
-                    .sheet(req.player_id, season)
-                    .map_err(anyhow::Error::msg)?;
-            }
-        }
-        icelines_fetch::rinkcraft_profile::attach_configured_stat_attributes(&mut profile);
-        Ok(profile)
-    })
+    let reader = state.rinkcraft_reader();
+    tokio::task::spawn_blocking(move || reader.profile(repo, req, root, character_season))
     .await
     .map_err(|e| WebError::Internal(e.into()))?
     .map_err(|e| {
@@ -1891,7 +1835,7 @@ pub async fn get_html(
         })
         .unwrap_or_else(|| "Statistical snapshot unavailable".into());
     let comparison_choices = if let Some(n) = &view.numerical_evidence {
-        numerical_catalog(Some(n.season))?
+        numerical_catalog(&state, Some(n.season))?
             .catalog
             .profiles
             .into_iter()
@@ -1990,7 +1934,7 @@ pub async fn get_html(
             .map(|s| s.position.abbreviation().to_owned())
             .or_else(|| view.numerical_evidence.as_ref().map(|n| n.group.clone()))
             .unwrap_or_else(|| "Unknown".into()),
-        documentary_catalog_available: comparison_character_catalog().0.is_some(),
+        documentary_catalog_available: comparison_character_catalog(&state).0.is_some(),
         comparison_choices,
         brief_gaps: view
             .character_sheet
@@ -2086,6 +2030,68 @@ pub async fn get_html(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[tokio::test]
+    async fn rinkcraft_profile_route_uses_injected_reader() {
+        use icelines_core::stats_repository::StatsRepository;
+        use icelines_core::view_model::{
+            rinkcraft_character::CharacterCatalog,
+            rinkcraft_history::NumericalHistory,
+            rinkcraft_profile::RinkcraftProfileError,
+        };
+        use icelines_query_contract::rinkcraft::RinkcraftReader;
+        use std::path::{Path as FilePath, PathBuf};
+        use std::sync::Arc;
+
+        struct Reader;
+        impl RinkcraftReader for Reader {
+            type Repository = StatsRepository;
+            type Request = RinkcraftProfileRequest;
+            type Profile = RinkcraftStatProfile;
+            type Characters = CharacterCatalog;
+            type History = NumericalHistory;
+
+            fn character_catalog(&self, _: &FilePath) -> Result<CharacterCatalog, String> {
+                unreachable!("profile route should request a profile")
+            }
+
+            fn numerical_history(&self, _: &FilePath) -> anyhow::Result<NumericalHistory> {
+                unreachable!("profile route should request a profile")
+            }
+
+            fn profile(
+                &self,
+                _: StatsRepository,
+                req: RinkcraftProfileRequest,
+                root: Option<PathBuf>,
+                character_season: Option<Season>,
+            ) -> anyhow::Result<RinkcraftStatProfile> {
+                assert_eq!(req.player_id, PlayerId(42));
+                assert_eq!(root, Some(PathBuf::from("rinkcraft-fixture")));
+                assert_eq!(character_season, Some(Season(20252026)));
+                Err(RinkcraftProfileError::UnknownPlayer(req.player_id).into())
+            }
+        }
+
+        let state = WebState {
+            rinkcraft_reader: Some(Arc::new(Reader)),
+            snapshots_root: Arc::new(Some(PathBuf::from("rinkcraft-fixture"))),
+            ..WebState::new()
+        };
+        let result = get_json(
+            State(state),
+            Path(42),
+            Query(Params {
+                season: Some(20252026),
+                ..Params::default()
+            }),
+        )
+        .await;
+        assert!(matches!(
+            result,
+            Err(WebError::UnknownPlayer { query, .. }) if query == "42"
+        ));
+    }
+
     #[test]
     fn rinkcraft_rejects_invalid_windows_and_season_types() {
         assert!(request(

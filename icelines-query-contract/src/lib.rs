@@ -19,6 +19,7 @@ pub mod points;
 pub mod poach;
 pub mod query_provider;
 pub mod records;
+pub mod rinkcraft;
 pub mod recall_camp;
 pub mod scoring;
 pub mod season;
