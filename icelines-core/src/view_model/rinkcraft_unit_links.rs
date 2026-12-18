@@ -3,36 +3,8 @@ use super::rinkcraft_stat_scores::Profile;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-pub struct Member {
-    pub player_id: u32,
-    pub name: String,
-    pub position: String,
-}
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Unit {
-    pub team_id: u64,
-    pub team: String,
-    pub members: Vec<Member>,
-    pub seconds: u32,
-}
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Shared {
-    pub team_id: u64,
-    pub team: String,
-    pub member: Member,
-    pub seconds: u32,
-}
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Game {
-    pub game_id: u64,
-    pub date: String,
-    pub group: String,
-    pub states: BTreeMap<String, u32>,
-    pub unresolved_seconds: u32,
-    pub units: BTreeMap<String, Vec<Unit>>,
-    pub partners: Vec<Shared>,
-}
+pub use icelines_source_contract::rinkcraft_unit_links::{Game, Member, Shared, Unit};
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Group {
     pub team_id: u64,

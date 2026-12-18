@@ -1,6 +1,6 @@
 //! Verified same-team participation. No inferred line numbering or special-teams stations.
 use super::rinkcraft_pressure_exposure::GameExposure;
-use icelines_core::view_model::rinkcraft_unit_links::{Game, Member, Shared, Unit};
+use icelines_source_contract::rinkcraft_unit_links::{Game, Member, Shared, Unit};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
