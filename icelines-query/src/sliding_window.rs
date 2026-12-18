@@ -14,7 +14,7 @@
 //! reach up to icelines-fetch).
 
 use chrono::{Days, NaiveDate};
-use icelines_core::stats_catalog::StatId;
+use icelines_query_contract::stats_catalog::StatId;
 
 use crate::plan::{SlidingWindow, WindowPolicy, WindowScope};
 

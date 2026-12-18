@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-pub const MIN_GP: u32 = 10;
+pub use icelines_query_contract::season_stats::MIN_GP;
 
 // ── Season ────────────────────────────────────────────────────────────────────
 

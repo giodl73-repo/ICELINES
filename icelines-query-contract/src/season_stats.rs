@@ -9,6 +9,8 @@ use serde::{Deserialize, Serialize};
 use crate::season::Season;
 pub use icelines_domain_kit::season::SeasonType;
 
+pub const MIN_GP: u32 = 10;
+
 /// Pace-projected stats for a skater.
 /// All values are per-82-game projections based on current season rate.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]

@@ -18,7 +18,7 @@
 //! See `design/specs/phase-art-ross-overview.md` for the locked
 //! decisions that shaped this IR.
 
-use icelines_core::stats_catalog::StatId;
+use icelines_query_contract::stats_catalog::StatId;
 
 /// The query plan IR root. Built by `parse_query`; consumed by
 /// `requirements()` (planner) and `execute()` (evaluator).
@@ -570,7 +570,7 @@ mod tests {
     #[test]
     fn l0_a24_needs_provider_true_for_sliding_window() {
         let c = Constraint::SlidingWindow(SlidingWindowConstraint {
-            stat: icelines_core::stats_catalog::StatId::from_cli_key("goals").unwrap(),
+            stat: icelines_query_contract::stats_catalog::StatId::from_cli_key("goals").unwrap(),
             window: SlidingWindow::LastN_GP {
                 n: 10,
                 scope: WindowScope::CurrentTeamCurrentSeason,
@@ -589,7 +589,7 @@ mod tests {
             predicate: Predicate::Scalar(ScalarOp::Le, ScalarValue::Number(24.0)),
         });
         let sw = Constraint::SlidingWindow(SlidingWindowConstraint {
-            stat: icelines_core::stats_catalog::StatId::from_cli_key("goals").unwrap(),
+            stat: icelines_query_contract::stats_catalog::StatId::from_cli_key("goals").unwrap(),
             window: SlidingWindow::LastN_GP {
                 n: 10,
                 scope: WindowScope::CurrentTeamCurrentSeason,
@@ -605,7 +605,7 @@ mod tests {
     #[test]
     fn l0_a24_needs_provider_propagates_through_not() {
         let inner = Constraint::SlidingWindow(SlidingWindowConstraint {
-            stat: icelines_core::stats_catalog::StatId::from_cli_key("goals").unwrap(),
+            stat: icelines_query_contract::stats_catalog::StatId::from_cli_key("goals").unwrap(),
             window: SlidingWindow::LastN_GP {
                 n: 10,
                 scope: WindowScope::CurrentTeamCurrentSeason,
