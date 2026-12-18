@@ -149,3 +149,14 @@ row export. Query uses the contract directly for parsing and evaluation.
 
 Core and query compiled, and 27 query-contract tests passed.
 All 88 core stat catalog tests and 219 query library tests passed. BICK reports seven blockers across 14 packages and 32 normal edges.
+
+## Query production dependency on core
+
+Query accepts the shared borrowed player view at its compatibility entry
+points. Core implements the conversion for its repository view, so
+existing callers still pass the same borrowed view. Query uses core only
+in tests and doctests.
+
+Cargo's normal query dependency tree excludes core. BICK now reports six
+blocking edges across 14 packages and 31 internal normal dependencies.
+All 655 query unit, integration, and documentation tests passed.

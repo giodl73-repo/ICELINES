@@ -1120,7 +1120,7 @@ pub fn live_filter_count_hint(
                 season,
             );
             let total = views.len();
-            let matched = views.iter().filter(|v| plan.root.matches(v, &ctx)).count();
+            let matched = views.iter().filter(|v| plan.root.matches(*v, &ctx)).count();
             Some(format!("→ {matched} of {total} match"))
         }
     }
