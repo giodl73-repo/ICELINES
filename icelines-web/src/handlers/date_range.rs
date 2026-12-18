@@ -165,7 +165,7 @@ fn column_headers(p: &Params, q: Option<&DateRangeQuery>) -> Vec<ColumnHeader> {
     columns
 }
 pub async fn html_from_uri(state: WebState, uri: axum::http::Uri) -> Response {
-    if !icelines_query::parse_filters_from_query(uri.query().unwrap_or("")).is_empty() {
+    if !icelines_query_contract::url_input::parse_filters_from_query(uri.query().unwrap_or("")).is_empty() {
         return (StatusCode::BAD_REQUEST,"Stat-expression filters are not yet available for date-window evidence; clear them before selecting date bounds.").into_response();
     }
     match Query::<Params>::try_from_uri(&uri) {
@@ -174,7 +174,7 @@ pub async fn html_from_uri(state: WebState, uri: axum::http::Uri) -> Response {
     }
 }
 pub async fn export_from_uri(state: WebState, uri: axum::http::Uri) -> Response {
-    if !icelines_query::parse_filters_from_query(uri.query().unwrap_or("")).is_empty() {
+    if !icelines_query_contract::url_input::parse_filters_from_query(uri.query().unwrap_or("")).is_empty() {
         return (StatusCode::BAD_REQUEST,"Stat-expression filters are not yet available for date-window evidence; clear them before selecting date bounds.").into_response();
     }
     match Query::<Params>::try_from_uri(&uri) {

@@ -189,7 +189,7 @@ fn values(column: BioColumn, bio: &PlayerBio, season: u32, today: NaiveDate) -> 
                 "season-age" => bio
                     .birth_date
                     .as_deref()
-                    .and_then(|d| icelines_query::compute_age(d, season))
+                    .and_then(|d| icelines_query_contract::bio_input::compute_age(d, season))
                     .map(|n| n.to_string()),
                 "real-age" => bio
                     .birth_date

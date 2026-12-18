@@ -925,13 +925,13 @@ async fn build_leader_result(
             q,
             season_str.clone(),
             season_type,
-            icelines_query::parse_filters_from_query(raw_query),
+            icelines_query_contract::url_input::parse_filters_from_query(raw_query),
             format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"),
         )
     })?;
     let season = Season(season_u32);
 
-    let raw_filters = icelines_query::parse_filters_from_query(raw_query);
+    let raw_filters = icelines_query_contract::url_input::parse_filters_from_query(raw_query);
 
     // Wave 19 — partition new-grammar filters from legacy
     // residue, mirroring the /leaders HTML route fix.
@@ -1407,7 +1407,7 @@ pub async fn build_leaders_template(
     // typed `Query<LeadersQuery>` above only captures
     // sort/pos/top because Option<String> overwrites on
     // re-parse. For filter, we need ALL occurrences ANDed.
-    let raw_filters = icelines_query::parse_filters_from_query(raw_query);
+    let raw_filters = icelines_query_contract::url_input::parse_filters_from_query(raw_query);
 
     // QueryA — pre-extract bio atoms from each filter's
     // top-level AND chain via the shared icelines-query crate.
