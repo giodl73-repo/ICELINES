@@ -3,11 +3,14 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use icelines_core::{
-    empirical_midrank_percentiles, estimate_ahl_recall_readiness, AhlRecallReadinessEstimate,
-    AhlRecallReadinessInput, AhlRecallReadinessPolicy, CareerGameType,
-    TrainingCampLeagueForecastView, AHL_RECALL_READINESS_POLICY_SCHEMA,
-    TRAINING_CAMP_FORECAST_SCHEMA, TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
+    TrainingCampLeagueForecastView, TRAINING_CAMP_FORECAST_SCHEMA,
+    TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
 };
+use icelines_domain_kit::ahl_recall_readiness::{
+    empirical_midrank_percentiles, estimate_ahl_recall_readiness, AhlRecallReadinessEstimate,
+    AhlRecallReadinessInput, AhlRecallReadinessPolicy, AHL_RECALL_READINESS_POLICY_SCHEMA,
+};
+use icelines_query_contract::career_history::{CareerGameType, CareerHistory};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -514,7 +517,7 @@ fn validate_and_index_camp(
     Ok((players, format!("sha256:{:x}", Sha256::digest(bytes))))
 }
 
-fn regular_season_nhl_games(history: &icelines_core::CareerHistory) -> Result<u32, AhlFeedError> {
+fn regular_season_nhl_games(history: &CareerHistory) -> Result<u32, AhlFeedError> {
     history
         .stints
         .iter()
@@ -666,7 +669,7 @@ fn hash_optional_u32(digest: &mut Sha256, value: Option<u32>) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{CareerHistory, Position};
+    use icelines_domain_kit::teams::Position;
 
     use crate::ahl_preseason_facts::{
         AhlPreseasonFactsPlayerRow, AhlPreseasonFactsTeamCounts, AhlPreseasonFactsTeamView,
