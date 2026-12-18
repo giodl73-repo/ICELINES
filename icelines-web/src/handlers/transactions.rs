@@ -4,10 +4,12 @@ use askama::Template;
 use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::model::{Season, TeamAbbr};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::transactions::TeamAbbr;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::transactions::{TransactionKind, TRANSACTIONS_EARLIEST_SEASON};
-use icelines_core::{TransactionViewRow, TransactionsView};
+use icelines_query_contract::transactions::{
+    TransactionKind, TransactionViewRow, TransactionsView, TRANSACTIONS_EARLIEST_SEASON,
+};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
