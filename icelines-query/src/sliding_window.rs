@@ -7,7 +7,7 @@
 //! - `LastN_Days` / `_Weeks` / `_Months` — calendar windows ending
 //!   at the anchor date
 //!
-//! `GameStatLine` is icelines-query's own per-game struct;
+//! `GameStatLine` is the shared per-game record from icelines-core;
 //! `icelines-fetch` builds them from `SkaterLine` + the boxscore's
 //! date metadata when populating the `BoxscoreIndex`. This
 //! preserves the crate layering rule (icelines-query doesn't
@@ -18,26 +18,7 @@ use icelines_core::stats_catalog::StatId;
 
 use crate::plan::{SlidingWindow, WindowPolicy, WindowScope};
 
-/// One per-game stat line for one player. icelines-fetch produces
-/// these from `SkaterLine` + the boxscore game date when building
-/// a `BoxscoreIndex`. Sorted ascending by date.
-#[derive(Debug, Clone, PartialEq)]
-pub struct GameStatLine {
-    pub player_id: u32,
-    pub date: NaiveDate,
-    pub game_id: u64,
-    pub team_abbrev: String,
-    pub goals: u32,
-    pub assists: u32,
-    pub plus_minus: i32,
-    pub sog: u32,
-    pub hits: u32,
-    pub blocked_shots: u32,
-    pub takeaways: u32,
-    pub giveaways: u32,
-    pub pim: u32,
-    pub toi_seconds: u32,
-}
+pub use icelines_core::query_provider::GameStatLine;
 
 /// The aggregated totals for a window. Fields mirror what's
 /// queryable via StatId: `g` (goals), `a` (assists), `p` (points),
