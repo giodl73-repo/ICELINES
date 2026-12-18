@@ -325,7 +325,7 @@ impl Page {
             .map(|(index, r)| {
                 let mut player = ReportCell::player(r.player_id, &r.name);
                 player.image = super::shared::build_headshot_url(
-                    icelines_core::CURRENT_SEASON,
+                    icelines_query_contract::season::CURRENT_SEASON,
                     &self.team,
                     r.player_id,
                 );
@@ -493,7 +493,7 @@ pub async fn get_html(State(state): State<WebState>, Query(p): Query<Params>) ->
     let season = p
         .date_to
         .map(season_for_date)
-        .unwrap_or(icelines_core::CURRENT_SEASON);
+        .unwrap_or(icelines_query_contract::season::CURRENT_SEASON);
     page.bio_display = crate::query_bio::BioDisplay::load(
         &state,
         p.bio_column,

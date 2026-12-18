@@ -5,7 +5,7 @@ use std::{
 use axum::extract::{Form, Json, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::CURRENT_SEASON;
+use icelines_query_contract::season::CURRENT_SEASON;
 use icelines_query_contract::{
     config::{ConfigEntryInput, ConfigMutationIntent, ConfigView},
     data_status::{DataMutationIntent, DataMutationOperation, DataStatusView},

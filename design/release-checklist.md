@@ -60,7 +60,7 @@ commit being tagged. Routine commits do not run hosted builds.
 
 ## 3. Data and season sanity
 
-- Confirm `icelines-core/src/lib.rs` has the intended `CURRENT_SEASON` and
+- Confirm `icelines-domain-kit/src/season.rs` has the intended `CURRENT_SEASON` and
   `CURRENT_SEASON_STR`.
 - Confirm the current season matches or immediately follows the newest
   completed bundled-stat season and that the list excludes the 2004-05 lockout.

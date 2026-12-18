@@ -1,7 +1,11 @@
 use std::{collections::HashMap, time::Duration};
 
 use axum::http::{header, HeaderMap};
-use icelines_core::{model::Season, season_stats::SeasonType, MutationResultView, CURRENT_SEASON};
+use icelines_query_contract::{
+    mutation::MutationResultView,
+    season::{Season, CURRENT_SEASON},
+    season_stats::SeasonType,
+};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 pub(crate) enum MutateOp {

@@ -5,7 +5,7 @@ use axum::extract::{Form, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::model::{Position, Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::view_model::DeploymentSignal;
 use icelines_core::{
     view_model::{
@@ -15,8 +15,8 @@ use icelines_core::{
         WatchRuleMutationIntent, WatchRuleTrigger,
     },
     Completeness, EmptyKind, EmptyState, SourceKind, SourceState, ViewContext, ViewWindow,
-    CURRENT_SEASON,
 };
+use icelines_query_contract::season::CURRENT_SEASON;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]

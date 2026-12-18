@@ -4,8 +4,8 @@ use askama::Template;
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{DepthLeagueView, DepthTeamStrengthRow};
 
 pub async fn get_depth(State(state): State<WebState>) -> Response {

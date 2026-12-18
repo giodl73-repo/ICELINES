@@ -15,8 +15,8 @@ use icelines_query_contract::player_directory::{PlayerCandidate, PlayerDirectory
 use axum::extract::{Form, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
     FavoriteMemberInput, FavoriteMemberRow, FavoritesView, WatchNoteInput, WatchlistMemberRow,
     WatchlistView,
@@ -158,8 +158,8 @@ pub async fn get_favorites_json(
     let stat_lines = compute_player_stat_lines(&state, &members).await;
     let view = FavoritesView::from_members(
         ViewContext::new(ViewWindow::new(
-            Season(icelines_core::CURRENT_SEASON),
-            icelines_core::season_stats::SeasonType::Regular,
+            Season(icelines_query_contract::season::CURRENT_SEASON),
+            icelines_query_contract::season_stats::SeasonType::Regular,
         )),
         group.clone(),
         favorite_member_inputs(&members),
@@ -299,8 +299,8 @@ pub async fn get_watchlist_json() -> Response {
     let alerts = read_watch_alert_events(10);
     let view = WatchlistView::from_members(
         ViewContext::new(ViewWindow::new(
-            Season(icelines_core::CURRENT_SEASON),
-            icelines_core::season_stats::SeasonType::Regular,
+            Season(icelines_query_contract::season::CURRENT_SEASON),
+            icelines_query_contract::season_stats::SeasonType::Regular,
         )),
         "Watchlist".to_string(),
         favorite_member_inputs(&members),

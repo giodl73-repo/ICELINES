@@ -6,8 +6,8 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::identity::PlayerId;
 use icelines_query_contract::career_history::CareerStint;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::stats_repository::StatsRepository;
 use icelines_core::{
     MetricCell, MetricValue, PlayerCardView, PlayerCareerSummary, PlayerPreNhlCareerRow,
