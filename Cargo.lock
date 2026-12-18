@@ -1911,6 +1911,7 @@ dependencies = [
  "csv",
  "html-escape",
  "icelines-core",
+ "icelines-domain-kit",
  "icelines-source-contract",
  "serde",
  "serde_json",

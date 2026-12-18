@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+icelines-domain-kit = { path = "../icelines-domain-kit" }
 icelines-source-contract = { path = "../icelines-source-contract" }
 icelines-core = { path = "../icelines-core" }
 chrono.workspace = true
