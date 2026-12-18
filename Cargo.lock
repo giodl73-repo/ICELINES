@@ -1786,7 +1786,9 @@ dependencies = [
  "chrono",
  "chrono-tz",
  "csv",
+ "icelines-domain-kit",
  "icelines-query-contract",
+ "icelines-site-contract",
  "icelines-source-contract",
  "once_cell",
  "proptest",
@@ -1804,6 +1806,14 @@ name = "icelines-data"
 version = "0.26.0"
 dependencies = [
  "icelines-core",
+]
+
+[[package]]
+name = "icelines-domain-kit"
+version = "0.26.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -1863,6 +1873,8 @@ name = "icelines-site"
 version = "0.26.0"
 dependencies = [
  "icelines-core",
+ "icelines-site-contract",
+ "icelines-source-contract",
  "regex",
  "serde",
  "serde_json",
@@ -1871,9 +1883,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "icelines-site-contract"
+version = "0.26.0"
+dependencies = [
+ "icelines-domain-kit",
+ "serde",
+]
+
+[[package]]
 name = "icelines-source-contract"
 version = "0.26.0"
 dependencies = [
+ "icelines-domain-kit",
  "serde",
 ]
 

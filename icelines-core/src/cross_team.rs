@@ -9,7 +9,6 @@
 //! thresholds.
 
 use crate::model::Position;
-use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Hart.6.6 / Tape B3 — debug-only homogeneity guard for cross-team
@@ -106,62 +105,7 @@ pub struct TeamStrength {
     pub d_top: String,
 }
 
-/// Per-player cross-team metrics.
-#[derive(Debug, Clone)]
-pub struct CrossTeamMetrics {
-    pub player_nhl_id: Option<u32>,
-    pub own_line: u8,        // rank on own team at their position (1-indexed)
-    pub avg_other_line: f32, // average rank across the other 31 teams
-    pub delta: f32,          // own_line - avg_other_line (positive = buried)
-}
-
-impl CrossTeamMetrics {
-    /// Fit class based on relative cross-team ranking (web site model).
-    /// Uses own_line vs avg_other_line, not absolute pace thresholds.
-    pub fn web_fit_class(&self) -> WebFitClass {
-        let own = self.own_line as f32;
-        let avg = self.avg_other_line;
-        if own - avg > 0.75 {
-            WebFitClass::Buried // blue: could play higher elsewhere
-        } else if avg <= own + 0.5 {
-            WebFitClass::Elite // green: true caliber for this line
-        } else if avg <= own + 1.25 {
-            WebFitClass::Solid // yellow: ok but above their level
-        } else {
-            WebFitClass::Stretch // red: overextended
-        }
-    }
-}
-
-/// Web site fit classification (relative, cross-team).
-/// Different from terminal FitClass which uses absolute pace thresholds.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum WebFitClass {
-    Elite,   // green  — avg ≤ own + 0.5
-    Solid,   // yellow — avg ≤ own + 1.25
-    Buried,  // blue   — avg < own - 0.75
-    Stretch, // red    — avg > own + 1.25
-}
-
-impl WebFitClass {
-    pub fn css_class(self) -> &'static str {
-        match self {
-            Self::Elite => "fit-elite",
-            Self::Solid => "fit-solid",
-            Self::Buried => "fit-buried",
-            Self::Stretch => "fit-stretch",
-        }
-    }
-
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Elite => "★",
-            Self::Solid => "~",
-            Self::Buried => "↑",
-            Self::Stretch => "↓",
-        }
-    }
-}
+pub use icelines_site_contract::{CrossTeamMetrics, WebFitClass};
 
 /// Rank of a sort_key among a sorted (desc) list. 1-indexed.
 fn rank_in(sort_key: f64, sorted_desc: &[f64]) -> u8 {

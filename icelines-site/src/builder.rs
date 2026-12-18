@@ -5,14 +5,8 @@ use std::collections::HashMap;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
-use icelines_core::{
-    cross_team::compute_all_views,
-    model::{Position, Season},
-    scoring::sort_views_by_pace,
-    season_stats::SeasonType,
-    stats_repository::{PlayerView, StatsRepository},
-    CrossTeamMetrics, TeamAbbr, TeamDepthView,
-};
+use icelines_site_contract::{LineupPlayer, SiteRepository, SiteTeam};
+use icelines_source_contract::teams::CANONICAL_TEAMS;
 
 use crate::{
     error::SiteError,
@@ -21,46 +15,9 @@ use crate::{
 };
 
 const FULL_SEASON: u32 = 82;
-const FWD_LINES: usize = 4;
-const DEF_PAIRS: usize = 3;
-
-const TEAM_NAMES: &[(&str, &str)] = &[
-    ("ANA", "Anaheim Ducks"),
-    ("BOS", "Boston Bruins"),
-    ("BUF", "Buffalo Sabres"),
-    ("CAR", "Carolina Hurricanes"),
-    ("CBJ", "Columbus Blue Jackets"),
-    ("CGY", "Calgary Flames"),
-    ("CHI", "Chicago Blackhawks"),
-    ("COL", "Colorado Avalanche"),
-    ("DAL", "Dallas Stars"),
-    ("DET", "Detroit Red Wings"),
-    ("EDM", "Edmonton Oilers"),
-    ("FLA", "Florida Panthers"),
-    ("LAK", "Los Angeles Kings"),
-    ("MIN", "Minnesota Wild"),
-    ("MTL", "Montréal Canadiens"),
-    ("NJD", "New Jersey Devils"),
-    ("NSH", "Nashville Predators"),
-    ("NYI", "New York Islanders"),
-    ("NYR", "New York Rangers"),
-    ("OTT", "Ottawa Senators"),
-    ("PHI", "Philadelphia Flyers"),
-    ("PIT", "Pittsburgh Penguins"),
-    ("SEA", "Seattle Kraken"),
-    ("SJS", "San Jose Sharks"),
-    ("STL", "St. Louis Blues"),
-    ("TBL", "Tampa Bay Lightning"),
-    ("TOR", "Toronto Maple Leafs"),
-    ("UTA", "Utah Hockey Club"),
-    ("VAN", "Vancouver Canucks"),
-    ("VGK", "Vegas Golden Knights"),
-    ("WPG", "Winnipeg Jets"),
-    ("WSH", "Washington Capitals"),
-];
 
 fn team_full_name(abbrev: &str) -> &'static str {
-    TEAM_NAMES
+    CANONICAL_TEAMS
         .iter()
         .find(|(a, _)| *a == abbrev)
         .map(|(_, n)| *n)
@@ -83,23 +40,14 @@ impl SiteBuilder {
     }
 
     /// Render the configured season from statistics already loaded by the caller.
-    pub fn build_from_repository(&self, repo: &StatsRepository) -> Result<Vec<String>, SiteError> {
-        let season = Season(self.config.season);
-        let mut all_views: Vec<PlayerView<'_>> =
-            repo.skaters(season, SeasonType::Regular).collect();
-        sort_views_by_pace(&mut all_views);
-
-        // Compute cross-team metrics from views.
-        let metrics_vec = compute_all_views(&all_views);
-        let metrics_map: HashMap<Option<u32>, CrossTeamMetrics> = metrics_vec
-            .into_iter()
-            .filter_map(|m| m.player_nhl_id.map(|id| (Some(id), m)))
-            .collect();
-
-        // Team strength for tracker index.
-        let team_strength = compute_team_strength_views(&all_views);
+    pub fn build_from_repository(
+        &self,
+        repo: &impl SiteRepository,
+    ) -> Result<Vec<String>, SiteError> {
+        let mut ranked_teams: Vec<&str> = CANONICAL_TEAMS.iter().map(|(a, _)| *a).collect();
+        let roster = repo.site_roster(self.config.season, &ranked_teams);
+        let team_strength = roster.strength;
         let max_strength = team_strength.values().copied().fold(0.0_f32, f32::max);
-        let mut ranked_teams: Vec<&str> = TEAM_NAMES.iter().map(|(a, _)| *a).collect();
         ranked_teams.sort_by(|a, b| {
             let sa = team_strength.get(*a).copied().unwrap_or(0.0);
             let sb = team_strength.get(*b).copied().unwrap_or(0.0);
@@ -113,29 +61,13 @@ impl SiteBuilder {
         let mut written = Vec::new();
         for (rank, &abbrev) in ranked_teams.iter().enumerate() {
             let rank = rank + 1;
-            let team = TeamAbbr(abbrev.to_string());
-            let team_views: Vec<PlayerView<'_>> = all_views
-                .iter()
-                .filter(|v| v.team_display() == abbrev)
-                .cloned()
-                .collect();
-
-            if team_views.is_empty() {
+            let Some(view) = roster.teams.get(abbrev) else {
                 continue;
-            }
-
-            let view = TeamDepthView::from_player_views(
-                team.clone(),
-                season,
-                SeasonType::Regular,
-                &team_views,
-            );
-
+            };
             let page = self.render_team_page(
                 abbrev,
                 rank,
-                &view,
-                &metrics_map,
+                view,
                 team_strength.get(abbrev).copied().unwrap_or(0.0),
             );
             let path = teams_dir.join(format!("{abbrev}.md"));
@@ -160,8 +92,7 @@ impl SiteBuilder {
         &self,
         abbrev: &str,
         rank: usize,
-        view: &TeamDepthView,
-        metrics: &HashMap<Option<u32>, CrossTeamMetrics>,
+        view: &SiteTeam,
         total_pts: f32,
     ) -> String {
         let name = team_full_name(abbrev);
@@ -179,26 +110,17 @@ impl SiteBuilder {
         out.push_str("<table class=\"lineup-table\">\n");
         out.push_str("<thead><tr><th class=\"line-col\"></th><th class=\"pos-lw\">LW</th><th class=\"pos-c\">C</th><th class=\"pos-rw\">RW</th></tr></thead>\n<tbody>\n");
 
-        for line_idx in 0..FWD_LINES {
-            let row = view.forward_lines.get(line_idx);
-            let lw = row.and_then(|r| r.left.as_ref());
-            let c = row.and_then(|r| r.center.as_ref());
-            let rw = row.and_then(|r| r.right.as_ref());
-
-            let lw_m = lw.and_then(|s| metrics.get(&Some(s.player_id.0)));
-            let c_m = c.and_then(|s| metrics.get(&Some(s.player_id.0)));
-            let rw_m = rw.and_then(|s| metrics.get(&Some(s.player_id.0)));
-
+        for (line_idx, [lw, c, rw]) in view.forward_lines.iter().enumerate() {
             out.push_str("<tr>\n");
             out.push_str(&format!(
                 "<td class=\"line-num-cell\">Line {}</td>\n",
                 line_idx + 1
             ));
-            out.push_str(&player_cell(lw, lw_m));
+            out.push_str(&lineup_cell(lw.as_ref()));
             out.push('\n');
-            out.push_str(&player_cell(c, c_m));
+            out.push_str(&lineup_cell(c.as_ref()));
             out.push('\n');
-            out.push_str(&player_cell(rw, rw_m));
+            out.push_str(&lineup_cell(rw.as_ref()));
             out.push('\n');
             out.push_str("</tr>\n");
         }
@@ -209,21 +131,15 @@ impl SiteBuilder {
         out.push_str("<table class=\"lineup-table\">\n");
         out.push_str("<thead><tr><th class=\"line-col\"></th><th class=\"pos-d\">D</th><th class=\"pos-d\">D</th></tr></thead>\n<tbody>\n");
 
-        for pair_idx in 0..DEF_PAIRS {
-            let row = view.defense_pairs.get(pair_idx);
-            let d1 = row.and_then(|r| r.left.as_ref());
-            let d2 = row.and_then(|r| r.right.as_ref());
-            let d1_m = d1.and_then(|s| metrics.get(&Some(s.player_id.0)));
-            let d2_m = d2.and_then(|s| metrics.get(&Some(s.player_id.0)));
-
+        for (pair_idx, [d1, d2]) in view.defense_pairs.iter().enumerate() {
             out.push_str("<tr>\n");
             out.push_str(&format!(
                 "<td class=\"pair-num-cell\">Pair {}</td>\n",
                 pair_idx + 1
             ));
-            out.push_str(&player_cell(d1, d1_m));
+            out.push_str(&lineup_cell(d1.as_ref()));
             out.push('\n');
-            out.push_str(&player_cell(d2, d2_m));
+            out.push_str(&lineup_cell(d2.as_ref()));
             out.push('\n');
             out.push_str("</tr>\n");
         }
@@ -286,36 +202,11 @@ impl SiteBuilder {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-fn compute_team_strength_views(views: &[PlayerView<'_>]) -> HashMap<String, f32> {
-    let mut map: HashMap<String, HashMap<Position, Vec<f32>>> = HashMap::new();
-    for v in views {
-        if let Some(pace) = v.pace_82() {
-            map.entry(v.team_display().to_owned())
-                .or_default()
-                .entry(v.position())
-                .or_default()
-                .push(pace as f32);
-        }
-    }
-    map.iter()
-        .map(|(team, pos_map)| {
-            let team = team.clone();
-            let fwd_pts: f32 = [Position::LeftWing, Position::Center, Position::RightWing]
-                .iter()
-                .map(|pos| {
-                    let mut v = pos_map.get(pos).cloned().unwrap_or_default();
-                    v.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
-                    v.iter().take(FWD_LINES).sum::<f32>()
-                })
-                .sum();
-            let def_pts: f32 = {
-                let mut v = pos_map.get(&Position::Defense).cloned().unwrap_or_default();
-                v.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
-                v.iter().take(DEF_PAIRS * 2).sum::<f32>()
-            };
-            (team.clone(), fwd_pts + def_pts)
-        })
-        .collect()
+fn lineup_cell(player: Option<&LineupPlayer>) -> String {
+    player_cell(
+        player.map(|player| &player.slot),
+        player.and_then(|player| player.fit.as_ref()),
+    )
 }
 
 fn write_file(path: &Path, content: &str) -> Result<(), SiteError> {
@@ -330,7 +221,7 @@ fn write_file(path: &Path, content: &str) -> Result<(), SiteError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{season_stats::SeasonType, stats_repository::StatsRepository};
+    use icelines_core::{model::Position, stats_repository::StatsRepository};
 
     fn build_repo(rows: &[(u32, &str, Position, f32)]) -> StatsRepository {
         let mut repo = StatsRepository::new();
@@ -404,20 +295,12 @@ mod tests {
             .unwrap();
         }
 
-        let season = Season(20252026);
-        let roster: Vec<PlayerView<'_>> = repo.skaters(season, SeasonType::Regular).collect();
-        let view = TeamDepthView::from_player_views(
-            TeamAbbr("SEA".to_owned()),
-            season,
-            SeasonType::Regular,
-            &roster,
-        );
-        let first_line = view.forward_lines.first().expect("line one");
+        let roster = repo.site_roster(20252026, &["SEA"]);
+        let view = roster.teams.get("SEA").expect("Seattle roster");
         assert_eq!(
-            first_line
-                .left
+            view.forward_lines[0][0]
                 .as_ref()
-                .map(|slot| slot.display_name.as_str()),
+                .map(|slot| slot.slot.display_name.as_str()),
             Some("Static Left Wing")
         );
 
@@ -426,7 +309,7 @@ mod tests {
             mkdocs_yml: PathBuf::new(),
             season: 20252026,
         });
-        let html = builder.render_team_page("SEA", 1, &view, &HashMap::new(), 100.0);
+        let html = builder.render_team_page("SEA", 1, view, 100.0);
 
         assert!(html.contains("Seattle Kraken"));
         assert!(html.contains("Static Left Wing"));
@@ -461,11 +344,8 @@ mod tests {
             }
         }
         let repo = build_repo(&rows);
-        let views: Vec<PlayerView<'_>> = repo
-            .skaters(Season(20252026), SeasonType::Regular)
-            .collect();
 
-        let strength = compute_team_strength_views(&views);
+        let strength = repo.site_roster(20252026, &["EDM"]).strength;
         let edm = strength.get("EDM").copied().unwrap_or(0.0);
 
         // Expected: every paced player counts (top-4 of 4 fwds, top-6 of 6 D).
@@ -501,10 +381,8 @@ mod tests {
         rows.push((500, "EDM", Position::Defense, 60.0));
 
         let repo = build_repo(&rows);
-        let views: Vec<PlayerView<'_>> = repo
-            .skaters(Season(20252026), SeasonType::Regular)
-            .collect();
-        let strength = compute_team_strength_views(&views);
+
+        let strength = repo.site_roster(20252026, &["EDM"]).strength;
         let edm = strength.get("EDM").copied().unwrap_or(0.0);
 
         // Top-4 LW = 200 + 53 + 52 + 51 = 356. Plus C=60, RW=60, D=60.
@@ -527,10 +405,7 @@ mod tests {
         stats.totals.pace_score = None; // no pace
         repo.upsert_stats(stats).unwrap();
 
-        let views: Vec<PlayerView<'_>> = repo
-            .skaters(Season(20252026), SeasonType::Regular)
-            .collect();
-        let strength = compute_team_strength_views(&views);
+        let strength = repo.site_roster(20252026, &["EDM"]).strength;
         // Only pace-less player on EDM → no key for EDM at all.
         assert!(
             !strength.contains_key("EDM"),

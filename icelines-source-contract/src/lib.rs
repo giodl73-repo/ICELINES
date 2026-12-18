@@ -1,6 +1,8 @@
 //! Decoded source records shared by IceLines parsers and normalization.
 #![deny(unsafe_code)]
 
+pub mod teams;
+
 use serde::{Deserialize, Serialize};
 
 /// One raw NHL API row from a Tier-1 endpoint. Implementors expose

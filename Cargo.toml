@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "icelines-core",
+    "icelines-domain-kit",
     "icelines-data",
     "icelines-wasm",
     "icelines-query",
@@ -10,6 +11,7 @@ members = [
     "icelines-source-contract",
     "icelines-fetch",
     "icelines-site",
+    "icelines-site-contract",
     "icelines-web",
     "icelines-cli",
 ]

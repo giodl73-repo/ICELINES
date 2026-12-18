@@ -8,71 +8,7 @@ pub use icelines_query_contract::season::{Season, SeasonParseError};
 
 // ── TeamAbbr ─────────────────────────────────────────────────────────────────
 
-/// Newtype around a 3-letter NHL team abbreviation.
-///
-/// `#[serde(transparent)]` makes it serialize as the raw string ("TBL"),
-/// not as a tuple struct (`["TBL"]`). This is the natural shape for JSON
-/// snapshots and matches what the rest of the codebase already prints.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct TeamAbbr(pub String);
-
-impl TeamAbbr {
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-impl std::fmt::Display for TeamAbbr {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.0)
-    }
-}
-
-// ── Position ─────────────────────────────────────────────────────────────────
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum Position {
-    Center,
-    LeftWing,
-    RightWing,
-    Defense,
-    Goalie,
-}
-
-impl Position {
-    pub fn is_forward(self) -> bool {
-        matches!(self, Self::Center | Self::LeftWing | Self::RightWing)
-    }
-
-    pub fn is_defense(self) -> bool {
-        matches!(self, Self::Defense)
-    }
-
-    /// Parse from NHL API positionCode (L, R, C, D, G)
-    pub fn from_api_code(code: &str) -> Option<Self> {
-        match code {
-            "C" => Some(Self::Center),
-            "L" => Some(Self::LeftWing),
-            "R" => Some(Self::RightWing),
-            "D" => Some(Self::Defense),
-            "G" => Some(Self::Goalie),
-            _ => None,
-        }
-    }
-
-    pub fn abbreviation(self) -> &'static str {
-        match self {
-            Self::Center => "C",
-            Self::LeftWing => "LW",
-            Self::RightWing => "RW",
-            Self::Defense => "D",
-            Self::Goalie => "G",
-        }
-    }
-}
-
-// ── GpStatus ─────────────────────────────────────────────────────────────────
+pub use icelines_domain_kit::teams::{Position, TeamAbbr};
 
 /// Games-played status for a player this season.
 /// Using a proper enum prevents silent GP=0 and un-fetched states from

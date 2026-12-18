@@ -1,9 +1,8 @@
 //! HTML fragment generation for lineup cards.
 //! Produces markdown-embedded HTML matching the existing fantasy.css contract.
 
-use icelines_core::{
-    cross_team::{CrossTeamMetrics, WebFitClass},
-    view_model::{DepthPlayerSlot, MetricValue},
+use icelines_site_contract::{
+    lineup::DepthPlayerSlot, tokens::MetricValue, CrossTeamMetrics, WebFitClass,
 };
 
 pub fn player_cell(slot: Option<&DepthPlayerSlot>, metrics: Option<&CrossTeamMetrics>) -> String {
@@ -106,12 +105,11 @@ pub fn bar_fill(pts: f32, max_pts: f32, width: u32) -> u32 {
 mod tests {
     use super::*;
     use icelines_core::{
-        cross_team::{CrossTeamMetrics, WebFitClass},
         identity::PlayerId,
         model::{Position, TeamAbbr},
         view_model::{
-            DeploymentEvidence, DepthPlayerSlot, DepthSlotKind, MetricCell, MetricUnit,
-            MetricValue, SemanticToken, StatKey, ValuePrecision,
+            DeploymentEvidence, DepthSlotKind, MetricCell, MetricUnit, SemanticToken, StatKey,
+            ValuePrecision,
         },
     };
 
@@ -229,7 +227,8 @@ mod tests {
     /// hook is what the CSS targets to dim the row.
     #[test]
     fn l0_player_cell_none_renders_empty_placeholder() {
-        let html = player_cell(None, None);
+        let empty: Option<&icelines_core::view_model::DepthPlayerSlot> = None;
+        let html = player_cell(empty, None);
         assert!(html.contains(r#"class="player-cell empty""#));
         assert!(html.contains(">—<"));
     }
