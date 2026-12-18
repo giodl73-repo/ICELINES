@@ -287,3 +287,14 @@ player redirect, favorites, watchlist, and tonight-intel HTTP suites
 passed, including the injected directory case. BICK still reports four
 blocking production edges. Web handlers no longer call the fetch
 name and ID lookup functions directly.
+
+## Shared view context
+
+The query contract owns view windows, source completeness and
+provenance, filters, sort state, and recovery records. Core re-exports
+those types through the existing paths. Web handlers import the
+contract types directly, and their projections still use core.
+
+The locked offline query-contract suite passed 28 tests. CLI, web,
+and fetch test targets compiled. BICK still reports four blocking
+production edges.

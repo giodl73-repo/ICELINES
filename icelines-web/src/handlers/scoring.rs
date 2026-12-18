@@ -8,12 +8,14 @@ use icelines_core::identity::PlayerId;
 use icelines_core::model::{Season, TeamAbbr};
 use icelines_core::season_stats::SeasonType;
 use icelines_core::{
-    Completeness, GameScoringReportView, PlayerScoringPaceMetric, PlayerScoringPaceRow,
+    GameScoringReportView, PlayerScoringPaceMetric, PlayerScoringPaceRow,
     PlayerScoringPaceSampleStatus, PlayerScoringPaceView, PlayerScoringProfileView,
     ScoringEventInput, ScoringEventSummary, ScoringShooterSummary, ScoringSplitSummary,
-    ShotEventKind, SourceKind, SourceState, TeamScoringOutlookMetric, TeamScoringOutlookRow,
-    TeamScoringOutlookSourceStatus, TeamScoringOutlookView, TeamScoringProfileView, ViewContext,
-    ViewWindow,
+    ShotEventKind, TeamScoringOutlookMetric, TeamScoringOutlookRow,
+    TeamScoringOutlookSourceStatus, TeamScoringOutlookView, TeamScoringProfileView,
+};
+use icelines_query_contract::view_context::{
+    Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
 
 #[derive(Template)]
@@ -1172,9 +1174,9 @@ fn kind_label(kind: ShotEventKind) -> &'static str {
     }
 }
 
-fn source_loaded(states: &[icelines_core::SourceState]) -> bool {
+fn source_loaded(states: &[icelines_query_contract::view_context::SourceState]) -> bool {
     states.iter().any(|state| {
-        state.source == icelines_core::SourceKind::PlayByPlay
+        state.source == icelines_query_contract::view_context::SourceKind::PlayByPlay
             && state.state == Completeness::Complete
     })
 }

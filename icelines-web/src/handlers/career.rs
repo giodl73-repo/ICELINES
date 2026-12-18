@@ -5,10 +5,8 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    CareerRow, CareerSortKey, CareerView, ViewContext, ViewWindow,
-    CAREER_HISTORY_MISSING_STORE_MESSAGE,
-};
+use icelines_core::{CareerRow, CareerSortKey, CareerView, CAREER_HISTORY_MISSING_STORE_MESSAGE};
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 use crate::templates::{CareerLeaderRow, CareerTemplate};

@@ -8,8 +8,9 @@ use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::{
     PlayoffsBracketInput, PlayoffsGameInput, PlayoffsRoundInput, PlayoffsRoundRow,
-    PlayoffsSeriesInput, PlayoffsSeriesRow, PlayoffsView, ViewContext, ViewWindow,
+    PlayoffsSeriesInput, PlayoffsSeriesRow, PlayoffsView,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 pub(super) struct PlayoffsResult {
     pub(super) active_label: String,

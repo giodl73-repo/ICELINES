@@ -8,12 +8,14 @@ use icelines_core::identity::PlayerId;
 use icelines_core::model::{Position, Season};
 use icelines_core::season_stats::SeasonType;
 use icelines_core::stats_catalog::combine_filter_exprs;
-use icelines_core::view_model::context::RecoveryActionKind;
+use icelines_query_contract::view_context::RecoveryActionKind;
 use icelines_core::{
-    Completeness, EmptyKind, EmptyState, LeaderKind, LeadersView, MetricCell, MetricUnit,
-    MetricValue, RecoveryAction, SemanticToken, SortDirection, SortKey as VmSortKey, SortState,
-    SourceKind, SourceState, StatKey, TeamAbbr, ValuePrecision, ViewContext, ViewWarning,
-    ViewWindow, WarningKind,
+    LeaderKind, LeadersView, MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey,
+    TeamAbbr, ValuePrecision,
+};
+use icelines_query_contract::view_context::{
+    Completeness, EmptyKind, EmptyState, RecoveryAction, SortDirection, SortKey as VmSortKey,
+    SortState, SourceKind, SourceState, ViewContext, ViewWarning, ViewWindow, WarningKind,
 };
 use serde::{de::Error as _, Deserialize, Deserializer};
 use std::{fmt::Display, str::FromStr};

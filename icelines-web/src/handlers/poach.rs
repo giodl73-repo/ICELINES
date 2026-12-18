@@ -934,7 +934,8 @@ mod tests {
         PoachConfidence, PoachExplanation, PoachReportSection, PoachScore, PoachWindow,
         RecommendationKind,
     };
-    use icelines_core::{SemanticToken, ViewContext, ViewWindow};
+    use icelines_core::SemanticToken;
+    use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
     #[test]
     fn l0_poach_report_score_svg_renders_positive_rows() {

@@ -8,9 +8,9 @@ use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::{
-    scouting_report_sections, MetricCell, MetricValue, PlayerCardView, ReportFormat, ReportKind,
-    ReportView, ViewContext, ViewWindow,
+    scouting_report_sections, MetricCell, MetricValue, PlayerCardView, ReportFormat, ReportView,
 };
+use icelines_query_contract::view_context::{ReportKind, ViewContext, ViewWindow};
 
 pub async fn get_scouting(State(state): State<WebState>, Path(id): Path<u32>) -> Response {
     let report = match build_scouting_report(&state, id).await {

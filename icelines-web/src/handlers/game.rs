@@ -6,9 +6,10 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::{
-    GameBoxscoreInput, GameGoalInput, GameGoalRow, GameGoalieInput, GameGoalieRow, GameSkaterInput,
-    GameSkaterRow, GameView, ViewContext, ViewWindow,
+    GameBoxscoreInput, GameGoalInput, GameGoalRow, GameGoalieInput, GameGoalieRow,
+    GameSkaterInput, GameSkaterRow, GameView,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 #[derive(Template)]
 #[template(path = "game.html")]
