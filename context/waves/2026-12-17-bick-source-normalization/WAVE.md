@@ -478,3 +478,11 @@ The team and goalie error enums are shared by the CSV parsers and
 point-in-time projections, together with the row records. The source
 contract retains the existing csv::Error payload and conversion. The
 parsers remain in sources and their compatibility exports are available.
+
+## Public NHL read decoders
+
+The source contract owns the response shapes and deterministic decoders
+for schedules, standings, playoff brackets, gamecenter, and player landing
+contract hints. The NHL HTTP client now imports those functions directly.
+The sources modules retain their public import paths, and the browser
+schedule golden fixture still exercises its existing entry point.

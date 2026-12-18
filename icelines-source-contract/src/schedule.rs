@@ -46,3 +46,147 @@ impl ScheduledGame {
         ))
     }
 }
+
+/// Parse one game object from either a game-week or club-season payload.
+pub fn parse_game(g: &serde_json::Value, fallback_date: Option<&str>) -> Option<ScheduledGame> {
+    let game_id = g["id"].as_u64().unwrap_or(0);
+    if game_id == 0 {
+        return None;
+    }
+    let date = g["gameDate"]
+        .as_str()
+        .map(str::to_owned)
+        .or_else(|| fallback_date.map(str::to_owned))
+        .unwrap_or_default();
+
+    let away = g["awayTeam"]["abbrev"].as_str().unwrap_or("").to_owned();
+    let away_name = g["awayTeam"]["placeName"]["default"]
+        .as_str()
+        .unwrap_or(&away)
+        .to_owned();
+    let home = g["homeTeam"]["abbrev"].as_str().unwrap_or("").to_owned();
+    let home_name = g["homeTeam"]["placeName"]["default"]
+        .as_str()
+        .unwrap_or(&home)
+        .to_owned();
+    let start = g["startTimeUTC"].as_str().unwrap_or("").to_owned();
+    let game_type = g["gameType"].as_u64().unwrap_or(2) as u8;
+
+    let away_score = g["awayTeam"]["score"].as_u64().map(|v| v as u8);
+    let home_score = g["homeTeam"]["score"].as_u64().map(|v| v as u8);
+    let game_state = g["gameState"].as_str().map(str::to_owned);
+    let last_period = g["gameOutcome"]["lastPeriodType"]
+        .as_str()
+        .map(str::to_owned);
+
+    let series_summary = &g["seriesSummary"];
+    let series_status = &g["seriesStatus"];
+
+    let series_game = series_summary["gameLabel"]
+        .as_str()
+        .map(str::to_owned)
+        .or_else(|| series_status["gameLabel"].as_str().map(str::to_owned))
+        .or_else(|| g["gameLabel"].as_str().map(str::to_owned))
+        .or_else(|| {
+            let number = series_status["gameNumberOfSeries"]
+                .as_u64()
+                .or_else(|| series_status["gameNumberOfSeven"].as_u64())
+                .or_else(|| series_summary["gameNumber"].as_u64())
+                .or_else(|| g["gameNumber"].as_u64())?;
+            Some(format!("Game {number}"))
+        });
+
+    let away_wins = series_summary["awayWins"]
+        .as_u64()
+        .or_else(|| seed_wins_for_team(series_status, &away))
+        .map(|value| value as u8);
+    let home_wins = series_summary["homeWins"]
+        .as_u64()
+        .or_else(|| seed_wins_for_team(series_status, &home))
+        .map(|value| value as u8);
+
+    Some(ScheduledGame {
+        game_id,
+        date,
+        game_type,
+        away_abbrev: away,
+        away_name,
+        home_abbrev: home,
+        home_name,
+        start_time_utc: start,
+        away_score,
+        home_score,
+        game_state,
+        last_period,
+        series_game,
+        away_wins,
+        home_wins,
+    })
+}
+
+fn seed_wins_for_team(series_status: &serde_json::Value, team: &str) -> Option<u64> {
+    let top_abbrev = series_status["topSeedTeamAbbrev"].as_str().unwrap_or("");
+    let bottom_abbrev = series_status["bottomSeedTeamAbbrev"].as_str().unwrap_or("");
+    if team == top_abbrev {
+        series_status["topSeedWins"].as_u64()
+    } else if team == bottom_abbrev {
+        series_status["bottomSeedWins"].as_u64()
+    } else {
+        None
+    }
+}
+
+/// Validate a complete game-week response before exposing any games. Unknown
+/// fields/states remain forward compatible; missing scores remain unavailable.
+pub fn parse_game_week(raw: &serde_json::Value) -> Result<Vec<ScheduledGame>, String> {
+    use chrono::{DateTime, NaiveDate};
+    use std::collections::HashSet;
+    let invalid = || "NHL schedule schema changed or contains inconsistent games".to_owned();
+    let days = raw["gameWeek"].as_array().ok_or_else(invalid)?;
+    if days.is_empty() || days.len() > 7 {
+        return Err(invalid());
+    }
+    let mut dates = HashSet::new();
+    let mut ids = HashSet::new();
+    let mut games = Vec::new();
+    for day in days {
+        let date = day["date"].as_str().ok_or_else(invalid)?;
+        if date.len() != 10
+            || NaiveDate::parse_from_str(date, "%Y-%m-%d").is_err()
+            || !dates.insert(date)
+        {
+            return Err(invalid());
+        }
+        let rows = day["games"].as_array().ok_or_else(invalid)?;
+        if rows.len() > 32 || games.len() + rows.len() > 128 {
+            return Err("NHL schedule exceeds bounded game-week size".into());
+        }
+        for row in rows {
+            let game = parse_game(row, Some(date)).ok_or_else(invalid)?;
+            if !ids.insert(game.game_id)
+                || game.date != date
+                || !matches!(row["gameType"].as_u64(), Some(1..=4))
+                || game.away_abbrev.is_empty()
+                || game.home_abbrev.is_empty()
+                || game.away_abbrev == game.home_abbrev
+                || DateTime::parse_from_rfc3339(&game.start_time_utc).is_err()
+            {
+                return Err(invalid());
+            }
+            for team in ["awayTeam", "homeTeam"] {
+                let score = &row[team]["score"];
+                if !score.is_null() && score.as_u64().is_none_or(|n| n > u8::MAX.into()) {
+                    return Err(invalid());
+                }
+            }
+            games.push(game);
+        }
+    }
+    games.sort_by(|a, b| {
+        a.date
+            .cmp(&b.date)
+            .then(a.start_time_utc.cmp(&b.start_time_utc))
+            .then(a.game_id.cmp(&b.game_id))
+    });
+    Ok(games)
+}

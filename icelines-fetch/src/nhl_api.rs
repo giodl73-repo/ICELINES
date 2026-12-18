@@ -6,9 +6,9 @@ use crate::schema::{
 use crate::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
 use crate::teams::nhl_teams_for_season;
 use icelines_domain_kit::season_stats::SeasonType;
+pub use icelines_source_contract::player_landing::parse_player_landing_contract;
 pub use icelines_source_contract::schedule::ScheduledGame;
-pub use icelines_sources::nhl::player_landing::parse_player_landing_contract;
-pub use icelines_sources::nhl::standings::{parse_standings, NhlStandingsRow};
+pub use icelines_source_contract::standings::{parse_standings, NhlStandingsRow};
 use std::time::Duration;
 
 /// Map `SeasonType` to the NHL API's `gameTypeId` query parameter.
@@ -503,7 +503,7 @@ impl NhlApiClient {
     /// Internal helper: parse the gameWeek-shaped response at `url`.
     async fn fetch_schedule_url(&self, url: &str) -> Result<Vec<ScheduledGame>, FetchError> {
         let raw: serde_json::Value = self.get_json(url).await?;
-        icelines_sources::nhl::schedule::parse_game_week(&raw)
+        icelines_source_contract::schedule::parse_game_week(&raw)
             .map_err(|detail| FetchError::SchemaChanged { detail })
     }
 }
@@ -513,10 +513,10 @@ pub(crate) fn parse_game(
     game: &serde_json::Value,
     fallback_date: Option<&str>,
 ) -> Option<ScheduledGame> {
-    icelines_sources::nhl::schedule::parse_game(game, fallback_date)
+    icelines_source_contract::schedule::parse_game(game, fallback_date)
 }
 
-pub use icelines_sources::nhl::gamecenter::{
+pub use icelines_source_contract::gamecenter::{
     parse_boxscore, parse_play_by_play, Boxscore, Goal, GoalieLine, PlayByPlay, PlayByPlayGoal,
     PlayByPlayPenalty, SkaterLine,
 };
@@ -576,10 +576,10 @@ impl NhlApiClient {
     }
 }
 
+pub use icelines_source_contract::playoff_bracket::parse_playoff_bracket;
 pub use icelines_source_contract::playoff_bracket::{
     PlayoffBracket, PlayoffGameResult, PlayoffGoal, PlayoffRound, PlayoffSeries,
 };
-pub use icelines_sources::nhl::playoff_bracket::parse_playoff_bracket;
 
 impl NhlApiClient {
     /// Fetch the playoff bracket for a given playoff year (the second year of the
