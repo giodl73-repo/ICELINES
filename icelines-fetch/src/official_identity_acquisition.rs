@@ -10,7 +10,7 @@ use crate::fletch::{
 };
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, IdentityReviewAction, ProviderId, SourceEvidence, SourceId,
     SourceUrl,
 };
@@ -703,7 +703,7 @@ fn failure_row(
 }
 
 pub fn official_player_search_request(query: &str) -> Result<(String, String)> {
-    let normalized = icelines_core::normalize_name(query);
+    let normalized = icelines_domain_kit::name::normalize_name(query);
     let mut url = Url::parse(SEARCH_BASE)?;
     url.query_pairs_mut()
         .append_pair("culture", "en-us")

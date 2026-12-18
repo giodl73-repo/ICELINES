@@ -23,7 +23,7 @@ use icelines_query_contract::career_history::CareerHistory;
 #[cfg(test)]
 use icelines_query_contract::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
 #[cfg(test)]
-use icelines_core::model::Season;
+use icelines_domain_kit::season::Season;
 use icelines_core::{PlayerAwardsView, ViewContext};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -383,7 +383,7 @@ fn local_awards_store_path() -> Option<std::path::PathBuf> {
 mod tests {
     use super::*;
     use icelines_query_contract::career_history::LeagueTier;
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::season_stats::SeasonType;
     use icelines_core::{ViewContext, ViewWindow};
 
     fn load_fixture(name: &str) -> Value {

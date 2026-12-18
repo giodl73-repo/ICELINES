@@ -1,11 +1,11 @@
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::SeasonType;
 use icelines_core::view_model::{PlayerGameLineInput, PlayerShotLineInput};
 
 use crate::datastore::DataStore;
 use crate::manifest::{DataKey, DataKind, ManifestEntry};
 use crate::nhl_api::{parse_boxscore, parse_play_by_play, Boxscore, PlayByPlay, SkaterLine};
-use icelines_core::identity::GameId;
+use icelines_domain_kit::identity::GameId;
 use std::collections::BTreeMap;
 
 pub fn load_player_game_lines(store: &DataStore, player_id: u32) -> Vec<PlayerGameLineInput> {
@@ -278,7 +278,7 @@ mod tests {
     use crate::manifest::{DataKey, DataKind, ManifestEntry};
     use chrono::Utc;
     use icelines_core::freshness::{FetchSource, Freshness, Ttl};
-    use icelines_core::identity::GameId;
+    use icelines_domain_kit::identity::GameId;
     use tempfile::tempdir;
 
     #[test]

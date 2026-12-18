@@ -5,7 +5,7 @@ use crate::schema::{
 };
 use crate::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
 use crate::teams::nhl_teams_for_season;
-use icelines_core::season_stats::SeasonType;
+use icelines_domain_kit::season_stats::SeasonType;
 pub use icelines_sources::nhl::player_landing::parse_player_landing_contract;
 pub use icelines_source_contract::schedule::ScheduledGame;
 pub use icelines_sources::nhl::standings::{parse_standings, NhlStandingsRow};
@@ -258,7 +258,7 @@ impl NhlApiClient {
     /// 2.5 minutes on a known-dead URL.
     pub async fn fetch_report_paged(
         &self,
-        kind: icelines_core::stats_catalog::ReportKind,
+        kind: icelines_query_contract::stats_catalog::ReportKind,
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<serde_json::Value>, FetchError> {

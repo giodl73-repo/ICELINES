@@ -87,8 +87,8 @@ impl From<icelines_sources::ahl::hockeytech::AhlHockeytechError> for AhlFeedErro
 pub struct AhlProjectionPlayerEnrichment {
     pub provider_player_id: String,
     pub nhl_player_id: u32,
-    pub primary_position: icelines_core::model::Position,
-    pub eligible_positions: Vec<icelines_core::model::Position>,
+    pub primary_position: icelines_domain_kit::teams::Position,
+    pub eligible_positions: Vec<icelines_domain_kit::teams::Position>,
     pub projected_score: f64,
     #[serde(default)]
     pub prospect: bool,
@@ -2309,8 +2309,8 @@ fn reviewed_match_basis(
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AhlProjectionPlayerFacts {
     pub provider_player_id: String,
-    pub primary_position: icelines_core::model::Position,
-    pub eligible_positions: Vec<icelines_core::model::Position>,
+    pub primary_position: icelines_domain_kit::teams::Position,
+    pub eligible_positions: Vec<icelines_domain_kit::teams::Position>,
     pub projected_score: f64,
     #[serde(default)]
     pub prospect: bool,
@@ -2904,7 +2904,7 @@ pub fn affiliate_projection_input_from_snapshot(
                 .eligible_positions
                 .contains(&enrichment.primary_position)
             || (enrichment.assigned_to_affiliate
-                && enrichment.primary_position != icelines_core::model::Position::Goalie
+                && enrichment.primary_position != icelines_domain_kit::teams::Position::Goalie
                 && enrichment.professional_games_at_season_start.is_none())
             || by_provider_id
                 .insert(enrichment.provider_player_id.as_str(), enrichment)
@@ -3654,8 +3654,8 @@ mod tests {
         let enrichment = AhlProjectionPlayerEnrichment {
             provider_player_id: "10618".to_owned(),
             nhl_player_id: 8_480_001,
-            primary_position: icelines_core::model::Position::Center,
-            eligible_positions: vec![icelines_core::model::Position::Center],
+            primary_position: icelines_domain_kit::teams::Position::Center,
+            eligible_positions: vec![icelines_domain_kit::teams::Position::Center],
             projected_score: 42.0,
             prospect: true,
             recall_readiness: Some(0.65),
@@ -4281,8 +4281,8 @@ mod tests {
         crosswalk.counts = identity_crosswalk_counts(&crosswalk.rows);
         let facts = AhlProjectionPlayerFacts {
             provider_player_id: "10618".to_owned(),
-            primary_position: icelines_core::model::Position::Center,
-            eligible_positions: vec![icelines_core::model::Position::Center],
+            primary_position: icelines_domain_kit::teams::Position::Center,
+            eligible_positions: vec![icelines_domain_kit::teams::Position::Center],
             projected_score: 42.0,
             prospect: true,
             recall_readiness: Some(0.65),

@@ -3,9 +3,9 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
 use icelines_core::freshness::{FetchSource, Freshness, Ttl};
-use icelines_core::identity::GameId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_domain_kit::identity::GameId;
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::SeasonType;
 use serde::{Deserialize, Serialize};
 
 use crate::atomic_write::write_bytes_atomic;

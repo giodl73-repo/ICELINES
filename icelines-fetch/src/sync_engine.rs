@@ -210,9 +210,9 @@ mod tests {
     use chrono::{DateTime, Utc};
     use icelines_query_contract::career_history::CareerHistory;
     use icelines_core::freshness::{Clock, FetchSource, Freshness, MockClock, Ttl};
-    use icelines_core::identity::PlayerId;
-    use icelines_core::model::Season;
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::identity::PlayerId;
+    use icelines_domain_kit::season::Season;
+    use icelines_domain_kit::season_stats::SeasonType;
     use std::sync::Mutex;
 
     fn dummy_bio(id: u32) -> SkaterBio {

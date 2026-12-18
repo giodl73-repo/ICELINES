@@ -1,8 +1,8 @@
 //! Composition of sealed source packages and prospect-pipeline evidence into
 //! the provider-neutral census view.
 
-use icelines_core::identity::PlayerId;
-use icelines_core::source_facts::{
+use icelines_domain_kit::identity::PlayerId;
+use icelines_source_contract::source_facts::{
     FactAssertion, FactSubject, FreshnessStatus, IdentityReviewAction, OrganizationId,
     PlayerOrganizationEvent, SourceFact, SourceObjectState, SourcePackage,
 };
@@ -771,8 +771,8 @@ mod tests {
     use super::*;
     use crate::source_package_builder::{build_source_package, SourcePackageBuildInput};
     use chrono::{TimeZone, Utc};
-    use icelines_core::model::Season;
-    use icelines_core::source_facts::{
+    use icelines_domain_kit::season::Season;
+    use icelines_source_contract::source_facts::{
         AdapterVersion, ContentHash, ContractKind, EffectivePrecision, EffectiveTime,
         FactAuthority, FactId, PackageId, PolicyVersion, ProposalId, ProviderId,
         ProviderIdentityProposal, ProviderPersonLocator, SourceEvidence, SourceId,

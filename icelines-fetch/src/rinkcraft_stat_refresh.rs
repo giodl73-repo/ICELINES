@@ -307,7 +307,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
     let mut package = icelines_sources::schema::SeasonPackage {
         schema_version: 1,
         season: request.season,
-        season_type: icelines_core::season_stats::SeasonType::Regular,
+        season_type: icelines_domain_kit::season_stats::SeasonType::Regular,
         source: "NHL public reports · attribute refresh".into(),
         observed_at: None,
         fetched_at: None,

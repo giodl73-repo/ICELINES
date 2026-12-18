@@ -77,7 +77,7 @@ fn parse_utc(value: &str, field: &str) -> anyhow::Result<DateTime<Utc>> {
 #[cfg(test)]
 mod tests {
     use chrono::{Duration, TimeZone};
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::season_stats::SeasonType;
     use icelines_core::{
         build_fantasy_pickup_sequence, FantasyAssistantRules, FantasyDecisionOutcomeCompleteness,
         FantasyDecisionOutcomeLane, FantasyDecisionOutcomeSource, FantasyPickupSequenceContext,

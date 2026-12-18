@@ -4,8 +4,9 @@ use std::path::Path;
 
 use anyhow::{bail, Context};
 use csv::StringRecord;
-use icelines_core::name::{aliases::canonical_for, normalize_name};
-use icelines_core::season_stats::SeasonType;
+use icelines_core::name::aliases::canonical_for;
+use icelines_domain_kit::name::normalize_name;
+use icelines_domain_kit::season_stats::SeasonType;
 use icelines_core::view_model::{
     FantasyImportMode, FantasyImportRowInput, FantasyImportRowStatus, FantasyImportTeamInput,
     FantasyImportTeamStatus, FantasyImportView, FantasyImportViewInput, SourceKind, ViewWarning,

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use icelines_core::model::Season;
+use icelines_domain_kit::season::Season;
 use icelines_core::{
     ScheduledGameInput, TeamScoringOutlookSourceStatus, TeamScoringOutlookView, ViewContext,
 };
@@ -188,7 +188,7 @@ mod tests {
     use super::*;
     use chrono::Utc;
     use icelines_core::freshness::{FetchSource, Freshness, Ttl};
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::season_stats::SeasonType;
     use icelines_core::{Completeness, ViewWindow};
     use serde_json::json;
 

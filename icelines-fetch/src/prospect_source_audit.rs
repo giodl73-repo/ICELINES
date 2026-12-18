@@ -7,9 +7,9 @@ use crate::{
     SourcePackageBuildInput, SourcePackageStore, SourcePackageStoreError,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::season::Season;
+use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, DecisionId, FactSubject, FreshnessClass, FreshnessStatus,
     IdentityReviewAction, IdentityReviewDecision, OrganizationId, PackageId,
     PlayerOrganizationEvent, PolicyVersion, SourceContractError, SourceCoverageBucket,
@@ -404,7 +404,7 @@ fn parse_ahl_snapshot(
         })?;
     let evidence = SourceEvidence::new(
         descriptor.source_id,
-        icelines_core::source_facts::SourceUrl::try_new(snapshot.roster_source_url)?,
+        icelines_source_contract::source_facts::SourceUrl::try_new(snapshot.roster_source_url)?,
         descriptor.provider,
         captured_at,
         content_hash,
@@ -651,7 +651,7 @@ async fn acquire_roster_player_landings(
         }
         let evidence = SourceEvidence::new(
             descriptor.source_id,
-            icelines_core::source_facts::SourceUrl::try_new(format!(
+            icelines_source_contract::source_facts::SourceUrl::try_new(format!(
                 "https://api-web.nhle.com/v1/player/{}/landing",
                 player_id.0
             ))?,
@@ -809,7 +809,7 @@ fn parse_ahl_identity_review(
     roster: &AhlRosterStatsOutput,
 ) -> Result<
     (
-        Vec<icelines_core::source_facts::IdentityReviewDecision>,
+        Vec<icelines_source_contract::source_facts::IdentityReviewDecision>,
         SourceEvidence,
     ),
     ProspectSourceAuditError,
@@ -859,7 +859,7 @@ fn parse_ahl_identity_review(
         .map_err(|error| ProspectSourceAuditError::Adapter(error.to_string()))?;
     let evidence = SourceEvidence::new(
         descriptor.source_id,
-        icelines_core::source_facts::SourceUrl::try_new(registry_url.to_owned())?,
+        icelines_source_contract::source_facts::SourceUrl::try_new(registry_url.to_owned())?,
         descriptor.provider,
         captured_at,
         content_hash,
@@ -901,7 +901,7 @@ fn parse_identity_review_ledger(
 }
 
 fn review_registry_fingerprint(
-    decisions: &[icelines_core::source_facts::IdentityReviewDecision],
+    decisions: &[icelines_source_contract::source_facts::IdentityReviewDecision],
 ) -> Result<ContentHash, SourceContractError> {
     let mut decisions = decisions.to_vec();
     decisions.sort_by(|left, right| left.decision_id().cmp(right.decision_id()));

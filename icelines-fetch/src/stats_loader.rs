@@ -9,17 +9,21 @@
 //! both can run from the same snapshot store. Hart.4 sub-phases migrate
 //! consumers commit-by-commit; Hart.5 deletes the legacy path.
 
-use icelines_core::source_normalization::{
+use icelines_domain_kit::source_normalization::{
     build_goalie_identity, build_goalie_season_stats, build_identity, build_skater_stats,
     NormalizationError,
 };
 use std::collections::HashMap;
 
 use icelines_core::contract::PlayerContract;
-use icelines_core::identity::{PlayerBio, PlayerId, PlayerIdentity};
-use icelines_core::model::{Position, Season, TeamAbbr};
-use icelines_core::season_stats::{SeasonStatsBuildError, SeasonType};
-use icelines_core::stats_catalog::{ReportKind, Tier1ReportFile, Tier1Row, TIER1_REPORTS};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::name::normalize_name;
+use icelines_domain_kit::player_identity::{PlayerBio, PlayerIdentity};
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::{SeasonStatsBuildError, SeasonType};
+use icelines_domain_kit::teams::{Position, TeamAbbr};
+use icelines_query_contract::stats_catalog::{ReportKind, Tier1ReportFile, TIER1_REPORTS};
+use icelines_source_contract::Tier1Row;
 use icelines_core::stats_repository::{RepoError, StatsRepository};
 use icelines_sources::bundled_artifact::parse_tier1_report;
 use serde::de::DeserializeOwned;
@@ -748,13 +752,13 @@ where
 /// [`find_player_candidates`] which returns all matching pids.
 pub fn resolve_player_id_by_name(name: &str) -> Option<u32> {
     use crate::bundled;
-    let needle = icelines_core::name::normalize_name(name);
+    let needle = normalize_name(name);
 
     // Skater bios first.
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(bios) = bundled::get_bios(season_id) {
             if let Some(bio) = bios.iter().find(|b| {
-                icelines_core::name::normalize_name(&b.skater_full_name).contains(&needle)
+                normalize_name(&b.skater_full_name).contains(&needle)
             }) {
                 return Some(bio.player_id);
             }
@@ -764,7 +768,7 @@ pub fn resolve_player_id_by_name(name: &str) -> Option<u32> {
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(goalies) = bundled::get_goalie_stats(season_id) {
             if let Some(g) = goalies.iter().find(|g| {
-                icelines_core::name::normalize_name(&g.goalie_full_name).contains(&needle)
+                normalize_name(&g.goalie_full_name).contains(&needle)
             }) {
                 return Some(g.player_id);
             }
@@ -804,7 +808,7 @@ pub fn find_player_candidates(name: &str) -> Vec<PlayerCandidate> {
     use crate::bundled;
     use std::collections::HashMap;
 
-    let needle = icelines_core::name::normalize_name(name);
+    let needle = normalize_name(name);
     if needle.is_empty() {
         return Vec::new();
     }
@@ -817,7 +821,7 @@ pub fn find_player_candidates(name: &str) -> Vec<PlayerCandidate> {
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(bios) = bundled::get_bios(season_id) {
             for bio in bios.iter() {
-                if !icelines_core::name::normalize_name(&bio.skater_full_name).contains(&needle) {
+                if !normalize_name(&bio.skater_full_name).contains(&needle) {
                     continue;
                 }
                 by_pid
@@ -838,7 +842,7 @@ pub fn find_player_candidates(name: &str) -> Vec<PlayerCandidate> {
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(goalies) = bundled::get_goalie_stats(season_id) {
             for g in goalies.iter() {
-                if !icelines_core::name::normalize_name(&g.goalie_full_name).contains(&needle) {
+                if !normalize_name(&g.goalie_full_name).contains(&needle) {
                     continue;
                 }
                 let primary_team = g
@@ -957,7 +961,7 @@ pub fn load_player_career_into_repo_with_store(
 ) -> Result<usize, LoadError> {
     use crate::bundled;
     use crate::snapshot::SnapshotTier;
-    use icelines_core::season_stats::SeasonType;
+    use icelines_domain_kit::season_stats::SeasonType;
 
     let mut inserted = 0usize;
     // Identity merge across many seasons trips `LikelyIdReissue` when
@@ -1140,7 +1144,7 @@ pub fn load_player_career_into_repo_with_store(
 /// `full_name`) are preserved from the input identity.
 pub fn merge_goalie_bios_into_identity(
     base: &PlayerIdentity,
-    bios: &icelines_core::season_stats::GoalieBios,
+    bios: &icelines_domain_kit::season_stats::GoalieBios,
 ) -> PlayerIdentity {
     PlayerIdentity {
         id: base.id,
@@ -1656,7 +1660,7 @@ mod tests {
 
     #[test]
     fn l0_lindsay_merge_goalie_bios_full_data_path() {
-        use icelines_core::season_stats::GoalieBios;
+        use icelines_domain_kit::season_stats::GoalieBios;
         let base = PlayerIdentity {
             id: PlayerId(8476434),
             full_name: "Bob Goalie".into(),
@@ -1703,7 +1707,7 @@ mod tests {
 
     #[test]
     fn l0_lindsay_merge_goalie_bios_pre_1979_undrafted_drops_non_numeric() {
-        use icelines_core::season_stats::GoalieBios;
+        use icelines_domain_kit::season_stats::GoalieBios;
         let base = PlayerIdentity {
             id: PlayerId(8400000),
             full_name: "Old Goalie".into(),
@@ -1729,7 +1733,7 @@ mod tests {
 
     #[test]
     fn l0_lindsay_merge_goalie_bios_falls_back_to_base_when_field_absent() {
-        use icelines_core::season_stats::GoalieBios;
+        use icelines_domain_kit::season_stats::GoalieBios;
         let base = PlayerIdentity {
             id: PlayerId(8400000),
             full_name: "Base Goalie".into(),

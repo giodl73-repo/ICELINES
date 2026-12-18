@@ -153,7 +153,7 @@ pub async fn acquire_draft_pick_value_curve(
             )
         }));
         let goalies = client
-            .fetch_all_goalie_bios(&season, icelines_core::season_stats::SeasonType::Regular)
+            .fetch_all_goalie_bios(&season, icelines_domain_kit::season_stats::SeasonType::Regular)
             .await
             .map_err(|error| {
                 DraftPickOutcomeBuildError::InvalidInput(format!(

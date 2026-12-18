@@ -262,7 +262,7 @@ mod tests {
     use crate::atomic_write::write_bytes_atomic;
     use crate::datastore::DataStore;
     use crate::manifest::{DataKey, DataKind, ManifestEntry};
-    use icelines_core::identity::GameId;
+    use icelines_domain_kit::identity::GameId;
 
     #[test]
     fn l1_fight_records_dedupe_reciprocal_penalties() {

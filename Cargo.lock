@@ -1833,6 +1833,7 @@ dependencies = [
  "fletch-core",
  "httpmock",
  "icelines-core",
+ "icelines-domain-kit",
  "icelines-query-contract",
  "icelines-source-contract",
  "icelines-sources",

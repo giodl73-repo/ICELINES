@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 
-use icelines_core::model::Season;
+use icelines_domain_kit::season::Season;
 use serde_json::Value;
 
 use crate::datastore::DataStore;

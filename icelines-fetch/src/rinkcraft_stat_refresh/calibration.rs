@@ -113,7 +113,7 @@ pub async fn capture(r: Request) -> Result<Value, String> {
     let package = SeasonPackage {
         schema_version: 1,
         season: r.season,
-        season_type: icelines_core::season_stats::SeasonType::Regular,
+        season_type: icelines_domain_kit::season_stats::SeasonType::Regular,
         source: "NHL public reports · calibration inputs".into(),
         observed_at: None,
         fetched_at: None,

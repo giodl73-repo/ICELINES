@@ -971,7 +971,7 @@ fn build_week_plan(
     skaters: &[icelines_core::stats_repository::PlayerView<'_>],
     goalies: &[icelines_core::stats_repository::PlayerView<'_>],
     scores: &HashMap<String, f64>,
-    eligibility: &HashMap<String, Vec<icelines_core::model::Position>>,
+    eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
     schedule: &[crate::nhl_api::ScheduledGame],
     observations: &[icelines_core::FantasyStatusObservation],
@@ -1303,7 +1303,7 @@ struct DailyCandidatePlayer {
     key: String,
     player: String,
     team: String,
-    positions: Vec<icelines_core::model::Position>,
+    positions: Vec<icelines_domain_kit::teams::Position>,
     quality: f64,
     games_played: u32,
 }
@@ -1324,7 +1324,7 @@ fn build_bounded_transaction_candidate(
     skaters: &[icelines_core::stats_repository::PlayerView<'_>],
     goalies: &[icelines_core::stats_repository::PlayerView<'_>],
     scores: &HashMap<String, f64>,
-    eligibility: &HashMap<String, Vec<icelines_core::model::Position>>,
+    eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
     schedule: &[crate::nhl_api::ScheduledGame],
     local_date: NaiveDate,
@@ -1752,7 +1752,7 @@ fn build_points_matchup(
     rules: &FantasyAssistantRules,
     views: &HashMap<String, &icelines_core::stats_repository::PlayerView<'_>>,
     scores: &HashMap<String, f64>,
-    eligibility: &HashMap<String, Vec<icelines_core::model::Position>>,
+    eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
     team_dates: &HashMap<String, BTreeSet<NaiveDate>>,
     observations: &[icelines_core::FantasyStatusObservation],
@@ -2229,7 +2229,7 @@ mod tests {
 
     #[test]
     fn usable_start_matching_distinguishes_collision_from_quiet_night() {
-        use icelines_core::model::Position;
+        use icelines_domain_kit::teams::Position;
 
         let date = NaiveDate::from_ymd_opt(2026, 10, 5).unwrap();
         let incumbent = DailyCandidatePlayer {
