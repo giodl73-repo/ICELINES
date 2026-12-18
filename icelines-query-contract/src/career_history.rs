@@ -289,6 +289,15 @@ pub trait CareerStatsSink {
     fn write_season(&mut self, stats: crate::season_stats::SeasonStats) -> Result<(), Self::Error>;
 }
 
+/// Loads normalized career records into a caller-owned destination.
+pub trait CareerStatsProvider<E>: Send + Sync {
+    fn hydrate(
+        &self,
+        sink: &mut dyn CareerStatsSink<Error = E>,
+        id: icelines_domain_kit::identity::PlayerId,
+    ) -> anyhow::Result<usize>;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

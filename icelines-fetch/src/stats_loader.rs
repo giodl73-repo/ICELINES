@@ -22,7 +22,7 @@ use icelines_domain_kit::player_identity::{PlayerBio, PlayerIdentity};
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::{SeasonStatsBuildError, SeasonType};
 use icelines_domain_kit::teams::{Position, TeamAbbr};
-use icelines_query_contract::career_history::CareerStatsSink;
+use icelines_query_contract::career_history::{CareerStatsProvider, CareerStatsSink};
 use icelines_query_contract::stats_catalog::{ReportKind, Tier1ReportFile, TIER1_REPORTS};
 use icelines_source_contract::Tier1Row;
 use icelines_core::stats_repository::{RepoError, StatsRepository};
@@ -946,16 +946,32 @@ pub fn find_player_candidate_by_id(pid: u32) -> Option<PlayerCandidate> {
 /// Doesn't touch realtime / moneypuck — those are snapshot-only and
 /// not bundled. Career-table consumers handle missing realtime via the
 /// per-season `Option<&SkaterRealtime>` already.
-pub fn load_player_career_into_repo(
-    repo: &mut StatsRepository,
+pub fn load_player_career_into_repo<S: CareerStatsSink + ?Sized>(
+    repo: &mut S,
     pid: PlayerId,
-) -> Result<usize, LoadError> {
+) -> Result<usize, LoadError>
+where
+    LoadError: From<S::Error>,
+{
     let store = crate::snapshot::SnapshotStore::new(crate::snapshot::SnapshotStore::default_root());
     load_player_career_into_repo_with_store(repo, pid, &store)
 }
 
+/// Reads the bundled career and default local snapshot store.
+pub struct LocalCareerStats;
+
+impl CareerStatsProvider<RepoError> for LocalCareerStats {
+    fn hydrate(
+        &self,
+        sink: &mut dyn CareerStatsSink<Error = RepoError>,
+        id: PlayerId,
+    ) -> anyhow::Result<usize> {
+        Ok(load_player_career_into_repo(sink, id)?)
+    }
+}
+
 /// Career fan-out using an explicitly selected local store (including in tests).
-pub fn load_player_career_into_repo_with_store<S: CareerStatsSink>(
+pub fn load_player_career_into_repo_with_store<S: CareerStatsSink + ?Sized>(
     repo: &mut S,
     pid: PlayerId,
     store: &crate::snapshot::SnapshotStore,

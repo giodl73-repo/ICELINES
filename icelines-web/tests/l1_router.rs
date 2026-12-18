@@ -3484,9 +3484,33 @@ async fn l1_player_json_missing_player_uses_shared_envelope_shape() {
 
 #[tokio::test]
 async fn l1_records_player_json_envelope_shape() {
+    use icelines_core::{identity::PlayerId, stats_repository::RepoError};
+    use icelines_fetch::stats_loader::LocalCareerStats;
+    use icelines_query_contract::career_history::{CareerStatsProvider, CareerStatsSink};
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
+
+    #[derive(Default)]
+    struct CountingCareerStats(AtomicUsize);
+
+    impl CareerStatsProvider<RepoError> for CountingCareerStats {
+        fn hydrate(
+            &self,
+            sink: &mut dyn CareerStatsSink<Error = RepoError>,
+            id: PlayerId,
+        ) -> anyhow::Result<usize> {
+            self.0.fetch_add(1, Ordering::Relaxed);
+            LocalCareerStats.hydrate(sink, id)
+        }
+    }
+
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
+    let career_stats = Arc::new(CountingCareerStats::default());
     let app = router(WebState {
+        career_stats_provider: Some(career_stats.clone()),
         records_provider: Some(std::sync::Arc::new(
             icelines_fetch::records_provider::LocalRecords,
         )),
@@ -3510,6 +3534,7 @@ async fn l1_records_player_json_envelope_shape() {
     assert_eq!(json["data"]["metric"], "teams-scored-against");
     assert!(json["data"]["rows"].is_array());
     assert_eq!(json["meta"]["rows"], serde_json::json!(0));
+    assert_eq!(career_stats.0.load(Ordering::Relaxed), 1);
 }
 
 #[tokio::test]

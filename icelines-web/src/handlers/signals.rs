@@ -106,9 +106,7 @@ async fn build_player_signals_view(
     let view = {
         let repo = state.repo.read().await;
         let mut local_repo = player_local_repo(&repo, pid);
-        if let Err(e) =
-            icelines_fetch::stats_loader::load_player_career_into_repo(&mut local_repo, pid)
-        {
+        if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
             eprintln!(
                 "warn: signals career fan-out for pid={id} failed: {e} - \
                  player signals will use only seasons already loaded"

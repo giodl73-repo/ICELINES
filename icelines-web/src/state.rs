@@ -35,9 +35,9 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use icelines_core::stats_repository::StatsRepository;
+use icelines_core::stats_repository::{RepoError, StatsRepository};
 use icelines_query_contract::career_history::{
-    extract_pre_nhl_stints, CareerCohortProvider, CareerStint,
+    extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_query_contract::streaks::StreakProvider;
@@ -71,6 +71,8 @@ pub struct WebState {
     pub transaction_provider: Option<Arc<dyn TransactionProvider>>,
     /// Local history inputs for the career leaderboard.
     pub career_cohort_provider: Option<Arc<dyn CareerCohortProvider>>,
+    /// Normalized NHL career records supplied by the server.
+    pub career_stats_provider: Option<Arc<dyn CareerStatsProvider<RepoError>>>,
     /// Historical date-window and roster capture operations.
     pub date_range_provider: Option<Arc<dyn icelines_source_contract::date_range::DateRangeProvider>>,
     /// Calendar data adapter supplied by the server.
@@ -111,6 +113,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn career_stats(&self) -> &dyn CareerStatsProvider<RepoError> {
+        self.career_stats_provider
+            .as_deref()
+            .unwrap_or(&icelines_fetch::stats_loader::LocalCareerStats)
+    }
+
     pub(crate) fn game_boxscores(&self) -> &dyn GameBoxscoreProvider {
         self.game_boxscore_provider
             .as_deref()
@@ -189,6 +197,7 @@ impl WebState {
             player_directory: None,
             records_provider: None,
             career_cohort_provider: None,
+            career_stats_provider: None,
             calendar_provider: None,
             date_range_provider: None,
             snapshots_root: Arc::new(None),
@@ -211,6 +220,7 @@ impl WebState {
             player_directory: None,
             records_provider: None,
             career_cohort_provider: None,
+            career_stats_provider: None,
             calendar_provider: None,
             date_range_provider: None,
             snapshots_root: Arc::new(None),
