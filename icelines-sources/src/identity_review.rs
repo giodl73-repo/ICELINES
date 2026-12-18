@@ -5,8 +5,8 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::season::Season;
 use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, ContentHash, DecisionId, FreshnessClass, IdentityReviewAction,
     IdentityReviewDecision, ProposalId, ProviderId, SourceEvidence, SourceId, SourceUrl,

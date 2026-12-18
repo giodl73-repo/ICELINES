@@ -10,7 +10,7 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::model::Season;
+use icelines_domain_kit::season::Season;
 use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAuthority, FreshnessClass,
     OrganizationId, ParticipationAuthority, ParticipationKind, PlayerParticipationFact, ProposalId,

@@ -4,8 +4,8 @@ use crate::adapter::{
 };
 use chrono::{DateTime, TimeZone, Utc};
 use icelines_core::career_history::{CareerGameType, CareerHistory, CareerStint, LeagueAbbrev};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::season::Season;
 use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority,
     FactId, FactSubject, FreshnessClass, OrganizationId, PlayerOrganizationEvent, ProviderId,
