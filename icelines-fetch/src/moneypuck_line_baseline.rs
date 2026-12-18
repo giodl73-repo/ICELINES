@@ -3,9 +3,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Utc};
-use icelines_sources::{
-    moneypuck_line_game::MoneyPuckLineGameRow, moneypuck_skater_game::MoneyPuckSkaterGameRow,
-    moneypuck_team_game::MoneyPuckTeamGameRow,
+use icelines_source_contract::moneypuck::{
+    MoneyPuckLineGameRow, MoneyPuckSkaterGameRow, MoneyPuckTeamGameRow,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

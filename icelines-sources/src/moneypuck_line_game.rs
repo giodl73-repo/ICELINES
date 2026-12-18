@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
 use chrono::NaiveDate;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use thiserror::Error;
 
 const REQUIRED_COLUMNS: &[&str] = &[
@@ -30,38 +30,7 @@ const SUMMARY_REQUIRED_COLUMNS: &[&str] = &[
     "icetime",
 ];
 
-/// One game of MoneyPuck pair/trio results. Player IDs come from `lineId`,
-/// which concatenates the two or three seven-digit NHL player IDs.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct MoneyPuckLineGameRow {
-    pub line_id: String,
-    pub player_ids: Vec<u32>,
-    pub name: String,
-    pub season: u32,
-    pub game_id: u64,
-    pub date: NaiveDate,
-    pub team: String,
-    pub opponent: String,
-    pub home: bool,
-    pub position: String,
-    pub situation: String,
-    pub ice_time_seconds: f64,
-    pub score_venue_adjusted_xg_for: f64,
-    pub score_venue_adjusted_xg_against: f64,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct MoneyPuckLineSummaryRow {
-    pub line_id: String,
-    pub player_ids: Vec<u32>,
-    pub name: String,
-    pub season: u32,
-    pub team: String,
-    pub position: String,
-    pub situation: String,
-    pub games_played: u32,
-    pub ice_time_seconds: f64,
-}
+pub use icelines_source_contract::moneypuck::{MoneyPuckLineGameRow, MoneyPuckLineSummaryRow};
 
 #[derive(Debug, Error)]
 pub enum MoneyPuckLineGameError {

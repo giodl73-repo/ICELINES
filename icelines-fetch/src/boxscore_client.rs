@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::time::Duration;
 
 use icelines_domain_kit::{position_profile::PositionProfile, teams::Position};
-use icelines_sources::nhl::position_boxscore::{BoxscoreResponse, GameLogResponse, SkaterEntry};
+use icelines_source_contract::position_boxscore::{BoxscoreResponse, GameLogResponse, SkaterEntry};
 
 use crate::error::FetchError;
 use crate::shift_profile::{

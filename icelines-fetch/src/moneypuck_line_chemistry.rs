@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Utc};
-use icelines_sources::moneypuck_line_game::MoneyPuckLineGameRow;
+use icelines_source_contract::moneypuck::MoneyPuckLineGameRow;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
