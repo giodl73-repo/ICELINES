@@ -93,6 +93,9 @@ pub async fn run(
 
     let state = WebState {
         date_range_provider: Some(std::sync::Arc::new(icelines_fetch::date_range::NhlDateRangeProvider)),
+        career_cohort_provider: Some(std::sync::Arc::new(
+            icelines_fetch::career_cohort::LocalCareerCohorts,
+        )),
         calendar_provider: Some(std::sync::Arc::new(icelines_fetch::calendar::NhlCalendar::default())),
         leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
         goal_analysis_root: std::sync::Arc::new(Some(

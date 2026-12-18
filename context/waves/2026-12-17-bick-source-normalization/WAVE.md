@@ -231,3 +231,17 @@ Scoring aggregation remains in core. It uses the same per-row validation
 as the capture reader, so the reader no longer aggregates or sorts rows
 just to validate the captured inputs. BICK still reports four blockers.
 The locked offline core, fetch, and web date-range unit suites passed 14 tests. The CLI and web test-target compile checks passed.
+
+## Career leaderboard provider
+
+The query contract defines the career cohort inputs and provider. The
+fetch adapter reads the existing local history store and resolves bundled
+player names. The CLI supplies the adapter to the web server, and the
+HTML, JSON, and dashboard routes use it through web state. Embedded
+routers retain the local-store default.
+
+Ten career-related HTTP tests passed, including injected provider and
+local-store parity coverage. The CLI and web test targets compiled with
+the locked dependencies offline. BICK still reports four implementation
+edges. The career handler no longer reads fetch directly, and other
+handlers and the default web adapters still require that dependency.

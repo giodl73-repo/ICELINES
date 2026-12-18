@@ -23,6 +23,7 @@ pub mod cache;
 pub mod capwages;
 pub mod card_publication_store;
 pub mod career;
+pub mod career_cohort;
 pub mod career_landing;
 pub mod chunkstore;
 pub mod contracts_csv;
