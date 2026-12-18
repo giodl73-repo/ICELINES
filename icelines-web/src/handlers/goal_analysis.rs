@@ -9,18 +9,12 @@ use axum::{
     response::{Html, IntoResponse, Response},
     Json,
 };
-use icelines_fetch::goal_analysis::{self, GoalTarget};
+use icelines_source_contract::goal_analysis::GoalTarget;
 use serde::Deserialize;
 #[derive(Default, Deserialize)]
 pub struct Params {
     target: Option<String>,
     game_id: Option<u64>,
-}
-fn root(s: &WebState) -> std::path::PathBuf {
-    s.goal_analysis_root
-        .as_ref()
-        .clone()
-        .unwrap_or_else(goal_analysis::default_data_root)
 }
 pub async fn page(State(state): State<WebState>, Query(p): Query<Params>) -> Response {
     let label = state.config.read().await.active_label.clone();
@@ -36,8 +30,7 @@ pub async fn page(State(state): State<WebState>, Query(p): Query<Params>) -> Res
     if let Some(input) = p.target.filter(|s| !s.trim().is_empty()) {
         match GoalTarget::parse(&input) {
             Ok(target) => {
-                match goal_analysis::prepare(target, &root(&state), state.goal_analysis_live, None)
-                    .await
+                match state.goal_analysis().prepare(target).await
                 {
                     Ok(analysis) => match script_json(&analysis) {
                         Ok(data) => page.data_json = data,
@@ -58,9 +51,7 @@ pub async fn page(State(state): State<WebState>, Query(p): Query<Params>) -> Res
             }
         }
     } else if let Some(game) = p.game_id {
-        match goal_analysis::discover_game(game, &root(&state), state.goal_analysis_live)
-            .await
-            .and_then(|landing| Ok(icelines_fetch::goal_visualizer::discover_goals(&landing)?))
+        match state.goal_analysis().discover(game).await
         {
             Ok(mut goals) => {
                 goals.sort_by_key(|g| (g.period, g.time_in_period.clone()));
@@ -100,7 +91,7 @@ pub async fn page(State(state): State<WebState>, Query(p): Query<Params>) -> Res
 pub async fn json(State(state): State<WebState>, Query(p): Query<Params>) -> Response {
     let result = async {
         let target = GoalTarget::parse(p.target.as_deref().unwrap_or(""))?;
-        goal_analysis::prepare(target, &root(&state), state.goal_analysis_live, None).await
+        state.goal_analysis().prepare(target).await
     }
     .await;
     match result {

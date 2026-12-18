@@ -93,6 +93,8 @@ pub async fn run(
 
     let snapshots_root = cfg.snapshot_dir();
     let card_data_root = icelines_fetch::CardPublicationStore::default_root();
+    let goal_analysis_root = icelines_fetch::goal_analysis::default_data_root();
+    let goal_analysis_live = crate::config::live_feeds_enabled();
     let state = WebState {
         analytics_cache_reader: Some(std::sync::Arc::new(
             icelines_fetch::analytics_cache_store::LocalAnalyticsCache,
@@ -120,10 +122,14 @@ pub async fn run(
         calendar_provider: Some(std::sync::Arc::new(icelines_fetch::calendar::NhlCalendar::default())),
         leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
         leaderboard_data_factory: Some(icelines_fetch::query_provider::local_leaderboard_data),
-        goal_analysis_root: std::sync::Arc::new(Some(
-            icelines_fetch::goal_analysis::default_data_root(),
+        goal_analysis_provider: Some(std::sync::Arc::new(
+            icelines_fetch::goal_analysis::LocalGoalAnalysis::new(
+                goal_analysis_root.clone(),
+                goal_analysis_live,
+            ),
         )),
-        goal_analysis_live: crate::config::live_feeds_enabled(),
+        goal_analysis_root: std::sync::Arc::new(Some(goal_analysis_root)),
+        goal_analysis_live,
         repo: std::sync::Arc::new(tokio::sync::RwLock::new(repo)),
         config: std::sync::Arc::new(tokio::sync::RwLock::new(web_config.clone())),
         snapshots_root: std::sync::Arc::new(Some(snapshots_root)),

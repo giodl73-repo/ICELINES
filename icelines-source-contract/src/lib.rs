@@ -7,6 +7,7 @@ pub mod draft_pick_ownership;
 pub mod game_boxscore;
 pub mod game_outcome;
 pub mod gamecenter_scoring;
+pub mod goal_analysis;
 pub mod official_identity_candidates;
 pub mod playoff_bracket;
 pub mod player_awards;

@@ -434,3 +434,10 @@ The query contract owns behavior evidence, profiles, calibration, and
 rankings. The fetch adapter prepares input counts and the web handler
 decodes the sealed ranking artifact through the contract. Existing
 core and fetch import paths remain available.
+
+## Goal analysis provider
+
+The source contract owns goal selectors and discovered goal records.
+The server supplies the goal evidence provider for both web routes.
+The fetch adapter still enforces the configured live-feed policy and
+owns the local cache. Embedded routers retain their previous defaults.

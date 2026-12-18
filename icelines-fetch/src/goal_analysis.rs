@@ -1,65 +1,14 @@
 //! One-goal observation service. Published tracking remains separate from
 //! inferred possession, active personnel, coaching duties and player grades.
 use crate::{goal_visualizer as gv, nhl_api::NhlApiClient};
-use anyhow::{bail, Context, Result};
-use serde::{Deserialize, Serialize};
+use anyhow::{Context, Result};
+use icelines_source_contract::goal_analysis::{GoalAnalysisProvider, GoalAnalysisResponse};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 #[path = "goal_analysis_motion.rs"]
 mod motion;
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct GoalTarget {
-    pub game_id: u64,
-    pub event_id: u32,
-}
-impl GoalTarget {
-    pub fn new(game_id: u64, event_id: u32) -> Result<Self> {
-        anyhow::ensure!(
-            (2_000_000_000..=2_099_999_999).contains(&game_id) && event_id > 0,
-            "Use a ten-digit NHL game ID and a positive event ID"
-        );
-        Ok(Self { game_id, event_id })
-    }
-    pub fn parse(input: &str) -> Result<Self> {
-        let value = input.trim();
-        let parts: Vec<String> = if value.starts_with("https://") {
-            let u = reqwest::Url::parse(value)?;
-            anyhow::ensure!(
-                u.username().is_empty()
-                    && u.password().is_none()
-                    && u.port_or_known_default() == Some(443),
-                "Use an official NHL goal link"
-            );
-            let p: Vec<_> = u
-                .path_segments()
-                .context("Goal URL has no path")?
-                .filter(|s| !s.is_empty())
-                .collect();
-            match u.host_str(){
-    Some("www.nhl.com"|"nhl.com") if p.len()==4&&p[0]=="ppt-replay"&&p[1]=="goal"=>vec![p[2].into(),p[3].into()],
-    Some("wsr.nhle.com") if p.len()==4&&p[0]=="sprites"=>{
-     let event=p[3].strip_prefix("ev").and_then(|s|s.strip_suffix(".json")).context("Invalid NHL tracking event URL")?;
-     let season=p[2].get(..4).and_then(|s|s.parse::<u32>().ok()).context("Invalid NHL game ID")?;
-     anyhow::ensure!(p[1]==format!("{season}{}",season+1),"Tracking URL season does not match game");vec![p[2].into(),event.into()]
-    },
-    _=>bail!("Paste an NHL Goal Visualizer link or GAME_ID/EVENT_ID; video and game-page links do not identify one goal")
-   }
-        } else {
-            value.split('/').map(str::to_owned).collect()
-        };
-        anyhow::ensure!(
-            parts.len() == 2,
-            "Use GAME_ID/EVENT_ID or an NHL Goal Visualizer URL"
-        );
-        Self::new(
-            parts[0].parse().context("Invalid game ID")?,
-            parts[1].parse().context("Invalid event ID")?,
-        )
-    }
-    pub fn key(self) -> String {
-        format!("{}/{}", self.game_id, self.event_id)
-    }
-}
+pub use icelines_source_contract::goal_analysis::GoalTarget;
+
 pub fn default_data_root() -> PathBuf {
     std::env::var_os("HOME")
         .or_else(|| std::env::var_os("USERPROFILE"))
@@ -304,6 +253,31 @@ pub async fn prepare(
     crate::atomic_write::write_json_atomic(&cache.join("analysis.json"), &result)?;
     Ok(result)
 }
+/// Goal evidence backed by the configured local cache and live-feed policy.
+pub struct LocalGoalAnalysis {
+    root: PathBuf,
+    allow_live: bool,
+}
+
+impl LocalGoalAnalysis {
+    pub fn new(root: PathBuf, allow_live: bool) -> Self {
+        Self { root, allow_live }
+    }
+}
+
+impl GoalAnalysisProvider for LocalGoalAnalysis {
+    fn prepare(&self, target: GoalTarget) -> GoalAnalysisResponse<'_, Value> {
+        Box::pin(prepare(target, &self.root, self.allow_live, None))
+    }
+
+    fn discover(&self, game: u64) -> GoalAnalysisResponse<'_, Vec<gv::GoalVisualizerGoal>> {
+        Box::pin(async move {
+            let landing = discover_game(game, &self.root, self.allow_live).await?;
+            Ok(gv::discover_goals(&landing)?)
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
