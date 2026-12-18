@@ -1834,6 +1834,7 @@ dependencies = [
  "httpmock",
  "icelines-core",
  "icelines-query-contract",
+ "icelines-source-contract",
  "icelines-sources",
  "icelines-wasm",
  "reqwest",
