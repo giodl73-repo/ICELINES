@@ -139,3 +139,13 @@ field shapes move with the records.
 The query contract library passed all 16 tests. BICK still reports seven
 blocking edges across 14 packages and 32 normal workspace dependencies.
 All four player-read integration tests passed with locked offline Cargo.
+
+## Shared stat catalog
+
+The query contract owns stat identifiers, catalog reads, filters, and
+timeframes. Catalog evaluation takes the borrowed season-read interface
+directly. Core keeps the catalog imports and its source-specific Tier 1
+row export. Query uses the contract directly for parsing and evaluation.
+
+Core and query compiled, and 27 query-contract tests passed.
+All 88 core stat catalog tests and 219 query library tests passed. BICK reports seven blockers across 14 packages and 32 normal edges.

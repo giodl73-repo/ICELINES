@@ -1,10 +1,10 @@
-pub use icelines_core::stats_catalog::combine_filter_exprs;
+pub use icelines_query_contract::stats_catalog::combine_filter_exprs;
 pub use icelines_query_contract::url_input::parse_filters_from_query;
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::stats_catalog::{FilterExpr, FilterOp, StatId};
+    use icelines_query_contract::stats_catalog::{FilterExpr, FilterOp, StatId};
 
     #[test]
     fn repeated_filters_preserve_order_and_decode_form_values() {

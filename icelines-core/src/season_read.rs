@@ -5,7 +5,7 @@
 //! for one player/season/type and preserve every optional payload's missingness.
 use crate::{
     identity::PlayerId,
-    model::{PaceScore, Position, Season},
+    model::{Position, Season},
     season_stats::*,
     stats_repository::ReadPlayerView,
 };
@@ -29,105 +29,7 @@ use crate::{
 /// ```
 pub use icelines_query_contract::season_read::SeasonStatsRead;
 
-// Blanket, crate-private extension: downstream storage implementations provide
-// data access only and cannot replace catalog/PlayerView computations.
-pub(crate) trait SeasonStatsReadExt: SeasonStatsRead {
-    fn is_goalie(&self) -> bool {
-        self.goalie().is_some()
-    }
-
-    fn was_traded_in_window(&self) -> bool {
-        self.team_stints().len() > 1
-    }
-
-    fn goals(&self) -> u32 {
-        self.totals().goals
-    }
-
-    fn assists(&self) -> u32 {
-        self.totals().assists
-    }
-
-    fn points(&self) -> u32 {
-        self.totals().points
-    }
-
-    fn gp(&self) -> u32 {
-        self.totals().gp
-    }
-
-    fn shots(&self) -> u32 {
-        self.totals().shots
-    }
-
-    fn pace_score(&self) -> Option<&PaceScore> {
-        self.totals().pace_score.as_ref()
-    }
-
-    fn hits(&self) -> Option<u32> {
-        self.realtime().map(|r| r.hits)
-    }
-
-    fn blocked_shots(&self) -> Option<u32> {
-        self.realtime().map(|r| r.blocked_shots)
-    }
-
-    fn takeaways(&self) -> Option<u32> {
-        self.realtime().map(|r| r.takeaways)
-    }
-
-    fn giveaways(&self) -> Option<u32> {
-        self.realtime().map(|r| r.giveaways)
-    }
-
-    fn xg(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.xg)
-    }
-
-    fn xg_per_60(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.xg_per_60)
-    }
-
-    fn cf_pct(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.cf_pct)
-    }
-
-    fn ff_pct(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.ff_pct)
-    }
-
-    fn on_ice_xg_for(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.on_ice_xg_for)
-    }
-
-    fn on_ice_xg_against(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.on_ice_xg_against)
-    }
-
-    fn xgf_pct(&self) -> Option<f64> {
-        self.advanced().and_then(|a| a.xgf_pct)
-    }
-
-    fn pp_assists(&self) -> u32 {
-        self.totals()
-            .pp_points
-            .saturating_sub(self.totals().pp_goals)
-    }
-
-    fn pace_82(&self) -> Option<f64> {
-        self.pace_score().map(|s| s.pace_82)
-    }
-
-    fn goals_per_82(&self) -> Option<f64> {
-        self.pace_score().map(|s| s.goals_per_82)
-    }
-
-    fn pace_sort_key(&self) -> f64 {
-        self.pace_score().map(|s| s.sort_key()).unwrap_or(0.0)
-    }
-}
-
-impl<R: SeasonStatsRead + ?Sized> SeasonStatsReadExt for R {}
+pub(crate) use icelines_query_contract::season_read::SeasonStatsReadExt;
 
 impl<R: SeasonStatsRead> SeasonStatsRead for ReadPlayerView<'_, R> {
     fn player_id(&self) -> PlayerId {
