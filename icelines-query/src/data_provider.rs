@@ -3,6 +3,7 @@
 use std::marker::PhantomData;
 
 use crate::plan::StrictMode;
+use icelines_query_contract::clock::Clock;
 
 pub use icelines_query_contract::query_provider::{
     DataProvider, DateRange, FetchError, FetchEvent, PlanRequirement, StrictEligibility,
@@ -70,7 +71,7 @@ impl<'a> EvalCtx<'a> {
         provider: &'a dyn DataProvider,
         strict: StrictMode,
         no_fetch: bool,
-        clock: &dyn icelines_core::freshness::Clock,
+        clock: &dyn Clock,
         season: u32,
     ) -> Self {
         Self::new(provider, strict, no_fetch, clock.now().date_naive(), season)
