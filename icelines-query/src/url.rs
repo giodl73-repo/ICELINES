@@ -1,6 +1,56 @@
 pub use icelines_query_contract::stats_catalog::combine_filter_exprs;
 pub use icelines_query_contract::url_input::parse_filters_from_query;
 
+/// Wave 17 fix — partition raw filter strings into the
+/// new-pipeline plans (handled by `parse_query`) vs
+/// legacy-residue (handled by `combine_filter_exprs` →
+/// `parse_filter_expr`). Mirrors the CLI's dispatch.
+///
+/// Returns `(new_plans, legacy_residue, helpful_errors)`:
+///   - `new_plans`: parsed via the new pipeline; eval via
+///     `Constraint::matches`.
+///   - `legacy_residue`: filter strings the new parser
+///     rejected for non-helpful reasons; pass to legacy.
+///   - `helpful_errors`: parse errors with helpful
+///     diagnostics (IncompatiblePredicate / EmptySet /
+///     FeatureNotYet / UnknownWindowUnit / ZeroWindowSize
+///     / WindowSizeOutOfRange) — surface these instead
+///     of falling through to the legacy parser which
+///     would give a worse "no op" error.
+pub fn partition_new_pipeline_filters(
+    raw: &[String],
+) -> (Vec<crate::QueryPlan>, Vec<String>, Vec<String>) {
+    let mut plans: Vec<crate::QueryPlan> = Vec::new();
+    let mut legacy: Vec<String> = Vec::new();
+    let mut helpful: Vec<String> = Vec::new();
+    for raw_str in raw {
+        match crate::parse_query(crate::FilterInput::Cli(raw_str.clone())) {
+            Ok(plan) => plans.push(plan),
+            Err(es) => {
+                let prefer_new = es.iter().any(|e| {
+                    matches!(
+                        e,
+                        crate::ParseError::IncompatiblePredicate { .. }
+                            | crate::ParseError::EmptySet { .. }
+                            | crate::ParseError::FeatureNotYet { .. }
+                            | crate::ParseError::UnknownWindowUnit { .. }
+                            | crate::ParseError::ZeroWindowSize { .. }
+                            | crate::ParseError::WindowSizeOutOfRange { .. }
+                    )
+                });
+                if prefer_new {
+                    for e in es {
+                        helpful.push(format!("--filter {raw_str:?}: {e}"));
+                    }
+                } else {
+                    legacy.push(raw_str.clone());
+                }
+            }
+        }
+    }
+    (plans, legacy, helpful)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -160,3 +160,13 @@ in tests and doctests.
 Cargo's normal query dependency tree excludes core. BICK now reports six
 blocking edges across 14 packages and 31 internal normal dependencies.
 All 655 query unit, integration, and documentation tests passed.
+
+## Web query filter ownership
+
+The query contract owns bio constraints and applies them to the borrowed
+player view. The query implementation owns filter routing between its
+parser and the legacy stat syntax. The web leaderboard uses both shared
+APIs. Existing query imports and legacy fallback behavior are preserved.
+
+The query contract and query library passed 246 focused tests. The web
+still depends on query for parse and evaluation at the leaderboard boundary.
