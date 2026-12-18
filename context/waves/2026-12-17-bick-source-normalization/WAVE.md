@@ -471,3 +471,10 @@ contract. Source and fetch compatibility paths continue to expose the
 same types, including nullable duration. The MoneyPuck goalie and team
 projection modules also consume their normalized row types from the
 contract. Their parser and error compatibility exports remain.
+
+## MoneyPuck game error contract
+
+The team and goalie error enums are shared by the CSV parsers and
+point-in-time projections, together with the row records. The source
+contract retains the existing csv::Error payload and conversion. The
+parsers remain in sources and their compatibility exports are available.

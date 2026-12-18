@@ -2,7 +2,6 @@ use std::collections::BTreeSet;
 
 use chrono::NaiveDate;
 use serde::Deserialize;
-use thiserror::Error;
 
 const REQUIRED_COLUMNS: &[&str] = &[
     "playerId",
@@ -17,22 +16,7 @@ const REQUIRED_COLUMNS: &[&str] = &[
     "goals",
 ];
 
-pub use icelines_source_contract::moneypuck::MoneyPuckGoalieGameRow;
-
-#[derive(Debug, Error)]
-pub enum MoneyPuckGoalieGameError {
-    #[error("MoneyPuck goalie game CSV missing required column(s): {0}")]
-    MissingColumns(String),
-    #[error("MoneyPuck goalie game CSV parse error: {0}")]
-    Csv(#[from] csv::Error),
-    #[error("invalid MoneyPuck goalie game row: {0}")]
-    InvalidRow(String),
-    #[error("no eligible MoneyPuck appearances for goalie {player_id} before {before_date}")]
-    NoEligibleAppearances {
-        player_id: u32,
-        before_date: NaiveDate,
-    },
-}
+pub use icelines_source_contract::moneypuck::{MoneyPuckGoalieGameError, MoneyPuckGoalieGameRow};
 
 #[derive(Debug, Deserialize)]
 struct RawRow {
