@@ -3483,6 +3483,52 @@ async fn l1_player_json_missing_player_uses_shared_envelope_shape() {
 }
 
 #[tokio::test]
+async fn l1_player_awards_json_uses_injected_provider() {
+    use icelines_query_contract::{
+        player_awards::{PlayerAwardsProvider, PlayerAwardsResponse, PlayerAwardsView},
+        view_context::ViewContext,
+    };
+
+    struct FixtureAwards;
+
+    impl PlayerAwardsProvider for FixtureAwards {
+        fn player_awards<'a>(
+            &'a self,
+            player_id: u32,
+            player_name: &'a str,
+            context: ViewContext,
+        ) -> PlayerAwardsResponse<'a> {
+            assert_eq!(player_id, 8478402);
+            assert_eq!(player_name, "Connor McDavid");
+            Box::pin(async move {
+                Ok(PlayerAwardsView::new(context, player_id, player_name, vec![]))
+            })
+        }
+    }
+
+    let _guard = home_env_lock().await;
+    let _home = HomeEnvFixture::new();
+    let app = router(WebState {
+        player_awards_provider: Some(std::sync::Arc::new(FixtureAwards)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/player/8478402/awards")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 64 * 1024).await;
+    assert_data_meta_envelope(&json, "player-awards");
+    assert_eq!(json["data"]["player_name"], "Connor McDavid");
+    assert_eq!(json["meta"]["trophies"], 0);
+}
+
+#[tokio::test]
 async fn l1_records_player_json_envelope_shape() {
     use icelines_core::{identity::PlayerId, stats_repository::RepoError};
     use icelines_fetch::stats_loader::LocalCareerStats;

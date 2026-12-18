@@ -4,7 +4,7 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
-use icelines_core::PlayerAwardsView;
+use icelines_query_contract::player_awards::PlayerAwardsView;
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 pub async fn get_player_awards(
@@ -63,8 +63,8 @@ async fn build_awards_view(
         }
     };
 
-    let view = super::nhl_client()
-        .fetch_player_awards(id, &player_name, context)
+    let view = state.awards()
+        .player_awards(id, &player_name, context)
         .await
         .map_err(|err| {
             crate::api::json_error_meta(
@@ -72,7 +72,7 @@ async fn build_awards_view(
                 "player-awards",
                 serde_json::json!({ "player_id": id }),
                 serde_json::json!({}),
-                err.to_string(),
+                err,
             )
         })?;
     Ok((active_label, view))

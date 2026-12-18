@@ -724,7 +724,9 @@ mod tests {
             games,
             sources: vec![source("https://example.test/scoring", "{}".into())],
         };
-        icelines_fetch::atomic_write::write_json_atomic(&q.path(root.path()), &capture).unwrap();
+        let capture_path = q.path(root.path());
+        std::fs::create_dir_all(capture_path.parent().unwrap()).unwrap();
+        std::fs::write(capture_path, serde_json::to_vec(&capture).unwrap()).unwrap();
         let roster = CurrentRosterCapture {
             schema_version: 1,
             team: "AAA".into(),
@@ -735,11 +737,9 @@ mod tests {
                 serde_json::json!({"forwards":[{"id":1}],"defensemen":[],"goalies":[]}).to_string(),
             ),
         };
-        icelines_fetch::atomic_write::write_json_atomic(
-            &date_range::current_roster_path(root.path(), "AAA").unwrap(),
-            &roster,
-        )
-        .unwrap();
+        let roster_path = date_range::current_roster_path(root.path(), "AAA").unwrap();
+        std::fs::create_dir_all(roster_path.parent().unwrap()).unwrap();
+        std::fs::write(roster_path, serde_json::to_vec(&roster).unwrap()).unwrap();
         let state = WebState {
             snapshots_root: std::sync::Arc::new(Some(root.path().to_owned())),
             ..Default::default()
