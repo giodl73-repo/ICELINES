@@ -30,8 +30,8 @@ use crate::{
     playoffs_bundle::PlayoffsBundle,
     schema::{GoalieStats, SkaterBio, SkaterStats},
 };
-pub use icelines_sources::bundled_artifact::TransactionsEnvelope;
-use icelines_sources::bundled_artifact::{
+pub use icelines_source_contract::bundled_artifact::TransactionsEnvelope;
+use icelines_source_contract::bundled_artifact::{
     parse_bios, parse_goalie_stats, parse_playoffs_bundle, parse_stats, parse_transactions,
 };
 
