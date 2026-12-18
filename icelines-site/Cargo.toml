@@ -12,3 +12,6 @@ serde_json.workspace = true
 [dev-dependencies]
 tempfile.workspace = true
 regex.workspace    = true
+
+[package.metadata.bick]
+role = "implementation"

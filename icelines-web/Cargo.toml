@@ -30,3 +30,6 @@ sha2 = { workspace = true }
 [dev-dependencies]
 tower = { workspace = true }
 tempfile = { workspace = true }
+
+[package.metadata.bick]
+role = "implementation"

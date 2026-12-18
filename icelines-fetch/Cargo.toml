@@ -31,3 +31,6 @@ httpmock.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["rt", "macros"] }
 toml.workspace     = true
+
+[package.metadata.bick]
+role = "implementation"

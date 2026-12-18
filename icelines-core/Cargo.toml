@@ -39,3 +39,6 @@ send-sync = []
 
 [dev-dependencies]
 proptest = { workspace = true }
+
+[package.metadata.bick]
+role = "implementation"
