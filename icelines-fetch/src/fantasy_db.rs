@@ -42,23 +42,7 @@ pub struct TeamRow {
     pub player_count: usize,
 }
 
-/// A full fantasy league snapshot: league metadata, user team, teams, and rosters.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FantasyLeagueSnapshot {
-    pub league: String,
-    pub user_team: String,
-    pub scoring_scheme: String,
-    pub roster_shape: String,
-    pub teams: Vec<FantasyTeamSnapshot>,
-}
-
-/// One team plus its normalized roster names.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FantasyTeamSnapshot {
-    pub name: String,
-    pub owner: String,
-    pub roster: Vec<String>,
-}
+pub use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyTeamSnapshot};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FantasyMatchupScheduleRow {
@@ -144,23 +128,6 @@ pub struct FantasyDecisionOutcomeRow {
     pub material_fingerprint: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub private_notes: Option<String>,
-}
-
-impl FantasyLeagueSnapshot {
-    pub fn all_rostered(&self) -> Vec<String> {
-        self.teams
-            .iter()
-            .flat_map(|team| team.roster.iter().cloned())
-            .collect()
-    }
-
-    pub fn user_rostered(&self) -> Vec<String> {
-        self.teams
-            .iter()
-            .find(|team| team.name == self.user_team)
-            .map(|team| team.roster.clone())
-            .unwrap_or_default()
-    }
 }
 
 /// Opaque handle to the fantasy database.

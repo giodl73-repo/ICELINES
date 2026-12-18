@@ -10,6 +10,7 @@ pub mod clock;
 pub mod freshness;
 pub mod game_cache;
 pub mod favorites_evidence;
+pub mod fantasy;
 pub mod identity;
 pub mod leaderboard;
 pub mod management_behavior;

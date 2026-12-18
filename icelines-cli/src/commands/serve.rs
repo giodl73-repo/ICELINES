@@ -96,6 +96,9 @@ pub async fn run(
     let goal_analysis_root = icelines_fetch::goal_analysis::default_data_root();
     let goal_analysis_live = crate::config::live_feeds_enabled();
     let state = WebState {
+        fantasy_reader: Some(std::sync::Arc::new(
+            icelines_fetch::fantasy_reader::LocalFantasyReader,
+        )),
         admin_data: Some(std::sync::Arc::new(icelines_fetch::admin_data::LocalAdminData)),
         game_cache_loader: Some(std::sync::Arc::new(
             icelines_fetch::game_cache::LocalGameCacheLoader,
