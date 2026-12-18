@@ -1,7 +1,9 @@
 //! Decoded source records shared by IceLines parsers and normalization.
 #![deny(unsafe_code)]
 
+pub mod official_identity_candidates;
 pub mod source_facts;
+pub mod standings;
 pub mod teams;
 
 use serde::{Deserialize, Serialize};
