@@ -201,9 +201,22 @@ async fn acquire_from(
         }
     }
     let id = team_id.context("team not found in official season schedules")?;
+    let teams = source(
+        client,
+        format!("{stats_base}/team?cayenneExp=id={id}"),
+        &mut sources,
+    )
+    .await?;
+    let franchise_id = teams["data"]
+        .as_array()
+        .and_then(|rows| match rows.as_slice() {
+            [team] if team["id"].as_u64() == Some(id) => team["franchiseId"].as_u64(),
+            _ => None,
+        })
+        .context("NHL team lookup did not identify one franchise for the scheduled team")?;
     let expression = format!(
-        "gameTypeId={} and teamId={} and gameDate>=\"{}\" and gameDate<=\"{}\"",
-        query.game_type, id, query.date_from, query.date_to
+        r#"franchiseId={franchise_id} and gameDate<="{} 23:59:59" and gameDate>="{}" and gameTypeId={}"#,
+        query.date_to, query.date_from, query.game_type
     );
     let sort = encode(
         r#"[{"property":"gameId","direction":"ASC"},{"property":"playerId","direction":"ASC"}]"#,
@@ -212,7 +225,7 @@ async fn acquire_from(
     let mut total = None;
     loop {
         ensure!(games.len() < 100_000, "date-range row limit exceeded");
-        let url = format!("{stats_base}/skater/summary?isAggregate=false&isGame=true&start={}&limit=100&sort={sort}&cayenneExp={}",games.len(),encode(&expression));
+        let url = format!("{stats_base}/skater/summary?isAggregate=false&isGame=true&sort={sort}&start={}&limit=100&cayenneExp={}",games.len(),encode(&expression));
         let page = source(client, url, &mut sources).await?;
         let count = page["total"]
             .as_u64()
@@ -299,13 +312,25 @@ mod tests {
             when.method(GET).path("/club-schedule-season/AAA/20262027");
             then.json_body(json!({"games":[{"id":2026020001_u64,"gameDate":"2026-10-05","gameType":2,"gameState":"OFF","homeTeam":{"abbrev":"AAA","id":9001},"awayTeam":{"abbrev":"BBB","id":9002}}]}));
         }).await;
+        let team = server
+            .mock_async(|when, then| {
+                when.method(GET)
+                    .path("/team")
+                    .query_param("cayenneExp", "id=9001");
+                then.json_body(json!({"data": [{"id": 9001, "franchiseId": 71}]}));
+            })
+            .await;
         let row = |id: u32| json!({"playerId":id,"skaterFullName":format!("Player {id}"),"positionCode":"C","teamAbbrev":"AAA","gameId":2026020001_u64,"gameDate":"2026-10-05","gamesPlayed":1,"goals":1,"assists":1,"points":2,"evPoints":1,"ppPoints":1,"shPoints":0});
         let first = server
             .mock_async(|when, then| {
                 when.method(GET)
                     .path("/skater/summary")
                     .query_param("start", "0")
-                    .query_param("isGame", "true");
+                    .query_param("isGame", "true")
+                    .query_param(
+                        "cayenneExp",
+                        r#"franchiseId=71 and gameDate<="2026-11-01 23:59:59" and gameDate>="2026-10-01" and gameTypeId=2"#,
+                    );
                 then.json_body(json!({"total":2,"data":[row(1)]}));
             })
             .await;
@@ -326,7 +351,8 @@ mod tests {
         .await
         .unwrap();
         assert_eq!(c.games.len(), 2);
-        assert_eq!(c.sources.len(), 3);
+        assert_eq!(c.sources.len(), 4);
+        team.assert_async().await;
         assert_eq!(c.game_ids.len(), 1);
         schedule.assert_async().await;
         first.assert_async().await;
