@@ -304,7 +304,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
         offline: request.offline,
         client: NhlApiClient::production(),
     };
-    let mut package = icelines_sources::schema::SeasonPackage {
+    let mut package = icelines_source_contract::schema::SeasonPackage {
         schema_version: 1,
         season: request.season,
         season_type: icelines_domain_kit::season_stats::SeasonType::Regular,

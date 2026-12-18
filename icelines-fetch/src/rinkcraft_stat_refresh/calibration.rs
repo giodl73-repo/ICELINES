@@ -4,7 +4,8 @@ use crate::nhl_api::NhlApiClient;
 use icelines_core::view_model::{
     rinkcraft_skater_context::Context, rinkcraft_stat_scores as scores,
 };
-use icelines_sources::{rinkcraft_skater_context as context, schema::SeasonPackage};
+use icelines_source_contract::schema::SeasonPackage;
+use icelines_sources::rinkcraft_skater_context as context;
 use serde_json::{json, Value};
 use std::{fs, io::Cursor, path::PathBuf};
 

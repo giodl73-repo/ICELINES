@@ -779,7 +779,7 @@ mod tests {
         SourceObjectOutcome, SourceRunManifest, SourceUrl, StagedAssertionId,
         StagedPlayerAssertion,
     };
-    use icelines_sources::fragment::SourcePackageFragment;
+    use icelines_source_contract::fragment::SourcePackageFragment;
 
     fn hash(character: char) -> ContentHash {
         ContentHash::try_new(character.to_string().repeat(64)).unwrap()

@@ -1,3 +1,3 @@
-//! Compatibility facade for provider DTOs owned by `icelines-sources`.
+//! Compatibility facade for decoded provider records.
 
-pub use icelines_sources::schema::*;
+pub use icelines_source_contract::schema::*;

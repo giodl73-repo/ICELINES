@@ -7,7 +7,7 @@ use icelines_source_contract::source_facts::{
     SourceContractError, SourceCoverageBucket, SourceDisclosure, SourceInputRecord, SourcePackage,
     SourceRunManifest,
 };
-use icelines_sources::fragment::SourcePackageFragment;
+use icelines_source_contract::fragment::SourcePackageFragment;
 
 #[derive(Debug, Clone)]
 pub struct SourcePackageBuildInput {

@@ -5,13 +5,10 @@ use std::path::Path;
 fn l0_sources_manifest_has_only_the_reviewed_direct_dependencies() {
     let manifest = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.toml"))
         .expect("read icelines-sources Cargo.toml");
-    let dependencies = manifest
-        .split("[dependencies]")
-        .nth(1)
-        .expect("dependencies section")
-        .split("[dev-dependencies]")
-        .next()
-        .expect("end of dependencies section");
+    let manifest: toml::Value = manifest.parse().expect("parse icelines-sources Cargo.toml");
+    let dependencies = manifest["dependencies"]
+        .as_table()
+        .expect("dependencies table");
 
     for forbidden in [
         "reqwest",
@@ -27,7 +24,13 @@ fn l0_sources_manifest_has_only_the_reviewed_direct_dependencies() {
         "icelines-site",
     ] {
         assert!(
-            !dependencies.contains(forbidden),
+            !dependencies.iter().any(|(alias, declaration)| {
+                declaration
+                    .get("package")
+                    .and_then(toml::Value::as_str)
+                    .unwrap_or(alias)
+                    == forbidden
+            }),
             "icelines-sources has forbidden direct dependency {forbidden}"
         );
     }

@@ -21,7 +21,7 @@ use icelines_sources::ahl::roster_stats::{
     AhlRosterStatsOutput, AhlRosterStatsV1Adapter, AHL_PROVIDER as SOURCE_AHL_PROVIDER,
 };
 use icelines_sources::compat::ahl_identity_review_v1::AhlIdentityReviewV1Adapter;
-use icelines_sources::fragment::SourcePackageFragment;
+use icelines_source_contract::fragment::SourcePackageFragment;
 use icelines_sources::identity_review::IdentityReviewLedgerV1Adapter;
 use icelines_sources::nhl::camp_participation::CampParticipationLedgerV1Adapter;
 use icelines_sources::nhl::contract_control::ContractControlLedgerV1Adapter;
@@ -32,7 +32,7 @@ use icelines_sources::nhl::trade_tracker::NhlTradeTrackerAdapter;
 use icelines_sources::prospect_population::{
     PopulationObjectResult, ProspectPopulationScope, ProspectPopulationSourceFamily,
 };
-use icelines_sources::{SourceAdapter, SourceInput};
+use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 
