@@ -102,7 +102,12 @@ fn contexts_keep_pp_and_ev_denominators_zero_and_unavailable_assist_details_dist
         },
     )]);
     let result = c::build(&[p.clone()], &summary, &rt, &toi, Some(&assists), None).unwrap();
-    let v = &result[&1];
+    let measured = result.into_values().next().unwrap();
+    let v = icelines_core::view_model::rinkcraft_skater_context::Context::new(
+        measured.values,
+        measured.source_credit,
+        measured.notes,
+    );
     v.validate().unwrap();
     assert_eq!(v.values["ev-assists"], 1.5);
     assert_eq!(v.values["pp-assists"], 18.);

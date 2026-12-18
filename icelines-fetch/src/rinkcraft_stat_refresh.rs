@@ -9,9 +9,53 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs,
-    io::Cursor,
+    io::{Cursor, Read},
     path::{Path, PathBuf},
 };
+
+/// Refresh only the selected window's defensive context; ability grades stay intact.
+pub fn enrich_defending_context(
+    profiles: &mut [scores::Profile],
+    season: u32,
+    input: impl Read,
+    source_note: &str,
+) -> Result<usize, String> {
+    let players = profiles
+        .iter()
+        .filter(|p| p.season == season && p.group != "Goalies")
+        .map(|p| Player {
+            player_id: p.player_id,
+            group: p.group.clone(),
+            games: p.games,
+            minutes: p.minutes,
+            metrics: BTreeMap::new(),
+        })
+        .collect::<Vec<_>>();
+    let mut measured = icelines_sources::rinkcraft_defending_context::parse(input, season, &players)?;
+    let matched = measured.len();
+    for p in profiles
+        .iter_mut()
+        .filter(|p| p.season == season && p.group != "Goalies")
+    {
+        if let Some(c) = &mut p.skater_context {
+            c.values.retain(|key, _| !key.starts_with("def-5v5-"));
+            if let Some(values) = measured.remove(&p.player_id) {
+                c.values.extend(values);
+            }
+            c.notes
+                .retain(|n| !n.starts_with("MoneyPuck.com five-on-five source:"));
+            c.notes
+                .push(format!("MoneyPuck.com five-on-five source: {source_note}"));
+            if !c.source_credit.contains("MoneyPuck.com") {
+                c.source_credit
+                    .push_str("; MoneyPuck.com five-on-five results");
+            }
+            c.defending = None;
+        }
+    }
+    icelines_core::view_model::rinkcraft_skater_context::attach_records(profiles, season);
+    Ok(matched)
+}
 
 #[derive(Clone, Debug)]
 pub struct Request {
@@ -543,7 +587,13 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
     let mut profiles = scores::build(request.season, "all strengths · rates per60", &observations)?;
     for p in &mut profiles {
         p.shot_method_sample=shot_method_samples.remove(&p.player_id);
-        p.skater_context = skater_contexts.remove(&p.player_id);
+        p.skater_context = skater_contexts.remove(&p.player_id).map(|measured| {
+            icelines_core::view_model::rinkcraft_skater_context::Context::new(
+                measured.values,
+                measured.source_credit,
+                measured.notes,
+            )
+        });
         if p.group != "Goalies" {p.under_pressure=Some(icelines_core::view_model::rinkcraft_under_pressure::build_with_actions(p,faceoff_samples.remove(&p.player_id),action_samples.remove(&p.player_id)));}
         if p.group == "Goalies" {
             p.shot_context = shot_contexts.remove(&p.player_id);
@@ -559,7 +609,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
         }
     }
     if let Some((raw,capture))=defending_source {
-        icelines_sources::rinkcraft_defending_context::enrich(&mut profiles,request.season,Cursor::new(raw),&format!("{} · {} · SHA-256 {}",capture.captured_at,capture.url,capture.sha256))?;
+        enrich_defending_context(&mut profiles,request.season,Cursor::new(raw),&format!("{} · {} · SHA-256 {}",capture.captured_at,capture.url,capture.sha256))?;
     }else{icelines_core::view_model::rinkcraft_skater_context::attach_records(&mut profiles,request.season);}
     let refreshed = profiles.len();
     let complete = profiles

@@ -30,7 +30,7 @@ pub fn run(
         "https://moneypuck.com/moneypuck/playerData/seasonSummary/{}/regular/skaters.csv",
         season / 10000
     );
-    let matched = icelines_sources::rinkcraft_defending_context::enrich(
+    let matched = icelines_fetch::rinkcraft_stat_refresh::enrich_defending_context(
         &mut data.profiles,
         season,
         Cursor::new(&source),

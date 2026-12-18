@@ -8,7 +8,6 @@ icelines-query-contract = { path = "../icelines-query-contract" }
 icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
 icelines-domain-kit = { path = "../icelines-domain-kit" }
 icelines-source-contract = { path = "../icelines-source-contract" }
-icelines-core = { path = "../icelines-core" }
 chrono.workspace = true
 serde.workspace = true
 serde_json = { workspace = true, features = ["raw_value"] }
@@ -19,6 +18,7 @@ url.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
+icelines-core = { path = "../icelines-core" }
 
 [package.metadata.bick]
 role = "implementation"
