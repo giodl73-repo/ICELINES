@@ -10,10 +10,8 @@ use icelines_core::{
     build_draft_pick_value_curve, source_facts::ContentHash, DraftPickOutcomeObservation,
     DraftPickValueConfig, DraftPickValueCurve,
 };
-use icelines_sources::{
-    adapter::{SourceAdapter, SourceInput},
-    nhl::draft_picks::OfficialNhlDraftPicksAdapter,
-};
+use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
+use icelines_sources::nhl::draft_picks::OfficialNhlDraftPicksAdapter;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};

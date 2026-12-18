@@ -509,3 +509,12 @@ transaction records, and snapshot validation. The fetch crate retains
 network requests, retry policy, and page assembly. Both roster and
 transaction snapshots share the same provider identifier. Existing
 source and fetch imports remain available.
+
+## Draft and identity evidence records
+
+The source contract owns the official landing record, staged draft output,
+and finalized identity-review ledger document and output. The fetch layer
+constructs the ledger document directly through the shared contract.
+Source adapters continue to own evidence validation and release the same
+public types through their existing import paths. The fetch dependency
+still includes concrete draft and landing adapters.

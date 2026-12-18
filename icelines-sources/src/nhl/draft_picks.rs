@@ -18,31 +18,9 @@ use icelines_source_contract::source_facts::{
 use serde::Deserialize;
 use std::collections::BTreeSet;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct StagedDraftSelection {
-    pub proposal_id: ProposalId,
-    pub organization: OrganizationId,
-    pub year: u16,
-    pub round: u8,
-    pub overall: u16,
-    pub position_code: String,
-    pub occurred_at: EffectiveTime,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ForfeitedDraftSlot {
-    pub organization: OrganizationId,
-    pub round: u8,
-    pub overall: u16,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct DraftPicksOutput {
-    pub identity_proposals: Vec<ProviderIdentityProposal>,
-    pub selections: Vec<StagedDraftSelection>,
-    pub staged_assertions: Vec<StagedPlayerAssertion>,
-    pub forfeited_slots: Vec<ForfeitedDraftSlot>,
-}
+pub use icelines_source_contract::draft_picks::{
+    DraftPicksOutput, ForfeitedDraftSlot, StagedDraftSelection,
+};
 
 #[derive(Debug, Clone)]
 pub struct OfficialNhlDraftPicksAdapter {
