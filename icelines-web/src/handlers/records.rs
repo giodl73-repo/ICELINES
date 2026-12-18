@@ -316,23 +316,26 @@ async fn build_player_records_view(
             }
         }
     };
+    let records = state.records_provider.as_deref().ok_or_else(|| {
+        server_error("records-player", anyhow::anyhow!("records provider is unavailable"))
+    })?;
     let view = match metric {
         PlayerWebRecordsMetric::TeamsScoredAgainst => {
-            let goals =
-                icelines_fetch::records_provider::load_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-player", err))?;
+            let goals = records
+                .goals()
+                .map_err(|err| server_error("records-player", err))?;
             PlayerRecordsView::teams_scored_against(context, id, player_name, &goals)
         }
         PlayerWebRecordsMetric::GoaliesScoredAgainst => {
-            let goals =
-                icelines_fetch::records_provider::load_play_by_play_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-player", err))?;
+            let goals = records
+                .play_by_play_goals()
+                .map_err(|err| server_error("records-player", err))?;
             PlayerRecordsView::goalies_scored_against(context, id, player_name, &goals)
         }
         PlayerWebRecordsMetric::FightOpponents => {
-            let fights =
-                icelines_fetch::records_provider::load_fight_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-player", err))?;
+            let fights = records
+                .fights()
+                .map_err(|err| server_error("records-player", err))?;
             PlayerRecordsView::fight_opponents(context, id, player_name, &fights)
         }
     };
@@ -354,23 +357,26 @@ async fn build_team_records_view(
             format!("'{}' is not a valid NHL team abbreviation", abbrev),
         )
     })?;
+    let records = state.records_provider.as_deref().ok_or_else(|| {
+        server_error("records-team", anyhow::anyhow!("records provider is unavailable"))
+    })?;
     let view = match metric {
         TeamWebRecordsMetric::PlayersScored => {
-            let goals =
-                icelines_fetch::records_provider::load_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-team", err))?;
+            let goals = records
+                .goals()
+                .map_err(|err| server_error("records-team", err))?;
             TeamRecordsView::players_scored_against_team(context, team.0, &goals)
         }
         TeamWebRecordsMetric::GoaliesBeaten => {
-            let goals =
-                icelines_fetch::records_provider::load_play_by_play_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-team", err))?;
+            let goals = records
+                .play_by_play_goals()
+                .map_err(|err| server_error("records-team", err))?;
             TeamRecordsView::goalies_beaten_by_team(context, team.0, &goals)
         }
         TeamWebRecordsMetric::FightOpponents => {
-            let fights =
-                icelines_fetch::records_provider::load_fight_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-team", err))?;
+            let fights = records
+                .fights()
+                .map_err(|err| server_error("records-team", err))?;
             TeamRecordsView::fight_opponents_by_team(context, team.0, &fights)
         }
     };

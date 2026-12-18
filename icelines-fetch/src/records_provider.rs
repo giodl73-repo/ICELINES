@@ -1,11 +1,27 @@
 use std::path::PathBuf;
 
 use anyhow::{Context, Result};
-use icelines_core::{FightRecordInput, PlayerGoalRecordInput};
+use icelines_query_contract::records::{FightRecordInput, PlayerGoalRecordInput, RecordsProvider};
 
 use crate::datastore::DataStore;
 use crate::manifest::{DataKey, DataKind};
 use crate::nhl_api::{parse_boxscore, parse_play_by_play};
+
+pub struct LocalRecords;
+
+impl RecordsProvider for LocalRecords {
+    fn goals(&self) -> Result<Vec<PlayerGoalRecordInput>> {
+        load_goal_record_inputs_from_default_store()
+    }
+
+    fn play_by_play_goals(&self) -> Result<Vec<PlayerGoalRecordInput>> {
+        load_play_by_play_goal_record_inputs_from_default_store()
+    }
+
+    fn fights(&self) -> Result<Vec<FightRecordInput>> {
+        load_fight_record_inputs_from_default_store()
+    }
+}
 
 pub fn default_data_root() -> Result<PathBuf> {
     let home = std::env::var_os("HOME")

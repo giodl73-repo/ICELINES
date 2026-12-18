@@ -65,6 +65,8 @@ pub struct WebState {
     pub streak_provider: Option<Arc<dyn StreakProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
+    /// Cached match evidence supplied by the server for records routes.
+    pub records_provider: Option<Arc<dyn icelines_query_contract::records::RecordsProvider>>,
     /// Transaction rows supplied by the server.
     pub transaction_provider: Option<Arc<dyn TransactionProvider>>,
     /// Local history inputs for the career leaderboard.
@@ -185,6 +187,7 @@ impl WebState {
             game_boxscore_provider: None,
             streak_provider: None,
             player_directory: None,
+            records_provider: None,
             career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,
@@ -206,6 +209,7 @@ impl WebState {
             game_boxscore_provider: None,
             streak_provider: None,
             player_directory: None,
+            records_provider: None,
             career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,
