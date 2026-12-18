@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use crate::view_context::ViewContext;
+use crate::{data_status::DataStatusView, snapshot::SnapshotView, view_context::ViewContext};
 
 pub enum SnapshotActivationError {
     Read(String),
@@ -10,22 +10,19 @@ pub enum SnapshotActivationError {
 }
 
 pub trait AdminData: Send + Sync {
-    type DataStatus;
-    type Snapshots;
-
     fn data_status(
         &self,
         root: &Path,
         context: ViewContext,
         shard: Option<String>,
         stale_only: bool,
-    ) -> Result<Self::DataStatus, String>;
+    ) -> Result<DataStatusView, String>;
     fn data_target_exists(&self, root: &Path, target: &str) -> Result<bool, String>;
     fn snapshots(
         &self,
         context: ViewContext,
         selected: Option<&str>,
-    ) -> Result<Self::Snapshots, String>;
+    ) -> Result<SnapshotView, String>;
     fn activate_snapshot(&self, name: &str) -> Result<bool, SnapshotActivationError>;
     fn delete_snapshot(&self, name: &str) -> Result<(), String>;
     fn has_bundle(&self, season: &str) -> bool;
