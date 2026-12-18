@@ -4,9 +4,9 @@
 //! sourced legal-control event. Camp participation is lowered independently.
 
 use chrono::{DateTime, NaiveDate, TimeZone, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::season::Season;
+use icelines_source_contract::source_facts::{
     AdapterVersion, CompatibilityProspectRelationshipFact, CompatibilityProspectRelationshipKind,
     ContentHash, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority, FactId,
     FactSubject, OrganizationId, ParticipationAuthority, ParticipationKind,

@@ -21,7 +21,7 @@
 use chrono::{Datelike, TimeZone};
 use sha2::{Digest, Sha256};
 
-use icelines_core::model::TeamAbbr;
+use icelines_domain_kit::teams::TeamAbbr;
 use icelines_core::transactions::{
     classify, sanitize_description, Transaction, CURRENT_CLASSIFIER_VERSION,
 };

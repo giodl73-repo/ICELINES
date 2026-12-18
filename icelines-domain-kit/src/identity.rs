@@ -31,3 +31,32 @@ impl std::fmt::Display for PlayerId {
         write!(f, "{}", self.0)
     }
 }
+
+/// NHL game id (e.g. 2025020001 = 2025-26 regular season game 1).
+/// Phase Foster — used by `EntityRef::Game` and `DataStore::load_boxscore`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct GameId(pub u64);
+
+#[derive(Debug, Clone, PartialEq, Eq, Error)]
+#[non_exhaustive]
+pub enum GameIdError {
+    #[error("game id must be non-zero")]
+    Zero,
+}
+
+impl GameId {
+    pub fn try_new(value: u64) -> Result<Self, GameIdError> {
+        if value == 0 {
+            Err(GameIdError::Zero)
+        } else {
+            Ok(Self(value))
+        }
+    }
+}
+
+impl std::fmt::Display for GameId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}

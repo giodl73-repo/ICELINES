@@ -8,8 +8,8 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::source_facts::{
+use icelines_domain_kit::identity::PlayerId;
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, ClubRef, EffectivePrecision, EffectiveTime, FactAssertion,
     FactAuthority, FactId, FactSubject, FreshnessClass, OrganizationId, PlayerOrganizationEvent,
     ProviderId, SourceEvidence, SourceFact, SourceId, SourceUrl,

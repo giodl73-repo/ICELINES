@@ -6,7 +6,7 @@ use crate::nhl::contract_publication::ContractPublicationOutput;
 use crate::nhl::draft_picks::DraftPicksOutput;
 use crate::nhl::termination_publication::TerminationPublicationOutput;
 use crate::nhl::trade_tracker::TradeTrackerOutput;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     FactAssertion, ProviderIdentityProposal, SourceExclusion, SourceFact, StagedPlayerAssertion,
 };
 

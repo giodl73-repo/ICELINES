@@ -1,5 +1,5 @@
 use chrono::{DateTime, Utc};
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, PlayerOrganizationEvent, ProviderId, SourceEvidence, SourceFact,
     SourceId, SourceUrl,
 };
