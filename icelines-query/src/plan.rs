@@ -245,15 +245,15 @@ pub enum LeagueAtom {
     Code(String),
     /// `league IN (OHL, WHL, QMJHL)`. Empty set rejected at parse.
     InSet(Vec<String>),
-    /// `league.tier=Junior` — uses `icelines_core::career_history::
+    /// `league.tier=Junior` — uses `icelines_query_contract::career_history::
     /// LeagueTier`'s canonical classification (Phase Calder).
     Tier(LeagueTier),
 }
 
-/// Re-exported from `icelines_core::career_history` so callers
+/// Re-exported from `icelines_query_contract::career_history` so callers
 /// don't have to import both crates. Same enum the canonical
 /// `LeagueAbbrev::tier()` returns.
-pub use icelines_core::career_history::LeagueTier;
+pub use icelines_query_contract::career_history::LeagueTier;
 
 // ── Predicates: shape-by-construction ───────────────────────────
 

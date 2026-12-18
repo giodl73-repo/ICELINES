@@ -97,7 +97,7 @@ fn career_league_matches<R: SeasonStatsRead + ?Sized>(
     };
 
     // Collect stints matching the league axis.
-    let matching_stints: Vec<&icelines_core::career_history::CareerStint> = history
+    let matching_stints: Vec<&icelines_query_contract::career_history::CareerStint> = history
         .stints
         .iter()
         .filter(|s| league_atom_matches(&c.league, s))
@@ -133,7 +133,7 @@ fn career_league_matches<R: SeasonStatsRead + ?Sized>(
 
 fn league_atom_matches(
     atom: &LeagueAtom,
-    stint: &icelines_core::career_history::CareerStint,
+    stint: &icelines_query_contract::career_history::CareerStint,
 ) -> bool {
     match atom {
         LeagueAtom::Code(code) => stint.league.0.eq_ignore_ascii_case(code),
@@ -147,7 +147,7 @@ fn league_atom_matches(
 /// CareerStint (e.g. on-ice xG — boxscore-only).
 fn sum_stat_across_stints(
     stat: icelines_core::stats_catalog::StatId,
-    stints: &[&icelines_core::career_history::CareerStint],
+    stints: &[&icelines_query_contract::career_history::CareerStint],
 ) -> Option<f64> {
     // CareerStint fields are Option<u32>/Option<f32>; sum what's
     // available + return as f64. Junior leagues may not have

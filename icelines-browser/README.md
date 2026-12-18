@@ -2,7 +2,7 @@
 
 Implementation follows `design/plans/2026-10-03-browser-wasm-workbench.md`.
 The engine lives in `icelines-wasm`; its normalization is shared with native
-loaders through `icelines-data`. The browser owns network/file/storage adapters.
+loaders through `icelines_core::source_normalization`. The browser owns network/file/storage adapters.
 
 Open a player in the leaders table and choose **Compare this player**, then pick
 a second player for **Head to head**. It displays the existing shared Rust query

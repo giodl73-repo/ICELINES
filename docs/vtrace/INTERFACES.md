@@ -812,9 +812,10 @@ selection, and missing/mismatched/duplicate sealed official deprecated holds.
 ## IF-BROWSER-001: Portable engine and browser data lifecycle
 
 Owner: HART/KEEL/FORGE/WIRE. Consumers: native loader, WASM worker, browser UI.
-Dependency DAG: core + sources -> icelines-data -> native fetch / icelines-wasm;
-query -> icelines-wasm. icelines-data accepts decoded records and has no I/O.
-Native loader delegates canonical record normalization to the same functions.
+The native fetch and WASM crates call the same normalization functions in
+icelines-core, using decoded records owned by icelines-source-contract.
+icelines-data retains the earlier import path as compatibility re-exports.
+The WASM crate also calls icelines-query.
 The worker owns StatsRepository and returns owned projections; browser storage
 and network acquisition remain adapters. Package v1 and query envelopes are
 versioned; required context/schema is validated before activation.

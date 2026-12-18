@@ -14,3 +14,9 @@ Both normalization fixture tests and both regular-season and playoff
 native/browser parity tests passed. The locked wasm32-unknown-unknown
 check passed with default settings and with sparse-storage. BICK
 reported 22 internal normal edges, down from 25 at the base.
+
+## Contract consumers
+
+On base 2f5153c0, query and fetch still resolved career-history types through core re-exports. Both crates now import the canonical types from their existing icelines-query-contract dependency. The core re-exports continue to support existing callers. Both crates still use core for other behavior, so this change does not remove their Cargo edges to core.
+
+The locked query and fetch library test run passed 888 tests. The browser and interface docs now record the shared normalization path and the compatibility purpose of icelines-data.

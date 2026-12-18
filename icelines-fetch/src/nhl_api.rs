@@ -343,7 +343,7 @@ impl NhlApiClient {
     pub async fn fetch_player_career_history(
         &self,
         player_id: u32,
-    ) -> Result<icelines_core::career_history::CareerHistory, FetchError> {
+    ) -> Result<icelines_query_contract::career_history::CareerHistory, FetchError> {
         let url = format!("{}/player/{player_id}/landing", self.base_web);
         let raw: serde_json::Value = self.get_json(&url).await?;
         crate::career_landing::parse_career_history(player_id, &raw).map_err(|e| {
@@ -384,7 +384,7 @@ impl NhlApiClient {
         &self,
         player_ids: &[u32],
     ) -> (
-        Vec<icelines_core::career_history::CareerHistory>,
+        Vec<icelines_query_contract::career_history::CareerHistory>,
         Vec<(u32, String)>,
     ) {
         let mut histories = Vec::with_capacity(player_ids.len());
