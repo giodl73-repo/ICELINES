@@ -1,4 +1,7 @@
-use chrono::{DateTime, Utc};
+pub use icelines_query_contract::poach::{
+    AvailabilityState, DeploymentSignal, WatchRule, WatchRuleMutationIntent,
+    WatchRuleMutationOperation, WatchRuleTrigger,
+};
 use serde::{Deserialize, Serialize};
 
 use crate::identity::PlayerId;
@@ -288,32 +291,6 @@ pub enum ComponentStatus {
     Estimated,
     Deferred,
     Unavailable,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", tag = "kind")]
-pub enum DeploymentSignal {
-    Actual {
-        source: SourceKind,
-        fetched_at: Option<DateTime<Utc>>,
-        label: String,
-    },
-    Estimated {
-        proxy: String,
-        generated_at: Option<DateTime<Utc>>,
-    },
-    Unknown,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum AvailabilityState {
-    Available,
-    RosteredByUser,
-    Watched,
-    ImportedRostered,
-    ImportedAvailable,
-    Unknown,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -674,129 +651,6 @@ pub fn default_watch_rules_view(context: ViewContext) -> WatchRulesView {
         ],
         warnings: Vec::new(),
     }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct WatchRule {
-    pub id: String,
-    pub label: String,
-    pub enabled: bool,
-    pub trigger: WatchRuleTrigger,
-    pub last_fired: Option<DateTime<Utc>>,
-    pub unsupported_sources: Vec<SourceKind>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum WatchRuleMutationOperation {
-    Create,
-    Enable,
-    Disable,
-    Delete,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct WatchRuleMutationIntent {
-    pub operation: WatchRuleMutationOperation,
-    pub rule_id: String,
-    pub enabled: bool,
-}
-
-impl WatchRuleMutationIntent {
-    pub fn resolve(rule_id: &str, enabled: bool) -> Result<Self, String> {
-        let rule_id = rule_id.trim();
-        if rule_id.is_empty() {
-            return Err("watch rule id is required".to_string());
-        }
-        Ok(Self {
-            operation: if enabled {
-                WatchRuleMutationOperation::Enable
-            } else {
-                WatchRuleMutationOperation::Disable
-            },
-            rule_id: rule_id.to_string(),
-            enabled,
-        })
-    }
-
-    pub fn create(rule_id: &str) -> Result<Self, String> {
-        let rule_id = rule_id.trim();
-        if rule_id.is_empty() {
-            return Err("watch rule id is required".to_string());
-        }
-        Ok(Self {
-            operation: WatchRuleMutationOperation::Create,
-            rule_id: rule_id.to_string(),
-            enabled: true,
-        })
-    }
-
-    pub fn delete(rule_id: &str) -> Result<Self, String> {
-        let rule_id = rule_id.trim();
-        if rule_id.is_empty() {
-            return Err("watch rule id is required".to_string());
-        }
-        Ok(Self {
-            operation: WatchRuleMutationOperation::Delete,
-            rule_id: rule_id.to_string(),
-            enabled: false,
-        })
-    }
-
-    pub fn result_view(
-        &self,
-        context: ViewContext,
-        changed: bool,
-    ) -> crate::view_model::mutation::MutationResultView {
-        let operation = match self.operation {
-            WatchRuleMutationOperation::Create => "create",
-            WatchRuleMutationOperation::Enable => "enable",
-            WatchRuleMutationOperation::Disable => "disable",
-            WatchRuleMutationOperation::Delete => "delete",
-        };
-        let message = if changed {
-            format!("{operation} watch rule '{}'", self.rule_id)
-        } else {
-            format!("No watch rule change needed for '{}'", self.rule_id)
-        };
-        if changed {
-            crate::view_model::mutation::MutationResultView::applied(
-                context,
-                operation,
-                self.rule_id.clone(),
-                message,
-                None,
-            )
-        } else {
-            crate::view_model::mutation::MutationResultView::noop(
-                context,
-                operation,
-                self.rule_id.clone(),
-                message,
-                None,
-            )
-        }
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", tag = "kind")]
-pub enum WatchRuleTrigger {
-    PlayerPromoted {
-        player_id: Option<PlayerId>,
-        evidence: DeploymentSignal,
-    },
-    CategoryThreshold {
-        category: String,
-        threshold: f64,
-    },
-    GoalieBackToBackStart {
-        team: Option<TeamAbbr>,
-    },
-    AvailabilityChanged {
-        player_id: Option<PlayerId>,
-        state: AvailabilityState,
-    },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

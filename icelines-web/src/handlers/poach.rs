@@ -5,18 +5,19 @@ use axum::extract::{Form, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::model::{Position, Season, TeamAbbr};
-use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::view_model::DeploymentSignal;
 use icelines_core::{
     view_model::{
         poach_report_from_board, watch_rules_view_with_persisted,
-        weekly_poach_report_from_board_with_watched, AvailabilityState, PoachAvailabilityFilter,
-        PoachBoardView, PoachPlayerRow, PoachQuery, PoachReportView, WatchRule,
-        WatchRuleMutationIntent, WatchRuleTrigger,
+        weekly_poach_report_from_board_with_watched, PoachAvailabilityFilter, PoachBoardView,
+        PoachPlayerRow, PoachQuery, PoachReportView,
     },
     Completeness, EmptyKind, EmptyState, SourceKind, SourceState, ViewContext, ViewWindow,
 };
+use icelines_query_contract::poach::{
+    AvailabilityState, DeploymentSignal, WatchRule, WatchRuleMutationIntent, WatchRuleTrigger,
+};
 use icelines_query_contract::season::CURRENT_SEASON;
+use icelines_query_contract::season_stats::SeasonType;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]

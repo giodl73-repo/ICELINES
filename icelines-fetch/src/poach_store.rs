@@ -1,13 +1,12 @@
 //! Local SQLite implementation of the Poach data contract.
 
-use icelines_core::view_model::WatchRule;
-use icelines_query_contract::poach::{FantasyRosterKeys, PoachStore};
+use icelines_query_contract::poach::{FantasyRosterKeys, PoachStore, WatchRule};
 
 use crate::fantasy_db::{open_existing_sqlite_read_only_path, FantasyDb};
 
 pub struct LocalPoachStore;
 
-impl PoachStore<WatchRule> for LocalPoachStore {
+impl PoachStore for LocalPoachStore {
     fn watch_rules(&self) -> Vec<WatchRule> {
         let Some(db_path) = watch_db_path() else {
             return Vec::new();
