@@ -5,3 +5,6 @@ edition.workspace = true
 
 [dependencies]
 icelines-core = { path = "../icelines-core" }
+
+[package.metadata.bick]
+role = "implementation"

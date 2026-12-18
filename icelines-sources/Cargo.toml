@@ -16,3 +16,6 @@ url.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
+
+[package.metadata.bick]
+role = "implementation"

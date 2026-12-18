@@ -17,3 +17,6 @@ slice-core.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[package.metadata.bick]
+role = "implementation"
