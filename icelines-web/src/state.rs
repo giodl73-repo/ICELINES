@@ -46,6 +46,7 @@ use icelines_query_contract::favorites_evidence::FavoritesEvidence;
 use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
+use icelines_query_contract::poach::PoachStore;
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
 use icelines_query_contract::scoring::ScoringReader;
@@ -86,6 +87,8 @@ pub struct WebState {
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
     /// Cached game lines and career enrichment for favorites.
     pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
+    /// Poach watch rules and imported roster availability.
+    pub poach_store: Option<Arc<dyn PoachStore<icelines_core::view_model::WatchRule>>>,
     /// Read-only scoring and schedule projections.
     pub scoring_reader: Option<Arc<WebScoringReader>>,
     /// Cached match evidence supplied by the server for records routes.
@@ -143,6 +146,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn poach_store(&self) -> &dyn PoachStore<icelines_core::view_model::WatchRule> {
+        self.poach_store
+            .as_deref()
+            .unwrap_or(&icelines_fetch::poach_store::LocalPoachStore)
+    }
+
     pub(crate) fn scoring(&self) -> &WebScoringReader {
         self.scoring_reader
             .as_deref()
@@ -268,6 +277,7 @@ impl WebState {
             streak_provider: None,
             player_directory: None,
             favorites_evidence_provider: None,
+            poach_store: None,
             scoring_reader: None,
             records_provider: None,
             analytics_cache_reader: None,
@@ -297,6 +307,7 @@ impl WebState {
             streak_provider: None,
             player_directory: None,
             favorites_evidence_provider: None,
+            poach_store: None,
             scoring_reader: None,
             records_provider: None,
             analytics_cache_reader: None,

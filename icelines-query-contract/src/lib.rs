@@ -16,6 +16,7 @@ pub mod player_contract;
 pub mod player_directory;
 pub mod player_read;
 pub mod points;
+pub mod poach;
 pub mod query_provider;
 pub mod records;
 pub mod recall_camp;
