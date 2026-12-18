@@ -451,19 +451,7 @@ impl NumericRange {
 
 // ── Strict mode ─────────────────────────────────────────────────
 
-/// Whether to reject queries whose plan would produce partial
-/// answers (fallback seasons or short windows). Off by default.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum StrictMode {
-    #[default]
-    Off,
-    /// Any season that would emit `[fallback: <season>]` errors.
-    RejectPartialSeasons,
-    /// Any window emitting `[short-window: Ng]` errors.
-    RejectPartialWindows,
-    /// Both.
-    RejectAll,
-}
+pub use icelines_core::query_provider::StrictMode;
 
 // ── Tests ───────────────────────────────────────────────────────
 

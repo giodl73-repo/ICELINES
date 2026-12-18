@@ -32,6 +32,7 @@ pub mod playoff_run;
 pub mod position;
 pub mod position_profile;
 pub mod projection;
+pub mod query_provider;
 pub mod roster_budget;
 pub mod roster_shape;
 pub mod scheme;

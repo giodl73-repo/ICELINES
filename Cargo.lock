@@ -1820,7 +1820,6 @@ dependencies = [
  "httpmock",
  "icelines-core",
  "icelines-data",
- "icelines-query",
  "icelines-sources",
  "icelines-wasm",
  "reqwest",
