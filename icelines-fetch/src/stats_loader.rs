@@ -26,7 +26,7 @@ use icelines_query_contract::career_history::{CareerStatsProvider, CareerStatsSi
 use icelines_query_contract::stats_catalog::{ReportKind, Tier1ReportFile, TIER1_REPORTS};
 use icelines_source_contract::Tier1Row;
 use icelines_core::stats_repository::{RepoError, StatsRepository};
-use icelines_sources::bundled_artifact::parse_tier1_report;
+use icelines_source_contract::bundled_artifact::parse_tier1_report;
 use serde::de::DeserializeOwned;
 use thiserror::Error;
 

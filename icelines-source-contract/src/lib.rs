@@ -2,6 +2,7 @@
 #![deny(unsafe_code)]
 
 pub mod adapter;
+pub mod bundled_artifact;
 pub mod calendar;
 pub mod capwages;
 pub mod current_player_state;
@@ -15,6 +16,7 @@ pub mod goal_analysis;
 pub mod moneypuck;
 pub mod official_identity_candidates;
 pub mod playoff_bracket;
+pub mod playoffs_bundle;
 pub mod player_awards;
 pub mod position_boxscore;
 pub mod prospect_population;

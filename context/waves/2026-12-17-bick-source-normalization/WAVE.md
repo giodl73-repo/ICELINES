@@ -455,3 +455,11 @@ The source contract owns CapWages response records and the deterministic
 conversion to a normalized player contract. Fetch owns credentials, HTTP
 requests, pagination, and batching. The original sources module re-exports
 the shared records and functions for existing callers.
+
+## Bundled season artifact contract
+
+The source contract owns the wire envelopes and decoding for bundled
+season reports, transactions, and historical playoff brackets. Fetch
+continues to own bundle selection, local storage, and season fences.
+Existing source and fetch imports of the playoff artifact types and
+existing source decoding functions remain available.
