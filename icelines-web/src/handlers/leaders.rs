@@ -1,4 +1,3 @@
-pub use icelines_query::url::partition_new_pipeline_filters;
 use crate::state::WebState;
 use crate::templates::{LeaderRow, LeadersTemplate, RecoveryLink, TemplateWarning};
 use askama::Template;
@@ -18,6 +17,22 @@ use icelines_core::{
 };
 use serde::{de::Error as _, Deserialize, Deserializer};
 use std::{fmt::Display, str::FromStr};
+
+fn prepare_filters(
+    state: &WebState,
+    raw: &[String],
+) -> icelines_query_contract::leaderboard::LeaderboardFilters {
+    use icelines_query_contract::leaderboard::LeaderboardFilters;
+
+    match state.leaderboard_query {
+        Some(prepare) => prepare(raw),
+        None => LeaderboardFilters {
+            prepared: Vec::new(),
+            legacy: raw.to_vec(),
+            errors: Vec::new(),
+        },
+    }
+}
 
 /// HTML number inputs submit an empty string when left blank. Treat that as
 /// an absent optional value instead of rejecting the entire query string.
@@ -937,7 +952,11 @@ async fn build_leader_result(
 
     // Wave 19 — partition new-grammar filters from legacy
     // residue, mirroring the /leaders HTML route fix.
-    let (new_plans, legacy_residue, helpful_errs) = partition_new_pipeline_filters(&raw_filters);
+    let icelines_query_contract::leaderboard::LeaderboardFilters {
+        prepared: new_plans,
+        legacy: legacy_residue,
+        errors: helpful_errs,
+    } = prepare_filters(&state, &raw_filters);
     if !helpful_errs.is_empty() {
         return Err(leaders_json_error(
             StatusCode::BAD_REQUEST,
@@ -1030,7 +1049,6 @@ async fn build_leader_result(
                     .join("data"),
             ))
         };
-        let new_plans_clock = icelines_core::freshness::SystemClock;
 
         let mut all: Vec<LeaderRow> = repo
             .skaters(season, season_type)
@@ -1071,14 +1089,12 @@ async fn build_leader_result(
                 if new_plans.is_empty() {
                     return true;
                 }
-                let ctx = icelines_query::EvalCtx::from_clock(
-                    new_plans_provider.as_ref().unwrap(),
-                    icelines_query::StrictMode::Off,
-                    false,
-                    &new_plans_clock,
-                    season.0,
-                );
-                new_plans.iter().all(|plan| plan.root.matches(v, &ctx))
+                let player = v.into();
+                let provider = new_plans_provider.as_ref().unwrap();
+                let today = chrono::Utc::now().date_naive();
+                new_plans
+                    .iter()
+                    .all(|plan| plan.matches(&player, provider, season.0, today))
             })
             .filter(|v| bio.matches(v, season.0))
             .map(|v| {
@@ -1410,7 +1426,11 @@ pub async fn build_leaders_template(
     // league atoms) vs legacy-residue (the leftover that
     // the legacy parser still handles). Helpful errors
     // surface as 400 BadFilter directly.
-    let (new_plans, legacy_residue, helpful_errs) = partition_new_pipeline_filters(&stat_filters);
+    let icelines_query_contract::leaderboard::LeaderboardFilters {
+        prepared: new_plans,
+        legacy: legacy_residue,
+        errors: helpful_errs,
+    } = prepare_filters(&state, &stat_filters);
     if !helpful_errs.is_empty() {
         let body = format!(
             "<!doctype html><html><body>\
@@ -1545,7 +1565,6 @@ pub async fn build_leaders_template(
                     .join("data"),
             ))
         };
-        let new_plans_clock = icelines_core::freshness::SystemClock;
 
         let mut all: Vec<LeaderRow> = repo
             .skaters(season, season_type)
@@ -1590,14 +1609,12 @@ pub async fn build_leaders_template(
                 if new_plans.is_empty() {
                     return true;
                 }
-                let ctx = icelines_query::EvalCtx::from_clock(
-                    new_plans_provider.as_ref().unwrap(),
-                    icelines_query::StrictMode::Off,
-                    false,
-                    &new_plans_clock,
-                    season.0,
-                );
-                new_plans.iter().all(|plan| plan.root.matches(v, &ctx))
+                let player = v.into();
+                let provider = new_plans_provider.as_ref().unwrap();
+                let today = chrono::Utc::now().date_naive();
+                new_plans
+                    .iter()
+                    .all(|plan| plan.matches(&player, provider, season.0, today))
             })
             // QueryA — bio filters via shared icelines-query
             // BioConstraints. No-op when nothing is set; when

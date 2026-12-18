@@ -10,7 +10,10 @@ use icelines_web::{router, WebState};
 use tower::util::ServiceExt;
 
 async fn get(uri: &str) -> axum::http::Response<Body> {
-    let app = router(WebState::new());
+    let app = router(WebState {
+        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        ..WebState::new()
+    });
     app.oneshot(
         Request::builder()
             .uri(uri)

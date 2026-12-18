@@ -170,3 +170,15 @@ APIs. Existing query imports and legacy fallback behavior are preserved.
 
 The query contract and query library passed 246 focused tests. The web
 still depends on query for parse and evaluation at the leaderboard boundary.
+
+## Leaderboard query composition
+
+The CLI server supplies the query implementation through the leaderboard
+contract. Web prepares filters, retains legacy fallbacks, and evaluates
+the returned filters against borrowed player records. Direct router users
+can supply the same preparer through WebState. Without a preparer, the
+router accepts legacy stat filters.
+
+Cargo's normal web dependency tree excludes the query implementation.
+BICK reports five blockers across 14 packages and 30 normal workspace
+dependencies. The web and CLI compile checks passed.

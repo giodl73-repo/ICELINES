@@ -92,7 +92,10 @@ async fn web_match(repo: StatsRepository, filter: &str) -> HashSet<String> {
     // direct-library evaluation. The product default advances annually and
     // must not silently move this historical parity fixture to an empty year.
     let state = WebState::with_repo_and_config(repo, WebConfig::new("20252026", "regular"));
-    let app = router(state);
+    let app = router(WebState {
+        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        ..state
+    });
     let url = format!("/api/v1/leaders?filter={}&top=500", urlencode(filter));
     let response = app
         .oneshot(
