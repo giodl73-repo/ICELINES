@@ -61,3 +61,40 @@ async fn disabled_live_api_cannot_invent_a_missing_goal() {
     .unwrap();
     assert!(body.contains("disabled") && !body.contains("\"audit\""));
 }
+
+#[tokio::test]
+async fn json_route_uses_the_injected_goal_provider() {
+    use icelines_source_contract::goal_analysis::{
+        GoalAnalysisProvider, GoalAnalysisResponse, GoalTarget, GoalVisualizerGoal,
+    };
+    use serde_json::{json, Value};
+
+    struct FixtureProvider;
+    impl GoalAnalysisProvider for FixtureProvider {
+        fn prepare(&self, target: GoalTarget) -> GoalAnalysisResponse<'_, Value> {
+            Box::pin(async move { Ok(json!({"fixture_target": target.key()})) })
+        }
+
+        fn discover(&self, _game: u64) -> GoalAnalysisResponse<'_, Vec<GoalVisualizerGoal>> {
+            Box::pin(async { Ok(Vec::new()) })
+        }
+    }
+
+    let app = router(WebState {
+        goal_analysis_provider: Some(std::sync::Arc::new(FixtureProvider)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/goal-analysis?target=2025021167%2F996")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), 4096).await.unwrap();
+    let value: Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(value, json!({"fixture_target": "2025021167/996"}));
+}

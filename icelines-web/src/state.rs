@@ -49,6 +49,7 @@ use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory}
 use icelines_query_contract::streaks::StreakProvider;
 use icelines_source_contract::calendar::CalendarProvider;
 use icelines_source_contract::game_boxscore::GameBoxscoreProvider;
+use icelines_source_contract::goal_analysis::GoalAnalysisProvider;
 use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
@@ -92,6 +93,7 @@ pub struct WebState {
     /// Goal evidence cache and live-source policy supplied by the boot layer.
     pub goal_analysis_root: Arc<Option<PathBuf>>,
     pub goal_analysis_live: bool,
+    pub goal_analysis_provider: Option<Arc<dyn GoalAnalysisProvider>>,
     /// `StatsRepository` behind a tokio RwLock so multi-threaded axum
     /// handlers can read concurrently. Phase Hart's `!Send + !Sync`
     /// soft-lint is bypassed via `icelines-core`'s `send-sync` feature
@@ -125,6 +127,18 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn goal_analysis(&self) -> Arc<dyn GoalAnalysisProvider> {
+        self.goal_analysis_provider.clone().unwrap_or_else(|| {
+            Arc::new(icelines_fetch::goal_analysis::LocalGoalAnalysis::new(
+                self.goal_analysis_root
+                    .as_ref()
+                    .clone()
+                    .unwrap_or_else(icelines_fetch::goal_analysis::default_data_root),
+                self.goal_analysis_live,
+            ))
+        })
+    }
+
     pub(crate) fn matchup_card_reader(&self) -> Option<Arc<dyn MatchupCardReader<CardDocumentView>>> {
         self.matchup_card_reader
             .clone()
@@ -236,6 +250,7 @@ impl WebState {
             matchup_card_reader: None,
             goal_analysis_root: Arc::new(None),
             goal_analysis_live: false,
+            goal_analysis_provider: None,
         }
     }
 
@@ -262,6 +277,7 @@ impl WebState {
             matchup_card_reader: None,
             goal_analysis_root: Arc::new(None),
             goal_analysis_live: false,
+            goal_analysis_provider: None,
         }
     }
 }
