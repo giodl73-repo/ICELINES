@@ -11,7 +11,8 @@ pub enum Position {
     D,
 }
 impl Position {
-    pub(super) fn factor(self, m: &Model) -> f64 {
+    /// Position-specific exposure multiplier from the finishing model.
+    pub fn factor(self, m: &Model) -> f64 {
         if self == Self::D {
             m.defense_factor
         } else {
