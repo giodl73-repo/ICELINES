@@ -12,7 +12,7 @@
 use std::path::PathBuf;
 
 use icelines_core::career_history::CareerHistory;
-use icelines_core::query_provider::{
+use icelines_query_contract::query_provider::{
     DataProvider, FetchError, FetchEvent, GameStatLine, PlanRequirement,
 };
 
