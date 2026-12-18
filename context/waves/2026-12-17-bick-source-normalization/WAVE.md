@@ -20,3 +20,12 @@ reported 22 internal normal edges, down from 25 at the base.
 On base 2f5153c0, query and fetch still resolved career-history types through core re-exports. Both crates now import the canonical types from their existing icelines-query-contract dependency. The core re-exports continue to support existing callers. Both crates still use core for other behavior, so this change does not remove their Cargo edges to core.
 
 The locked query and fetch library test run passed 888 tests. The browser and interface docs now record the shared normalization path and the compatibility purpose of icelines-data.
+
+## Player landing award records
+
+The NHL source parser now returns the award rows owned by
+`icelines-source-contract::player_awards`. Core retains its existing exports
+and the view's sorting and presentation behavior. Both locked offline
+`icelines-sources` player landing tests passed. Changed-file formatting and
+`git diff --check` passed. BICK still reports eight blocking edges because
+the source adapter has other uses of core.

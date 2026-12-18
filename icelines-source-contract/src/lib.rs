@@ -2,6 +2,7 @@
 #![deny(unsafe_code)]
 
 pub mod official_identity_candidates;
+pub mod player_awards;
 pub mod rinkcraft_edge;
 pub mod rinkcraft_goalie_events;
 pub mod rinkcraft_shot_inputs;
