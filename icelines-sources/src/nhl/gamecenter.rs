@@ -1,4 +1,6 @@
-use icelines_core::{ScoringEventInput, ShotEventKind, ShotLocation, TeamSide};
+use icelines_source_contract::gamecenter_scoring::{
+    ScoringEventInput, ShotEventKind, ShotLocation, TeamSide,
+};
 
 // ── Boxscore types (Phase 7c gap-fix) ─────────────────────────────────────────
 
@@ -582,8 +584,7 @@ fn parse_mmss(s: &str) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_boxscore, parse_play_by_play};
-    use icelines_core::{ShotEventKind, TeamSide};
+    use super::{parse_boxscore, parse_play_by_play, ShotEventKind, TeamSide};
     use serde_json::json;
 
     #[test]
