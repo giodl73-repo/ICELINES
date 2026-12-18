@@ -51,6 +51,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Optional full query parser supplied by the server composition root.
+    pub leaderboard_query: Option<icelines_query_contract::leaderboard::PrepareLeaderboardFilters>,
     /// Goal evidence cache and live-source policy supplied by the boot layer.
     pub goal_analysis_root: Arc<Option<PathBuf>>,
     pub goal_analysis_live: bool,
@@ -100,6 +102,7 @@ impl WebState {
         Self {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(WebConfig::default())),
+            leaderboard_query: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
             goal_analysis_root: Arc::new(None),
@@ -113,6 +116,7 @@ impl WebState {
         Self {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(config)),
+            leaderboard_query: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
             goal_analysis_root: Arc::new(None),

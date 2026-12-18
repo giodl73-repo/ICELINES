@@ -17,7 +17,10 @@ use serde_json::Value;
 use tower::util::ServiceExt;
 
 async fn fetch_envelope(filter: &str) -> Value {
-    let app = router(WebState::new());
+    let app = router(WebState {
+        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        ..WebState::new()
+    });
     let url = format!("/api/v1/leaders?filter={}&top=20", enc(filter));
     let r = app
         .oneshot(

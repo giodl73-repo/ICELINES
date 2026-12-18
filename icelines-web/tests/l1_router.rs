@@ -6949,6 +6949,7 @@ async fn l1_transactions_json_envelope_shape() {
 async fn l1_transactions_json_missing_source_returns_typed_error() {
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
+        leaderboard_query: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
         ..WebState::new()
     };
@@ -6982,6 +6983,7 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
 async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usable() {
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
+        leaderboard_query: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
         ..WebState::new()
     };

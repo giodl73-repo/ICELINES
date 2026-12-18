@@ -51,6 +51,37 @@ pub fn partition_new_pipeline_filters(
     (plans, legacy, helpful)
 }
 
+/// Prepare filters for a surface that uses the query contract.
+pub fn prepare_leaderboard_filters(
+    raw: &[String],
+) -> icelines_query_contract::leaderboard::LeaderboardFilters {
+    use icelines_query_contract::leaderboard::{LeaderboardFilter, LeaderboardFilters};
+
+    let (plans, legacy, errors) = partition_new_pipeline_filters(raw);
+    let prepared = plans
+        .into_iter()
+        .map(|plan| Box::new(plan) as Box<dyn LeaderboardFilter>)
+        .collect();
+    LeaderboardFilters {
+        prepared,
+        legacy,
+        errors,
+    }
+}
+
+impl icelines_query_contract::leaderboard::LeaderboardFilter for crate::QueryPlan {
+    fn matches(
+        &self,
+        player: &icelines_query_contract::player_read::PlayerRead<'_>,
+        provider: &dyn icelines_query_contract::query_provider::DataProvider,
+        season: u32,
+        today: chrono::NaiveDate,
+    ) -> bool {
+        let context = crate::EvalCtx::new(provider, crate::StrictMode::Off, false, today, season);
+        self.root.matches_read(player, &context)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
