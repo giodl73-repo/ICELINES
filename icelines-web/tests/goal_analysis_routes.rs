@@ -2,7 +2,9 @@ use axum::{
     body::{to_bytes, Body},
     http::{Request, StatusCode},
 };
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::ServiceExt;
 #[tokio::test]
 async fn entry_and_invalid_external_selector_are_local_and_safe() {

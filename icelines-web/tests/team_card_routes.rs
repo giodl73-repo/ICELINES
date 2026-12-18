@@ -3,7 +3,9 @@ use axum::http::{Request, StatusCode};
 use chrono::{TimeZone, Utc};
 use icelines_core::{parse_card_document, CardDocumentView, CANONICAL_TEAMS};
 use icelines_fetch::CardPublicationStore;
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use std::sync::Arc;
 use tower::util::ServiceExt;
 

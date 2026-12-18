@@ -12,7 +12,9 @@ use icelines_core::{
     SemanticToken, SourceKind, SourceProvenance, SourceState, StatKey, ValuePrecision, ViewWindow,
 };
 use icelines_fetch::analytics_cache_store::AnalyticsCacheStore;
-use icelines_web::{router, WebConfig, WebState};
+mod support;
+use support::router;
+use icelines_web::{WebConfig, WebState};
 use tempfile::TempDir;
 use tokio::sync::Mutex;
 use tower::util::ServiceExt;

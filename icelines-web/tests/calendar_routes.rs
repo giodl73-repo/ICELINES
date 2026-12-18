@@ -7,7 +7,9 @@ use icelines_source_contract::{
     schedule::ScheduledGame,
     standings::TeamStandingInput,
 };
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use serde_json::Value;
 use tower::ServiceExt;
 

@@ -184,115 +184,131 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn missing_providers(&self) -> Vec<&'static str> {
+        [
+            ("admin_data", self.admin_data.is_some()),
+            ("analytics_cache_reader", self.analytics_cache_reader.is_some()),
+            ("calendar_provider", self.calendar_provider.is_some()),
+            ("career_cohort_provider", self.career_cohort_provider.is_some()),
+            ("career_stats_provider", self.career_stats_provider.is_some()),
+            ("date_range_provider", self.date_range_provider.is_some()),
+            ("fantasy_reader", self.fantasy_reader.is_some()),
+            ("favorites_evidence_provider", self.favorites_evidence_provider.is_some()),
+            ("game_boxscore_provider", self.game_boxscore_provider.is_some()),
+            ("game_cache_loader", self.game_cache_loader.is_some()),
+            ("goal_analysis_provider", self.goal_analysis_provider.is_some()),
+            ("leaderboard_data_factory", self.leaderboard_data_factory.is_some()),
+            ("player_awards_provider", self.player_awards_provider.is_some()),
+            ("player_directory", self.player_directory.is_some()),
+            ("poach_store", self.poach_store.is_some()),
+            ("rinkcraft_reader", self.rinkcraft_reader.is_some()),
+            ("scoring_reader", self.scoring_reader.is_some()),
+            ("streak_provider", self.streak_provider.is_some()),
+            ("transaction_provider", self.transaction_provider.is_some()),
+        ]
+        .into_iter()
+        .filter_map(|(name, provided)| (!provided).then_some(name))
+        .collect()
+    }
+
     pub(crate) fn fantasy_reader(&self) -> Arc<WebFantasyReader> {
-        self.fantasy_reader.clone().unwrap_or_else(|| {
-            Arc::new(icelines_fetch::fantasy_reader::LocalFantasyReader)
-        })
+        self.fantasy_reader
+            .clone()
+            .expect("router requires fantasy_reader")
     }
 
     pub(crate) fn admin_data(&self) -> &WebAdminData {
         self.admin_data
             .as_deref()
-            .unwrap_or(&icelines_fetch::admin_data::LocalAdminData)
+            .expect("router requires admin_data")
     }
 
     pub(crate) fn game_cache_loader(&self) -> &dyn GameCacheLoader {
         self.game_cache_loader
             .as_deref()
-            .unwrap_or(&icelines_fetch::game_cache::LocalGameCacheLoader)
+            .expect("router requires game_cache_loader")
     }
 
     pub(crate) fn awards(&self) -> &dyn PlayerAwardsProvider {
         self.player_awards_provider
             .as_deref()
-            .unwrap_or(&icelines_fetch::player_awards::NhlPlayerAwards)
+            .expect("router requires player_awards_provider")
     }
 
     pub(crate) fn rinkcraft_reader(&self) -> Arc<WebRinkcraftReader> {
-        self.rinkcraft_reader.clone().unwrap_or_else(|| {
-            Arc::new(icelines_fetch::rinkcraft_reader::LocalRinkcraftReader)
-        })
+        self.rinkcraft_reader
+            .clone()
+            .expect("router requires rinkcraft_reader")
     }
 
     pub(crate) fn poach_store(&self) -> &dyn PoachStore<icelines_core::view_model::WatchRule> {
         self.poach_store
             .as_deref()
-            .unwrap_or(&icelines_fetch::poach_store::LocalPoachStore)
+            .expect("router requires poach_store")
     }
 
     pub(crate) fn scoring(&self) -> &WebScoringReader {
         self.scoring_reader
             .as_deref()
-            .unwrap_or(&icelines_fetch::scoring_provider::LocalScoringReader)
+            .expect("router requires scoring_reader")
     }
 
     pub(crate) fn favorites_evidence(&self) -> Arc<dyn FavoritesEvidence<SkaterNightLine>> {
-        self.favorites_evidence_provider.clone().unwrap_or_else(|| {
-            Arc::new(icelines_fetch::favorites_evidence::LocalFavoritesEvidence)
-        })
+        self.favorites_evidence_provider
+            .clone()
+            .expect("router requires favorites_evidence_provider")
     }
 
     pub(crate) fn goal_analysis(&self) -> Arc<dyn GoalAnalysisProvider> {
-        self.goal_analysis_provider.clone().unwrap_or_else(|| {
-            Arc::new(icelines_fetch::goal_analysis::LocalGoalAnalysis::new(
-                self.goal_analysis_root
-                    .as_ref()
-                    .clone()
-                    .unwrap_or_else(icelines_fetch::goal_analysis::default_data_root),
-                self.goal_analysis_live,
-            ))
-        })
+        self.goal_analysis_provider
+            .clone()
+            .expect("router requires goal_analysis_provider")
     }
 
     pub(crate) fn matchup_card_reader(&self) -> Option<Arc<dyn MatchupCardReader<CardDocumentView>>> {
-        self.matchup_card_reader
-            .clone()
-            .or_else(|| self.card_data_root.as_deref().map(local_matchup_card_reader))
+        self.matchup_card_reader.clone()
     }
 
     pub(crate) fn leaderboard_data(&self) -> Box<dyn DataProvider + Send> {
         self.leaderboard_data_factory
-            .unwrap_or(icelines_fetch::query_provider::local_leaderboard_data)()
+            .expect("router requires leaderboard_data_factory")()
     }
 
     pub(crate) fn analytics_cache(&self) -> &dyn AnalyticsCacheReader {
         self.analytics_cache_reader
             .as_deref()
-            .unwrap_or(&icelines_fetch::analytics_cache_store::LocalAnalyticsCache)
+            .expect("router requires analytics_cache_reader")
     }
 
     pub(crate) fn career_stats(&self) -> &dyn CareerStatsProvider<RepoError> {
         self.career_stats_provider
             .as_deref()
-            .unwrap_or(&icelines_fetch::stats_loader::LocalCareerStats)
+            .expect("router requires career_stats_provider")
     }
 
     pub(crate) fn game_boxscores(&self) -> &dyn GameBoxscoreProvider {
         self.game_boxscore_provider
             .as_deref()
-            .unwrap_or(&icelines_fetch::game_boxscore::NhlGameBoxscores)
+            .expect("router requires game_boxscore_provider")
     }
 
     pub(crate) fn streaks(&self) -> &dyn StreakProvider {
         self.streak_provider
             .as_deref()
-            .unwrap_or(&icelines_fetch::streaks_provider::CachedStreaks)
+            .expect("router requires streak_provider")
     }
 
     pub(crate) fn players(&self) -> &dyn PlayerDirectory {
         self.player_directory
             .as_deref()
-            .unwrap_or(&icelines_fetch::stats_loader::BundledPlayerDirectory)
+            .expect("router requires player_directory")
     }
 
     pub(crate) fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
-        match self.transaction_provider.as_deref() {
-            Some(provider) => provider.load_transactions(season),
-            None => icelines_fetch::transactions::LocalTransactions::new(
-                self.snapshots_root.as_deref(),
-            )
-            .load_transactions(season),
-        }
+        self.transaction_provider
+            .as_deref()
+            .expect("router requires transaction_provider")
+            .load_transactions(season)
     }
 
     pub(crate) fn pre_nhl_stints(&self, id: u32) -> Vec<CareerStint> {
@@ -306,21 +322,19 @@ impl WebState {
     pub(crate) fn career_cohorts(&self) -> &dyn CareerCohortProvider {
         self.career_cohort_provider
             .as_deref()
-            .unwrap_or(&icelines_fetch::career_cohort::LocalCareerCohorts)
+            .expect("router requires career_cohort_provider")
     }
 
     pub(crate) fn date_ranges(&self) -> &dyn icelines_source_contract::date_range::DateRangeProvider {
         self.date_range_provider
             .as_deref()
-            .unwrap_or(&icelines_fetch::date_range::NhlDateRangeProvider)
+            .expect("router requires date_range_provider")
     }
 
     pub(crate) fn calendar(&self) -> &dyn CalendarProvider {
-        static DEFAULT: std::sync::OnceLock<icelines_fetch::calendar::NhlCalendar> =
-            std::sync::OnceLock::new();
         self.calendar_provider
             .as_deref()
-            .unwrap_or_else(|| DEFAULT.get_or_init(Default::default))
+            .expect("router requires calendar_provider")
     }
 
     /// Construct a WebState with an empty repository and default
@@ -401,12 +415,6 @@ impl WebState {
             goal_analysis_provider: None,
         }
     }
-}
-
-pub(crate) fn local_matchup_card_reader(
-    data_root: &std::path::Path,
-) -> Arc<dyn MatchupCardReader<CardDocumentView>> {
-    Arc::new(icelines_fetch::CardPublicationStore::under_data_root(data_root))
 }
 
 #[cfg(test)]
