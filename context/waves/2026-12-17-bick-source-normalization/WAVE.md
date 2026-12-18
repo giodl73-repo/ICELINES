@@ -50,3 +50,14 @@ Presentation and achievement rule evaluation continue to live in core.
 BICK still reports eight blocking edges. Possible source references from
 the source adapter to core fell from ten files to eight. Locked offline
 source tests are running locally.
+
+## Gamecenter scoring records
+
+On IceLines base c1fd53f7, the source contract owns Gamecenter scoring
+events, shot location, team side and portable scoring interpretation.
+The NHL parser imports those records directly. Core retains its public
+exports and rendering labels. BICK reports eight blocking edges and
+seven source adapter files referencing core, down from eight.
+
+Changed-file formatting and diff checks passed. The locked offline
+Gamecenter and scoring tests are running locally.

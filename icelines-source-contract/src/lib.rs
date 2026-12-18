@@ -2,6 +2,7 @@
 #![deny(unsafe_code)]
 
 pub mod draft_pick_ownership;
+pub mod gamecenter_scoring;
 pub mod official_identity_candidates;
 pub mod player_awards;
 pub mod rinkcraft_achievements;
