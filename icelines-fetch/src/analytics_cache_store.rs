@@ -188,15 +188,15 @@ fn encode_cache_key(cache_key: &str) -> Result<String, AnalyticsCacheStoreError>
 #[cfg(test)]
 mod tests {
     use chrono::TimeZone;
-    use icelines_domain_kit::season_stats::SeasonType;
-    use icelines_domain_kit::season::Season;
+    use icelines_domain_kit::{season::Season, season_stats::SeasonType};
     use icelines_query_contract::{
         analytics_cache::{
-            build_analytics_cache_record, AnalyticsCacheBuildInput, AnalyticsCacheConsumerView,
-            AnalyticsCacheInvalidation, AnalyticsCacheMetric, AnalyticsCacheQuality,
-            AnalyticsCacheScope, AnalyticsCacheSourceWindow, MetricCell, MetricUnit, MetricValue,
-            SemanticToken, ValuePrecision,
+            build_analytics_cache_record, AnalyticsCacheBuildInput, AnalyticsCacheInvalidation,
+            AnalyticsCacheMetric, AnalyticsCacheQuality, AnalyticsCacheScope,
+            AnalyticsCacheSourceWindow, MetricCell, MetricUnit, MetricValue, SemanticToken,
+            ValuePrecision,
         },
+        analytics_cache_consumer::AnalyticsCacheConsumerView,
         view_context::{
             Completeness, SourceKind, SourceProvenance, SourceState, ViewWarning, ViewWindow,
             WarningKind,

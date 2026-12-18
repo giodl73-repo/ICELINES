@@ -7,10 +7,12 @@ use axum::{
     response::{Html, IntoResponse},
     Json,
 };
-use icelines_query_contract::analytics_cache::{
-    analytics_cache_consumer_envelope, AnalyticsCacheConsumerKind, AnalyticsCacheConsumerMetricRow,
-    AnalyticsCacheConsumerView, MetricUnit, MetricValue, StatKey, ValuePrecision,
-    ANALYTICS_CACHE_CONSUMER_CONTRACT_VERSION,
+use icelines_query_contract::{
+    analytics_cache::{
+        analytics_cache_consumer_envelope, AnalyticsCacheConsumerKind, MetricUnit, MetricValue,
+        StatKey, ValuePrecision, ANALYTICS_CACHE_CONSUMER_CONTRACT_VERSION,
+    },
+    analytics_cache_consumer::{AnalyticsCacheConsumerMetricRow, AnalyticsCacheConsumerView},
 };
 use icelines_fetch::analytics_cache_store::{AnalyticsCacheStore, AnalyticsCacheStoreError};
 use serde::{Deserialize, Serialize};
