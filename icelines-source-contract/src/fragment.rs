@@ -1,5 +1,6 @@
 //! Provider-neutral fragments for source-package assembly.
 
+use crate::draft_picks::DraftPicksOutput;
 use crate::source_facts::{
     FactAssertion, ProviderIdentityProposal, SourceExclusion, SourceFact, StagedPlayerAssertion,
 };
@@ -28,5 +29,15 @@ impl SourcePackageFragment {
             .append(&mut other.staged_player_assertions);
         self.exclusions.append(&mut other.exclusions);
         self
+    }
+}
+
+impl From<&DraftPicksOutput> for SourcePackageFragment {
+    fn from(output: &DraftPicksOutput) -> Self {
+        Self {
+            identity_proposals: output.identity_proposals.clone(),
+            staged_player_assertions: output.staged_assertions.clone(),
+            ..Self::default()
+        }
     }
 }

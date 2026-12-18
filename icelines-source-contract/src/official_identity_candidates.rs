@@ -15,6 +15,14 @@ pub struct OfficialIdentityDraftCoordinates {
     pub overall: u16,
 }
 
+#[derive(Debug, Clone)]
+pub struct OfficialIdentityLandingRecord {
+    pub display_name: String,
+    pub birth_date: Option<String>,
+    pub draft: Option<OfficialIdentityDraftCoordinates>,
+    pub evidence: SourceEvidence,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OfficialIdentityCandidateStatus {

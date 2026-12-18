@@ -10,10 +10,6 @@ use crate::fletch::{
 };
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
-use icelines_source_contract::source_facts::{
-    AdapterVersion, ContentHash, IdentityReviewAction, ProviderId, SourceEvidence, SourceId,
-    SourceUrl,
-};
 use icelines_core::{
     build_official_identity_candidate_board, IdentityReviewWorkboardRow,
     IdentityReviewWorkboardView, OfficialIdentityCandidateBoardView, OfficialIdentityCandidateRow,
@@ -22,13 +18,16 @@ use icelines_core::{
 };
 #[cfg(test)]
 use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
-use icelines_sources::identity_review::{
+use icelines_source_contract::identity_review::{
     IdentityReviewEvidence, IdentityReviewLedgerDocument, IdentityReviewLedgerRow,
     IDENTITY_REVIEW_LEDGER_V1,
 };
-use icelines_sources::nhl::official_identity_landing::{
-    parse_official_identity_landing, OfficialIdentityLandingRecord as LandingRecord,
+use icelines_source_contract::official_identity_candidates::OfficialIdentityLandingRecord as LandingRecord;
+use icelines_source_contract::source_facts::{
+    AdapterVersion, ContentHash, IdentityReviewAction, ProviderId, SourceEvidence, SourceId,
+    SourceUrl,
 };
+use icelines_sources::nhl::official_identity_landing::parse_official_identity_landing;
 use reqwest::Url;
 #[cfg(test)]
 use serde_json::Value;
