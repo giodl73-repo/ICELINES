@@ -5,16 +5,7 @@ use std::time::Duration;
 use chrono::{DateTime, Utc};
 
 pub use icelines_query_contract::freshness::{FetchSource, Freshness, Ttl};
-pub use icelines_query_contract::clock::Clock;
-
-#[derive(Debug, Default)]
-pub struct SystemClock;
-
-impl Clock for SystemClock {
-    fn now(&self) -> DateTime<Utc> {
-        Utc::now()
-    }
-}
+pub use icelines_query_contract::clock::{Clock, SystemClock};
 
 /// Test-only clock — set the wall time explicitly, advance with
 /// `tick`. Lives in production code (not behind `#[cfg(test)]`) so

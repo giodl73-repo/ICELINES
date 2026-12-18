@@ -5,10 +5,13 @@ use std::{
 use axum::extract::{Form, Json, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::{
-    ConfigEntryInput, ConfigMutationIntent, ConfigView, DataMutationIntent, DataMutationOperation,
-    DataStatusView, Season, SnapshotMutationIntent,
-    SnapshotMutationOperation, SnapshotView, CURRENT_SEASON,
+use icelines_core::CURRENT_SEASON;
+use icelines_query_contract::{
+    config::{ConfigEntryInput, ConfigMutationIntent, ConfigView},
+    data_status::{DataMutationIntent, DataMutationOperation, DataStatusView},
+    season::Season,
+    season_stats::SeasonType,
+    snapshot::{SnapshotMutationIntent, SnapshotMutationOperation, SnapshotView},
 };
 use icelines_query_contract::admin_data::SnapshotActivationError;
 use icelines_query_contract::view_context::{ViewContext, ViewWarning, ViewWindow, WarningKind};
@@ -462,7 +465,7 @@ async fn load_game_cache(
         &data_root,
         GameCacheLoadRequest {
             season,
-            season_type: icelines_core::season_stats::SeasonType::parse_lossy(&season_type),
+            season_type: SeasonType::parse_lossy(&season_type),
             teams,
             artifacts,
         },
@@ -637,7 +640,7 @@ async fn load_favorites_game_cache(
         &data_root,
         FavoriteGameCacheLoadRequest {
             season,
-            season_type: icelines_core::season_stats::SeasonType::parse_lossy(&season_type),
+            season_type: SeasonType::parse_lossy(&season_type),
             player_ids,
             teams,
             artifacts,
@@ -781,7 +784,7 @@ fn expected_label(season: &str, season_type: &str) -> String {
 fn default_context() -> ViewContext {
     ViewContext::new(ViewWindow::new(
         Season(CURRENT_SEASON),
-        icelines_core::season_stats::SeasonType::Regular,
+        SeasonType::Regular,
     ))
 }
 

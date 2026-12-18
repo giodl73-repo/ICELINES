@@ -74,10 +74,7 @@ pub type WebFantasyReader = dyn FantasyReader<
     DecisionReview = icelines_core::FantasyDecisionReviewView,
 >;
 
-pub type WebAdminData = dyn AdminData<
-    DataStatus = icelines_core::DataStatusView,
-    Snapshots = icelines_core::SnapshotView,
->;
+pub type WebAdminData = dyn AdminData;
 
 pub type WebRinkcraftReader = dyn RinkcraftReader<
     Repository = icelines_core::stats_repository::StatsRepository,

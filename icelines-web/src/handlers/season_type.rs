@@ -3,13 +3,14 @@ use crate::state::WebState;
 use axum::extract::{Path, State};
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
+use icelines_query_contract::config::SeasonTypeMutationIntent;
 
 pub async fn set_season_type(
     State(state): State<WebState>,
     Path(kind): Path<String>,
     headers: HeaderMap,
 ) -> Response {
-    let intent = icelines_core::SeasonTypeMutationIntent::resolve(
+    let intent = SeasonTypeMutationIntent::resolve(
         &kind,
         headers.get(header::REFERER).and_then(|h| h.to_str().ok()),
     );

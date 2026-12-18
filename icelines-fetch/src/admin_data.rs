@@ -6,9 +6,10 @@ use crate::{
     manifest::{DataKey, DataKind},
     snapshot::SnapshotStore,
 };
-use icelines_core::{DataStatusEntryInput, DataStatusView, SnapshotEntryInput, SnapshotView};
 use icelines_query_contract::{
     admin_data::{AdminData, SnapshotActivationError},
+    data_status::{DataStatusEntryInput, DataStatusView},
+    snapshot::{SnapshotEntryInput, SnapshotView},
     view_context::ViewContext,
 };
 use std::path::Path;
@@ -16,9 +17,6 @@ use std::path::Path;
 pub struct LocalAdminData;
 
 impl AdminData for LocalAdminData {
-    type DataStatus = DataStatusView;
-    type Snapshots = SnapshotView;
-
     fn data_status(
         &self,
         data_root: &Path,
@@ -121,7 +119,7 @@ fn collect_data_status_rows(
     kind_filter: Option<DataKind>,
     stale_only: bool,
 ) -> Vec<DataStatusEntryInput> {
-    let clock = icelines_core::freshness::SystemClock;
+    let clock = icelines_query_contract::clock::SystemClock;
     let kinds: Vec<DataKind> = match kind_filter {
         Some(kind) => vec![kind],
         None => DataKind::all().to_vec(),
