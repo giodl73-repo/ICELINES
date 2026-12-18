@@ -346,3 +346,11 @@ imports and still owns the record projections.
 BICK still reports four blocking production edges. The player records
 route still uses fetch for career hydration, which is separate from
 reading cached match evidence.
+
+## Career stats writes
+
+Career hydration writes normalized player identities and season rows
+through the query contract. `StatsRepository` implements the contract
+using its existing upsert operations, which retain validation, ordering,
+and error propagation. Existing callers can still pass the repository
+directly. Other fetch loaders still use `StatsRepository` directly.

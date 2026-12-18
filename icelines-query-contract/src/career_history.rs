@@ -277,6 +277,18 @@ pub trait CareerCohortProvider: Send + Sync {
     }
 }
 
+/// Destination for normalized identity and season rows from career hydration.
+pub trait CareerStatsSink {
+    type Error;
+
+    fn has_identity(&self, id: icelines_domain_kit::identity::PlayerId) -> bool;
+    fn write_identity(
+        &mut self,
+        identity: crate::identity::PlayerIdentity,
+    ) -> Result<(), Self::Error>;
+    fn write_season(&mut self, stats: crate::season_stats::SeasonStats) -> Result<(), Self::Error>;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
