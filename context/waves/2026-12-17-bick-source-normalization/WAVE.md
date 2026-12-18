@@ -217,3 +217,17 @@ fallback and can inject their own provider.
 Locked offline CLI and web compile checks passed. BICK still reports four
 blockers, including the web dependency on fetch for the default provider
 and other routes.
+
+## Date-range capture composition
+
+The source contract owns shared historical scoring and current-roster
+records, capture validation, and the date-range provider. The NHL adapter
+retains the existing read, refresh, timeout, and atomic cache write
+implementation. The CLI supplies the adapter, while the date-range,
+leaderboard, and biography handlers consume the provider through web
+state. The existing fetch and core imports remain available.
+
+Scoring aggregation remains in core. It uses the same per-row validation
+as the capture reader, so the reader no longer aggregates or sorts rows
+just to validate the captured inputs. BICK still reports four blockers.
+The locked offline core, fetch, and web date-range unit suites passed 14 tests. The CLI and web test-target compile checks passed.

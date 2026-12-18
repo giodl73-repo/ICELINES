@@ -1,129 +1,47 @@
 //! Bounded, paginated official NHL date-range captures shared by CLI and web.
 use crate::nhl_api::NhlApiClient;
-use anyhow::{anyhow, bail, ensure, Context, Result};
+use anyhow::{bail, ensure, Context, Result};
 use chrono::{Datelike, NaiveDate, Utc};
-use icelines_core::date_range::{scoring_rows, GameScoring};
-use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::{
-    collections::BTreeSet,
-    path::{Path, PathBuf},
+use std::{collections::BTreeSet, path::Path};
+
+pub use icelines_source_contract::date_range::{
+    current_roster_path, CapturedSource, CurrentRosterCapture, DateRangeCapture, DateRangeQuery,
+    METHOD,
+};
+use icelines_source_contract::date_range::{
+    roster_ids, CaptureResponse, DateRangeProvider, GameScoring,
 };
 
-pub const METHOD: &str = "Inclusive NHL game dates; only games played for the selected team. Regular season and playoffs remain separate. EV points are official NHL evPoints (all even-strength situations, including 3-on-3 and 4-on-4), not 5-on-5 only. Competition ranks share ties and are recalculated among selected players. P/G and EVP/G use each player's games in this window. Roster filters use the separately dated official current-roster capture; players outside it may have departed or been assigned elsewhere.";
+/// Existing NHL capture storage and refresh implementation.
+pub struct NhlDateRangeProvider;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct DateRangeQuery {
-    pub team: String,
-    pub date_from: NaiveDate,
-    pub date_to: NaiveDate,
-    pub game_type: u8,
-}
-impl DateRangeQuery {
-    pub fn validate(&self) -> Result<()> {
-        ensure!(
-            self.team.len() == 3 && self.team.bytes().all(|c| c.is_ascii_uppercase()),
-            "team must be a three-letter NHL abbreviation"
-        );
-        ensure!(
-            self.date_from <= self.date_to,
-            "start date must be on or before end date"
-        );
-        ensure!(
-            (self.date_to - self.date_from).num_days() <= 1096,
-            "date range is limited to three years per capture"
-        );
-        ensure!(
-            self.date_to < Utc::now().date_naive(),
-            "end date must be a completed NHL game date before today (UTC)"
-        );
-        ensure!(
-            self.date_from.year() >= 1917,
-            "NHL game dates begin in 1917"
-        );
-        ensure!(
-            matches!(self.game_type, 2 | 3),
-            "game type must be regular or playoff"
-        );
-        Ok(())
+impl DateRangeProvider for NhlDateRangeProvider {
+    fn load_date_range(&self, root: &Path, query: &DateRangeQuery) -> Result<DateRangeCapture> {
+        load(root, query)
     }
-    pub fn path(&self, root: &Path) -> PathBuf {
-        root.join("date-ranges").join(format!(
-            "{}-{}-{}-{}.json",
-            self.team, self.date_from, self.date_to, self.game_type
-        ))
+
+    fn load_current_roster(&self, root: &Path, team: &str) -> Result<CurrentRosterCapture> {
+        load_current_roster(root, team)
+    }
+
+    fn refresh_date_range<'a>(
+        &'a self,
+        root: &'a Path,
+        query: &'a DateRangeQuery,
+    ) -> CaptureResponse<'a, DateRangeCapture> {
+        Box::pin(refresh(root, query))
+    }
+
+    fn refresh_current_roster<'a>(
+        &'a self,
+        root: &'a Path,
+        team: &'a str,
+    ) -> CaptureResponse<'a, CurrentRosterCapture> {
+        Box::pin(refresh_current_roster(root, team))
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CapturedSource {
-    pub url: String,
-    pub sha256: String,
-    /// Exact captured bytes as UTF-8, preserving reproducibility without a live API.
-    pub body: String,
-}
-
-/// Membership at capture time, independently dated from the historical query.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CurrentRosterCapture {
-    pub schema_version: u32,
-    pub team: String,
-    pub fetched_at: String,
-    pub player_ids: BTreeSet<u32>,
-    pub source: CapturedSource,
-}
-fn validate_team(team: &str) -> Result<()> {
-    ensure!(
-        team.len() == 3 && team.bytes().all(|c| c.is_ascii_uppercase()),
-        "team must be a three-letter NHL abbreviation"
-    );
-    Ok(())
-}
-pub fn current_roster_path(root: &Path, team: &str) -> Result<PathBuf> {
-    validate_team(team)?;
-    Ok(root.join("current-rosters").join(format!("{team}.json")))
-}
-fn roster_ids(body: &str) -> Result<BTreeSet<u32>> {
-    let roster: serde_json::Value = serde_json::from_str(body)?;
-    let mut ids = BTreeSet::new();
-    for group in ["forwards", "defensemen", "goalies"] {
-        for player in roster[group]
-            .as_array()
-            .with_context(|| format!("current roster is missing {group}"))?
-        {
-            let id = u32::try_from(
-                player["id"]
-                    .as_u64()
-                    .context("roster player is missing an ID")?,
-            )?;
-            ensure!(ids.insert(id), "duplicate player in current roster");
-        }
-    }
-    ensure!(!ids.is_empty(), "current roster is empty");
-    Ok(ids)
-}
-impl CurrentRosterCapture {
-    pub fn validate(&self, team: &str) -> Result<()> {
-        validate_team(team)?;
-        ensure!(
-            self.schema_version == 1 && self.team == team,
-            "current-roster capture context mismatch"
-        );
-        ensure!(
-            self.source.url == format!("https://api-web.nhle.com/v1/roster/{team}/current"),
-            "current-roster source mismatch"
-        );
-        ensure!(
-            self.source.sha256 == format!("{:x}", Sha256::digest(self.source.body.as_bytes())),
-            "current-roster source digest mismatch"
-        );
-        ensure!(
-            self.player_ids == roster_ids(&self.source.body)?,
-            "current-roster membership does not match source"
-        );
-        Ok(())
-    }
-}
 pub fn load_current_roster(root: &Path, team: &str) -> Result<CurrentRosterCapture> {
     let bytes = std::fs::read(current_roster_path(root, team)?).context(
         "current-roster evidence unavailable; use Refresh data & run or --refresh to capture it",
@@ -162,45 +80,6 @@ pub async fn refresh_current_roster(root: &Path, team: &str) -> Result<CurrentRo
     capture.validate(team)?;
     crate::atomic_write::write_json_atomic(&path, &capture)?;
     Ok(capture)
-}
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DateRangeCapture {
-    pub schema_version: u32,
-    pub query: DateRangeQuery,
-    pub fetched_at: String,
-    pub game_ids: BTreeSet<u64>,
-    pub games: Vec<GameScoring>,
-    pub sources: Vec<CapturedSource>,
-}
-impl DateRangeCapture {
-    pub fn validate(&self, query: &DateRangeQuery) -> Result<()> {
-        ensure!(
-            self.schema_version == 1 && self.query == *query,
-            "capture schema or query mismatch"
-        );
-        scoring_rows(
-            &self.games,
-            &query.team,
-            query.date_from,
-            query.date_to,
-            query.game_type,
-            "points",
-        )
-        .map_err(|e| anyhow!(e))?;
-        let present: BTreeSet<_> = self.games.iter().map(|g| g.game_id).collect();
-        ensure!(
-            present == self.game_ids,
-            "NHL scoring coverage does not match the completed schedule"
-        );
-        ensure!(!self.sources.is_empty(), "capture has no source evidence");
-        for s in &self.sources {
-            ensure!(
-                format!("{:x}", Sha256::digest(s.body.as_bytes())) == s.sha256,
-                "source digest mismatch"
-            );
-        }
-        Ok(())
-    }
 }
 pub fn load(root: &Path, query: &DateRangeQuery) -> Result<DateRangeCapture> {
     query.validate()?;

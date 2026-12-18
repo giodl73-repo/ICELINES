@@ -1215,7 +1215,7 @@ async fn build_leader_result(
 fn roster_for_query(
     state: &WebState,
     q: &LeadersQuery,
-) -> Result<Option<icelines_fetch::date_range::CurrentRosterCapture>, Response> {
+) -> Result<Option<icelines_source_contract::date_range::CurrentRosterCapture>, Response> {
     let scope = q.roster.as_deref().unwrap_or("all");
     if scope == "all" {
         return Ok(None);
@@ -1241,7 +1241,7 @@ fn roster_for_query(
         )
             .into_response()
     })?;
-    icelines_fetch::date_range::load_current_roster(root, &team.to_ascii_uppercase())
+    state.date_ranges().load_current_roster(root, &team.to_ascii_uppercase())
         .map(Some)
         .map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()).into_response())
 }

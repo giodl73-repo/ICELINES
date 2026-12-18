@@ -3,23 +3,8 @@ use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct GameScoring {
-    pub player_id: u32,
-    pub skater_full_name: String,
-    pub position_code: String,
-    pub team_abbrev: String,
-    pub game_id: u64,
-    pub game_date: NaiveDate,
-    pub games_played: u32,
-    pub goals: u32,
-    pub assists: u32,
-    pub points: u32,
-    pub ev_points: u32,
-    pub pp_points: u32,
-    pub sh_points: u32,
-}
+pub use icelines_source_contract::date_range::GameScoring;
+use icelines_source_contract::date_range::{validate_scoring_rows, validate_scoring_window};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ScoringRow {
@@ -234,32 +219,13 @@ pub fn scoring_rows(
     game_type: u8,
     sort: &str,
 ) -> Result<Vec<ScoringRow>, String> {
-    if from > to {
-        return Err("start date must be on or before end date".into());
-    }
-    if !matches!(game_type, 2 | 3) {
-        return Err("game type must be regular or playoff".into());
-    }
+    validate_scoring_window(from, to, game_type)?;
     if !valid_scoring_sort(sort) {
         return Err("sort must be a date-range table column key".into());
     }
-    let mut seen = BTreeSet::new();
+    validate_scoring_rows(games, team, from, to, game_type)?;
     let mut rows = BTreeMap::<u32, ScoringRow>::new();
     for g in games {
-        if g.team_abbrev != team
-            || g.game_date < from
-            || g.game_date > to
-            || g.game_id / 10000 % 100 != u64::from(game_type)
-            || g.games_played != 1
-        {
-            return Err("source row is outside requested team/date/game-type scope".into());
-        }
-        if !seen.insert((g.game_id, g.player_id)) {
-            return Err("duplicate player/game record".into());
-        }
-        if g.points != g.goals + g.assists || g.points != g.ev_points + g.pp_points + g.sh_points {
-            return Err("source scoring breakdown does not reconcile".into());
-        }
         let r = rows.entry(g.player_id).or_insert_with(|| ScoringRow {
             player_id: g.player_id,
             name: g.skater_full_name.clone(),
