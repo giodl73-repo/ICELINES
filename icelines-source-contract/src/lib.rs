@@ -5,6 +5,7 @@ pub mod adapter;
 pub mod bundled_artifact;
 pub mod calendar;
 pub mod capwages;
+pub mod contracts_csv;
 pub mod current_player_state;
 pub mod date_range;
 pub mod draft_pick_ownership;
@@ -37,6 +38,7 @@ pub mod shift_chart;
 pub mod source_facts;
 pub mod standings;
 pub mod teams;
+pub mod yahoo_eligibility;
 
 /// One raw NHL API row from a Tier-1 endpoint. Implementors expose
 /// the `seasonId` field for the per-endpoint fence (DI-29).
