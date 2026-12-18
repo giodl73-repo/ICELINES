@@ -43,6 +43,7 @@ use icelines_core::{
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::card_publication::MatchupCardReader;
 use icelines_query_contract::favorites_evidence::FavoritesEvidence;
+use icelines_query_contract::game_cache::GameCacheLoader;
 use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
@@ -97,6 +98,8 @@ pub struct WebState {
     pub player_awards_provider: Option<Arc<dyn PlayerAwardsProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
+    /// Explicit game-cache load operations.
+    pub game_cache_loader: Option<Arc<dyn GameCacheLoader>>,
     /// Cached game lines and career enrichment for favorites.
     pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
     /// Poach watch rules and imported roster availability.
@@ -160,6 +163,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn game_cache_loader(&self) -> &dyn GameCacheLoader {
+        self.game_cache_loader
+            .as_deref()
+            .unwrap_or(&icelines_fetch::game_cache::LocalGameCacheLoader)
+    }
+
     pub(crate) fn awards(&self) -> &dyn PlayerAwardsProvider {
         self.player_awards_provider
             .as_deref()
@@ -303,6 +312,7 @@ impl WebState {
             streak_provider: None,
             player_awards_provider: None,
             player_directory: None,
+            game_cache_loader: None,
             favorites_evidence_provider: None,
             poach_store: None,
             rinkcraft_reader: None,
@@ -335,6 +345,7 @@ impl WebState {
             streak_provider: None,
             player_awards_provider: None,
             player_directory: None,
+            game_cache_loader: None,
             favorites_evidence_provider: None,
             poach_store: None,
             rinkcraft_reader: None,
