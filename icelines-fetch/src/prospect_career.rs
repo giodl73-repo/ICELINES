@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{Datelike, NaiveDate};
-use icelines_core::career_history::{CareerGameType, CareerHistory, LeagueTier};
+use icelines_query_contract::career_history::{CareerGameType, CareerHistory, LeagueTier};
 use icelines_core::{
     build_prospect_development_study, build_prospect_discovery_board,
     build_prospect_goalie_development_study, build_prospect_program_board_with_goalies,
@@ -579,7 +579,7 @@ fn exclusion(
 mod tests {
     use super::*;
     use crate::prospect_discovery::{ProspectLeagueContextAuthority, ProspectLeaguePlayerContext};
-    use icelines_core::career_history::{CareerStint, LeagueAbbrev};
+    use icelines_query_contract::career_history::{CareerStint, LeagueAbbrev};
     use icelines_core::model::Season;
     use icelines_core::{
         ProspectAvailabilityStatus, ProspectOpportunityStatus, ProspectTrajectory,

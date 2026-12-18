@@ -19,9 +19,9 @@
 //!   "Erie", "Edmonton Oilers", "Canada"). Falls back to
 //!   `teamCommonName.default` when `teamName` is absent (rare).
 
-use icelines_core::career_history::CareerHistory;
+use icelines_query_contract::career_history::CareerHistory;
 #[cfg(test)]
-use icelines_core::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
+use icelines_query_contract::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
 #[cfg(test)]
 use icelines_core::model::Season;
 use icelines_core::{PlayerAwardsView, ViewContext};
@@ -340,9 +340,9 @@ pub async fn augment_career_history_for_player(
 /// - Other / youth (GTHL/CSSHL/Brick — too noisy for the card)
 /// - Playoff stints (development arc focuses on regular-season pace)
 pub fn extract_pre_nhl_stints(
-    history: &icelines_core::career_history::CareerHistory,
-) -> Vec<icelines_core::career_history::CareerStint> {
-    use icelines_core::career_history::{CareerGameType, LeagueTier};
+    history: &icelines_query_contract::career_history::CareerHistory,
+) -> Vec<icelines_query_contract::career_history::CareerStint> {
+    use icelines_query_contract::career_history::{CareerGameType, LeagueTier};
     history
         .stints
         .iter()
@@ -382,7 +382,7 @@ fn local_awards_store_path() -> Option<std::path::PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::career_history::LeagueTier;
+    use icelines_query_contract::career_history::LeagueTier;
     use icelines_core::season_stats::SeasonType;
     use icelines_core::{ViewContext, ViewWindow};
 
@@ -835,7 +835,7 @@ mod tests {
     ///   international, and youth (Other) all dropped.
     #[test]
     fn l0_extract_pre_nhl_stints_filters_correctly() {
-        let history = icelines_core::career_history::CareerHistory {
+        let history = icelines_query_contract::career_history::CareerHistory {
             player_id: 8478402,
             stints: vec![
                 stint(20122013, "OHL", 1, CareerGameType::Regular), // junior  — keep
@@ -860,7 +860,7 @@ mod tests {
     /// Calder.3 / l0_extract_pre_nhl_stints_empty_history
     #[test]
     fn l0_extract_pre_nhl_stints_empty_history() {
-        let h = icelines_core::career_history::CareerHistory {
+        let h = icelines_query_contract::career_history::CareerHistory {
             player_id: 1,
             stints: vec![],
         };
@@ -871,7 +871,7 @@ mod tests {
     /// — A career-NHL'er yields empty; renderers skip the section.
     #[test]
     fn l0_extract_pre_nhl_stints_only_nhl_returns_empty() {
-        let h = icelines_core::career_history::CareerHistory {
+        let h = icelines_query_contract::career_history::CareerHistory {
             player_id: 1,
             stints: vec![
                 stint(20152016, "NHL", 1, CareerGameType::Regular),

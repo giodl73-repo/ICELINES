@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use chrono::Utc;
-use icelines_core::career_history::CareerHistory;
+use icelines_query_contract::career_history::CareerHistory;
 use icelines_core::freshness::{Clock, FetchSource, Freshness, SystemClock, Ttl};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;

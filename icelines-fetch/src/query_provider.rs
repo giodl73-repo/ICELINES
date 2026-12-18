@@ -3,7 +3,7 @@
 //!
 //! Walks the Boxscore manifest shard, parses each persisted
 //! boxscore, and builds `GameStatLine` records for sliding-window
-//! evaluation. This crate implements the interface from icelines-core.
+//! evaluation. This crate implements the interface from icelines-query-contract.
 //!
 //! For A.2.4 only `fetch_game_lines` is wired against real data;
 //! `ensure` is a no-op (full on-demand fetching ships in a
@@ -11,7 +11,7 @@
 
 use std::path::PathBuf;
 
-use icelines_core::career_history::CareerHistory;
+use icelines_query_contract::career_history::CareerHistory;
 use icelines_query_contract::query_provider::{
     DataProvider, FetchError, FetchEvent, GameStatLine, PlanRequirement,
 };
