@@ -310,3 +310,15 @@ Eleven career-related HTTP tests passed. The injected provider case
 covers both player views and scouting, including filtering out the NHL
 stint. Locked offline CLI, web, and fetch test targets compiled. BICK
 still reports the four blocking production edges.
+
+## Shared streak input provider
+
+The query contract owns streak input records and a read interface for
+player and team streaks. The fetch adapter opens the existing cache
+and preserves game and shot coverage. Core still builds the streak
+views and retains its existing input type imports. The CLI supplies
+the adapter, and embedded routers retain the same default.
+
+Locked offline CLI, web, and fetch test targets compiled. The team
+handler no longer references fetch directly. BICK still reports four
+blocking production edges.

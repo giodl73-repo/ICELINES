@@ -15,5 +15,6 @@ pub mod season_read;
 pub mod season_stats;
 pub mod url_input;
 pub mod stats_catalog;
+pub mod streaks;
 pub mod timeframe;
 pub mod view_context;

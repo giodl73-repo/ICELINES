@@ -4,35 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::view_model::{SourceKind, SourceState, ViewContext};
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct PlayerGameLineInput {
-    pub game_id: u64,
-    pub date: Option<String>,
-    pub player_id: u32,
-    pub player_name: String,
-    pub team: String,
-    pub opponent: String,
-    pub goals: u32,
-    pub assists: u32,
-}
-
-impl PlayerGameLineInput {
-    pub fn points(&self) -> u32 {
-        self.goals + self.assists
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct PlayerShotLineInput {
-    pub game_id: u64,
-    pub date: Option<String>,
-    pub player_id: u32,
-    pub player_name: String,
-    pub team: String,
-    pub opponent: String,
-    pub shots_on_goal: u32,
-    pub shot_attempts: u32,
-}
+pub use icelines_query_contract::streaks::{PlayerGameLineInput, PlayerShotLineInput};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlayerStreakRow {
