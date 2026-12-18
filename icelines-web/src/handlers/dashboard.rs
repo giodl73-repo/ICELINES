@@ -1160,9 +1160,9 @@ fn leaders_query_from_workspace(path: &str) -> (super::leaders::LeadersQuery, St
         match key {
             "points-mode" => {
                 q.points_mode = if value == "even-strength" {
-                    icelines_query::PointsMode::EvenStrength
+                    icelines_query_contract::points::PointsMode::EvenStrength
                 } else {
-                    icelines_query::PointsMode::All
+                    icelines_query_contract::points::PointsMode::All
                 }
             }
             "sort" => q.sort = Some(value),
