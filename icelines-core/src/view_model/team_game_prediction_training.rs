@@ -75,14 +75,7 @@ pub struct TeamGamePredictionTrainingObservation {
     pub source_fingerprints: Vec<String>,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamGamePredictionOutcomeInput {
-    pub season: u32,
-    pub game_id: u64,
-    pub outcome_recorded_at: DateTime<Utc>,
-    pub home_won: bool,
-    pub source_fingerprint: String,
-}
+pub use icelines_source_contract::game_outcome::TeamGamePredictionOutcomeInput;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TeamGamePredictionObservationSet {

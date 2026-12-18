@@ -16,7 +16,7 @@ use icelines_source_contract::source_facts::{
     SourceDisclosure, SourceDisclosureCode, SourceEvidence, SourceFact, SourceFreshness,
     SourceInputRecord, SourceObjectState, SourcePackage, SourceRunManifest,
 };
-use icelines_core::CANONICAL_TEAMS;
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
 use icelines_sources::ahl::roster_stats::{
     AhlRosterStatsOutput, AhlRosterStatsV1Adapter, AHL_PROVIDER as SOURCE_AHL_PROVIDER,
 };

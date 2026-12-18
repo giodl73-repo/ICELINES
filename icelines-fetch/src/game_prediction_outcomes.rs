@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use chrono::{DateTime, Utc};
-use icelines_core::TeamGamePredictionOutcomeInput;
+use icelines_source_contract::game_outcome::TeamGamePredictionOutcomeInput;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
