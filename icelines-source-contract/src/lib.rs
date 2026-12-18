@@ -2,6 +2,8 @@
 #![deny(unsafe_code)]
 
 pub mod adapter;
+pub mod ahl_hockeytech;
+pub mod ahl_transactions;
 pub mod bundled_artifact;
 pub mod calendar;
 pub mod capwages;

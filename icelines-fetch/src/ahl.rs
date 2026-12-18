@@ -13,15 +13,15 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use thiserror::Error;
 
-use icelines_sources::ahl::hockeytech::{
+use icelines_source_contract::ahl_hockeytech::{
     build_team_roster_stats as build_team_roster_stats_source, parse_team_catalog,
     resolve_regular_season, ProviderSeason, ProviderTeam,
 };
 #[cfg(test)]
-use icelines_sources::ahl::hockeytech::{
+use icelines_source_contract::ahl_hockeytech::{
     deduplicate_roster_players, parse_skater, report_rows, string_field, team_report_rows,
 };
-pub use icelines_sources::ahl::hockeytech::{
+pub use icelines_source_contract::ahl_hockeytech::{
     AhlGoalieSeasonRow, AhlRosterPlayer, AhlRosterStatsSnapshot, AhlSkaterSeasonRow,
     AhlTeamRosterStats, AHL_PROVIDER, AHL_ROSTER_SOURCE_URL, AHL_ROSTER_STATS_SCHEMA,
     AHL_STATS_SOURCE_URL,
@@ -64,16 +64,16 @@ pub enum AhlFeedError {
     Validation(String),
 }
 
-impl From<icelines_sources::ahl::hockeytech::AhlHockeytechError> for AhlFeedError {
-    fn from(error: icelines_sources::ahl::hockeytech::AhlHockeytechError) -> Self {
+impl From<icelines_source_contract::ahl_hockeytech::AhlHockeytechError> for AhlFeedError {
+    fn from(error: icelines_source_contract::ahl_hockeytech::AhlHockeytechError) -> Self {
         match error {
-            icelines_sources::ahl::hockeytech::AhlHockeytechError::Schema(message) => {
+            icelines_source_contract::ahl_hockeytech::AhlHockeytechError::Schema(message) => {
                 Self::Schema(message)
             }
-            icelines_sources::ahl::hockeytech::AhlHockeytechError::SeasonNotFound(message) => {
+            icelines_source_contract::ahl_hockeytech::AhlHockeytechError::SeasonNotFound(message) => {
                 Self::SeasonNotFound(message)
             }
-            icelines_sources::ahl::hockeytech::AhlHockeytechError::Validation(message) => {
+            icelines_source_contract::ahl_hockeytech::AhlHockeytechError::Validation(message) => {
                 Self::Validation(message)
             }
         }
@@ -3427,7 +3427,7 @@ fn filter_teams(
 }
 
 fn season_label(season: u32) -> Result<String, AhlFeedError> {
-    icelines_sources::ahl::hockeytech::season_label(season).map_err(Into::into)
+    icelines_source_contract::ahl_hockeytech::season_label(season).map_err(Into::into)
 }
 
 fn current_affiliates_for(season: u32) -> BTreeMap<String, String> {
@@ -3443,7 +3443,7 @@ fn current_affiliates_for(season: u32) -> BTreeMap<String, String> {
 
 /// Parse the JSONP wrappers used by Statview (`({...})` and `([...])`).
 pub fn parse_jsonp(body: &str) -> Result<Value, AhlFeedError> {
-    icelines_sources::ahl::hockeytech::parse_jsonp(body).map_err(Into::into)
+    icelines_source_contract::ahl_hockeytech::parse_jsonp(body).map_err(Into::into)
 }
 
 #[cfg(test)]
