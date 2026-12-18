@@ -1788,6 +1788,7 @@ dependencies = [
  "csv",
  "icelines-domain-kit",
  "icelines-query-contract",
+ "icelines-rinkcraft-kit",
  "icelines-site-contract",
  "icelines-source-contract",
  "once_cell",
@@ -1870,6 +1871,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "icelines-rinkcraft-kit"
+version = "0.26.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "statrs",
+]
+
+[[package]]
 name = "icelines-site"
 version = "0.26.0"
 dependencies = [
@@ -1912,6 +1923,7 @@ dependencies = [
  "html-escape",
  "icelines-core",
  "icelines-domain-kit",
+ "icelines-rinkcraft-kit",
  "icelines-source-contract",
  "serde",
  "serde_json",
