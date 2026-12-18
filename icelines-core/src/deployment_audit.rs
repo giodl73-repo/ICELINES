@@ -1,5 +1,7 @@
 //! Exploratory captured-data audit. Usage tiers are not observed lines/pairs.
 //! Counts remain descriptive; prior-rate comparators are conditional on realized TOI.
+use icelines_rinkcraft_kit::observed_units::capture_id;
+pub(crate) use icelines_rinkcraft_kit::observed_units::capture_number as number;
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, error::Error, path::Path};
 
@@ -14,27 +16,10 @@ pub(crate) fn rows(path: &Path) -> Result<Vec<Value>> {
         .clone())
 }
 
-pub(crate) fn number(row: &Value, field: &str) -> Result<f64> {
-    let value = row
-        .get(field)
-        .and_then(Value::as_f64)
-        .ok_or_else(|| format!("Missing numeric {field}"))?;
-    if !value.is_finite() || value < 0.0 {
-        return Err(format!("Invalid {field}").into());
-    }
-    Ok(value)
-}
-
-pub(crate) fn id(row: &Value, field: &str) -> Result<u64> {
-    row.get(field)
-        .and_then(Value::as_u64)
-        .ok_or_else(|| format!("Missing integer {field}").into())
-}
-
 pub(crate) fn index(rows: Vec<Value>, field: &str) -> Result<BTreeMap<u64, Value>> {
     let mut out = BTreeMap::new();
     for row in rows {
-        let key = id(&row, field)?;
+        let key = capture_id(&row, field)?;
         if out.insert(key, row).is_some() {
             return Err(format!("Duplicate {field}: {key}").into());
         }
