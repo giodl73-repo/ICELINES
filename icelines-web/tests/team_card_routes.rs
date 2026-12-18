@@ -249,6 +249,7 @@ async fn player_line_matchup_route_prefers_the_published_catalog() {
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        player_directory: None,
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
@@ -285,6 +286,7 @@ async fn player_line_matchup_route_fails_closed_on_a_corrupt_catalog() {
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        player_directory: None,
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,

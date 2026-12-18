@@ -486,7 +486,7 @@ async fn build_player_scoring_view(
 > {
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let player_name = icelines_fetch::stats_loader::find_player_candidate_by_id(player_id)
+    let player_name = state.players().candidate_by_id(player_id)
         .map(|candidate| candidate.full_name)
         .unwrap_or_else(|| player_id.to_string());
     let view = match open_existing_data_store("player-scoring")? {
@@ -567,7 +567,7 @@ async fn build_tonight_intel_view(
     let favorite_players: Vec<(String, Option<u32>)> = favorites
         .iter()
         .filter(|(kind, _key)| kind == "player")
-        .map(|(_kind, key)| (key.clone(), resolve_favorite_player_id(key)))
+        .map(|(_kind, key)| (key.clone(), resolve_favorite_player_id(state, key)))
         .collect();
     let context = ViewContext::new(ViewWindow::new(season, season_type));
     let view = match open_existing_data_store("tonight-intel")? {
@@ -1298,12 +1298,12 @@ fn data_root() -> Option<std::path::PathBuf> {
         .map(|home| home.join(".icelines").join("data"))
 }
 
-fn resolve_favorite_player_id(key: &str) -> Option<u32> {
+fn resolve_favorite_player_id(state: &WebState, key: &str) -> Option<u32> {
     let key = key.trim();
     if let Ok(pid) = key.parse::<u32>() {
         return Some(pid);
     }
-    icelines_fetch::stats_loader::resolve_player_id_by_name(key)
+    state.players().first_named_id(key)
 }
 
 #[cfg(test)]

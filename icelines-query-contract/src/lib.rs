@@ -6,6 +6,7 @@ pub mod clock;
 pub mod identity;
 pub mod leaderboard;
 pub mod player_contract;
+pub mod player_directory;
 pub mod player_read;
 pub mod points;
 pub mod query_provider;

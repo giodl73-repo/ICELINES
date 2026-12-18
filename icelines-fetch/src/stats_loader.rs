@@ -777,23 +777,23 @@ pub fn resolve_player_id_by_name(name: &str) -> Option<u32> {
     None
 }
 
-/// Phase Lady Byng (LB.3) — one match candidate from a bundled-bio
-/// name search. Carries enough context for a disambiguation prompt
-/// when more than one match exists.
-#[derive(Debug, Clone)]
-pub struct PlayerCandidate {
-    pub pid: u32,
-    pub full_name: String,
-    /// Most recent team abbreviation seen for this pid in the bundle
-    /// scan. `None` if no team data was carried (rare; goalies' summary
-    /// rows always have it).
-    pub last_team: Option<String>,
-    /// Most recent season YYYYZZZZ id this pid was seen in.
-    pub last_season: Option<u32>,
-    /// True if the candidate came from goalie-summary rows (vs skater
-    /// bios). Both lookups run; this flag tells the caller whether
-    /// to dispatch GoalieDetailById vs PlayerById when resolving.
-    pub is_goalie: bool,
+pub use icelines_query_contract::player_directory::PlayerCandidate;
+
+/// Directory backed by the bundled bios and goalie summaries.
+pub struct BundledPlayerDirectory;
+
+impl icelines_query_contract::player_directory::PlayerDirectory for BundledPlayerDirectory {
+    fn candidates(&self, name: &str) -> Vec<PlayerCandidate> {
+        find_player_candidates(name)
+    }
+
+    fn candidate_by_id(&self, pid: u32) -> Option<PlayerCandidate> {
+        find_player_candidate_by_id(pid)
+    }
+
+    fn first_named_id(&self, name: &str) -> Option<u32> {
+        resolve_player_id_by_name(name)
+    }
 }
 
 /// Walk bundled bios newest-first and return EVERY pid whose normalized

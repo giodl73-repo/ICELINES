@@ -10,6 +10,7 @@ use crate::templates::{
     WatchlistTemplate,
 };
 use askama::Template;
+use icelines_query_contract::player_directory::{PlayerCandidate, PlayerDirectory};
 use axum::extract::{Form, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
@@ -70,7 +71,7 @@ pub async fn get_favorites(
     // tonight's stat line. Best-effort: missing bundle bios
     // → row drops to "no resolved pid"; missing boxscore →
     // dash row.
-    let stat_lines = compute_player_stat_lines(&members).await;
+    let stat_lines = compute_player_stat_lines(state.players(), &members).await;
     let view = FavoritesView::from_members(
         context,
         group.clone(),
@@ -92,7 +93,7 @@ pub async fn get_favorites(
             .rows
             .iter()
             .filter(|row| row.kind == "player")
-            .map(favorite_player_row)
+            .map(|row| favorite_player_row(state.players(), row))
             .collect(),
         teams: view
             .rows
@@ -129,7 +130,7 @@ pub async fn get_watchlist(State(state): State<crate::WebState>) -> Response {
             .rows
             .iter()
             .filter(|row| row.kind == "player")
-            .map(watchlist_player_row)
+            .map(|row| watchlist_player_row(state.players(), row))
             .collect(),
         teams: view
             .rows
@@ -146,10 +147,13 @@ pub async fn get_watchlist(State(state): State<crate::WebState>) -> Response {
     render_template(tmpl)
 }
 
-pub async fn get_favorites_json(Query(query): Query<FavoritesQuery>) -> Response {
+pub async fn get_favorites_json(
+    State(state): State<crate::WebState>,
+    Query(query): Query<FavoritesQuery>,
+) -> Response {
     let group = selected_group(query.group.as_deref());
     let members = read_group_members(&group);
-    let stat_lines = compute_player_stat_lines(&members).await;
+    let stat_lines = compute_player_stat_lines(state.players(), &members).await;
     let view = FavoritesView::from_members(
         ViewContext::new(ViewWindow::new(
             Season(icelines_core::CURRENT_SEASON),
@@ -254,8 +258,8 @@ fn favorite_member_inputs(members: &[(String, String)]) -> Vec<FavoriteMemberInp
         .collect()
 }
 
-fn favorite_player_row(row: &FavoriteMemberRow) -> FavoritePlayerRow {
-    let resolved = resolve_favorite_player(&row.key);
+fn favorite_player_row(players: &dyn PlayerDirectory, row: &FavoriteMemberRow) -> FavoritePlayerRow {
+    let resolved = resolve_favorite_player(players, &row.key);
     FavoritePlayerRow {
         key: row.key.clone(),
         display_name: resolved
@@ -269,14 +273,14 @@ fn favorite_player_row(row: &FavoriteMemberRow) -> FavoritePlayerRow {
     }
 }
 
-fn resolve_favorite_player(key: &str) -> Option<icelines_fetch::stats_loader::PlayerCandidate> {
+fn resolve_favorite_player(players: &dyn PlayerDirectory, key: &str) -> Option<PlayerCandidate> {
     let key = key.trim();
     if let Ok(pid) = key.parse::<u32>() {
-        return icelines_fetch::stats_loader::find_player_candidate_by_id(pid);
+        return players.candidate_by_id(pid);
     }
 
     let needle = icelines_core::name::normalize_name(key);
-    let mut exact_matches: Vec<_> = icelines_fetch::stats_loader::find_player_candidates(key)
+    let mut exact_matches: Vec<_> = players.candidates(key)
         .into_iter()
         .filter(|candidate| icelines_core::name::normalize_name(&candidate.full_name) == needle)
         .collect();
@@ -445,8 +449,8 @@ fn watch_note_inputs(
         .collect()
 }
 
-fn watchlist_player_row(row: &WatchlistMemberRow) -> WatchlistPlayerRow {
-    let resolved = resolve_favorite_player(&row.key);
+fn watchlist_player_row(players: &dyn PlayerDirectory, row: &WatchlistMemberRow) -> WatchlistPlayerRow {
+    let resolved = resolve_favorite_player(players, &row.key);
     WatchlistPlayerRow {
         key: row.key.clone(),
         display_name: resolved
@@ -510,6 +514,7 @@ fn read_watch_rule_rows() -> Vec<WatchRuleTemplateRow> {
 /// drops in below the player's name. Empty when no boxscore
 /// data is on disk yet — caller falls back to plain listing.
 pub(super) async fn compute_player_stat_lines(
+    players: &dyn PlayerDirectory,
     members: &[(String, String)],
 ) -> std::collections::HashMap<String, String> {
     use std::collections::HashMap;
@@ -534,7 +539,7 @@ pub(super) async fn compute_player_stat_lines(
         if kind != "player" {
             continue;
         }
-        let Some(pid) = icelines_fetch::stats_loader::resolve_player_id_by_name(name) else {
+        let Some(pid) = players.first_named_id(name) else {
             continue;
         };
         for (game_id, raw) in &cached_boxscores {
