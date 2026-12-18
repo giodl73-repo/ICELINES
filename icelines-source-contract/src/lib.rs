@@ -1,9 +1,11 @@
 //! Decoded source records shared by IceLines parsers and normalization.
 #![deny(unsafe_code)]
 
+pub mod adapter;
 pub mod calendar;
 pub mod date_range;
 pub mod draft_pick_ownership;
+pub mod fragment;
 pub mod game_boxscore;
 pub mod game_outcome;
 pub mod gamecenter_scoring;
@@ -20,6 +22,7 @@ pub mod rinkcraft_shot_inputs;
 pub mod rinkcraft_skater_context;
 pub mod rinkcraft_unit_links;
 pub mod schedule;
+pub mod schema;
 pub mod series_momentum;
 pub mod source_facts;
 pub mod standings;

@@ -21,7 +21,7 @@ use icelines_core::{
     OfficialIdentityDraftCoordinates,
 };
 #[cfg(test)]
-use icelines_sources::adapter::{SourceAdapter, SourceInput};
+use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
 use icelines_sources::identity_review::{
     IdentityReviewEvidence, IdentityReviewLedgerDocument, IdentityReviewLedgerRow,
     IDENTITY_REVIEW_LEDGER_V1,
