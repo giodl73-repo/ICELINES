@@ -6,12 +6,12 @@ use chrono::{DateTime, TimeZone, Utc};
 use icelines_core::career_history::{CareerGameType, CareerHistory, CareerStint, LeagueAbbrev};
 use icelines_domain_kit::identity::PlayerId;
 use icelines_domain_kit::season::Season;
+use icelines_source_contract::player_awards::{PlayerAwardRow, PlayerAwardSeasonRow};
 use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority,
     FactId, FactSubject, FreshnessClass, OrganizationId, PlayerOrganizationEvent, ProviderId,
     SourceEvidence, SourceFact, SourceUrl,
 };
-use icelines_core::{PlayerAwardRow, PlayerAwardSeasonRow};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

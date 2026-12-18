@@ -1,27 +1,8 @@
 use serde::{Deserialize, Serialize};
 
-use crate::model::Season;
 use crate::view_model::{Completeness, SourceKind, SourceState, ViewContext};
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct PlayerAwardSeasonRow {
-    pub season: Season,
-    pub game_type_id: u8,
-    pub games_played: Option<u32>,
-    pub goals: Option<u32>,
-    pub assists: Option<u32>,
-    pub points: Option<u32>,
-    pub plus_minus: Option<i32>,
-    pub pim: Option<u32>,
-    pub hits: Option<u32>,
-    pub blocked_shots: Option<u32>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct PlayerAwardRow {
-    pub trophy: String,
-    pub seasons: Vec<PlayerAwardSeasonRow>,
-}
+pub use icelines_source_contract::player_awards::{PlayerAwardRow, PlayerAwardSeasonRow};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlayerAwardsView {
