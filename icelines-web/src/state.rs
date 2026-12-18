@@ -37,6 +37,7 @@ use std::sync::Arc;
 
 use icelines_core::stats_repository::StatsRepository;
 use tokio::sync::RwLock;
+use icelines_source_contract::calendar::CalendarProvider;
 
 use crate::config::WebConfig;
 
@@ -51,6 +52,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Calendar data adapter supplied by the server.
+    pub calendar_provider: Option<Arc<dyn CalendarProvider>>,
     /// Optional full query parser supplied by the server composition root.
     pub leaderboard_query: Option<icelines_query_contract::leaderboard::PrepareLeaderboardFilters>,
     /// Goal evidence cache and live-source policy supplied by the boot layer.
@@ -87,6 +90,14 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn calendar(&self) -> &dyn CalendarProvider {
+        static DEFAULT: std::sync::OnceLock<icelines_fetch::calendar::NhlCalendar> =
+            std::sync::OnceLock::new();
+        self.calendar_provider
+            .as_deref()
+            .unwrap_or_else(|| DEFAULT.get_or_init(Default::default))
+    }
+
     /// Construct a WebState with an empty repository and default
     /// (current-season, regular) config. King.1.5 wires this from
     /// `commands::serve::run`, populating the repo via the existing
@@ -103,6 +114,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
+            calendar_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
             goal_analysis_root: Arc::new(None),
@@ -117,6 +129,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
+            calendar_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
             goal_analysis_root: Arc::new(None),

@@ -83,7 +83,7 @@ pub(super) async fn build_playoffs_result(state: &WebState) -> PlayoffsResult {
     };
 
     // 1. Try bundled (instant, historical seasons).
-    let bundled = icelines_fetch::bundled::load_playoffs(&season_str).map(|b| b.to_bracket());
+    let bundled = state.calendar().bundled_playoffs(&season_str);
 
     let (bracket, source_label, fetch_error) = if let Some(bracket) = bundled {
         (
@@ -107,8 +107,7 @@ pub(super) async fn build_playoffs_result(state: &WebState) -> PlayoffsResult {
                 )),
             )
         } else {
-            let client = super::nhl_client();
-            match client.fetch_playoff_bracket(year).await {
+            match state.calendar().live_playoffs(year).await {
                 Ok(bracket) => (
                     playoff_bracket_input(bracket),
                     format!("live · /v1/playoff-bracket/{year}"),

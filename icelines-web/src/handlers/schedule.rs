@@ -128,15 +128,15 @@ pub(super) async fn build_schedule_result(state: &WebState, q: &ScheduleQuery) -
 
     let (games, fetch_error) = if team_upper.is_empty() {
         match active_date.as_deref() {
-            Some(date) => match super::nhl_client().fetch_schedule_for_date(date).await {
+            Some(date) => match state.calendar().date_schedule(date).await {
                 Ok(games) => (games.into_iter().map(scheduled_game_input).collect(), None),
                 Err(e) => (Vec::new(), Some(e.to_string())),
             },
             None => (Vec::new(), None),
         }
     } else {
-        match super::nhl_client()
-            .fetch_team_season_schedule(&team_upper, &season_str)
+        match state.calendar()
+            .team_schedule(&team_upper, &season_str)
             .await
         {
             Ok(games) => (games.into_iter().map(scheduled_game_input).collect(), None),

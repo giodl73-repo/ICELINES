@@ -205,3 +205,15 @@ preserve their existing record imports.
 Fetch still supplies the schedule requests and playoff bundle fallback.
 The record move leaves the four blocking BICK edges in place.
 All 38 focused NHL source tests passed with locked offline Cargo.
+
+## Calendar provider composition
+
+The source contract now defines the calendar provider for schedule games,
+standings, and historical or live playoff brackets. The CLI server supplies
+the NHL adapter. Schedule, scores, playoff, team-season, and dashboard
+handlers consume the provider. Embedded routers retain the existing NHL
+fallback and can inject their own provider.
+
+Locked offline CLI and web compile checks passed. BICK still reports four
+blockers, including the web dependency on fetch for the default provider
+and other routes.
