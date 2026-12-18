@@ -427,3 +427,10 @@ The server supplies the published matchup reader to the card routes.
 Missing catalog entries keep the bundled fallback. Invalid publications
 still fail before rendering. The disk adapter retains the catalog and
 document fingerprint validation, and existing data-root callers remain usable.
+
+## Team behavior rankings
+
+The query contract owns behavior evidence, profiles, calibration, and
+rankings. The fetch adapter prepares input counts and the web handler
+decodes the sealed ranking artifact through the contract. Existing
+core and fetch import paths remain available.
