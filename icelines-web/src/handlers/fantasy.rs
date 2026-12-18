@@ -9,12 +9,6 @@ use axum::response::{Html, IntoResponse, Response};
 use chrono::{Datelike, Duration, NaiveDate, Utc};
 use icelines_core::model::{Position, Season};
 use icelines_core::season_stats::SeasonType;
-use icelines_core::timeframe::Timeframe;
-use icelines_core::view_model::{
-    Completeness, FantasyDailyDeltaInput, FantasyDailyPlayerInput, FantasyDailyTeamInput,
-    FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput, FantasyMatchupWeekInput, SourceKind,
-    SourceState,
-};
 use icelines_core::{
     build_fantasy_simulation_view, resolve_fantasy_scenario_roster_details, FantasyReadinessView,
     FantasyReadinessWorkflow, FantasyRosterGapInput, FantasyRosterGapView,
@@ -22,16 +16,7 @@ use icelines_core::{
     FantasySimulationRosterTeamInput, FantasySimulationScenarioRosterInput, FantasySimulationView,
     FantasyTodayState, FantasyTodayV2View, Scheme,
 };
-use icelines_fetch::datastore::DataStore;
-use icelines_fetch::fantasy_daily::build_fantasy_daily_delta_view;
-use icelines_fetch::fantasy_db::FantasyDb;
-use icelines_fetch::fantasy_decision_review_service::assemble_fantasy_decision_review;
-use icelines_fetch::fantasy_matchup::build_fantasy_matchup_week_view;
-use icelines_fetch::fantasy_readiness_service::{
-    assemble_fantasy_readiness, FantasyReadinessAssemblyRequest,
-};
-use icelines_fetch::fantasy_today_service::{assemble_fantasy_today, FantasyTodayAssemblyRequest};
-use icelines_fetch::schedule_remaining::remaining_games_by_team_from_cache;
+use icelines_query_contract::fantasy::FantasyTodayQuery;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
@@ -271,27 +256,18 @@ async fn load_fantasy_readiness_contract(
         .as_deref()
         .map(parse_readiness_workflow)
         .transpose()?;
-    let mut today = FantasyTodayAssemblyRequest::from_default_paths(
-        q.league.clone(),
-        q.team.clone(),
+    let reader = state.fantasy_reader();
+    let query = FantasyTodayQuery {
+        league: q.league.clone(),
+        team: q.team.clone(),
         stats_season,
-        icelines_core::CURRENT_SEASON,
-        Utc::now(),
-    )
-    .map_err(|error| error.to_string())?;
-    today.local_date = q
-        .date
-        .as_deref()
-        .map(|value| {
-            NaiveDate::parse_from_str(value, "%Y-%m-%d")
-                .map_err(|error| format!("invalid date '{value}': {error}"))
-        })
-        .transpose()?;
-    tokio::task::spawn_blocking(move || {
-        assemble_fantasy_readiness(FantasyReadinessAssemblyRequest { today, workflow })
-    })
-    .await
-    .map_err(|error| format!("join local readiness assembler: {error}"))?
+        schedule_season: icelines_core::CURRENT_SEASON,
+        evaluated_at: Utc::now(),
+        date: q.date.clone(),
+    };
+    tokio::task::spawn_blocking(move || reader.readiness(query, workflow))
+        .await
+        .map_err(|error| format!("join local readiness assembler: {error}"))?
 }
 
 fn parse_readiness_workflow(value: &str) -> Result<FantasyReadinessWorkflow, String> {
@@ -442,10 +418,10 @@ pub async fn get_fantasy_week_plan(
 }
 
 pub async fn get_fantasy_decision_review_json(
-    State(_state): State<WebState>,
+    State(state): State<WebState>,
     Query(q): Query<FantasyWebQuery>,
 ) -> Response {
-    no_store(match build_fantasy_decision_review_web(&q) {
+    no_store(match build_fantasy_decision_review_web(&state, &q) {
         Ok(view) => axum::Json(view).into_response(),
         Err(message) => (
             StatusCode::BAD_REQUEST,
@@ -461,10 +437,10 @@ pub async fn get_fantasy_decision_review_json(
 }
 
 pub async fn get_fantasy_decision_review(
-    State(_state): State<WebState>,
+    State(state): State<WebState>,
     Query(q): Query<FantasyWebQuery>,
 ) -> Response {
-    no_store(match build_fantasy_decision_review_web(&q) {
+    no_store(match build_fantasy_decision_review_web(&state, &q) {
         Ok(view) => Html(render_fantasy_decision_review_html(&view)).into_response(),
         Err(message) => (
             StatusCode::BAD_REQUEST,
@@ -478,6 +454,7 @@ pub async fn get_fantasy_decision_review(
 }
 
 fn build_fantasy_decision_review_web(
+    state: &WebState,
     q: &FantasyWebQuery,
 ) -> Result<icelines_core::FantasyDecisionReviewView, String> {
     if q.week.is_some() && q.season.is_some() {
@@ -495,27 +472,9 @@ fn build_fantasy_decision_review_web(
             Ok(date)
         })
         .transpose()?;
-    let db = open_existing_fantasy_db()?;
-    let league = if let Some(name) = q.league.as_deref() {
-        db.list_leagues()
-            .map_err(|error| error.to_string())?
-            .into_iter()
-            .find(|league| league.name == name)
-            .ok_or_else(|| format!("fantasy league '{name}' not found"))?
-    } else {
-        db.get_active_league()
-            .map_err(|error| error.to_string())?
-            .ok_or_else(|| "no active fantasy league found".to_owned())?
-    };
-    assemble_fantasy_decision_review(
-        &db,
-        &league,
-        q.top.unwrap_or(20).clamp(1, 500),
-        week,
-        q.season.clone(),
-        false,
+    state.fantasy_reader().decision_review(
+        q.league.as_deref(), q.top.unwrap_or(20).clamp(1, 500), week, q.season.clone(),
     )
-    .map_err(|error| error.to_string())
 }
 
 fn render_fantasy_decision_review_html(view: &icelines_core::FantasyDecisionReviewView) -> String {
@@ -632,27 +591,18 @@ async fn load_fantasy_today_contract(
     q: &FantasyWebQuery,
 ) -> Result<FantasyTodayV2View, String> {
     let stats_season = state.config.read().await.active_season.clone();
-    let mut request = FantasyTodayAssemblyRequest::from_default_paths(
-        q.league.clone(),
-        q.team.clone(),
+    let reader = state.fantasy_reader();
+    let query = FantasyTodayQuery {
+        league: q.league.clone(),
+        team: q.team.clone(),
         stats_season,
-        icelines_core::CURRENT_SEASON,
-        Utc::now(),
-    )
-    .map_err(|error| error.to_string())?;
-    request.local_date = q
-        .date
-        .as_deref()
-        .map(|value| {
-            NaiveDate::parse_from_str(value, "%Y-%m-%d")
-                .map_err(|error| format!("invalid date '{value}': {error}"))
-        })
-        .transpose()?;
-    tokio::task::spawn_blocking(move || {
-        assemble_fantasy_today(request).map_err(|error| error.to_string())
-    })
-    .await
-    .map_err(|error| format!("join local cockpit assembler: {error}"))?
+        schedule_season: icelines_core::CURRENT_SEASON,
+        evaluated_at: Utc::now(),
+        date: q.date.clone(),
+    };
+    tokio::task::spawn_blocking(move || reader.today(query))
+        .await
+        .map_err(|error| format!("join local cockpit assembler: {error}"))?
 }
 
 fn render_fantasy_today_html(v2: &FantasyTodayV2View) -> String {
@@ -984,7 +934,7 @@ pub(super) async fn build_fantasy_simulation(
     let season_u32: u32 = season_str
         .parse()
         .map_err(|e| format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"))?;
-    let snapshot = read_fantasy_league_snapshot(q.league.as_deref())?;
+    let snapshot = state.fantasy_reader().league_snapshot(q.league.as_deref())?;
     let scheme_name = q
         .scheme
         .clone()
@@ -998,8 +948,8 @@ pub(super) async fn build_fantasy_simulation(
     let goalies = repo
         .goalies(Season(season_u32), season_type)
         .collect::<Vec<_>>();
-    let schedule_cache = remaining_games_by_team_from_cache(Season(season_u32));
-    let schedule_available = !schedule_cache.remaining_by_team.is_empty();
+    let remaining_by_team = state.fantasy_reader().remaining_games(Season(season_u32));
+    let schedule_available = !remaining_by_team.is_empty();
     let mut scenario_rosters = Vec::new();
     if q.add_player.is_some() || q.drop_player.is_some() {
         let baseline = snapshot
@@ -1046,7 +996,7 @@ pub(super) async fn build_fantasy_simulation(
                     roster: team.roster,
                 })
                 .collect(),
-            remaining_by_team: schedule_cache.remaining_by_team,
+            remaining_by_team,
             scenarios: Vec::new(),
             scenario_rosters,
             assumptions: vec![
@@ -1090,22 +1040,7 @@ pub(super) async fn build_fantasy_daily(
     let season_u32: u32 = season_str
         .parse()
         .map_err(|e| format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"))?;
-    let db = open_existing_fantasy_db()?;
-    let data_root = data_root().ok_or_else(|| "cannot determine home directory".to_string())?;
-    if data_root.join("manifest").is_dir() {
-        let store = DataStore::open(&data_root).map_err(|e| e.to_string())?;
-        build_fantasy_daily_delta_view(
-            &db,
-            &store,
-            date,
-            Season(season_u32),
-            season_type,
-            q.league.as_deref(),
-        )
-        .map_err(|e| e.to_string())
-    } else {
-        build_fantasy_daily_missing_cache_view(&db, date, Season(season_u32), season_type, q)
-    }
+    state.fantasy_reader().daily(date, Season(season_u32), season_type, q.league.as_deref())
 }
 
 pub(super) async fn build_fantasy_matchup(
@@ -1128,22 +1063,7 @@ pub(super) async fn build_fantasy_matchup(
     let season_u32: u32 = season_str
         .parse()
         .map_err(|e| format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"))?;
-    let db = open_existing_fantasy_db()?;
-    let data_root = data_root().ok_or_else(|| "cannot determine home directory".to_string())?;
-    if data_root.join("manifest").is_dir() {
-        let store = DataStore::open(&data_root).map_err(|e| e.to_string())?;
-        build_fantasy_matchup_week_view(
-            &db,
-            &store,
-            date,
-            Season(season_u32),
-            season_type,
-            q.league.as_deref(),
-        )
-        .map_err(|e| e.to_string())
-    } else {
-        build_fantasy_matchup_missing_cache_view(&db, date, Season(season_u32), season_type, q)
-    }
+    state.fantasy_reader().matchup(date, Season(season_u32), season_type, q.league.as_deref())
 }
 
 pub(super) async fn build_fantasy_roster_shape(
@@ -1160,37 +1080,14 @@ pub(super) async fn build_fantasy_roster_shape(
     let season_u32: u32 = season_str
         .parse()
         .map_err(|e| format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"))?;
-    let db = open_existing_fantasy_db()?;
-    let league = if let Some(name) = q.league.as_deref() {
-        db.list_leagues()
-            .map_err(|e| e.to_string())?
-            .into_iter()
-            .find(|league| league.name == name)
-            .ok_or_else(|| format!("fantasy league '{name}' not found"))?
-    } else {
-        db.get_active_league()
-            .map_err(|e| e.to_string())?
-            .ok_or_else(|| "no active fantasy league found".to_string())?
-    };
-    let teams = if let Some(team_name) = q.team.as_deref() {
-        vec![db
-            .get_team_by_name(&league.id, team_name)
-            .map_err(|e| e.to_string())?
-            .ok_or_else(|| format!("team '{team_name}' not found in '{}'", league.name))?]
-    } else {
-        db.list_teams(&league.id).map_err(|e| e.to_string())?
-    };
     let repo = state.repo.read().await;
     let positions = repo
         .skaters(Season(season_u32), season_type)
         .chain(repo.goalies(Season(season_u32), season_type))
         .map(|view| (view.identity.name_normalized.clone(), vec![view.position()]))
         .collect::<BTreeMap<String, Vec<Position>>>();
-    teams
-        .iter()
-        .map(|team| db.validate_team_roster_shape(&league, team, &positions))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(|e| e.to_string())
+    drop(repo);
+    state.fantasy_reader().roster_shape(q.league.as_deref(), q.team.as_deref(), &positions)
 }
 
 pub(super) async fn build_fantasy_gaps(
@@ -1207,7 +1104,7 @@ pub(super) async fn build_fantasy_gaps(
     let season_u32: u32 = season_str
         .parse()
         .map_err(|e| format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"))?;
-    let snapshot = read_fantasy_league_snapshot(q.league.as_deref())?;
+    let snapshot = state.fantasy_reader().league_snapshot(q.league.as_deref())?;
     let scheme = q
         .scheme
         .clone()
@@ -1235,175 +1132,6 @@ pub(super) async fn build_fantasy_gaps(
     ))
 }
 
-fn read_fantasy_league_snapshot(
-    league_name: Option<&str>,
-) -> Result<icelines_fetch::fantasy_db::FantasyLeagueSnapshot, String> {
-    open_existing_fantasy_db()
-        .and_then(|db| db.league_snapshot(league_name).map_err(|e| e.to_string()))
-}
-
-fn open_existing_fantasy_db() -> Result<FantasyDb, String> {
-    let home = std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(std::path::PathBuf::from)
-        .ok_or_else(|| "cannot determine home directory".to_string())?;
-    let db_path = home.join(".icelines").join("icelines.db");
-    if !db_path.is_file() {
-        return Err(format!(
-            "no local fantasy league database found at {}; create or import a fantasy league first",
-            db_path.display()
-        ));
-    }
-    FantasyDb::open_existing_read_only_path(db_path).map_err(|e| e.to_string())
-}
-
-fn build_fantasy_daily_missing_cache_view(
-    db: &FantasyDb,
-    date: NaiveDate,
-    season: Season,
-    season_type: SeasonType,
-    q: &FantasyWebQuery,
-) -> Result<icelines_core::FantasyDailyDeltaView, String> {
-    let snapshot = db
-        .league_snapshot(q.league.as_deref())
-        .map_err(|e| e.to_string())?;
-    let scheme = Scheme::builtin_named(&snapshot.scoring_scheme).ok_or_else(|| {
-        format!(
-            "unknown fantasy scoring scheme '{}'",
-            snapshot.scoring_scheme
-        )
-    })?;
-    Ok(icelines_core::FantasyDailyDeltaView::from_input(
-        FantasyDailyDeltaInput {
-            season,
-            season_type,
-            date,
-            league: snapshot.league,
-            scoring_scheme: snapshot.scoring_scheme,
-            teams: snapshot
-                .teams
-                .iter()
-                .map(|team| FantasyDailyTeamInput {
-                    team: team.name.clone(),
-                    owner: team.owner.clone(),
-                    is_user_team: team.name == snapshot.user_team,
-                    roster: team
-                        .roster
-                        .iter()
-                        .map(|roster_key| FantasyDailyPlayerInput {
-                            display_name: display_name_from_roster_key(roster_key),
-                            roster_key: roster_key.clone(),
-                            position: "?".to_string(),
-                            line: None,
-                        })
-                        .collect(),
-                })
-                .collect(),
-            warnings: vec![format!("no cached boxscores found for {date}")],
-            source_state: vec![
-                SourceState::complete(SourceKind::FantasyImport),
-                SourceState::missing(SourceKind::Boxscore),
-            ],
-        },
-        &scheme,
-    ))
-}
-
-fn build_fantasy_matchup_missing_cache_view(
-    db: &FantasyDb,
-    date: NaiveDate,
-    season: Season,
-    season_type: SeasonType,
-    q: &FantasyWebQuery,
-) -> Result<icelines_core::FantasyMatchupWeekView, String> {
-    let league = if let Some(name) = q.league.as_deref() {
-        db.list_leagues()
-            .map_err(|e| e.to_string())?
-            .into_iter()
-            .find(|league| league.name == name)
-            .ok_or_else(|| format!("fantasy league '{name}' not found"))?
-    } else {
-        db.get_active_league()
-            .map_err(|e| e.to_string())?
-            .ok_or_else(|| "no active fantasy league found".to_string())?
-    };
-    let snapshot = db
-        .league_snapshot(Some(&league.name))
-        .map_err(|e| e.to_string())?;
-    let (week_start, week_end) = Timeframe::Week.range(date);
-    let schedule_rows = db
-        .list_matchups(&league.id, week_start)
-        .map_err(|e| e.to_string())?;
-    let schedule_source = if schedule_rows.is_empty() {
-        SourceState::missing(SourceKind::Schedule)
-    } else {
-        SourceState::complete(SourceKind::Schedule)
-    };
-    Ok(icelines_core::FantasyMatchupWeekView::from_input(
-        FantasyMatchupWeekInput {
-            season,
-            season_type,
-            week_start,
-            week_end,
-            league: snapshot.league,
-            scoring_scheme: snapshot.scoring_scheme,
-            team_totals: snapshot
-                .teams
-                .iter()
-                .map(|team| FantasyMatchupTeamTotalInput {
-                    team: team.name.clone(),
-                    owner: team.owner.clone(),
-                    is_user_team: team.name == snapshot.user_team,
-                    weekly_points: 0.0,
-                    days_scored: 0,
-                    rostered_players: team.roster.len() as u16,
-                    scored_players: 0,
-                })
-                .collect(),
-            schedule: schedule_rows
-                .into_iter()
-                .map(|row| FantasyMatchupScheduleInput {
-                    matchup_id: Some(row.id),
-                    home_team: row.home_team,
-                    away_team: row.away_team,
-                })
-                .collect(),
-            warnings: vec![format!(
-                "no cached boxscores found for fantasy matchup week starting {week_start}"
-            )],
-            source_state: vec![
-                SourceState::complete(SourceKind::FantasyImport),
-                schedule_source,
-                SourceState {
-                    source: SourceKind::Boxscore,
-                    state: Completeness::Unavailable,
-                    provenance: None,
-                    fetched_at: None,
-                    stale_reason: None,
-                    message: Some(
-                        "one or more matchup-week dates are missing cached boxscores".to_string(),
-                    ),
-                },
-            ],
-        },
-    ))
-}
-
-fn display_name_from_roster_key(roster_key: &str) -> String {
-    roster_key
-        .split_whitespace()
-        .filter(|part| !part.is_empty())
-        .map(|part| {
-            let mut chars = part.chars();
-            match chars.next() {
-                Some(first) => format!("{}{}", first.to_uppercase(), chars.as_str()),
-                None => String::new(),
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
 fn split_csv(value: Option<&str>) -> Vec<String> {
     value
         .unwrap_or("")
@@ -1412,16 +1140,6 @@ fn split_csv(value: Option<&str>) -> Vec<String> {
         .filter(|value| !value.is_empty())
         .map(ToOwned::to_owned)
         .collect()
-}
-
-fn data_root() -> Option<std::path::PathBuf> {
-    if let Some(root) = std::env::var_os("ICELINES_DATA_ROOT") {
-        return Some(std::path::PathBuf::from(root));
-    }
-    std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(std::path::PathBuf::from)
-        .map(|home| home.join(".icelines").join("data"))
 }
 
 #[cfg(test)]
@@ -1450,7 +1168,7 @@ mod fantasy_today_surface_tests {
             season: Some("20262027".to_owned()),
             ..FantasyWebQuery::default()
         };
-        let error = build_fantasy_decision_review_web(&query).unwrap_err();
+        let error = build_fantasy_decision_review_web(&WebState::new(), &query).unwrap_err();
         assert!(error.contains("cannot be combined"));
     }
 

@@ -43,6 +43,7 @@ use icelines_core::{
 use icelines_query_contract::admin_data::AdminData;
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::card_publication::MatchupCardReader;
+use icelines_query_contract::fantasy::FantasyReader;
 use icelines_query_contract::favorites_evidence::FavoritesEvidence;
 use icelines_query_contract::game_cache::GameCacheLoader;
 use icelines_query_contract::career_history::{
@@ -62,6 +63,16 @@ use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
+
+pub type WebFantasyReader = dyn FantasyReader<
+    Daily = icelines_core::FantasyDailyDeltaView,
+    Matchup = icelines_core::FantasyMatchupWeekView,
+    RosterShape = icelines_core::RosterShapeValidationView,
+    Today = icelines_core::FantasyTodayV2View,
+    Readiness = icelines_core::FantasyReadinessView,
+    Workflow = icelines_core::FantasyReadinessWorkflow,
+    DecisionReview = icelines_core::FantasyDecisionReviewView,
+>;
 
 pub type WebAdminData = dyn AdminData<
     DataStatus = icelines_core::DataStatusView,
@@ -104,6 +115,8 @@ pub struct WebState {
     pub player_awards_provider: Option<Arc<dyn PlayerAwardsProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
+    /// Local fantasy projections.
+    pub fantasy_reader: Option<Arc<WebFantasyReader>>,
     /// Data and snapshot administrative storage.
     pub admin_data: Option<Arc<WebAdminData>>,
     /// Explicit game-cache load operations.
@@ -171,6 +184,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn fantasy_reader(&self) -> Arc<WebFantasyReader> {
+        self.fantasy_reader.clone().unwrap_or_else(|| {
+            Arc::new(icelines_fetch::fantasy_reader::LocalFantasyReader)
+        })
+    }
+
     pub(crate) fn admin_data(&self) -> &WebAdminData {
         self.admin_data
             .as_deref()
@@ -326,6 +345,7 @@ impl WebState {
             streak_provider: None,
             player_awards_provider: None,
             player_directory: None,
+            fantasy_reader: None,
             admin_data: None,
             game_cache_loader: None,
             favorites_evidence_provider: None,
@@ -360,6 +380,7 @@ impl WebState {
             streak_provider: None,
             player_awards_provider: None,
             player_directory: None,
+            fantasy_reader: None,
             admin_data: None,
             game_cache_loader: None,
             favorites_evidence_provider: None,
