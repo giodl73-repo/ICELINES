@@ -12,11 +12,10 @@ use icelines_query_contract::{
     management_behavior::{
         build_team_behavior_season_observation, calibrate_team_decision_profile,
         rank_team_decision_profiles, RelativeBehaviorCountFact, TeamBehaviorCalibrationInput,
-        TeamBehaviorCalibrationView, TeamBehaviorRankingView, TeamBehaviorSeasonFactsInput,
+        TeamBehaviorSeasonFactsInput,
     },
     view_context::EvidenceLabel,
 };
-use serde::{Deserialize, Serialize};
 
 use crate::{
     error::FetchError,
