@@ -1854,7 +1854,6 @@ name = "icelines-site"
 version = "0.26.0"
 dependencies = [
  "icelines-core",
- "icelines-fetch",
  "regex",
  "serde",
  "serde_json",
