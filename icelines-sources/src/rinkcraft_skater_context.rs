@@ -1,5 +1,5 @@
-use icelines_core::view_model::rinkcraft_skater_context::Context;
 use icelines_rinkcraft_kit::rinkcraft_stat_inputs::Player;
+use icelines_source_contract::rinkcraft_skater_context::Measurements;
 use serde_json::Value;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -225,7 +225,7 @@ pub fn build(
     toi: &[Value],
     assists: Option<&BTreeMap<u32, Assists>>,
     shots: Option<&BTreeMap<u32, Shooting>>,
-) -> Result<BTreeMap<u32, Context>, String> {
+) -> Result<BTreeMap<u32, Measurements>, String> {
     let index = |rows: &[Value]| {
         rows.iter()
             .filter_map(|r| r["playerId"].as_u64().map(|id| (id as u32, r.clone())))
@@ -335,7 +335,10 @@ pub fn build(
                 ""
             }
         );
-        out.insert(p.player_id, Context::new(values, credit, notes));
+        out.insert(
+            p.player_id,
+            Measurements { values, source_credit: credit, notes },
+        );
     }
     Ok(out)
 }

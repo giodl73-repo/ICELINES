@@ -11,6 +11,7 @@ pub mod rinkcraft_edge;
 pub mod rinkcraft_goalie_events;
 pub mod rinkcraft_pressure;
 pub mod rinkcraft_shot_inputs;
+pub mod rinkcraft_skater_context;
 pub mod rinkcraft_unit_links;
 pub mod source_facts;
 pub mod standings;

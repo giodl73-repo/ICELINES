@@ -92,3 +92,16 @@ tests passed with locked offline Cargo. The domain kit has no internal
 normal dependencies. BICK still reports eight blocking edges, and two
 source adapter files reference core, down from four.
 The 16 source transaction tests and four bundled artifact tests also passed.
+
+## Skater measurements and defending profile composition
+
+The source adapter now returns measurements and provenance through the
+source contract. Refresh and calibration construct the presentation records
+from those measurements. The fetch crate composes the defending parser and
+core profile updates, including the CLI entry point, so the source parser
+no longer owns profile mutation.
+
+BICK reports seven blocking edges, down from eight, across 14 packages and
+32 internal normal edges. The source crate now lists core only as a dev
+dependency for integration tests and examples.
+Six source tests and four fetch integration tests passed with locked offline Cargo. The normal Cargo dependency tree for the sources package excludes core.
