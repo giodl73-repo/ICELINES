@@ -28,6 +28,17 @@ pub struct IcelinesProvider {
     data_root: PathBuf,
 }
 
+/// Use the default local store for leaderboard query evaluation.
+pub fn local_leaderboard_data() -> Box<dyn DataProvider + Send> {
+    let data_root = std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+        .unwrap_or_default()
+        .join(".icelines")
+        .join("data");
+    Box::new(IcelinesProvider::new(data_root))
+}
+
 impl IcelinesProvider {
     /// Construct an `IcelinesProvider` rooted at `~/.icelines/data`.
     pub fn new(data_root: PathBuf) -> Self {

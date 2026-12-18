@@ -17,11 +17,23 @@ use serde_json::Value;
 use tower::util::ServiceExt;
 
 async fn fetch_envelope(filter: &str) -> Value {
-    let app = router(WebState {
-        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
-        ..WebState::new()
-    });
-    let url = format!("/api/v1/leaders?filter={}&top=20", enc(filter));
+    fetch_envelope_with_state(
+        filter,
+        WebState {
+            leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+            ..WebState::new()
+        },
+    )
+    .await
+}
+
+async fn fetch_envelope_with_state(filter: &str, state: WebState) -> Value {
+    let app = router(state);
+    let url = if filter.is_empty() {
+        "/api/v1/leaders?top=20".to_owned()
+    } else {
+        format!("/api/v1/leaders?filter={}&top=20", enc(filter))
+    };
     let r = app
         .oneshot(
             Request::builder()
@@ -36,6 +48,28 @@ async fn fetch_envelope(filter: &str) -> Value {
         .await
         .expect("body bytes");
     serde_json::from_slice(&bytes).expect("envelope must be valid JSON")
+}
+
+#[tokio::test]
+async fn advanced_filters_construct_one_injected_provider_per_request() {
+    use icelines_query_contract::query_provider::DataProvider;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    static CONSTRUCTIONS: AtomicUsize = AtomicUsize::new(0);
+    fn build() -> Box<dyn DataProvider + Send> {
+        CONSTRUCTIONS.fetch_add(1, Ordering::Relaxed);
+        icelines_fetch::query_provider::local_leaderboard_data()
+    }
+
+    let state = WebState {
+        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        leaderboard_data_factory: Some(build),
+        ..WebState::new()
+    };
+    fetch_envelope_with_state("", state.clone()).await;
+    assert_eq!(CONSTRUCTIONS.load(Ordering::Relaxed), 0);
+    fetch_envelope_with_state("country IN (CAN, USA)", state).await;
+    assert_eq!(CONSTRUCTIONS.load(Ordering::Relaxed), 1);
 }
 
 fn enc(s: &str) -> String {

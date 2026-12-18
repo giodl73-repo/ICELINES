@@ -41,6 +41,7 @@ use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
 use icelines_query_contract::player_directory::PlayerDirectory;
+use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
 use icelines_query_contract::streaks::StreakProvider;
 use icelines_source_contract::calendar::CalendarProvider;
 use icelines_source_contract::game_boxscore::GameBoxscoreProvider;
@@ -82,6 +83,8 @@ pub struct WebState {
     pub calendar_provider: Option<Arc<dyn CalendarProvider>>,
     /// Optional full query parser supplied by the server composition root.
     pub leaderboard_query: Option<icelines_query_contract::leaderboard::PrepareLeaderboardFilters>,
+    /// Request-scoped data access for advanced leaderboard filters.
+    pub leaderboard_data_factory: Option<DataProviderFactory>,
     /// Goal evidence cache and live-source policy supplied by the boot layer.
     pub goal_analysis_root: Arc<Option<PathBuf>>,
     pub goal_analysis_live: bool,
@@ -116,6 +119,11 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn leaderboard_data(&self) -> Box<dyn DataProvider + Send> {
+        self.leaderboard_data_factory
+            .unwrap_or(icelines_fetch::query_provider::local_leaderboard_data)()
+    }
+
     pub(crate) fn analytics_cache(&self) -> &dyn AnalyticsCacheReader {
         self.analytics_cache_reader
             .as_deref()
@@ -200,6 +208,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
+            leaderboard_data_factory: None,
             transaction_provider: None,
             game_boxscore_provider: None,
             streak_provider: None,
@@ -224,6 +233,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
+            leaderboard_data_factory: None,
             transaction_provider: None,
             game_boxscore_provider: None,
             streak_provider: None,

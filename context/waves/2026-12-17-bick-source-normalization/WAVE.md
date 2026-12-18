@@ -413,3 +413,10 @@ recall adapter still consumes the core training-camp forecast.
 The forecast now validates and projects its recall evidence through
 the query contract. Fetch consumes that interface and retains the
 existing validation messages and fingerprint of the full forecast.
+
+## Leaderboard query data
+
+The server supplies a request-scoped query provider factory through web
+state. Both leaderboard paths construct their provider once for advanced
+filters. Requests without a prepared query plan skip provider construction.
+Embedded routers keep the previous local cache path and lookup order.

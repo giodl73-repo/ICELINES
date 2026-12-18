@@ -1039,18 +1039,7 @@ async fn build_leader_result(
         // the per-player .filter() closure. Was rebuilt N
         // times (one per skater), each doing redundant Path
         // resolution + DataStore::open work.
-        let new_plans_provider = if new_plans.is_empty() {
-            None
-        } else {
-            Some(icelines_fetch::query_provider::IcelinesProvider::new(
-                std::env::var_os("HOME")
-                    .or_else(|| std::env::var_os("USERPROFILE"))
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or_default()
-                    .join(".icelines")
-                    .join("data"),
-            ))
-        };
+        let new_plans_provider = (!new_plans.is_empty()).then(|| state.leaderboard_data());
 
         let mut all: Vec<LeaderRow> = repo
             .skaters(season, season_type)
@@ -1088,11 +1077,10 @@ async fn build_leader_result(
                 // Wave 19 — apply new-pipeline plans
                 // (Phase Art Ross grammar — `<`, `IN`,
                 // `BETWEEN`, `LIKE`, sliding/career/league).
-                if new_plans.is_empty() {
+                let Some(provider) = new_plans_provider.as_deref() else {
                     return true;
-                }
+                };
                 let player = v.into();
-                let provider = new_plans_provider.as_ref().unwrap();
                 let today = chrono::Utc::now().date_naive();
                 new_plans
                     .iter()
@@ -1555,18 +1543,7 @@ pub async fn build_leaders_template(
         // Wave 22 — hoist provider/clock construction out of
         // the per-player .filter() closure (same fix pattern
         // as build_leader_result).
-        let new_plans_provider = if new_plans.is_empty() {
-            None
-        } else {
-            Some(icelines_fetch::query_provider::IcelinesProvider::new(
-                std::env::var_os("HOME")
-                    .or_else(|| std::env::var_os("USERPROFILE"))
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or_default()
-                    .join(".icelines")
-                    .join("data"),
-            ))
-        };
+        let new_plans_provider = (!new_plans.is_empty()).then(|| state.leaderboard_data());
 
         let mut all: Vec<LeaderRow> = repo
             .skaters(season, season_type)
@@ -1608,11 +1585,10 @@ pub async fn build_leaders_template(
             // empty when boxscore/career data isn't local
             // (fail-closed default).
             .filter(|v| {
-                if new_plans.is_empty() {
+                let Some(provider) = new_plans_provider.as_deref() else {
                     return true;
-                }
+                };
                 let player = v.into();
-                let provider = new_plans_provider.as_ref().unwrap();
                 let today = chrono::Utc::now().date_naive();
                 new_plans
                     .iter()
