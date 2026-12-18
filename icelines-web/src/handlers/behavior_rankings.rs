@@ -6,7 +6,7 @@ use axum::{
     http::StatusCode,
     response::{Html, IntoResponse, Response},
 };
-use icelines_fetch::TeamBehaviorLeagueEvidenceView;
+use icelines_query_contract::management_behavior::TeamBehaviorLeagueEvidenceView;
 use serde::Deserialize;
 
 use crate::{

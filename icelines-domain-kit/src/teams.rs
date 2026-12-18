@@ -54,6 +54,11 @@ pub const CANONICAL_TEAMS: &[(&str, &str)] = &[
 #[serde(transparent)]
 pub struct TeamAbbr(pub String);
 
+/// Checks the uppercase three-letter form used in historical team records.
+pub fn is_uppercase_team_abbreviation(team: &str) -> bool {
+    team.len() == 3 && team.bytes().all(|byte| byte.is_ascii_uppercase())
+}
+
 impl TeamAbbr {
     pub fn as_str(&self) -> &str {
         &self.0

@@ -8,13 +8,14 @@
 use std::collections::{BTreeMap, HashMap};
 
 use chrono::{NaiveDate, Utc};
-use icelines_core::{
-    build_team_behavior_season_observation, calibrate_team_decision_profile,
-    rank_team_decision_profiles, EvidenceLabel, RelativeBehaviorCountFact,
-    TeamBehaviorCalibrationInput, TeamBehaviorCalibrationView, TeamBehaviorRankingView,
-    TeamBehaviorSeasonFactsInput,
+use icelines_query_contract::{
+    management_behavior::{
+        build_team_behavior_season_observation, calibrate_team_decision_profile,
+        rank_team_decision_profiles, RelativeBehaviorCountFact, TeamBehaviorCalibrationInput,
+        TeamBehaviorSeasonFactsInput,
+    },
+    view_context::EvidenceLabel,
 };
-use serde::{Deserialize, Serialize};
 
 use crate::{
     error::FetchError,
@@ -23,38 +24,10 @@ use crate::{
     teams::nhl_teams_for_season,
 };
 
-pub const TEAM_BEHAVIOR_LEAGUE_EVIDENCE_SCHEMA: &str = "team_behavior_league_evidence.v1";
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct BehaviorEvidenceSourceView {
-    pub source_id: String,
-    pub url: String,
-    pub seasons: Vec<u32>,
-    pub fields: Vec<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamBehaviorSeasonEvidenceView {
-    pub team: String,
-    pub season: u32,
-    pub skaters: u32,
-    pub player_games: u32,
-    pub facts: TeamBehaviorSeasonFactsInput,
-    pub notes: Vec<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamBehaviorLeagueEvidenceView {
-    pub schema: String,
-    pub target_season: u32,
-    pub window_seasons: u8,
-    pub generated_at: String,
-    pub sources: Vec<BehaviorEvidenceSourceView>,
-    pub season_evidence: Vec<TeamBehaviorSeasonEvidenceView>,
-    pub calibrations: Vec<TeamBehaviorCalibrationView>,
-    pub rankings: TeamBehaviorRankingView,
-    pub disclosures: Vec<String>,
-}
+pub use icelines_query_contract::management_behavior::{
+    BehaviorEvidenceSourceView, TeamBehaviorLeagueEvidenceView, TeamBehaviorSeasonEvidenceView,
+    TEAM_BEHAVIOR_LEAGUE_EVIDENCE_SCHEMA,
+};
 
 #[derive(Debug, Clone, Default)]
 struct TeamCounts {
