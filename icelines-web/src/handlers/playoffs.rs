@@ -140,7 +140,7 @@ pub(super) async fn build_playoffs_result(state: &WebState) -> PlayoffsResult {
     }
 }
 
-fn playoff_bracket_input(bracket: icelines_fetch::nhl_api::PlayoffBracket) -> PlayoffsBracketInput {
+fn playoff_bracket_input(bracket: icelines_source_contract::playoff_bracket::PlayoffBracket) -> PlayoffsBracketInput {
     PlayoffsBracketInput {
         rounds: bracket
             .rounds

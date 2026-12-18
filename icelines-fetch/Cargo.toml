@@ -5,6 +5,7 @@ edition.workspace = true
 
 [dependencies]
 icelines-query-contract = { path = "../icelines-query-contract" }
+icelines-source-contract = { path = "../icelines-source-contract" }
 icelines-core = { path = "../icelines-core" }
 icelines-sources = { path = "../icelines-sources" }
 thiserror.workspace   = true

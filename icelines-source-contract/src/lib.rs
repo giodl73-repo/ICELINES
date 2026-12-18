@@ -4,6 +4,7 @@
 pub mod draft_pick_ownership;
 pub mod gamecenter_scoring;
 pub mod official_identity_candidates;
+pub mod playoff_bracket;
 pub mod player_awards;
 pub mod rinkcraft_achievements;
 pub mod rinkcraft_deployment;
@@ -13,6 +14,7 @@ pub mod rinkcraft_pressure;
 pub mod rinkcraft_shot_inputs;
 pub mod rinkcraft_skater_context;
 pub mod rinkcraft_unit_links;
+pub mod schedule;
 pub mod source_facts;
 pub mod standings;
 pub mod teams;
