@@ -14,7 +14,7 @@ pub struct TransactionsEnvelope {
     pub source: String,
     pub fetched_at: String,
     pub classifier_version: u16,
-    pub rows: Vec<icelines_core::Transaction>,
+    pub rows: Vec<icelines_source_contract::transactions::Transaction>,
 }
 
 pub fn parse_bios(bytes: &[u8]) -> Result<Vec<SkaterBio>, serde_json::Error> {

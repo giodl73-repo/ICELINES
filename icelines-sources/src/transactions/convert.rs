@@ -1,8 +1,8 @@
 //! Convert raw ESPN rows into our persisted `Transaction` shape.
 //!
 //! This is the join point between `icelines-fetch` (raw / network /
-//! schema-drift handling) and `icelines-core::transactions` (pure logic
-//! for classification, sanitization, grouping). T.3 calls this once
+//! schema-drift handling) and the shared transaction classification and
+//! persistence contract. T.3 calls this once
 //! per row before writing the snapshot envelope.
 //!
 //! Steps per row:
@@ -22,9 +22,11 @@ use chrono::{Datelike, TimeZone};
 use sha2::{Digest, Sha256};
 
 use icelines_domain_kit::teams::TeamAbbr;
-use icelines_core::transactions::{
-    classify, sanitize_description, Transaction, CURRENT_CLASSIFIER_VERSION,
+use icelines_domain_kit::transactions::{
+    classifier::{classify, CURRENT_CLASSIFIER_VERSION},
+    sanitize::sanitize as sanitize_description,
 };
+use icelines_source_contract::transactions::Transaction;
 
 use crate::schema::RawTransaction;
 use crate::teams::espn_to_nhl_abbrev;
@@ -160,7 +162,7 @@ mod tests {
     fn l0_convert_classifies_and_sanitizes() {
         let r = raw(Some("EDM"), "Recalled F\nVasily Podkolzin\tfrom AHL");
         let t = raw_to_transaction(&r, "20252026");
-        assert_eq!(t.kind, icelines_core::TransactionKind::Recall);
+        assert_eq!(t.kind, icelines_source_contract::transactions::TransactionKind::Recall);
         // Whitespace controls collapsed to spaces.
         assert_eq!(t.description, "Recalled F Vasily Podkolzin from AHL");
         assert_eq!(t.team.as_ref().unwrap().0, "EDM");
