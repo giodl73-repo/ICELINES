@@ -49,6 +49,7 @@ use icelines_query_contract::career_history::{
 use icelines_query_contract::poach::PoachStore;
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
+use icelines_query_contract::rinkcraft::RinkcraftReader;
 use icelines_query_contract::scoring::ScoringReader;
 use icelines_query_contract::streaks::StreakProvider;
 use icelines_source_contract::calendar::CalendarProvider;
@@ -58,6 +59,14 @@ use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
+
+pub type WebRinkcraftReader = dyn RinkcraftReader<
+    Repository = icelines_core::stats_repository::StatsRepository,
+    Request = icelines_core::view_model::rinkcraft_profile::RinkcraftProfileRequest,
+    Profile = icelines_core::view_model::rinkcraft_profile::RinkcraftStatProfile,
+    Characters = icelines_core::view_model::rinkcraft_character::CharacterCatalog,
+    History = icelines_core::view_model::rinkcraft_history::NumericalHistory,
+>;
 
 pub type WebScoringReader = dyn ScoringReader<
     Game = icelines_core::GameScoringReportView,
@@ -89,6 +98,8 @@ pub struct WebState {
     pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
     /// Poach watch rules and imported roster availability.
     pub poach_store: Option<Arc<dyn PoachStore<icelines_core::view_model::WatchRule>>>,
+    /// Rinkcraft snapshots and evidence profiles.
+    pub rinkcraft_reader: Option<Arc<WebRinkcraftReader>>,
     /// Read-only scoring and schedule projections.
     pub scoring_reader: Option<Arc<WebScoringReader>>,
     /// Cached match evidence supplied by the server for records routes.
@@ -146,6 +157,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn rinkcraft_reader(&self) -> Arc<WebRinkcraftReader> {
+        self.rinkcraft_reader.clone().unwrap_or_else(|| {
+            Arc::new(icelines_fetch::rinkcraft_reader::LocalRinkcraftReader)
+        })
+    }
+
     pub(crate) fn poach_store(&self) -> &dyn PoachStore<icelines_core::view_model::WatchRule> {
         self.poach_store
             .as_deref()
@@ -278,6 +295,7 @@ impl WebState {
             player_directory: None,
             favorites_evidence_provider: None,
             poach_store: None,
+            rinkcraft_reader: None,
             scoring_reader: None,
             records_provider: None,
             analytics_cache_reader: None,
@@ -308,6 +326,7 @@ impl WebState {
             player_directory: None,
             favorites_evidence_provider: None,
             poach_store: None,
+            rinkcraft_reader: None,
             scoring_reader: None,
             records_provider: None,
             analytics_cache_reader: None,
