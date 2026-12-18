@@ -12,8 +12,9 @@ use icelines_core::{
 };
 use icelines_query_contract::view_context::{ViewContext, ViewWarning, ViewWindow, WarningKind};
 use icelines_fetch::datastore::DataStore;
-use icelines_fetch::game_cache::{
-    FavoriteGameCacheLoadRequest, GameCacheArtifact, GameCacheLoadRequest,
+use icelines_query_contract::game_cache::{
+    FavoriteGameCacheLoadRequest, FavoriteGameCacheLoadSummary, GameCacheArtifact,
+    GameCacheLoadRequest, GameCacheLoadSummary,
 };
 use icelines_fetch::manifest::{DataKey, DataKind};
 use icelines_fetch::snapshot::SnapshotStore;
@@ -374,18 +375,24 @@ pub async fn post_data_remove_form(Form(req): Form<AdminDataRemoveRequest>) -> R
     }
 }
 
-pub async fn post_game_cache_load_json(Json(req): Json<AdminGameCacheLoadRequest>) -> Response {
-    match load_game_cache(req).await {
+pub async fn post_game_cache_load_json(
+    State(state): State<WebState>,
+    Json(req): Json<AdminGameCacheLoadRequest>,
+) -> Response {
+    match load_game_cache(&state, req).await {
         Ok(summary) => axum::Json(summary).into_response(),
         Err(message) => admin_bad_request(message),
     }
 }
 
-pub async fn post_game_cache_load_form(Form(req): Form<AdminGameCacheLoadRequest>) -> Response {
+pub async fn post_game_cache_load_form(
+    State(state): State<WebState>,
+    Form(req): Form<AdminGameCacheLoadRequest>,
+) -> Response {
     let return_to = safe_return_to(req.return_to.as_deref())
         .unwrap_or("/admin")
         .to_string();
-    match load_game_cache(req).await {
+    match load_game_cache(&state, req).await {
         Ok(_summary) => Redirect::to(&return_to).into_response(),
         Err(message) => admin_bad_request_html(message),
     }
@@ -415,8 +422,9 @@ pub async fn post_favorites_game_cache_load_form(
 }
 
 async fn load_game_cache(
+    state: &WebState,
     req: AdminGameCacheLoadRequest,
-) -> Result<icelines_fetch::game_cache::GameCacheLoadSummary, String> {
+) -> Result<GameCacheLoadSummary, String> {
     let season_value = req
         .season
         .parse::<u32>()
@@ -438,7 +446,7 @@ async fn load_game_cache(
         .ok_or_else(|| "cannot determine home directory".to_string())?
         .join(".icelines")
         .join("data");
-    let summary = icelines_fetch::game_cache::ensure_team_game_cache(
+    let summary = state.game_cache_loader().load_team(
         &data_root,
         GameCacheLoadRequest {
             season,
@@ -447,8 +455,7 @@ async fn load_game_cache(
             artifacts,
         },
     )
-    .await
-    .map_err(|err| err.to_string())?;
+    .await?;
     if summary.scheduled_games == 0 && !summary.errors.is_empty() {
         return Err(summary.errors.join("; "));
     }
@@ -587,7 +594,7 @@ fn assert_scoped_season_target(base: &Path, target: &Path, season: &str) -> Resu
 async fn load_favorites_game_cache(
     state: &WebState,
     req: AdminFavoritesGameCacheLoadRequest,
-) -> Result<icelines_fetch::game_cache::FavoriteGameCacheLoadSummary, String> {
+) -> Result<FavoriteGameCacheLoadSummary, String> {
     let season_value = req
         .season
         .parse::<u32>()
@@ -613,7 +620,7 @@ async fn load_favorites_game_cache(
         .ok_or_else(|| "cannot determine home directory".to_string())?
         .join(".icelines")
         .join("data");
-    let mut summary = icelines_fetch::game_cache::ensure_favorites_game_cache(
+    let mut summary = state.game_cache_loader().load_favorites(
         &data_root,
         FavoriteGameCacheLoadRequest {
             season,
@@ -623,8 +630,7 @@ async fn load_favorites_game_cache(
             artifacts,
         },
     )
-    .await
-    .map_err(|err| err.to_string())?;
+    .await?;
     for player in unresolved_players {
         summary
             .errors

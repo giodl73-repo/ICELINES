@@ -96,6 +96,9 @@ pub async fn run(
     let goal_analysis_root = icelines_fetch::goal_analysis::default_data_root();
     let goal_analysis_live = crate::config::live_feeds_enabled();
     let state = WebState {
+        game_cache_loader: Some(std::sync::Arc::new(
+            icelines_fetch::game_cache::LocalGameCacheLoader,
+        )),
         player_awards_provider: Some(std::sync::Arc::new(
             icelines_fetch::player_awards::NhlPlayerAwards,
         )),

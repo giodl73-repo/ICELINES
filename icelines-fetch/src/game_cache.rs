@@ -6,104 +6,58 @@ use icelines_query_contract::freshness::{FetchSource, Freshness, Ttl};
 use icelines_domain_kit::identity::GameId;
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;
-use serde::{Deserialize, Serialize};
 
 use crate::atomic_write::write_bytes_atomic;
 use crate::datastore::DataStore;
 use crate::manifest::{DataKey, DataKind, ManifestEntry};
 use crate::nhl_api::{NhlApiClient, ScheduledGame};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum GameCacheArtifact {
-    Boxscore,
-    PlayByPlay,
-}
+pub use icelines_query_contract::game_cache::{
+    FavoriteGameCacheLoadRequest, FavoriteGameCacheLoadSummary, GameCacheArtifact,
+    GameCacheLoadRequest, GameCacheLoadSummary,
+};
+use icelines_query_contract::game_cache::{GameCacheLoader, GameCacheResponse};
 
-impl GameCacheArtifact {
-    pub fn parse_list(value: &str) -> Result<Vec<Self>, String> {
-        let mut out = Vec::new();
-        for raw in value.split(',') {
-            let token = raw.trim().to_ascii_lowercase();
-            let artifact = match token.as_str() {
-                "" => continue,
-                "boxscore" | "boxscores" | "game-lines" => Self::Boxscore,
-                "play-by-play" | "play_by_play" | "pbp" | "scoring" | "scoring-events"
-                | "shot-events" | "shots" => Self::PlayByPlay,
-                other => {
-                    return Err(format!(
-                        "unknown game-cache artifact '{other}' - valid: boxscore, play-by-play, scoring-events"
-                    ));
-                }
-            };
-            if !out.contains(&artifact) {
-                out.push(artifact);
-            }
-        }
-        if out.is_empty() {
-            return Err("at least one game-cache artifact is required".to_string());
-        }
-        Ok(out)
+pub struct LocalGameCacheLoader;
+
+impl GameCacheLoader for LocalGameCacheLoader {
+    fn load_team<'a>(
+        &'a self,
+        root: &'a Path,
+        request: GameCacheLoadRequest,
+    ) -> GameCacheResponse<'a, GameCacheLoadSummary> {
+        Box::pin(async move {
+            ensure_team_game_cache(root, request)
+                .await
+                .map_err(|err| err.to_string())
+        })
     }
 
-    fn data_kind(self) -> DataKind {
-        match self {
-            Self::Boxscore => DataKind::Boxscore,
-            Self::PlayByPlay => DataKind::PlayByPlay,
-        }
-    }
-
-    fn directory(self) -> &'static str {
-        match self {
-            Self::Boxscore => "boxscores",
-            Self::PlayByPlay => "play_by_play",
-        }
+    fn load_favorites<'a>(
+        &'a self,
+        root: &'a Path,
+        request: FavoriteGameCacheLoadRequest,
+    ) -> GameCacheResponse<'a, FavoriteGameCacheLoadSummary> {
+        Box::pin(async move {
+            ensure_favorites_game_cache(root, request)
+                .await
+                .map_err(|err| err.to_string())
+        })
     }
 }
 
-#[derive(Debug, Clone)]
-pub struct GameCacheLoadRequest {
-    pub season: Season,
-    pub season_type: SeasonType,
-    pub teams: Vec<String>,
-    pub artifacts: Vec<GameCacheArtifact>,
+fn data_kind(artifact: GameCacheArtifact) -> DataKind {
+    match artifact {
+        GameCacheArtifact::Boxscore => DataKind::Boxscore,
+        GameCacheArtifact::PlayByPlay => DataKind::PlayByPlay,
+    }
 }
 
-#[derive(Debug, Clone)]
-pub struct FavoriteGameCacheLoadRequest {
-    pub season: Season,
-    pub season_type: SeasonType,
-    pub player_ids: Vec<u32>,
-    pub teams: Vec<String>,
-    pub artifacts: Vec<GameCacheArtifact>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct GameCacheLoadSummary {
-    pub season: u32,
-    pub season_type: String,
-    pub teams: Vec<String>,
-    pub scheduled_games: usize,
-    pub final_games: usize,
-    pub cached_artifacts: usize,
-    pub fetched_artifacts: usize,
-    pub failed_artifacts: usize,
-    pub errors: Vec<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct FavoriteGameCacheLoadSummary {
-    pub season: u32,
-    pub season_type: String,
-    pub player_count: usize,
-    pub team_count: usize,
-    pub cache_requests: usize,
-    pub scheduled_games: usize,
-    pub final_games: usize,
-    pub cached_artifacts: usize,
-    pub fetched_artifacts: usize,
-    pub failed_artifacts: usize,
-    pub errors: Vec<String>,
+fn directory(artifact: GameCacheArtifact) -> &'static str {
+    match artifact {
+        GameCacheArtifact::Boxscore => "boxscores",
+        GameCacheArtifact::PlayByPlay => "play_by_play",
+    }
 }
 
 pub async fn ensure_team_game_cache(
@@ -223,7 +177,7 @@ async fn ensure_team_game_cache_with_client(
         for artifact in &request.artifacts {
             if store
                 .manifest()
-                .get(artifact.data_kind(), &DataKey::Game(GameId(game.game_id)))
+                .get(data_kind(*artifact), &DataKey::Game(GameId(game.game_id)))
                 .is_some()
             {
                 summary.cached_artifacts += 1;
@@ -268,7 +222,7 @@ async fn persist_artifact(
     let bytes = serde_json::to_vec(&raw).context("serialize game artifact")?;
     write_bytes_atomic(&path, &bytes).with_context(|| format!("write {}", path.display()))?;
     store.manifest().upsert(
-        artifact.data_kind(),
+        data_kind(artifact),
         ManifestEntry {
             key: DataKey::Game(GameId(game.game_id)),
             path,
@@ -289,7 +243,7 @@ fn artifact_path(
     game_id: u64,
 ) -> PathBuf {
     data_root
-        .join(artifact.directory())
+        .join(directory(artifact))
         .join(date)
         .join(format!("{game_id}.json"))
 }

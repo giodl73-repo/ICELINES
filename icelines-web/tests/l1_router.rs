@@ -5262,6 +5262,67 @@ async fn l1_admin_html_renders_data_verify_form_for_manifest_rows() {
 }
 
 #[tokio::test]
+async fn l1_admin_game_cache_uses_injected_loader() {
+    use icelines_query_contract::game_cache::{
+        FavoriteGameCacheLoadRequest, FavoriteGameCacheLoadSummary, GameCacheArtifact,
+        GameCacheLoadRequest, GameCacheLoadSummary, GameCacheLoader, GameCacheResponse,
+    };
+
+    struct FixtureLoader;
+
+    impl GameCacheLoader for FixtureLoader {
+        fn load_team<'a>(
+            &'a self,
+            root: &'a std::path::Path,
+            request: GameCacheLoadRequest,
+        ) -> GameCacheResponse<'a, GameCacheLoadSummary> {
+            assert!(root.ends_with(".icelines/data"));
+            assert_eq!(request.season.0, 20252026);
+            assert_eq!(request.artifacts, [GameCacheArtifact::PlayByPlay]);
+            assert_eq!(request.teams, ["EDM"]);
+            Box::pin(async move {
+                Ok(GameCacheLoadSummary {
+                    scheduled_games: 1,
+                    fetched_artifacts: 1,
+                    ..Default::default()
+                })
+            })
+        }
+
+        fn load_favorites<'a>(
+            &'a self,
+            _: &'a std::path::Path,
+            _: FavoriteGameCacheLoadRequest,
+        ) -> GameCacheResponse<'a, FavoriteGameCacheLoadSummary> {
+            unreachable!("team route should load the requested team cache")
+        }
+    }
+
+    let _guard = home_env_lock().await;
+    let _home = HomeEnvFixture::new();
+    let app = router(WebState {
+        game_cache_loader: Some(std::sync::Arc::new(FixtureLoader)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/v1/admin/game-cache/load")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    r#"{"season":"20252026","season_type":"regular","teams":"EDM","artifacts":"scoring"}"#,
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 64 * 1024).await;
+    assert_eq!(json["fetched_artifacts"], 1);
+}
+
+#[tokio::test]
 async fn l1_admin_data_install_rejects_bad_confirmation_before_mutation() {
     let _guard = home_env_lock().await;
     let home = HomeEnvFixture::new();
