@@ -3,9 +3,11 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, TimeZone, Utc};
-use icelines_core::career_history::{CareerGameType, CareerHistory, CareerStint, LeagueAbbrev};
 use icelines_domain_kit::identity::PlayerId;
 use icelines_domain_kit::season::Season;
+use icelines_query_contract::career_history::{
+    CareerGameType, CareerHistory, CareerStint, LeagueAbbrev,
+};
 use icelines_source_contract::player_awards::{PlayerAwardRow, PlayerAwardSeasonRow};
 use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority,

@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+icelines-query-contract = { path = "../icelines-query-contract" }
 icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
 icelines-domain-kit = { path = "../icelines-domain-kit" }
 icelines-source-contract = { path = "../icelines-source-contract" }
