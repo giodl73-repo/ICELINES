@@ -19,6 +19,7 @@ pub mod points;
 pub mod query_provider;
 pub mod records;
 pub mod recall_camp;
+pub mod scoring;
 pub mod season;
 pub mod season_read;
 pub mod season_stats;

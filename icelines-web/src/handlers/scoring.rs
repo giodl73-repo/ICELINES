@@ -14,6 +14,7 @@ use icelines_core::{
     ShotEventKind, TeamScoringOutlookMetric, TeamScoringOutlookRow,
     TeamScoringOutlookSourceStatus, TeamScoringOutlookView, TeamScoringProfileView,
 };
+use icelines_query_contract::scoring::ScoringRead;
 use icelines_query_contract::view_context::{
     Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
@@ -426,10 +427,10 @@ async fn build_game_scoring_view(
 ) -> Result<(String, GameScoringReportView), Box<Response>> {
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("game-scoring")? {
-        Some(store) => {
-            icelines_fetch::scoring_provider::load_game_scoring_report(&store, context, game_id)
-        }
+    let view = match read_scoring("game-scoring", |root| {
+        state.scoring().game(root, context.clone(), game_id)
+    })? {
+        Some(view) => view,
         None => GameScoringReportView::from_source_events(context, game_id, false, Vec::new()),
     };
     Ok((active_label, view))
@@ -442,10 +443,10 @@ async fn build_team_scoring_view(
     let team = parse_team(abbrev_raw)?;
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("team-scoring")? {
-        Some(store) => {
-            icelines_fetch::scoring_provider::load_team_scoring_profile(&store, context, &team.0)
-        }
+    let view = match read_scoring("team-scoring", |root| {
+        state.scoring().team(root, context.clone(), &team.0)
+    })? {
+        Some(view) => view,
         None => TeamScoringProfileView::from_source_events(context, &team.0, false, Vec::new()),
     };
     Ok((active_label, season, season_type, view))
@@ -458,10 +459,10 @@ async fn build_team_outlook_view(
     let team = parse_team(abbrev_raw)?;
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("team-outlook")? {
-        Some(store) => icelines_fetch::scoring_outlook_provider::load_team_scoring_outlook(
-            &store, context, &team.0,
-        ),
+    let view = match read_scoring("team-outlook", |root| {
+        state.scoring().team_outlook(root, context.clone(), &team.0)
+    })? {
+        Some(view) => view,
         None => TeamScoringOutlookView::from_schedule_games(
             context,
             &team.0,
@@ -491,13 +492,12 @@ async fn build_player_scoring_view(
     let player_name = state.players().candidate_by_id(player_id)
         .map(|candidate| candidate.full_name)
         .unwrap_or_else(|| player_id.to_string());
-    let view = match open_existing_data_store("player-scoring")? {
-        Some(store) => icelines_fetch::scoring_provider::load_player_scoring_profile(
-            &store,
-            context,
-            player_id,
-            player_name,
-        ),
+    let view = match read_scoring("player-scoring", |root| {
+        state
+            .scoring()
+            .player(root, context.clone(), player_id, player_name.clone())
+    })? {
+        Some(view) => view,
         None => PlayerScoringProfileView::from_source_events(
             context,
             player_id,
@@ -531,12 +531,12 @@ async fn build_player_outlook_view(
                         .into_response(),
                 )
             })?;
-        let (remaining_games, schedule_status) = match open_existing_data_store("player-outlook")? {
-            Some(store) => icelines_fetch::scoring_outlook_provider::schedule_remaining_for_team(
-                &store,
-                season,
-                player.team_display(),
-            ),
+        let (remaining_games, schedule_status) = match read_scoring("player-outlook", |root| {
+            state
+                .scoring()
+                .schedule_remaining(root, season, player.team_display())
+        })? {
+            Some(schedule) => schedule,
             None => (None, TeamScoringOutlookSourceStatus::MissingSource),
         };
         let mut context = ViewContext::new(ViewWindow::new(season, season_type));
@@ -572,14 +572,16 @@ async fn build_tonight_intel_view(
         .map(|(_kind, key)| (key.clone(), resolve_favorite_player_id(state, key)))
         .collect();
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("tonight-intel")? {
-        Some(store) => icelines_fetch::scoring_provider::load_tonight_scoring_intel(
-            &store,
-            context,
+    let view = match read_scoring("tonight-intel", |root| {
+        state.scoring().tonight(
+            root,
+            context.clone(),
             &date,
             &favorite_teams,
             &favorite_players,
-        ),
+        )
+    })? {
+        Some(view) => view,
         None => icelines_core::TonightScoringIntelView::from_favorites(
             context,
             date.clone(),
@@ -628,9 +630,10 @@ async fn active_window(state: &WebState) -> Result<(String, Season, SeasonType),
     ))
 }
 
-fn open_existing_data_store(
+fn read_scoring<T>(
     surface: &'static str,
-) -> Result<Option<icelines_fetch::datastore::DataStore>, Box<Response>> {
+    read: impl FnOnce(&std::path::Path) -> ScoringRead<T>,
+) -> Result<Option<T>, Box<Response>> {
     let data_root = data_root().ok_or_else(|| {
         Box::new(crate::api::json_error_meta(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -640,20 +643,15 @@ fn open_existing_data_store(
             "cannot determine home directory".to_string(),
         ))
     })?;
-    if !data_root.join("manifest").is_dir() {
-        return Ok(None);
-    }
-    icelines_fetch::datastore::DataStore::open(&data_root)
-        .map_err(|err| {
-            Box::new(crate::api::json_error_meta(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                surface,
-                serde_json::json!({}),
-                serde_json::json!({ "data_root": data_root.display().to_string() }),
-                err.to_string(),
-            ))
-        })
-        .map(Some)
+    read(&data_root).map_err(|err| {
+        Box::new(crate::api::json_error_meta(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            surface,
+            serde_json::json!({}),
+            serde_json::json!({ "data_root": data_root.display().to_string() }),
+            err,
+        ))
+    })
 }
 
 fn game_scoring_page(view: &GameScoringReportView) -> ScoringReportPage {

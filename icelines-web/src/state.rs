@@ -48,6 +48,7 @@ use icelines_query_contract::career_history::{
 };
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
+use icelines_query_contract::scoring::ScoringReader;
 use icelines_query_contract::streaks::StreakProvider;
 use icelines_source_contract::calendar::CalendarProvider;
 use icelines_source_contract::game_boxscore::GameBoxscoreProvider;
@@ -56,6 +57,15 @@ use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
+
+pub type WebScoringReader = dyn ScoringReader<
+    Game = icelines_core::GameScoringReportView,
+    Team = icelines_core::TeamScoringProfileView,
+    Player = icelines_core::PlayerScoringProfileView,
+    TeamOutlook = icelines_core::TeamScoringOutlookView,
+    ScheduleStatus = icelines_core::TeamScoringOutlookSourceStatus,
+    Tonight = icelines_core::TonightScoringIntelView,
+>;
 
 /// Shared state handed to every handler via axum's
 /// `State<WebState>` extractor.
@@ -76,6 +86,8 @@ pub struct WebState {
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
     /// Cached game lines and career enrichment for favorites.
     pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
+    /// Read-only scoring and schedule projections.
+    pub scoring_reader: Option<Arc<WebScoringReader>>,
     /// Cached match evidence supplied by the server for records routes.
     pub records_provider: Option<Arc<dyn icelines_query_contract::records::RecordsProvider>>,
     /// Prepared analytics records supplied by the server.
@@ -131,6 +143,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn scoring(&self) -> &WebScoringReader {
+        self.scoring_reader
+            .as_deref()
+            .unwrap_or(&icelines_fetch::scoring_provider::LocalScoringReader)
+    }
+
     pub(crate) fn favorites_evidence(&self) -> Arc<dyn FavoritesEvidence<SkaterNightLine>> {
         self.favorites_evidence_provider.clone().unwrap_or_else(|| {
             Arc::new(icelines_fetch::favorites_evidence::LocalFavoritesEvidence)
@@ -250,6 +268,7 @@ impl WebState {
             streak_provider: None,
             player_directory: None,
             favorites_evidence_provider: None,
+            scoring_reader: None,
             records_provider: None,
             analytics_cache_reader: None,
             career_cohort_provider: None,
@@ -278,6 +297,7 @@ impl WebState {
             streak_provider: None,
             player_directory: None,
             favorites_evidence_provider: None,
+            scoring_reader: None,
             records_provider: None,
             analytics_cache_reader: None,
             career_cohort_provider: None,
