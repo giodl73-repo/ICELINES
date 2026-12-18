@@ -3,6 +3,9 @@
 pub mod bio_input;
 pub mod career_history;
 pub mod clock;
+pub mod identity;
+pub mod player_contract;
+pub mod player_read;
 pub mod points;
 pub mod query_provider;
 pub mod season;

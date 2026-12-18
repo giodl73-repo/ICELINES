@@ -128,3 +128,14 @@ BICK reports seven blocking edges across 14 packages and 32 normal
 workspace dependencies. The query edge still includes the stat catalog
 and concrete player view and identity APIs.
 Core and query compiled, and 12 season-read, sparse-season, and player-read integration tests passed with locked offline Cargo.
+
+## Borrowed player facts
+
+The query contract owns normalized player identity and contract records
+and the borrowed player view used by query evaluation. Core and query
+preserve their public import paths. Identity merge behavior and serialized
+field shapes move with the records.
+
+The query contract library passed all 16 tests. BICK still reports seven
+blocking edges across 14 packages and 32 normal workspace dependencies.
+All four player-read integration tests passed with locked offline Cargo.
