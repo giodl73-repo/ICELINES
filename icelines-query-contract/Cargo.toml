@@ -9,6 +9,7 @@ role = "contract"
 
 [dependencies]
 icelines-domain-kit = { path = "../icelines-domain-kit" }
+anyhow.workspace = true
 chrono.workspace = true
 serde.workspace = true
 thiserror.workspace = true

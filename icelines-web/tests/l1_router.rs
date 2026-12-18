@@ -3486,7 +3486,12 @@ async fn l1_player_json_missing_player_uses_shared_envelope_shape() {
 async fn l1_records_player_json_envelope_shape() {
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
-    let app = router(WebState::new());
+    let app = router(WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
+        ..WebState::new()
+    });
 
     let response = app
         .oneshot(
@@ -3511,7 +3516,12 @@ async fn l1_records_player_json_envelope_shape() {
 async fn l1_records_player_metric_query_selects_fight_opponents() {
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
-    let app = router(WebState::new());
+    let app = router(WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
+        ..WebState::new()
+    });
 
     let response = app
         .oneshot(
@@ -3533,7 +3543,12 @@ async fn l1_records_player_metric_query_selects_fight_opponents() {
 async fn l1_records_team_html_empty_state_links_json() {
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
-    let app = router(WebState::new());
+    let app = router(WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
+        ..WebState::new()
+    });
 
     let response = app
         .oneshot(

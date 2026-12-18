@@ -93,6 +93,9 @@ pub async fn run(
 
     let snapshots_root = cfg.snapshot_dir();
     let state = WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
         game_boxscore_provider: Some(std::sync::Arc::new(
             icelines_fetch::game_boxscore::NhlGameBoxscores,
         )),

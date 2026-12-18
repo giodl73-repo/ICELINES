@@ -10,6 +10,7 @@ pub mod player_directory;
 pub mod player_read;
 pub mod points;
 pub mod query_provider;
+pub mod records;
 pub mod season;
 pub mod season_read;
 pub mod season_stats;

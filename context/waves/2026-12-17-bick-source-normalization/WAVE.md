@@ -334,3 +334,15 @@ Locked offline CLI, web, and fetch test targets compiled. The shared
 conversion matches the previous TUI converter. BICK still reports
 four blocking production edges. The game handler has no direct
 fetch references.
+
+## Cached player and team records
+
+The query contract owns the goal and fight records and the interface
+for reading them. The CLI wires the existing local cache adapter into
+the player and team records routes. Embedded routers provide their
+own adapter to enable those routes. Core retains its previous type
+imports and still owns the record projections.
+
+BICK still reports four blocking production edges. The player records
+route still uses fetch for career hydration, which is separate from
+reading cached match evidence.
