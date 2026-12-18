@@ -1,0 +1,11 @@
+[package]
+name = "icelines-source-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[package.metadata.bick]
+role = "contract"
+
+[dependencies]
+serde.workspace = true
