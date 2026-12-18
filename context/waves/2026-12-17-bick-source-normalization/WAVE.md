@@ -463,3 +463,11 @@ season reports, transactions, and historical playoff brackets. Fetch
 continues to own bundle selection, local storage, and season fences.
 Existing source and fetch imports of the playoff artifact types and
 existing source decoding functions remain available.
+
+## Shared NHL shift-chart records
+
+The official shift-chart response and row now live in the source
+contract. Source and fetch compatibility paths continue to expose the
+same types, including nullable duration. The MoneyPuck goalie and team
+projection modules also consume their normalized row types from the
+contract. Their parser and error compatibility exports remain.

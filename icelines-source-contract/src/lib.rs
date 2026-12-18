@@ -31,6 +31,7 @@ pub mod rinkcraft_unit_links;
 pub mod schedule;
 pub mod schema;
 pub mod series_momentum;
+pub mod shift_chart;
 pub mod source_facts;
 pub mod standings;
 pub mod teams;
