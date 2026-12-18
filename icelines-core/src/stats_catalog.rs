@@ -2463,21 +2463,7 @@ impl<'a> ExprParser<'a> {
     }
 }
 
-/// One raw NHL API row from a Tier-1 endpoint. Implementors expose
-/// the `seasonId` field for the per-endpoint fence (DI-29).
-///
-/// `load_report_with_fallback<R>` (in `icelines-fetch::stats_loader`)
-/// requires `R: Tier1Row + DeserializeOwned`. For each row in a loaded
-/// file, the loader calls `row.season_id()` and fails
-/// `LoadError::SeasonIdMismatch` if any row's id disagrees with the
-/// requested season. `None` is the bundled-trust path (pre-Hart.6
-/// fixtures didn't carry seasonId on every row); the loader skips
-/// the fence for those rows.
-pub trait Tier1Row {
-    /// `seasonId` from the API row if present. `None` for hand-edited
-    /// or pre-Hart.6 fixtures.
-    fn season_id(&self) -> Option<u32>;
-}
+pub use icelines_source_contract::Tier1Row;
 
 /// One report tier — Tier 1 lives in typed substructs on `SeasonStats`
 /// (loaded into the typed-window LRU); Tier 2 lives in `extra_reports`

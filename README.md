@@ -157,6 +157,7 @@ NHL API · bundled history · optional sources
 | `icelines-fetch` | API clients, snapshots, caches, and bundled-data loading |
 | `icelines-cli` | CLI commands and Ratatui application |
 | `icelines-web` | Axum HTML and JSON surfaces |
+| `icelines-source-contract` | Decoded records shared by source parsers and normalization |
 | `icelines-site` | Static-site generation support |
 
 Business meaning lives below the presentation layers so CLI, TUI, web, and

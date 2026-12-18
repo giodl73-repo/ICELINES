@@ -5,7 +5,7 @@ edition.workspace = true
 
 [dependencies]
 icelines-core = { path = "../icelines-core" }
-icelines-sources = { path = "../icelines-sources" }
+icelines-source-contract = { path = "../icelines-source-contract" }
 thiserror.workspace = true
 
 [dev-dependencies]
