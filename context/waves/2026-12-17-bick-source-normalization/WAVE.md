@@ -409,3 +409,7 @@ The domain kit owns deterministic AHL affiliation, player valuation,
 cross-league calibration, and recall-readiness logic. Fetch uses those
 models directly and core keeps its existing public imports. The fetch
 recall adapter still consumes the core training-camp forecast.
+
+The forecast now validates and projects its recall evidence through
+the query contract. Fetch consumes that interface and retains the
+existing validation messages and fingerprint of the full forecast.

@@ -2,15 +2,14 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
-    TrainingCampLeagueForecastView, TRAINING_CAMP_FORECAST_SCHEMA,
-    TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
-};
 use icelines_domain_kit::ahl_recall_readiness::{
     empirical_midrank_percentiles, estimate_ahl_recall_readiness, AhlRecallReadinessEstimate,
     AhlRecallReadinessInput, AhlRecallReadinessPolicy, AHL_RECALL_READINESS_POLICY_SCHEMA,
 };
-use icelines_query_contract::career_history::{CareerGameType, CareerHistory};
+use icelines_query_contract::{
+    career_history::{CareerGameType, CareerHistory},
+    recall_camp::{RecallCampForecast, RecallTrainingCamp},
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -99,17 +98,10 @@ struct CandidateEvidence {
     invalid_detail: Option<String>,
 }
 
-#[derive(Debug, Clone, Copy)]
-struct CampEvidence {
-    projected_score: f64,
-    gp_confidence: f64,
-    make_probability: f64,
-}
-
 pub fn build_ahl_recall_readiness_ledger(
     workboard: &AhlPreseasonLeagueFactsWorkboardView,
     career_store: &CareerHistoryStore,
-    camp_forecast: &TrainingCampLeagueForecastView,
+    camp_forecast: &impl RecallTrainingCamp,
     policy: &AhlRecallReadinessPolicy,
 ) -> Result<AhlRecallReadinessLedgerView, AhlFeedError> {
     validate_workboard(workboard)?;
@@ -125,8 +117,12 @@ pub fn build_ahl_recall_readiness_ledger(
             "recall-readiness ledger requires a dated official career store".to_owned(),
         ));
     }
-    let (camp_by_id, camp_forecast_fingerprint) =
-        validate_and_index_camp(camp_forecast, workboard.target_season)?;
+    let RecallCampForecast {
+        players: camp_by_id,
+        fingerprint: camp_forecast_fingerprint,
+    } = camp_forecast
+        .recall_evidence(workboard.target_season)
+        .map_err(AhlFeedError::Validation)?;
 
     let mut candidates = BTreeMap::<u32, CandidateEvidence>::new();
     let mut unavailable = Vec::new();
@@ -436,87 +432,6 @@ pub fn apply_ahl_recall_readiness_ledger(
     })
 }
 
-fn validate_and_index_camp(
-    league: &TrainingCampLeagueForecastView,
-    target_season: u32,
-) -> Result<(BTreeMap<u32, CampEvidence>, String), AhlFeedError> {
-    let forecast_count = league
-        .teams
-        .iter()
-        .filter(|team| team.forecast.is_some())
-        .count();
-    if league.schema != TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA
-        || league.season != target_season
-        || league.teams_requested != league.teams.len()
-        || league.teams_simulated != forecast_count
-        || league.teams_failed != league.teams.len().saturating_sub(forecast_count)
-    {
-        return Err(AhlFeedError::Validation(
-            "recall readiness requires a matching training-camp league forecast".to_owned(),
-        ));
-    }
-    let mut teams = BTreeSet::new();
-    let mut players = BTreeMap::new();
-    for team in &league.teams {
-        if !teams.insert(team.team.clone()) {
-            return Err(AhlFeedError::Validation(
-                "training-camp league forecast contains duplicate teams".to_owned(),
-            ));
-        }
-        let Some(forecast) = &team.forecast else {
-            continue;
-        };
-        if forecast.schema != TRAINING_CAMP_FORECAST_SCHEMA
-            || forecast.season != target_season
-            || forecast.team != team.team
-        {
-            return Err(AhlFeedError::Validation(format!(
-                "training-camp forecast axes do not match {}",
-                team.team
-            )));
-        }
-        for player in &forecast.players {
-            if player.player_id == 0
-                || !player.projected_score.is_finite()
-                || !player.gp_confidence.is_finite()
-                || !(0.0..=1.0).contains(&player.gp_confidence)
-                || !player.make_probability.is_finite()
-                || !(0.0..=1.0).contains(&player.make_probability)
-                || !player.cut_probability.is_finite()
-                || !close(player.make_probability + player.cut_probability, 1.0)
-                || !close(
-                    player.make_probability,
-                    player.dressed_probability + player.healthy_scratch_probability,
-                )
-            {
-                return Err(AhlFeedError::Validation(format!(
-                    "training-camp forecast has invalid readiness evidence for {}",
-                    player.player_id
-                )));
-            }
-            if players
-                .insert(
-                    player.player_id,
-                    CampEvidence {
-                        projected_score: player.projected_score,
-                        gp_confidence: player.gp_confidence,
-                        make_probability: player.make_probability,
-                    },
-                )
-                .is_some()
-            {
-                return Err(AhlFeedError::Validation(format!(
-                    "training-camp league forecast repeats player {}",
-                    player.player_id
-                )));
-            }
-        }
-    }
-    let bytes =
-        serde_json::to_vec(league).map_err(|error| AhlFeedError::Validation(error.to_string()))?;
-    Ok((players, format!("sha256:{:x}", Sha256::digest(bytes))))
-}
-
 fn regular_season_nhl_games(history: &CareerHistory) -> Result<u32, AhlFeedError> {
     history
         .stints
@@ -668,6 +583,7 @@ fn hash_optional_u32(digest: &mut Sha256, value: Option<u32>) {
 
 #[cfg(test)]
 mod tests {
+    use icelines_core::TrainingCampLeagueForecastView;
     use super::*;
     use icelines_domain_kit::teams::Position;
 
@@ -775,13 +691,19 @@ mod tests {
     #[test]
     fn ledger_and_application_preserve_distinct_confidence_and_coverage() {
         let board = workboard();
+        let forecast = camp();
         let ledger = build_ahl_recall_readiness_ledger(
             &board,
             &store(),
-            &camp(),
+            &forecast,
             &AhlRecallReadinessPolicy::default(),
         )
         .unwrap();
+        let bytes = serde_json::to_vec(&forecast).unwrap();
+        assert_eq!(
+            ledger.camp_forecast_fingerprint,
+            format!("sha256:{:x}", Sha256::digest(bytes))
+        );
         assert_eq!(ledger.candidates_estimated, 1);
         assert_eq!(ledger.candidates_unavailable, 0);
         let estimate = &ledger.players[0].estimate;
