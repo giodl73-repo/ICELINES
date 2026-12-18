@@ -1,8 +1,8 @@
 //! Multi-season career stats assembly from bundled and snapshot data.
 
 use crate::{bundled, snapshot::SnapshotStore};
-use icelines_core::{
-    history::{CareerSummary, SeasonLine},
+use icelines_domain_kit::{
+    career_summary::{CareerSummary, SeasonLine},
     name::normalize_name,
 };
 

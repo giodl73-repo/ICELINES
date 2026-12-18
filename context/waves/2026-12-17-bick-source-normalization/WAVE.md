@@ -394,3 +394,11 @@ series state. Official outcome capture and series assembly use those
 types directly. AHL game classification uses the query career enums
 and domain position type. Prospect source audits use the domain team's
 canonical abbreviation table. Core retains its public type exports.
+
+## Career and awards records
+
+The domain kit owns the season-line calculations and the decoded
+award rows. The query contract owns the player awards view and keeps
+its sorting and source evidence. Fetch career and player-landing
+modules use those shared APIs directly. Core and the source contract
+retain their existing import paths.

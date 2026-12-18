@@ -24,7 +24,7 @@ use icelines_query_contract::career_history::CareerHistory;
 use icelines_query_contract::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
 #[cfg(test)]
 use icelines_domain_kit::season::Season;
-use icelines_core::{PlayerAwardsView, ViewContext};
+use icelines_query_contract::{player_awards::PlayerAwardsView, view_context::ViewContext};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -355,7 +355,7 @@ mod tests {
     use super::*;
     use icelines_query_contract::career_history::LeagueTier;
     use icelines_domain_kit::season_stats::SeasonType;
-    use icelines_core::{ViewContext, ViewWindow};
+    use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
     fn load_fixture(name: &str) -> Value {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
