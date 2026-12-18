@@ -327,36 +327,7 @@ pub async fn augment_career_history_for_player(
     }
 }
 
-/// Phase Calder.3 — pure filter for "pre-NHL development tier"
-/// stints (Pro / Junior / College, regular season only). Used by
-/// every player-card surface (CLI scouting + query player, TUI
-/// player screen, Web /player/:id HTML + JSON twin) so they all
-/// agree on what "pre-NHL career" means.
-///
-/// Drops:
-/// - NHL stints (those land in the existing NHL career section)
-/// - International tournaments (WJC/WC/OG/4 Nations) — interesting
-///   but not part of the "road to the NHL" arc
-/// - Other / youth (GTHL/CSSHL/Brick — too noisy for the card)
-/// - Playoff stints (development arc focuses on regular-season pace)
-pub fn extract_pre_nhl_stints(
-    history: &icelines_query_contract::career_history::CareerHistory,
-) -> Vec<icelines_query_contract::career_history::CareerStint> {
-    use icelines_query_contract::career_history::{CareerGameType, LeagueTier};
-    history
-        .stints
-        .iter()
-        .filter(|s| {
-            s.league.0 != "NHL"
-                && matches!(
-                    s.league.tier(),
-                    LeagueTier::Pro | LeagueTier::Junior | LeagueTier::College
-                )
-                && matches!(s.game_type, CareerGameType::Regular)
-        })
-        .cloned()
-        .collect()
-}
+pub use icelines_query_contract::career_history::extract_pre_nhl_stints;
 
 /// `$HOME/.icelines/career_history.json` (Unix) or
 /// `%USERPROFILE%\.icelines\career_history.json` (Windows). Returns

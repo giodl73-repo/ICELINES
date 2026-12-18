@@ -36,7 +36,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::stats_repository::StatsRepository;
-use icelines_query_contract::career_history::CareerCohortProvider;
+use icelines_query_contract::career_history::{
+    extract_pre_nhl_stints, CareerCohortProvider, CareerStint,
+};
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_source_contract::calendar::CalendarProvider;
 use icelines_source_contract::transactions::{Transaction, TransactionProvider};
@@ -115,6 +117,14 @@ impl WebState {
             )
             .load_transactions(season),
         }
+    }
+
+    pub(crate) fn pre_nhl_stints(&self, id: u32) -> Vec<CareerStint> {
+        self.career_cohorts()
+            .player_history(id)
+            .as_ref()
+            .map(extract_pre_nhl_stints)
+            .unwrap_or_default()
     }
 
     pub(crate) fn career_cohorts(&self) -> &dyn CareerCohortProvider {
