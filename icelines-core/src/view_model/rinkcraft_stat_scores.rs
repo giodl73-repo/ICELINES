@@ -2,15 +2,8 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Player {
-    pub player_id: u32,
-    pub group: String,
-    pub games: u32,
-    pub minutes: f64,
-    /// Counts use per-60 rates; skating uses mph/bursts; goalies also use save fractions and a rebound ratio.
-    pub metrics: BTreeMap<String, f64>,
-}
+pub use icelines_rinkcraft_kit::rinkcraft_stat_inputs::Player;
+
 /// Join recorded counts to official all-strength TOI before scoring.
 /// A 5v5 evidence card's minutes must never be used for all-strength counts.
 pub fn observed_player(

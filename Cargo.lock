@@ -1874,6 +1874,7 @@ dependencies = [
 name = "icelines-rinkcraft-kit"
 version = "0.26.0"
 dependencies = [
+ "chrono",
  "serde",
  "serde_json",
  "sha2",

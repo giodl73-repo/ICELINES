@@ -1,5 +1,5 @@
 //! Credited unblocked shot-event types from finalized public NHL game data.
-use icelines_core::view_model::rinkcraft_shot_methods::{label, Counts};
+use icelines_source_contract::rinkcraft_shot_inputs::{label, Counts};
 use serde_json::Value;
 use std::collections::BTreeMap;
 pub fn parse_game(

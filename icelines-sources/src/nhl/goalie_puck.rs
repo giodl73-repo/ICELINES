@@ -1,5 +1,5 @@
 //! Credited goalie puck events, not a complete touch log or handling rating.
-pub use icelines_core::view_model::rinkcraft_goalie_puck::{Attempt, Event, Game, Goalie};
+pub use icelines_source_contract::rinkcraft_goalie_events::{Attempt, Event, Game, Goalie};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 fn clock(v: &Value) -> Result<u64, String> {

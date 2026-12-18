@@ -1,4 +1,5 @@
-use icelines_core::view_model::{rinkcraft_skater_context::Context, rinkcraft_stat_scores::Player};
+use icelines_core::view_model::rinkcraft_skater_context::Context;
+use icelines_rinkcraft_kit::rinkcraft_stat_inputs::Player;
 use serde_json::Value;
 use std::{
     collections::{BTreeMap, BTreeSet},
