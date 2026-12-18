@@ -493,3 +493,11 @@ The source contract now owns the contract-overlay and Yahoo eligibility
 CSV records, validation errors, and byte decoders. Fetch continues to
 own file reads and player identity joins. Existing sources import paths
 continue to expose the same decoders and records.
+
+## ESPN transactions and draft ownership decoding
+
+The source contract now decodes ESPN transaction pages and provider
+season windows alongside the draft-pick ownership CSV. The HTTP client
+continues to own request pacing and retries. Existing source and fetch
+imports remain available, and the official NHL draft adapter stays with
+the sources implementation.

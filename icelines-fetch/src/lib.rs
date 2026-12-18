@@ -176,7 +176,7 @@ pub use historical_prediction_edge::{
     build_historical_moneypuck_edge_package, HistoricalMoneyPuckTeamInput,
     HistoricalPredictionEdgeBuildResult, HistoricalPredictionEdgeError,
 };
-pub use icelines_sources::draft_pick_ownership_csv::{
+pub use icelines_source_contract::draft_pick_ownership_csv::{
     parse_draft_pick_ownership_csv, DraftPickOwnershipCsvError,
 };
 pub use icelines_sources::moneypuck_line_game::{
