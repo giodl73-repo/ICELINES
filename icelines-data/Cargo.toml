@@ -5,8 +5,3 @@ edition.workspace = true
 
 [dependencies]
 icelines-core = { path = "../icelines-core" }
-icelines-source-contract = { path = "../icelines-source-contract" }
-thiserror.workspace = true
-
-[dev-dependencies]
-serde_json.workspace = true
