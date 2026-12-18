@@ -5,7 +5,7 @@
 //! absent transaction is never an assignment or organization-status fact.
 
 use crate::ahl::{AhlFeedClient, AhlFeedError, AHL_PROVIDER};
-pub use icelines_sources::ahl::transactions::{
+pub use icelines_source_contract::ahl_transactions::{
     parse_transaction_page, AhlTransactionError, AhlTransactionKind, AhlTransactionPageEvidence,
     AhlTransactionRow, AhlTransactionSnapshot, AhlTransactionTeamIdentity, ParsedTransactionPage,
     AHL_TRANSACTION_SNAPSHOT_SCHEMA, AHL_TRANSACTION_SOURCE_URL,

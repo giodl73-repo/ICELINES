@@ -501,3 +501,11 @@ season windows alongside the draft-pick ownership CSV. The HTTP client
 continues to own request pacing and retries. Existing source and fetch
 imports remain available, and the official NHL draft adapter stays with
 the sources implementation.
+
+## AHL HockeyTech and transaction wire contracts
+
+The source contract now owns the provider page decoders, roster and
+transaction records, and snapshot validation. The fetch crate retains
+network requests, retry policy, and page assembly. Both roster and
+transaction snapshots share the same provider identifier. Existing
+source and fetch imports remain available.

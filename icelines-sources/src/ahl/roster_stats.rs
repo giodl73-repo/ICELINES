@@ -20,7 +20,7 @@ use serde::Deserialize;
 use std::collections::BTreeSet;
 
 pub const AHL_ROSTER_STATS_V1: &str = "ahl_roster_stats.v1";
-pub const AHL_PROVIDER: &str = "ahl_hockeytech_statview";
+pub use icelines_source_contract::ahl_hockeytech::AHL_PROVIDER;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StagedAhlRosterObservation {
