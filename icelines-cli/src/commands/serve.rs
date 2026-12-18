@@ -18,6 +18,8 @@
 //!    auto-bump (auto-bump silently changes the printed URL).
 //! 6. `--bind 0.0.0.0`: print a `WARNING: LAN mode...` banner.
 
+pub(crate) mod local_web;
+
 use std::net::SocketAddr;
 use std::process;
 
@@ -95,71 +97,18 @@ pub async fn run(
     let card_data_root = icelines_fetch::CardPublicationStore::default_root();
     let goal_analysis_root = icelines_fetch::goal_analysis::default_data_root();
     let goal_analysis_live = crate::config::live_feeds_enabled();
-    let state = WebState {
-        fantasy_reader: Some(std::sync::Arc::new(
-            icelines_fetch::fantasy_reader::LocalFantasyReader,
-        )),
-        admin_data: Some(std::sync::Arc::new(icelines_fetch::admin_data::LocalAdminData)),
-        game_cache_loader: Some(std::sync::Arc::new(
-            icelines_fetch::game_cache::LocalGameCacheLoader,
-        )),
-        player_awards_provider: Some(std::sync::Arc::new(
-            icelines_fetch::player_awards::NhlPlayerAwards,
-        )),
-        rinkcraft_reader: Some(std::sync::Arc::new(
-            icelines_fetch::rinkcraft_reader::LocalRinkcraftReader,
-        )),
-        poach_store: Some(std::sync::Arc::new(
-            icelines_fetch::poach_store::LocalPoachStore,
-        )),
-        scoring_reader: Some(std::sync::Arc::new(
-            icelines_fetch::scoring_provider::LocalScoringReader,
-        )),
-        favorites_evidence_provider: Some(std::sync::Arc::new(
-            icelines_fetch::favorites_evidence::LocalFavoritesEvidence,
-        )),
-        analytics_cache_reader: Some(std::sync::Arc::new(
-            icelines_fetch::analytics_cache_store::LocalAnalyticsCache,
-        )),
-        career_stats_provider: Some(std::sync::Arc::new(
-            icelines_fetch::stats_loader::LocalCareerStats,
-        )),
+    let mut state = WebState {
         records_provider: Some(std::sync::Arc::new(
             icelines_fetch::records_provider::LocalRecords,
         )),
-        game_boxscore_provider: Some(std::sync::Arc::new(
-            icelines_fetch::game_boxscore::NhlGameBoxscores,
-        )),
-        streak_provider: Some(std::sync::Arc::new(icelines_fetch::streaks_provider::CachedStreaks)),
-        player_directory: Some(std::sync::Arc::new(
-            icelines_fetch::stats_loader::BundledPlayerDirectory,
-        )),
-        transaction_provider: Some(std::sync::Arc::new(
-            icelines_fetch::transactions::LocalTransactions::new(Some(&snapshots_root)),
-        )),
-        date_range_provider: Some(std::sync::Arc::new(icelines_fetch::date_range::NhlDateRangeProvider)),
-        career_cohort_provider: Some(std::sync::Arc::new(
-            icelines_fetch::career_cohort::LocalCareerCohorts,
-        )),
-        calendar_provider: Some(std::sync::Arc::new(icelines_fetch::calendar::NhlCalendar::default())),
         leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
-        leaderboard_data_factory: Some(icelines_fetch::query_provider::local_leaderboard_data),
-        goal_analysis_provider: Some(std::sync::Arc::new(
-            icelines_fetch::goal_analysis::LocalGoalAnalysis::new(
-                goal_analysis_root.clone(),
-                goal_analysis_live,
-            ),
-        )),
         goal_analysis_root: std::sync::Arc::new(Some(goal_analysis_root)),
         goal_analysis_live,
-        repo: std::sync::Arc::new(tokio::sync::RwLock::new(repo)),
-        config: std::sync::Arc::new(tokio::sync::RwLock::new(web_config.clone())),
         snapshots_root: std::sync::Arc::new(Some(snapshots_root)),
-        matchup_card_reader: Some(std::sync::Arc::new(
-            icelines_fetch::CardPublicationStore::under_data_root(&card_data_root),
-        )),
         card_data_root: std::sync::Arc::new(Some(card_data_root)),
+        ..WebState::with_repo_and_config(repo, web_config.clone())
     };
+    local_web::configure_local_providers(&mut state);
 
     let app = router(state);
 
