@@ -253,7 +253,7 @@ async fn build_compare_result(state: &WebState, q: &CompareQuery) -> CompareResu
         let mut repo = state.repo.write().await;
         for id in [a_id, b_id].into_iter().flatten() {
             let _ =
-                icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, PlayerId(id));
+                state.career_stats().hydrate(&mut *repo, PlayerId(id));
         }
     }
 

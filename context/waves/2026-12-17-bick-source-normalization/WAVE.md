@@ -354,3 +354,10 @@ through the query contract. `StatsRepository` implements the contract
 using its existing upsert operations, which retain validation, ordering,
 and error propagation. Existing callers can still pass the repository
 directly. Other fetch loaders still use `StatsRepository` directly.
+
+## Career stats provider
+
+The server supplies the local career hydrator through the query contract.
+Player, scouting, awards, compare, records, streaks, and signals routes
+consume that interface. Embedded routers keep the existing local default.
+Rinkcraft retains its explicit snapshot-store selection and profile hydration.

@@ -155,9 +155,7 @@ pub async fn build_player_template(state: &WebState, id: u32) -> Result<PlayerTe
     let (view, compare_suggestions) = {
         let repo = state.repo.read().await;
         let mut local_repo = player_local_repo(&repo, pid);
-        if let Err(e) =
-            icelines_fetch::stats_loader::load_player_career_into_repo(&mut local_repo, pid)
-        {
+        if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
             eprintln!(
                 "warn: career fan-out for pid={id} failed: {e} — \
                          player card will show only seasons already loaded"
@@ -640,9 +638,7 @@ pub async fn get_player_json(State(state): State<WebState>, Path(id): Path<u32>)
     let mut view = {
         let repo = state.repo.read().await;
         let mut local_repo = player_local_repo(&repo, pid);
-        if let Err(e) =
-            icelines_fetch::stats_loader::load_player_career_into_repo(&mut local_repo, pid)
-        {
+        if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
             eprintln!(
                 "warn: career fan-out for pid={id} failed: {e} — \
                          /api/v1/player/:id will return only seasons already loaded"

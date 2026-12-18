@@ -67,7 +67,7 @@ async fn build_scouting_report(state: &WebState, id: u32) -> Result<ReportView, 
 
     {
         let mut repo = state.repo.write().await;
-        if let Err(e) = icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, pid) {
+        if let Err(e) = state.career_stats().hydrate(&mut *repo, pid) {
             eprintln!(
                 "warn: career fan-out for pid={id} failed: {e} - scouting report will show only seasons already loaded"
             );

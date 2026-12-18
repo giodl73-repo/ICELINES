@@ -289,7 +289,7 @@ async fn build_player_records_view(
     let pid = PlayerId(id);
     {
         let mut repo = state.repo.write().await;
-        if let Err(e) = icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, pid) {
+        if let Err(e) = state.career_stats().hydrate(&mut *repo, pid) {
             eprintln!("warn: records career fan-out for pid={id} failed: {e}");
         }
     }
