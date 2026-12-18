@@ -5,9 +5,11 @@ use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{Duration, NaiveDate, Utc};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{ScheduledGameInput, ScoresDayView, ScoresView};
+use icelines_query_contract::{
+    scores::{ScheduledGameInput, ScoresDayView, ScoresView},
+    season::Season,
+    season_stats::SeasonType,
+};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
@@ -54,8 +56,8 @@ fn parse_date(s: &str) -> Option<NaiveDate> {
 /// Phase Foster +9 — parse `?range=` into a Timeframe.
 /// Defaults to Day (matches the spec convention "range=day
 /// is implicit"). Unknown values fall back to Day for safety.
-pub(crate) fn parse_range_to_timeframe(s: Option<&str>) -> icelines_core::timeframe::Timeframe {
-    use icelines_core::timeframe::Timeframe;
+pub(crate) fn parse_range_to_timeframe(s: Option<&str>) -> icelines_query_contract::timeframe::Timeframe {
+    use icelines_query_contract::timeframe::Timeframe;
     match s.map(str::trim).filter(|s| !s.is_empty()) {
         None | Some("day") => Timeframe::Day,
         Some("week") => Timeframe::Week,
