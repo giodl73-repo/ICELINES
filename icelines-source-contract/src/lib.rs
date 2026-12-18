@@ -3,6 +3,7 @@
 
 pub mod adapter;
 pub mod calendar;
+pub mod capwages;
 pub mod current_player_state;
 pub mod date_range;
 pub mod draft_pick_ownership;
