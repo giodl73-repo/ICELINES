@@ -13,7 +13,7 @@
 use crate::PlayerRead;
 use icelines_core::stats_catalog::StatUnit;
 use icelines_core::stats_repository::PlayerView;
-use icelines_core::SeasonStatsRead;
+use icelines_query_contract::season_read::SeasonStatsRead;
 
 use crate::compute_age;
 use crate::data_provider::EvalCtx;

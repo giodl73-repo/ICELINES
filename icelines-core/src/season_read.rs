@@ -27,23 +27,7 @@ use crate::{
 /// row.totals.points += 1;
 /// std::hint::black_box(totals.points);
 /// ```
-pub trait SeasonStatsRead {
-    fn player_id(&self) -> PlayerId;
-    fn season(&self) -> Season;
-    fn season_type(&self) -> SeasonType;
-    fn position(&self) -> Position;
-    fn sweater_number(&self) -> Option<u32>;
-    fn totals(&self) -> &StatTotals;
-    fn team_stints(&self) -> &[TeamStint];
-    fn realtime(&self) -> Option<&RealtimeStats>;
-    fn advanced(&self) -> Option<&AdvancedStats>;
-    fn goalie(&self) -> Option<&GoalieSeasonStats>;
-    fn time_on_ice(&self) -> Option<&TimeOnIceStats>;
-    fn goals_for_against(&self) -> Option<&GoalsForAgainstStats>;
-    fn goalie_advanced(&self) -> Option<&GoalieAdvancedStats>;
-    fn goalie_saves_by_strength(&self) -> Option<&GoalieSavesByStrengthStats>;
-    fn goalie_bios(&self) -> Option<&GoalieBios>;
-}
+pub use icelines_query_contract::season_read::SeasonStatsRead;
 
 // Blanket, crate-private extension: downstream storage implementations provide
 // data access only and cannot replace catalog/PlayerView computations.
@@ -145,54 +129,6 @@ pub(crate) trait SeasonStatsReadExt: SeasonStatsRead {
 
 impl<R: SeasonStatsRead + ?Sized> SeasonStatsReadExt for R {}
 
-impl SeasonStatsRead for SeasonStats {
-    fn player_id(&self) -> PlayerId {
-        self.player_id
-    }
-    fn season(&self) -> Season {
-        self.season
-    }
-    fn season_type(&self) -> SeasonType {
-        self.season_type
-    }
-    fn position(&self) -> Position {
-        self.position
-    }
-    fn sweater_number(&self) -> Option<u32> {
-        self.sweater_number
-    }
-    fn totals(&self) -> &StatTotals {
-        &self.totals
-    }
-    fn team_stints(&self) -> &[TeamStint] {
-        &self.team_stints
-    }
-    fn realtime(&self) -> Option<&RealtimeStats> {
-        self.realtime.as_ref()
-    }
-    fn advanced(&self) -> Option<&AdvancedStats> {
-        self.advanced.as_ref()
-    }
-    fn goalie(&self) -> Option<&GoalieSeasonStats> {
-        self.goalie.as_ref()
-    }
-    fn time_on_ice(&self) -> Option<&TimeOnIceStats> {
-        self.time_on_ice.as_ref()
-    }
-    fn goals_for_against(&self) -> Option<&GoalsForAgainstStats> {
-        self.goals_for_against.as_ref()
-    }
-    fn goalie_advanced(&self) -> Option<&GoalieAdvancedStats> {
-        self.goalie_advanced.as_ref()
-    }
-    fn goalie_saves_by_strength(&self) -> Option<&GoalieSavesByStrengthStats> {
-        self.goalie_saves_by_strength.as_ref()
-    }
-    fn goalie_bios(&self) -> Option<&GoalieBios> {
-        self.goalie_bios.as_ref()
-    }
-}
-
 impl<R: SeasonStatsRead> SeasonStatsRead for ReadPlayerView<'_, R> {
     fn player_id(&self) -> PlayerId {
         self.identity.id
@@ -238,53 +174,5 @@ impl<R: SeasonStatsRead> SeasonStatsRead for ReadPlayerView<'_, R> {
     }
     fn goalie_bios(&self) -> Option<&GoalieBios> {
         self.stats.goalie_bios()
-    }
-}
-
-impl<T: SeasonStatsRead + ?Sized> SeasonStatsRead for &T {
-    fn player_id(&self) -> PlayerId {
-        (**self).player_id()
-    }
-    fn season(&self) -> Season {
-        (**self).season()
-    }
-    fn season_type(&self) -> SeasonType {
-        (**self).season_type()
-    }
-    fn position(&self) -> Position {
-        (**self).position()
-    }
-    fn sweater_number(&self) -> Option<u32> {
-        (**self).sweater_number()
-    }
-    fn totals(&self) -> &StatTotals {
-        (**self).totals()
-    }
-    fn team_stints(&self) -> &[TeamStint] {
-        (**self).team_stints()
-    }
-    fn realtime(&self) -> Option<&RealtimeStats> {
-        (**self).realtime()
-    }
-    fn advanced(&self) -> Option<&AdvancedStats> {
-        (**self).advanced()
-    }
-    fn goalie(&self) -> Option<&GoalieSeasonStats> {
-        (**self).goalie()
-    }
-    fn time_on_ice(&self) -> Option<&TimeOnIceStats> {
-        (**self).time_on_ice()
-    }
-    fn goals_for_against(&self) -> Option<&GoalsForAgainstStats> {
-        (**self).goals_for_against()
-    }
-    fn goalie_advanced(&self) -> Option<&GoalieAdvancedStats> {
-        (**self).goalie_advanced()
-    }
-    fn goalie_saves_by_strength(&self) -> Option<&GoalieSavesByStrengthStats> {
-        (**self).goalie_saves_by_strength()
-    }
-    fn goalie_bios(&self) -> Option<&GoalieBios> {
-        (**self).goalie_bios()
     }
 }

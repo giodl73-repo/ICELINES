@@ -6,4 +6,6 @@ pub mod clock;
 pub mod points;
 pub mod query_provider;
 pub mod season;
+pub mod season_read;
+pub mod season_stats;
 pub mod url_input;

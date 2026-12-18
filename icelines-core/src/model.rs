@@ -48,27 +48,7 @@ impl GpStatus {
 
 // ── PaceScore ────────────────────────────────────────────────────────────────
 
-/// Pace-projected stats for a skater.
-/// All values are per-82-game projections based on current season rate.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-pub struct PaceScore {
-    /// Points per 82 games = (goals + assists) / gp * 82
-    pub pace_82: f64,
-    /// Goals per 82 games = goals / gp * 82 (tiebreaker)
-    pub goals_per_82: f64,
-    /// Raw points this season (before projection)
-    pub raw_points: u32,
-    /// Games played this season
-    pub gp: u32,
-}
-
-impl PaceScore {
-    /// Sorting key: pace_82 desc, goals_per_82 desc, encoded in one f64.
-    /// Encoding: pace_82 + goals_per_82 * 0.001 (goals never exceed 100)
-    pub fn sort_key(self) -> f64 {
-        self.pace_82 + self.goals_per_82 * 0.001
-    }
-}
+pub use icelines_query_contract::season_stats::PaceScore;
 
 // ── FitClass ─────────────────────────────────────────────────────────────────
 
