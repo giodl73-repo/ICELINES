@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+icelines-source-contract = { path = "../icelines-source-contract" }
 icelines-site-contract = { path = "../icelines-site-contract" }
 thiserror.workspace = true
 serde.workspace     = true

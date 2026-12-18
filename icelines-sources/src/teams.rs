@@ -1,6 +1,6 @@
-//! Provider-team normalization over the core franchise catalog.
+//! Provider-team normalization over the shared franchise catalog.
 
-pub use icelines_core::teams::ALL_NHL_TEAM_ABBREVIATIONS as ALL_NHL_TEAMS;
+pub use icelines_source_contract::teams::ALL_NHL_TEAM_ABBREVIATIONS as ALL_NHL_TEAMS;
 
 /// NHL franchise abbreviations that participated in a season.
 /// Seattle joined in 2021-22 and Utah replaced Arizona in 2024-25.

@@ -1865,6 +1865,7 @@ version = "0.26.0"
 dependencies = [
  "icelines-core",
  "icelines-site-contract",
+ "icelines-source-contract",
  "regex",
  "serde",
  "serde_json",

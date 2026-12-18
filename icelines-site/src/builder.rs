@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
+use icelines_source_contract::teams::CANONICAL_TEAMS;
 use icelines_site_contract::{LineupPlayer, SitePlayer, SiteRepository, SiteTeam};
 
 use crate::{
@@ -15,43 +16,8 @@ use crate::{
 
 const FULL_SEASON: u32 = 82;
 
-const TEAM_NAMES: &[(&str, &str)] = &[
-    ("ANA", "Anaheim Ducks"),
-    ("BOS", "Boston Bruins"),
-    ("BUF", "Buffalo Sabres"),
-    ("CAR", "Carolina Hurricanes"),
-    ("CBJ", "Columbus Blue Jackets"),
-    ("CGY", "Calgary Flames"),
-    ("CHI", "Chicago Blackhawks"),
-    ("COL", "Colorado Avalanche"),
-    ("DAL", "Dallas Stars"),
-    ("DET", "Detroit Red Wings"),
-    ("EDM", "Edmonton Oilers"),
-    ("FLA", "Florida Panthers"),
-    ("LAK", "Los Angeles Kings"),
-    ("MIN", "Minnesota Wild"),
-    ("MTL", "Montréal Canadiens"),
-    ("NJD", "New Jersey Devils"),
-    ("NSH", "Nashville Predators"),
-    ("NYI", "New York Islanders"),
-    ("NYR", "New York Rangers"),
-    ("OTT", "Ottawa Senators"),
-    ("PHI", "Philadelphia Flyers"),
-    ("PIT", "Pittsburgh Penguins"),
-    ("SEA", "Seattle Kraken"),
-    ("SJS", "San Jose Sharks"),
-    ("STL", "St. Louis Blues"),
-    ("TBL", "Tampa Bay Lightning"),
-    ("TOR", "Toronto Maple Leafs"),
-    ("UTA", "Utah Hockey Club"),
-    ("VAN", "Vancouver Canucks"),
-    ("VGK", "Vegas Golden Knights"),
-    ("WPG", "Winnipeg Jets"),
-    ("WSH", "Washington Capitals"),
-];
-
 fn team_full_name(abbrev: &str) -> &'static str {
-    TEAM_NAMES
+    CANONICAL_TEAMS
         .iter()
         .find(|(a, _)| *a == abbrev)
         .map(|(_, n)| *n)
@@ -78,7 +44,7 @@ impl SiteBuilder {
         &self,
         repo: &impl SiteRepository,
     ) -> Result<Vec<String>, SiteError> {
-        let mut ranked_teams: Vec<&str> = TEAM_NAMES.iter().map(|(a, _)| *a).collect();
+        let mut ranked_teams: Vec<&str> = CANONICAL_TEAMS.iter().map(|(a, _)| *a).collect();
         let roster = repo.site_roster(self.config.season, &ranked_teams);
         let team_strength = roster.strength;
         let max_strength = team_strength.values().copied().fold(0.0_f32, f32::max);
