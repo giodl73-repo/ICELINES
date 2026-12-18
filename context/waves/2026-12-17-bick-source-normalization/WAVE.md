@@ -368,3 +368,11 @@ The query contract owns cache provenance, TTL serialization, and the
 staleness check against an injected clock. Core retains the original
 import paths and clock implementations. Fetch manifests and game-cache
 records consume the contract directly.
+
+## Analytics cache contract
+
+The query contract owns the analytics cache records, versioned consumer
+envelopes, validation, and read disposition. The domain kit supplies
+the portable metric and semantic token values shared by the query and
+site contracts. Core and the site contract retain their existing
+import paths. The fetch store still owns disk reads and writes.

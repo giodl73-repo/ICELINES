@@ -3,6 +3,7 @@
 
 pub mod error;
 pub mod identity;
+pub mod metrics;
 pub mod name;
 pub mod player_identity;
 pub mod season_stats;

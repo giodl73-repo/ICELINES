@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
+use icelines_query_contract::analytics_cache::{
     analytics_cache_consumer_envelope, analytics_cache_read_disposition,
     parse_analytics_cache_record_json, AnalyticsCacheConsumerEnvelope, AnalyticsCacheConsumerKind,
     AnalyticsCacheError, AnalyticsCacheReadDisposition, AnalyticsCacheRecord, StatKey,
@@ -189,11 +189,18 @@ fn encode_cache_key(cache_key: &str) -> Result<String, AnalyticsCacheStoreError>
 mod tests {
     use chrono::TimeZone;
     use icelines_domain_kit::season_stats::SeasonType;
-    use icelines_core::{
-        AnalyticsCacheBuildInput, AnalyticsCacheInvalidation, AnalyticsCacheMetric,
-        AnalyticsCacheQuality, AnalyticsCacheScope, AnalyticsCacheSourceWindow, Completeness,
-        MetricCell, MetricUnit, MetricValue, Season, SemanticToken, SourceKind, SourceProvenance,
-        SourceState, ValuePrecision, ViewWarning, ViewWindow, WarningKind,
+    use icelines_domain_kit::season::Season;
+    use icelines_query_contract::{
+        analytics_cache::{
+            build_analytics_cache_record, AnalyticsCacheBuildInput, AnalyticsCacheConsumerView,
+            AnalyticsCacheInvalidation, AnalyticsCacheMetric, AnalyticsCacheQuality,
+            AnalyticsCacheScope, AnalyticsCacheSourceWindow, MetricCell, MetricUnit, MetricValue,
+            SemanticToken, ValuePrecision,
+        },
+        view_context::{
+            Completeness, SourceKind, SourceProvenance, SourceState, ViewWarning, ViewWindow,
+            WarningKind,
+        },
     };
     use tempfile::TempDir;
 
@@ -234,7 +241,7 @@ mod tests {
             vec![source.clone()],
         );
 
-        icelines_core::build_analytics_cache_record(AnalyticsCacheBuildInput {
+        build_analytics_cache_record(AnalyticsCacheBuildInput {
             cache_key: cache_key.to_string(),
             scope: AnalyticsCacheScope::new(
                 "coach_dashboard",
@@ -489,7 +496,7 @@ mod tests {
             )
             .unwrap();
         let view =
-            icelines_core::AnalyticsCacheConsumerView::from_envelope(&envelope, read.disposition);
+            AnalyticsCacheConsumerView::from_envelope(&envelope, read.disposition);
 
         assert_eq!(view.title, "Coach Game-Day Dashboard");
         assert_eq!(view.cache_key, record.cache_key);
