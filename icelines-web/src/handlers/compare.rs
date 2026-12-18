@@ -5,8 +5,8 @@ use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
     CompareView, MetricCell, MetricValue, PlayerCardView, PlayerCareerSummary, SimilarPlayersView,
 };

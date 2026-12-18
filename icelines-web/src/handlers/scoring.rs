@@ -6,7 +6,7 @@ use axum::response::{Html, IntoResponse, Response};
 use chrono::{NaiveDate, Utc};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
     GameScoringReportView, PlayerScoringPaceMetric, PlayerScoringPaceRow,
     PlayerScoringPaceSampleStatus, PlayerScoringPaceView, PlayerScoringProfileView,
@@ -1309,8 +1309,8 @@ fn resolve_favorite_player_id(state: &WebState, key: &str) -> Option<u32> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::model::Season;
-    use icelines_core::season_stats::SeasonType;
+    use icelines_query_contract::season::Season;
+    use icelines_query_contract::season_stats::SeasonType;
 
     #[test]
     fn l0_player_outlook_page_preserves_sample_floor_and_json_source_state() {

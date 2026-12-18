@@ -5,7 +5,7 @@ use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::transactions::{TransactionKind, TRANSACTIONS_EARLIEST_SEASON};
 use icelines_core::{TransactionViewRow, TransactionsView};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
@@ -221,7 +221,7 @@ pub(super) async fn build_transactions_result(
     } else {
         match state.load_transactions(&season_str) {
             Ok(rows) => rows,
-            Err(err) if season_str == icelines_core::CURRENT_SEASON_STR => {
+            Err(err) if season_str == icelines_query_contract::season::CURRENT_SEASON_STR => {
                 source_warning = format!(
                     "Current-season transactions are not loaded yet: {err}. Run `icelines fetch transactions`."
                 );

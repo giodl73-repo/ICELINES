@@ -671,7 +671,7 @@ pub async fn get_atlas(State(state): State<WebState>) -> Result<Response, WebErr
         notes = catalog.showcase_notes.clone();
         for a in &catalog.assessments {
             if let Some(s) = catalog
-                .sheet(a.player_id, Season(icelines_core::CURRENT_SEASON))
+                .sheet(a.player_id, Season(icelines_query_contract::season::CURRENT_SEASON))
                 .map_err(|e| WebError::Internal(anyhow::anyhow!(e)))?
             {
                 cards.push(AtlasCard {

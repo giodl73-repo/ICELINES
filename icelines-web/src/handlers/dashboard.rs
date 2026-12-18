@@ -10,8 +10,8 @@ use axum::extract::{Form, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::view_model::{
     poach_report_from_board, weekly_poach_report_from_board_with_watched, AvailabilityState,
     FantasyRosterGapView, FantasySimulationView, PoachBoardView, PoachReportView, WatchNoteInput,
@@ -1407,7 +1407,7 @@ async fn depth_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
@@ -1868,7 +1868,7 @@ async fn player_workspace_summary(
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
@@ -2133,7 +2133,7 @@ async fn dashboard_view_context(state: &WebState) -> ViewContext {
         .active_season
         .parse::<u32>()
         .map(Season)
-        .unwrap_or(Season(icelines_core::CURRENT_SEASON));
+        .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON));
     let season_type = SeasonType::parse_lossy(&cfg.active_season_type);
     ViewContext::new(ViewWindow::new(season, season_type))
 }
@@ -2289,7 +2289,7 @@ async fn team_season_workspace_summary(
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
@@ -2325,7 +2325,7 @@ async fn team_depth_workspace_summary(
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };

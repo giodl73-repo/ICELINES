@@ -58,7 +58,7 @@ impl Default for WebConfig {
     /// safe boot value before `commands::serve` overwrites with the
     /// real config-derived value.
     fn default() -> Self {
-        let active_season = icelines_core::CURRENT_SEASON_STR.to_owned();
+        let active_season = icelines_query_contract::season::CURRENT_SEASON_STR.to_owned();
         let active_season_type = "regular".to_owned();
         Self {
             active_label: format_label(&active_season, &active_season_type),
@@ -146,7 +146,7 @@ mod tests {
     #[test]
     fn l0_default_uses_current_season() {
         let cfg = WebConfig::default();
-        assert_eq!(cfg.active_season, icelines_core::CURRENT_SEASON_STR);
+        assert_eq!(cfg.active_season, icelines_query_contract::season::CURRENT_SEASON_STR);
         assert_eq!(cfg.active_season_type, "regular");
     }
 

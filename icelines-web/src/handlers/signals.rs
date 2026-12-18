@@ -4,7 +4,7 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::signal_metrics::{
     SignalEvidenceTier, SignalInput, SignalMetricUnit, SignalPolarity,
 };

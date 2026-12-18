@@ -8,7 +8,7 @@ use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{Datelike, Duration, NaiveDate, Utc};
 use icelines_core::model::{Position, Season};
-use icelines_core::season_stats::SeasonType;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
     build_fantasy_simulation_view, resolve_fantasy_scenario_roster_details, FantasyReadinessView,
     FantasyReadinessWorkflow, FantasyRosterGapInput, FantasyRosterGapView,
@@ -261,7 +261,7 @@ async fn load_fantasy_readiness_contract(
         league: q.league.clone(),
         team: q.team.clone(),
         stats_season,
-        schedule_season: icelines_core::CURRENT_SEASON,
+        schedule_season: icelines_query_contract::season::CURRENT_SEASON,
         evaluated_at: Utc::now(),
         date: q.date.clone(),
     };
@@ -596,7 +596,7 @@ async fn load_fantasy_today_contract(
         league: q.league.clone(),
         team: q.team.clone(),
         stats_season,
-        schedule_season: icelines_core::CURRENT_SEASON,
+        schedule_season: icelines_query_contract::season::CURRENT_SEASON,
         evaluated_at: Utc::now(),
         date: q.date.clone(),
     };

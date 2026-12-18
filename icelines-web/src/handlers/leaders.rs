@@ -6,8 +6,8 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::{Position, Season};
-use icelines_core::season_stats::SeasonType;
-use icelines_core::stats_catalog::combine_filter_exprs;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::stats_catalog::combine_filter_exprs;
 use icelines_query_contract::view_context::RecoveryActionKind;
 use icelines_core::{
     LeaderKind, LeadersView, MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey,
@@ -1027,7 +1027,7 @@ async fn build_leader_result(
         // loaded into the repo when player cards have been
         // visited; otherwise this map is empty and breakout
         // sort silently degrades to 0-everywhere.
-        let prior_season = icelines_core::model::Season(
+        let prior_season = icelines_query_contract::season::Season(
             season.0.saturating_sub(10001), // YYYYZZZZ → (Y-1)(Z-1)
         );
         let prior_points: std::collections::HashMap<u32, u32> = repo
@@ -2043,7 +2043,7 @@ fn error_page(msg: String) -> Response {
 }
 
 fn count_leader_order(sort: SortKey, a: &LeaderRow, b: &LeaderRow) -> Option<std::cmp::Ordering> {
-    use icelines_core::stats_catalog::StatId;
+    use icelines_query_contract::stats_catalog::StatId;
     if matches!(sort, SortKey::Points) {
         return Some(
             b.points

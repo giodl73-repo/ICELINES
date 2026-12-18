@@ -1,9 +1,6 @@
 #![deny(unsafe_code)]
 
-/// Current NHL season identifier — update each October.
-/// Format: YYYYZZZZ where YYYY = start year, ZZZZ = end year.
-pub const CURRENT_SEASON: u32 = 20_262_027;
-pub const CURRENT_SEASON_STR: &str = "20262027";
+pub use icelines_domain_kit::season::{CURRENT_SEASON, CURRENT_SEASON_STR};
 
 pub mod analytics_cache;
 pub mod career_history;

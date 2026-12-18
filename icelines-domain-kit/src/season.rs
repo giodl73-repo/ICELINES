@@ -1,6 +1,11 @@
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+/// Current NHL season identifier — update each October.
+/// Format: YYYYZZZZ where YYYY = start year, ZZZZ = end year.
+pub const CURRENT_SEASON: u32 = 20_262_027;
+pub const CURRENT_SEASON_STR: &str = "20262027";
+
 /// 8-digit YYYYZZZZ season identifier (e.g. Season(20252026)).
 /// Newtype prevents silent confusion with 4-digit year u32 values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
