@@ -23,7 +23,7 @@ const TEAMS: &[&str] = &[
 ];
 
 pub fn roster_url(team: &str, season: &str) -> String {
-    let window = if season == icelines_core::CURRENT_SEASON_STR {
+    let window = if season == icelines_domain_kit::season::CURRENT_SEASON_STR {
         "current"
     } else {
         season
@@ -32,7 +32,7 @@ pub fn roster_url(team: &str, season: &str) -> String {
 }
 
 pub fn roster_dataset_id(team: &str, season: &str) -> String {
-    if season == icelines_core::CURRENT_SEASON_STR {
+    if season == icelines_domain_kit::season::CURRENT_SEASON_STR {
         format!("icelines.roster.{season}.current.{team}")
     } else {
         format!("icelines.roster.{season}.{team}")
@@ -2131,14 +2131,14 @@ mod tests {
     #[test]
     fn current_roster_source_uses_current_endpoint_and_distinct_cache_id() {
         assert_eq!(
-            roster_url("NYR", icelines_core::CURRENT_SEASON_STR),
+            roster_url("NYR", icelines_domain_kit::season::CURRENT_SEASON_STR),
             "https://api-web.nhle.com/v1/roster/NYR/current"
         );
         assert_eq!(
-            roster_dataset_id("NYR", icelines_core::CURRENT_SEASON_STR),
+            roster_dataset_id("NYR", icelines_domain_kit::season::CURRENT_SEASON_STR),
             format!(
                 "icelines.roster.{}.current.NYR",
-                icelines_core::CURRENT_SEASON_STR
+                icelines_domain_kit::season::CURRENT_SEASON_STR
             )
         );
         assert_eq!(

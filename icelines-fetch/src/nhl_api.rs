@@ -6,8 +6,8 @@ use crate::schema::{
 use crate::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
 use crate::teams::nhl_teams_for_season;
 use icelines_domain_kit::season_stats::SeasonType;
-pub use icelines_sources::nhl::player_landing::parse_player_landing_contract;
 pub use icelines_source_contract::schedule::ScheduledGame;
+pub use icelines_sources::nhl::player_landing::parse_player_landing_contract;
 pub use icelines_sources::nhl::standings::{parse_standings, NhlStandingsRow};
 use std::time::Duration;
 
@@ -222,7 +222,7 @@ impl NhlApiClient {
         team: &str,
         season: &str,
     ) -> Result<RosterResponse, FetchError> {
-        let window = if season == icelines_core::CURRENT_SEASON_STR {
+        let window = if season == icelines_domain_kit::season::CURRENT_SEASON_STR {
             "current"
         } else {
             season
@@ -357,8 +357,8 @@ impl NhlApiClient {
         &self,
         player_id: u32,
         player_name: &str,
-        context: icelines_core::ViewContext,
-    ) -> Result<icelines_core::PlayerAwardsView, FetchError> {
+        context: icelines_query_contract::view_context::ViewContext,
+    ) -> Result<icelines_query_contract::player_awards::PlayerAwardsView, FetchError> {
         let url = format!("{}/player/{player_id}/landing", self.base_web);
         let raw: serde_json::Value = self.get_json(&url).await?;
         Ok(crate::career_landing::parse_player_awards(
