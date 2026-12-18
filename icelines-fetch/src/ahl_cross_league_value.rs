@@ -2,12 +2,13 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
+use icelines_domain_kit::ahl_cross_league_value::{
     calibrate_ahl_cross_league_value, estimate_ahl_cross_league_value,
     validate_ahl_cross_league_value_policy, AhlCrossLeagueCalibration,
     AhlCrossLeagueCalibrationPair, AhlCrossLeagueValueEstimate, AhlCrossLeagueValuePolicy,
-    AhlPlayerValuePositionGroup, CareerGameType, Position,
 };
+use icelines_domain_kit::{ahl_player_value::AhlPlayerValuePositionGroup, teams::Position};
+use icelines_query_contract::career_history::CareerGameType;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -686,7 +687,8 @@ mod tests {
         AhlPreseasonFactsPlayerRow, AhlPreseasonFactsTeamCounts, AhlPreseasonFactsTeamView,
         AHL_PRESEASON_LEAGUE_FACTS_WORKBOARD_SCHEMA,
     };
-    use icelines_core::{CareerHistory, CareerStint, LeagueAbbrev, Season};
+    use icelines_domain_kit::season::Season;
+    use icelines_query_contract::career_history::{CareerHistory, CareerStint, LeagueAbbrev};
 
     fn workboard() -> AhlPreseasonLeagueFactsWorkboardView {
         let mut players = Vec::new();

@@ -2,10 +2,11 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
+use icelines_domain_kit::ahl_player_value::{
     estimate_ahl_goalie_value, estimate_ahl_skater_value, AhlPlayerValueEstimate,
-    AhlPlayerValuePolicy, AhlPlayerValuePositionGroup, Position,
+    AhlPlayerValuePolicy, AhlPlayerValuePositionGroup,
 };
+use icelines_domain_kit::teams::Position;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 

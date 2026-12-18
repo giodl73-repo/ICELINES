@@ -402,3 +402,10 @@ award rows. The query contract owns the player awards view and keeps
 its sorting and source evidence. Fetch career and player-landing
 modules use those shared APIs directly. Core and the source contract
 retain their existing import paths.
+
+## AHL domain models
+
+The domain kit owns deterministic AHL affiliation, player valuation,
+cross-league calibration, and recall-readiness logic. Fetch uses those
+models directly and core keeps its existing public imports. The fetch
+recall adapter still consumes the core training-camp forecast.
