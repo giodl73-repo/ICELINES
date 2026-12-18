@@ -10,14 +10,12 @@ use axum::extract::{Form, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::identity::PlayerId;
-use icelines_query_contract::season::Season;
-use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::view_model::{
     poach_report_from_board, weekly_poach_report_from_board_with_watched, AvailabilityState,
     FantasyRosterGapView, FantasySimulationView, PoachBoardView, PoachReportView, WatchNoteInput,
 };
 use icelines_core::{
-    workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model, CareerView,
+    workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
     DepthLeagueView, DepthTeamStrengthRow, FavoriteMemberInput, FavoritesView, HomeView,
     MetricCell, MetricValue, PlayerCardView, PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
     TeamDepthView, TeamSeasonView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
@@ -26,6 +24,9 @@ use icelines_core::{
     WorkbenchPaneInteraction, WorkbenchPaneKind, WorkbenchPaneModelId, WorkbenchValueKind,
     WorkbenchZone, WORKBENCH_EXPERIENCES,
 };
+use icelines_query_contract::career::CareerView;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
@@ -3639,8 +3640,8 @@ mod tests {
             context: ViewContext::new(ViewWindow::new(Season(20252026), SeasonType::Regular)),
             league: "OHL".to_owned(),
             season: 20142015,
-            sort: icelines_core::CareerSortKey::Points,
-            rows: vec![icelines_core::CareerRow {
+            sort: icelines_query_contract::career::CareerSortKey::Points,
+            rows: vec![icelines_query_contract::career::CareerRow {
                 rank: 1,
                 player_id: 8478402,
                 name: "Connor McDavid".to_owned(),

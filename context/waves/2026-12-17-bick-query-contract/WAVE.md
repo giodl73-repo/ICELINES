@@ -13,3 +13,10 @@ declared contract with zero internal normal dependencies.
 On Windows, cargo test --locked -p icelines-query-contract passed all nine
 tests. cargo check --locked -p icelines-core -p icelines-query -p icelines-fetch
 also passed.
+
+## Career leaderboard projection
+
+The web career handler and dashboard consume the career leaderboard view,
+rows, and sort keys directly from the query contract. The existing core
+paths re-export these types. Filtering, ordering, and recovery text are
+shared across the existing CLI and web entry points.
