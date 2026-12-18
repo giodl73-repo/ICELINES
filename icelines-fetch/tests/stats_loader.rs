@@ -1675,6 +1675,48 @@ fn l1_ux1_load_player_career_populates_full_regular_history() {
     }
 }
 
+#[test]
+fn load_player_career_writes_ordered_rows_to_a_contract_sink() {
+    use icelines_domain_kit::identity::PlayerId;
+    use icelines_fetch::stats_loader::{LoadError, load_player_career_into_repo_with_store};
+    use icelines_query_contract::{
+        career_history::CareerStatsSink, identity::PlayerIdentity, season_stats::SeasonStats,
+    };
+
+    #[derive(Default)]
+    struct RecordedCareer {
+        identity: Option<PlayerId>,
+        rows: usize,
+    }
+
+    impl CareerStatsSink for RecordedCareer {
+        type Error = LoadError;
+
+        fn has_identity(&self, id: PlayerId) -> bool {
+            self.identity == Some(id)
+        }
+
+        fn write_identity(&mut self, identity: PlayerIdentity) -> Result<(), Self::Error> {
+            assert!(self.identity.replace(identity.id).is_none());
+            Ok(())
+        }
+
+        fn write_season(&mut self, stats: SeasonStats) -> Result<(), Self::Error> {
+            assert_eq!(self.identity, Some(stats.player_id));
+            self.rows += 1;
+            Ok(())
+        }
+    }
+
+    let cache = tempfile::tempdir().unwrap();
+    let store = icelines_fetch::snapshot::SnapshotStore::new(cache.path().to_path_buf());
+    let mut career = RecordedCareer::default();
+    let count = load_player_career_into_repo_with_store(&mut career, PlayerId(8478402), &store)
+        .expect("bundled career should load through the contract");
+    assert!(count >= 11);
+    assert_eq!(career.rows, count);
+}
+
 /// Loader is idempotent for unknown ids — returns Ok(0), doesn't error.
 #[test]
 fn l1_ux1_load_player_career_unknown_id_returns_zero() {

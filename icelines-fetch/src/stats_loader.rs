@@ -22,6 +22,7 @@ use icelines_domain_kit::player_identity::{PlayerBio, PlayerIdentity};
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::{SeasonStatsBuildError, SeasonType};
 use icelines_domain_kit::teams::{Position, TeamAbbr};
+use icelines_query_contract::career_history::CareerStatsSink;
 use icelines_query_contract::stats_catalog::{ReportKind, Tier1ReportFile, TIER1_REPORTS};
 use icelines_source_contract::Tier1Row;
 use icelines_core::stats_repository::{RepoError, StatsRepository};
@@ -954,11 +955,14 @@ pub fn load_player_career_into_repo(
 }
 
 /// Career fan-out using an explicitly selected local store (including in tests).
-pub fn load_player_career_into_repo_with_store(
-    repo: &mut StatsRepository,
+pub fn load_player_career_into_repo_with_store<S: CareerStatsSink>(
+    repo: &mut S,
     pid: PlayerId,
     store: &crate::snapshot::SnapshotStore,
-) -> Result<usize, LoadError> {
+) -> Result<usize, LoadError>
+where
+    LoadError: From<S::Error>,
+{
     use crate::bundled;
     use crate::snapshot::SnapshotTier;
     use icelines_domain_kit::season_stats::SeasonType;
@@ -970,7 +974,7 @@ pub fn load_player_career_into_repo_with_store(
     // season, regular bios to first regular season — they won't match
     // for any player). The fan-out only needs ONE identity row; subsequent
     // seasons write stats directly. Track first-success per pid here.
-    let mut identity_inserted = repo.identity(pid).is_some();
+    let mut identity_inserted = repo.has_identity(pid);
 
     // Realtime data lives in the snapshot store (not bundled). Cache
     // per-season reads so fanning out across 38 seasons doesn't
@@ -1001,10 +1005,10 @@ pub fn load_player_career_into_repo_with_store(
         ] {
             if let Some(g) = rows.and_then(|rows| rows.into_iter().find(|g| g.player_id == pid.0)) {
                 if !identity_inserted {
-                    repo.upsert_identity(build_goalie_identity(&g))?;
+                    repo.write_identity(build_goalie_identity(&g))?;
                     identity_inserted = true;
                 }
-                repo.upsert_stats(build_goalie_season_stats(pid, season, ty, &g)?)?;
+                repo.write_season(build_goalie_season_stats(pid, season, ty, &g)?)?;
                 inserted += 1;
                 found_goalie = true;
             }
@@ -1035,7 +1039,7 @@ pub fn load_player_career_into_repo_with_store(
                 };
                 if !identity_inserted {
                     let identity = build_identity(pid, bio);
-                    repo.upsert_identity(identity)?;
+                    repo.write_identity(identity)?;
                     identity_inserted = true;
                 }
 
@@ -1052,7 +1056,7 @@ pub fn load_player_career_into_repo_with_store(
                     None,
                     None,
                 )?;
-                repo.upsert_stats(stats)?;
+                repo.write_season(stats)?;
                 inserted += 1;
             }
         }
@@ -1066,7 +1070,7 @@ pub fn load_player_career_into_repo_with_store(
                 };
                 if !identity_inserted {
                     let identity = build_identity(pid, bio);
-                    repo.upsert_identity(identity)?;
+                    repo.write_identity(identity)?;
                     identity_inserted = true;
                 }
 
@@ -1104,7 +1108,7 @@ pub fn load_player_career_into_repo_with_store(
                     None,
                     None,
                 )?;
-                repo.upsert_stats(stats)?;
+                repo.write_season(stats)?;
                 inserted += 1;
             }
         }

@@ -172,6 +172,22 @@ impl Default for StatsRepository {
     }
 }
 
+impl icelines_query_contract::career_history::CareerStatsSink for StatsRepository {
+    type Error = RepoError;
+
+    fn has_identity(&self, id: PlayerId) -> bool {
+        self.identity(id).is_some()
+    }
+
+    fn write_identity(&mut self, identity: PlayerIdentity) -> Result<(), Self::Error> {
+        self.upsert_identity(identity)
+    }
+
+    fn write_season(&mut self, stats: SeasonStats) -> Result<(), Self::Error> {
+        self.upsert_stats(stats)
+    }
+}
+
 impl StatsRepository {
     pub fn new() -> Self {
         Self::with_lru_cap(DEFAULT_LRU_CAP)
