@@ -2712,6 +2712,53 @@ async fn l1_player_by_name_redirects_to_canonical_card() {
 }
 
 #[tokio::test]
+async fn l1_player_by_name_uses_injected_directory() {
+    use icelines_query_contract::player_directory::{PlayerCandidate, PlayerDirectory};
+
+    struct FixtureDirectory;
+
+    impl PlayerDirectory for FixtureDirectory {
+        fn candidates(&self, name: &str) -> Vec<PlayerCandidate> {
+            assert_eq!(name, "Fixture Skater");
+            vec![PlayerCandidate {
+                pid: 990001,
+                full_name: name.to_owned(),
+                last_team: None,
+                last_season: None,
+                is_goalie: false,
+            }]
+        }
+
+        fn candidate_by_id(&self, _pid: u32) -> Option<PlayerCandidate> {
+            None
+        }
+
+        fn first_named_id(&self, _name: &str) -> Option<u32> {
+            None
+        }
+    }
+
+    let response = router(WebState {
+        player_directory: Some(std::sync::Arc::new(FixtureDirectory)),
+        ..WebState::new()
+    })
+    .oneshot(
+        Request::builder()
+            .uri("/player/by-name/Fixture%20Skater")
+            .body(Body::empty())
+            .expect("request builder ok"),
+    )
+    .await
+    .expect("oneshot dispatch ok");
+
+    assert_eq!(response.status(), StatusCode::TEMPORARY_REDIRECT);
+    assert_eq!(
+        response.headers()[axum::http::header::LOCATION],
+        "/player/990001"
+    );
+}
+
+#[tokio::test]
 async fn l1_player_by_name_normalizes_missing_diacritics() {
     let app = router(WebState::new());
 
@@ -7035,6 +7082,7 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        player_directory: None,
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
@@ -7073,6 +7121,7 @@ async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usabl
     let state = WebState {
         leaderboard_query: None,
         transaction_provider: None,
+        player_directory: None,
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,

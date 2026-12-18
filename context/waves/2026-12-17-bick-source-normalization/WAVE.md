@@ -272,3 +272,18 @@ remain.
 The fetch module inventory now covers the calendar, career cohort, and
 RinkCraft stat refresh modules. The locked offline inventory and stats
 loader suites passed 45 tests. Fetch, CLI, and web test targets compiled.
+
+## Player directory composition
+
+The query contract owns player lookup results and operations. The CLI
+supplies the bundled directory to web, and embedded routers retain
+their bundled default. Player redirects, favorites and watchlist
+links, scoring, and admin cache loading call the directory through
+web state. The adapter preserves exact ID lookup, name disambiguation,
+and the legacy first-match search as distinct operations.
+
+Locked offline CLI, web, and fetch test targets compiled. The focused
+player redirect, favorites, watchlist, and tonight-intel HTTP suites
+passed, including the injected directory case. BICK still reports four
+blocking production edges. Web handlers no longer call the fetch
+name and ID lookup functions directly.

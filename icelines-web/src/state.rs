@@ -37,6 +37,7 @@ use std::sync::Arc;
 
 use icelines_core::stats_repository::StatsRepository;
 use icelines_query_contract::career_history::CareerCohortProvider;
+use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_source_contract::calendar::CalendarProvider;
 use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
@@ -54,6 +55,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Player identities supplied by the server.
+    pub player_directory: Option<Arc<dyn PlayerDirectory>>,
     /// Transaction rows supplied by the server.
     pub transaction_provider: Option<Arc<dyn TransactionProvider>>,
     /// Local history inputs for the career leaderboard.
@@ -98,6 +101,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn players(&self) -> &dyn PlayerDirectory {
+        self.player_directory
+            .as_deref()
+            .unwrap_or(&icelines_fetch::stats_loader::BundledPlayerDirectory)
+    }
+
     pub(crate) fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
         match self.transaction_provider.as_deref() {
             Some(provider) => provider.load_transactions(season),
@@ -145,6 +154,7 @@ impl WebState {
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
             transaction_provider: None,
+            player_directory: None,
             career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,
@@ -163,6 +173,7 @@ impl WebState {
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
             transaction_provider: None,
+            player_directory: None,
             career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,

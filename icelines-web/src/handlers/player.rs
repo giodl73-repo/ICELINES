@@ -26,11 +26,12 @@ pub struct PlayerByNameQuery {
 /// Exact normalized names redirect immediately. Duplicate names require a team
 /// hint or render a choice page instead of silently selecting the wrong player.
 pub async fn get_player_by_name(
+    State(state): State<WebState>,
     Path(name): Path<String>,
     Query(query): Query<PlayerByNameQuery>,
 ) -> Response {
     let normalized_name = icelines_core::name::normalize_name(&name);
-    let mut candidates: Vec<_> = icelines_fetch::stats_loader::find_player_candidates(&name)
+    let mut candidates: Vec<_> = state.players().candidates(&name)
         .into_iter()
         .filter(|candidate| {
             icelines_core::name::normalize_name(&candidate.full_name) == normalized_name

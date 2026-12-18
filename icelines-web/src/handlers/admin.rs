@@ -394,21 +394,23 @@ pub async fn post_game_cache_load_form(Form(req): Form<AdminGameCacheLoadRequest
 }
 
 pub async fn post_favorites_game_cache_load_json(
+    State(state): State<WebState>,
     Json(req): Json<AdminFavoritesGameCacheLoadRequest>,
 ) -> Response {
-    match load_favorites_game_cache(req).await {
+    match load_favorites_game_cache(&state, req).await {
         Ok(summary) => axum::Json(summary).into_response(),
         Err(message) => admin_bad_request(message),
     }
 }
 
 pub async fn post_favorites_game_cache_load_form(
+    State(state): State<WebState>,
     Form(req): Form<AdminFavoritesGameCacheLoadRequest>,
 ) -> Response {
     let return_to = safe_return_to(req.return_to.as_deref())
         .unwrap_or("/admin")
         .to_string();
-    match load_favorites_game_cache(req).await {
+    match load_favorites_game_cache(&state, req).await {
         Ok(_summary) => Redirect::to(&return_to).into_response(),
         Err(message) => admin_bad_request_html(message),
     }
@@ -684,6 +686,7 @@ fn assert_scoped_season_target(base: &Path, target: &Path, season: &str) -> Resu
 }
 
 async fn load_favorites_game_cache(
+    state: &WebState,
     req: AdminFavoritesGameCacheLoadRequest,
 ) -> Result<icelines_fetch::game_cache::FavoriteGameCacheLoadSummary, String> {
     let season_value = req
@@ -699,7 +702,7 @@ async fn load_favorites_game_cache(
     for (kind, key) in read_group_members("Favorites") {
         match kind.as_str() {
             "team" => teams.push(key),
-            "player" => match resolve_favorite_player_id(&key) {
+            "player" => match resolve_favorite_player_id(state, &key) {
                 Some(pid) => player_ids.push(pid),
                 None => unresolved_players.push(key),
             },
@@ -902,13 +905,13 @@ fn safe_return_to(value: Option<&str>) -> Option<&str> {
     }
 }
 
-fn resolve_favorite_player_id(key: &str) -> Option<u32> {
+fn resolve_favorite_player_id(state: &WebState, key: &str) -> Option<u32> {
     let key = key.trim();
     if let Ok(pid) = key.parse::<u32>() {
-        return icelines_fetch::stats_loader::find_player_candidate_by_id(pid)
+        return state.players().candidate_by_id(pid)
             .map(|candidate| candidate.pid);
     }
-    icelines_fetch::stats_loader::resolve_player_id_by_name(key)
+    state.players().first_named_id(key)
 }
 
 fn expected_label(season: &str, season_type: &str) -> String {

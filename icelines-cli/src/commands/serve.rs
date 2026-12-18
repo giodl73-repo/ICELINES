@@ -93,6 +93,9 @@ pub async fn run(
 
     let snapshots_root = cfg.snapshot_dir();
     let state = WebState {
+        player_directory: Some(std::sync::Arc::new(
+            icelines_fetch::stats_loader::BundledPlayerDirectory,
+        )),
         transaction_provider: Some(std::sync::Arc::new(
             icelines_fetch::transactions::LocalTransactions::new(Some(&snapshots_root)),
         )),
