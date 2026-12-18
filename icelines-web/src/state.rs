@@ -40,6 +40,7 @@ use icelines_core::{
     stats_repository::{RepoError, StatsRepository},
     CardDocumentView,
 };
+use icelines_query_contract::admin_data::AdminData;
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::card_publication::MatchupCardReader;
 use icelines_query_contract::favorites_evidence::FavoritesEvidence;
@@ -61,6 +62,11 @@ use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
+
+pub type WebAdminData = dyn AdminData<
+    DataStatus = icelines_core::DataStatusView,
+    Snapshots = icelines_core::SnapshotView,
+>;
 
 pub type WebRinkcraftReader = dyn RinkcraftReader<
     Repository = icelines_core::stats_repository::StatsRepository,
@@ -98,6 +104,8 @@ pub struct WebState {
     pub player_awards_provider: Option<Arc<dyn PlayerAwardsProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
+    /// Data and snapshot administrative storage.
+    pub admin_data: Option<Arc<WebAdminData>>,
     /// Explicit game-cache load operations.
     pub game_cache_loader: Option<Arc<dyn GameCacheLoader>>,
     /// Cached game lines and career enrichment for favorites.
@@ -163,6 +171,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn admin_data(&self) -> &WebAdminData {
+        self.admin_data
+            .as_deref()
+            .unwrap_or(&icelines_fetch::admin_data::LocalAdminData)
+    }
+
     pub(crate) fn game_cache_loader(&self) -> &dyn GameCacheLoader {
         self.game_cache_loader
             .as_deref()
@@ -312,6 +326,7 @@ impl WebState {
             streak_provider: None,
             player_awards_provider: None,
             player_directory: None,
+            admin_data: None,
             game_cache_loader: None,
             favorites_evidence_provider: None,
             poach_store: None,
@@ -345,6 +360,7 @@ impl WebState {
             streak_provider: None,
             player_awards_provider: None,
             player_directory: None,
+            admin_data: None,
             game_cache_loader: None,
             favorites_evidence_provider: None,
             poach_store: None,

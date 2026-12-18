@@ -1,5 +1,6 @@
 #![deny(unsafe_code)]
 
+pub mod admin_data;
 pub mod analytics_cache;
 pub mod analytics_cache_consumer;
 pub mod bio_input;
