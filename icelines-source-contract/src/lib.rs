@@ -4,8 +4,10 @@
 pub mod draft_pick_ownership;
 pub mod official_identity_candidates;
 pub mod player_awards;
+pub mod rinkcraft_achievements;
 pub mod rinkcraft_edge;
 pub mod rinkcraft_goalie_events;
+pub mod rinkcraft_pressure;
 pub mod rinkcraft_shot_inputs;
 pub mod source_facts;
 pub mod standings;

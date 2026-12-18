@@ -2,21 +2,8 @@
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PlayerInput {
-    pub player_id: u32,
-    pub name: String,
-    pub group: String,
-    pub games: u32,
-    pub counts: BTreeMap<String, f64>,
-}
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Input {
-    pub season: u32,
-    pub players: Vec<PlayerInput>,
-    pub source_urls: Vec<String>,
-    pub source_sha256: String,
-}
+pub use icelines_source_contract::rinkcraft_achievements::{Input, PlayerInput};
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Rule {
     pub id: String,
