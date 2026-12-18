@@ -7,6 +7,7 @@ edition.workspace = true
 path = "src/lib.rs"
 
 [dependencies]
+icelines-query-contract = { path = "../icelines-query-contract" }
 icelines-core = { path = "../icelines-core" }
 thiserror.workspace = true
 chrono.workspace = true

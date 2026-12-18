@@ -1,0 +1,16 @@
+[package]
+name = "icelines-query-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[package.metadata.bick]
+role = "contract"
+
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

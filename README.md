@@ -153,6 +153,7 @@ NHL API · bundled history · optional sources
 |---|---|
 | `icelines-core` | Domain types, scoring, projections, and shared view models |
 | `icelines-query` | Query grammar, planning, and execution |
+| `icelines-query-contract` | Shared query provider interface, season IDs, and career history records |
 | `icelines-sources` | Typed source contracts and source-state boundaries |
 | `icelines-fetch` | API clients, snapshots, caches, and bundled-data loading |
 | `icelines-cli` | CLI commands and Ratatui application |

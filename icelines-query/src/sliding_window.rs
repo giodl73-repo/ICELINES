@@ -18,7 +18,7 @@ use icelines_core::stats_catalog::StatId;
 
 use crate::plan::{SlidingWindow, WindowPolicy, WindowScope};
 
-pub use icelines_core::query_provider::GameStatLine;
+pub use icelines_query_contract::query_provider::GameStatLine;
 
 /// The aggregated totals for a window. Fields mirror what's
 /// queryable via StatId: `g` (goals), `a` (assists), `p` (points),

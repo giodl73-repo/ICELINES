@@ -1786,6 +1786,7 @@ dependencies = [
  "chrono",
  "chrono-tz",
  "csv",
+ "icelines-query-contract",
  "icelines-source-contract",
  "once_cell",
  "proptest",
@@ -1821,6 +1822,7 @@ dependencies = [
  "httpmock",
  "icelines-core",
  "icelines-data",
+ "icelines-query-contract",
  "icelines-sources",
  "icelines-wasm",
  "reqwest",
@@ -1842,10 +1844,21 @@ version = "0.26.0"
 dependencies = [
  "chrono",
  "icelines-core",
+ "icelines-query-contract",
  "proptest",
  "serde",
  "serde_json",
  "slice-core 0.1.0 (git+https://github.com/giodl73-repo/SLICE?rev=353564781f6cad53fc5a934178a7927824824e3e)",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "icelines-query-contract"
+version = "0.26.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 

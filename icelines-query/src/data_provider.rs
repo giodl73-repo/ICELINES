@@ -4,7 +4,7 @@ use std::marker::PhantomData;
 
 use crate::plan::StrictMode;
 
-pub use icelines_core::query_provider::{
+pub use icelines_query_contract::query_provider::{
     DataProvider, DateRange, FetchError, FetchEvent, PlanRequirement, StrictEligibility,
 };
 

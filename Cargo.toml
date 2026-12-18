@@ -5,6 +5,7 @@ members = [
     "icelines-data",
     "icelines-wasm",
     "icelines-query",
+    "icelines-query-contract",
     "icelines-sources",
     "icelines-source-contract",
     "icelines-fetch",

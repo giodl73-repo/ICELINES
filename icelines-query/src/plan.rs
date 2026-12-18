@@ -451,7 +451,7 @@ impl NumericRange {
 
 // ── Strict mode ─────────────────────────────────────────────────
 
-pub use icelines_core::query_provider::StrictMode;
+pub use icelines_query_contract::query_provider::StrictMode;
 
 // ── Tests ───────────────────────────────────────────────────────
 

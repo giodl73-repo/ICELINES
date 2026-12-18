@@ -1,75 +1,10 @@
 use serde::{Deserialize, Serialize};
-use thiserror::Error;
 
 pub const MIN_GP: u32 = 10;
 
 // ── Season ────────────────────────────────────────────────────────────────────
 
-/// 8-digit YYYYZZZZ season identifier (e.g. Season(20252026)).
-/// Newtype prevents silent confusion with 4-digit year u32 values.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct Season(pub u32);
-
-#[derive(Debug, Clone, PartialEq, Eq, Error)]
-#[non_exhaustive]
-pub enum SeasonParseError {
-    #[error("season id must be numeric YYYYZZZZ text, got {0:?}")]
-    InvalidText(String),
-    #[error("season id must be an 8-digit YYYYZZZZ value, got {0}")]
-    InvalidShape(u32),
-    #[error("season id must span consecutive years, got {0}")]
-    NonConsecutiveYears(u32),
-}
-
-impl Season {
-    pub fn try_new(value: u32) -> Result<Self, SeasonParseError> {
-        let start = value / 10_000;
-        let end = value % 10_000;
-        if !(1900..=2999).contains(&start) || !(1901..=3000).contains(&end) {
-            return Err(SeasonParseError::InvalidShape(value));
-        }
-        if end != start + 1 {
-            return Err(SeasonParseError::NonConsecutiveYears(value));
-        }
-        Ok(Self(value))
-    }
-
-    pub fn as_str(self) -> String {
-        self.0.to_string()
-    }
-
-    pub fn start_year(self) -> u16 {
-        (self.0 / 10_000) as u16
-    }
-
-    pub fn end_year(self) -> u16 {
-        (self.0 % 10_000) as u16
-    }
-}
-
-impl std::str::FromStr for Season {
-    type Err = SeasonParseError;
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let value = s
-            .parse::<u32>()
-            .map_err(|_| SeasonParseError::InvalidText(s.to_string()))?;
-        Self::try_new(value)
-    }
-}
-
-impl std::fmt::Display for Season {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // Display as "2025-26" for readability
-        let s = self.0.to_string();
-        if s.len() == 8 {
-            write!(f, "{}-{}", &s[..4], &s[6..])
-        } else {
-            write!(f, "{}", self.0)
-        }
-    }
-}
+pub use icelines_query_contract::season::{Season, SeasonParseError};
 
 // ── TeamAbbr ─────────────────────────────────────────────────────────────────
 
