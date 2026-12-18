@@ -172,13 +172,7 @@ fn data_status_row(input: DataStatusEntryInput) -> DataStatusRow {
 }
 
 pub fn source_label(source: FetchSource) -> &'static str {
-    match source {
-        FetchSource::Bundle => "Bundle",
-        FetchSource::Setup => "Setup",
-        FetchSource::Live => "Live",
-        FetchSource::DataInstall => "DataInstall",
-        FetchSource::Manual => "Manual",
-    }
+    source.as_str()
 }
 
 pub fn freshness_label(freshness: &Freshness) -> String {

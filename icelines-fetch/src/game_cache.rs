@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use icelines_core::freshness::{FetchSource, Freshness, Ttl};
+use icelines_query_contract::freshness::{FetchSource, Freshness, Ttl};
 use icelines_domain_kit::identity::GameId;
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;

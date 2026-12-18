@@ -21,7 +21,11 @@ use std::sync::Arc;
 
 use chrono::Utc;
 use icelines_query_contract::career_history::CareerHistory;
-use icelines_core::freshness::{Clock, FetchSource, Freshness, SystemClock, Ttl};
+use icelines_core::freshness::SystemClock;
+use icelines_query_contract::{
+    clock::Clock,
+    freshness::{FetchSource, Freshness, Ttl},
+};
 use icelines_domain_kit::identity::PlayerId;
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;
