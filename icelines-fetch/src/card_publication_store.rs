@@ -8,6 +8,7 @@ use std::{
 
 use chrono::{DateTime, Utc};
 use icelines_core::{parse_card_document, CardDocumentError, CardDocumentView, CardKind};
+use icelines_query_contract::card_publication::MatchupCardReader;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
@@ -277,6 +278,24 @@ impl CardPublicationStore {
             .join("blobs")
             .join("sha256")
             .join(format!("{fingerprint}.json"))
+    }
+}
+
+impl MatchupCardReader<CardDocumentView> for CardPublicationStore {
+    fn read_matchup_card(
+        &self,
+        season: u32,
+        game_id: u64,
+        focus_team: &str,
+    ) -> Result<Option<CardDocumentView>, String> {
+        match self.load_player_line_matchup(season, game_id, focus_team) {
+            Ok(card) => Ok(Some(card)),
+            Err(
+                CardPublicationStoreError::MissingCatalog
+                | CardPublicationStoreError::MissingEntry { .. },
+            ) => Ok(None),
+            Err(error) => Err(error.to_string()),
+        }
     }
 }
 

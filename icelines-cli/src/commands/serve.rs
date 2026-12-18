@@ -92,6 +92,7 @@ pub async fn run(
     };
 
     let snapshots_root = cfg.snapshot_dir();
+    let card_data_root = icelines_fetch::CardPublicationStore::default_root();
     let state = WebState {
         analytics_cache_reader: Some(std::sync::Arc::new(
             icelines_fetch::analytics_cache_store::LocalAnalyticsCache,
@@ -126,9 +127,10 @@ pub async fn run(
         repo: std::sync::Arc::new(tokio::sync::RwLock::new(repo)),
         config: std::sync::Arc::new(tokio::sync::RwLock::new(web_config.clone())),
         snapshots_root: std::sync::Arc::new(Some(snapshots_root)),
-        card_data_root: std::sync::Arc::new(Some(
-            icelines_fetch::CardPublicationStore::default_root(),
+        matchup_card_reader: Some(std::sync::Arc::new(
+            icelines_fetch::CardPublicationStore::under_data_root(&card_data_root),
         )),
+        card_data_root: std::sync::Arc::new(Some(card_data_root)),
     };
 
     let app = router(state);

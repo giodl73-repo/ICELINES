@@ -240,7 +240,8 @@ async fn player_line_matchup_route_prefers_the_published_catalog() {
     .unwrap();
     published.title = "Published Matchup".to_owned();
     published = published.seal().unwrap();
-    CardPublicationStore::under_data_root(directory.path())
+    let store = CardPublicationStore::under_data_root(directory.path());
+    store
         .publish(
             &published,
             Utc.with_ymd_and_hms(2026, 10, 10, 18, 0, 0).unwrap(),
@@ -255,7 +256,7 @@ async fn player_line_matchup_route_prefers_the_published_catalog() {
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
-        card_data_root: Arc::new(Some(directory.path().to_path_buf())),
+        matchup_card_reader: Some(Arc::new(store)),
         ..WebState::new()
     };
     let response = router(state)

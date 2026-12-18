@@ -18,7 +18,9 @@ use icelines_core::{
     ProspectCensusReadinessBoardView, Season, CANONICAL_TEAMS,
 };
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
-use icelines_fetch::{CardPublicationStore, CardPublicationStoreError};
+use icelines_query_contract::card_publication::MatchupCardReader;
+
+use crate::state::local_matchup_card_reader;
 use thiserror::Error;
 
 const NYR: &str = include_str!("../../examples/team-prognosis-card-alp-2026-27.json");
@@ -158,20 +160,23 @@ pub fn player_line_matchup_card_from_data_root(
     team: &str,
     data_root: Option<&Path>,
 ) -> Result<CardDocumentView, CardStoreError> {
+    let reader = data_root.map(local_matchup_card_reader);
+    player_line_matchup_card_with_reader(season, game_id, team, reader.as_deref())
+}
+
+pub(crate) fn player_line_matchup_card_with_reader(
+    season: u32,
+    game_id: u64,
+    team: &str,
+    reader: Option<&dyn MatchupCardReader<CardDocumentView>>,
+) -> Result<CardDocumentView, CardStoreError> {
     let team = team.trim().to_ascii_uppercase();
-    if let Some(data_root) = data_root {
-        let store = CardPublicationStore::under_data_root(data_root);
-        match store.load_player_line_matchup(season, game_id, &team) {
-            Ok(card) => return Ok(card),
-            Err(
-                CardPublicationStoreError::MissingCatalog
-                | CardPublicationStoreError::MissingEntry { .. },
-            ) => {}
-            Err(error) => {
-                return Err(CardStoreError::InvalidPlayerLineMatchupPublication(
-                    error.to_string(),
-                ));
-            }
+    if let Some(reader) = reader {
+        if let Some(card) = reader
+            .read_matchup_card(season, game_id, &team)
+            .map_err(CardStoreError::InvalidPlayerLineMatchupPublication)?
+        {
+            return Ok(card);
         }
     }
     if season != 20262027 {
@@ -547,6 +552,7 @@ fn sample_multicategory_trade_card() -> &'static CardDocumentView {
 
 #[cfg(test)]
 mod tests {
+    use icelines_fetch::CardPublicationStore;
     use super::*;
     use chrono::TimeZone;
     use tempfile::TempDir;

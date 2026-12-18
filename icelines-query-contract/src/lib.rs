@@ -3,6 +3,7 @@
 pub mod analytics_cache;
 pub mod analytics_cache_consumer;
 pub mod bio_input;
+pub mod card_publication;
 pub mod career_history;
 pub mod clock;
 pub mod freshness;

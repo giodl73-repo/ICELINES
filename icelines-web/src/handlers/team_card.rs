@@ -14,7 +14,7 @@ use icelines_core::{
 use crate::card_store::{
     default_scenario, fantasy_draft_card, fantasy_morning_card, fantasy_roster_card,
     fantasy_trade_card, forecast_history_card, forecast_movement_card, organization_window_card,
-    player_line_matchup_card_from_data_root, prospect_arrival_card, season_simulation_card,
+    player_line_matchup_card_with_reader, prospect_arrival_card, season_simulation_card,
     team_prognosis_card, CardStoreError,
 };
 use crate::state::WebState;
@@ -41,11 +41,11 @@ pub async fn get_player_line_matchup_card_json(
     Path((season, game_id, team)): Path<(u32, u64, String)>,
     headers: HeaderMap,
 ) -> Response {
-    match player_line_matchup_card_from_data_root(
+    match player_line_matchup_card_with_reader(
         season,
         game_id,
         &team,
-        state.card_data_root.as_deref(),
+        state.matchup_card_reader().as_deref(),
     ) {
         Ok(card) => {
             let fingerprint = card.fingerprint.clone();
@@ -61,11 +61,11 @@ pub async fn get_player_line_matchup_card(
     Query(query): Query<FantasyRosterCardQuery>,
     headers: HeaderMap,
 ) -> Response {
-    let card = match player_line_matchup_card_from_data_root(
+    let card = match player_line_matchup_card_with_reader(
         season,
         game_id,
         &team,
-        state.card_data_root.as_deref(),
+        state.matchup_card_reader().as_deref(),
     ) {
         Ok(card) => card,
         Err(error) => return card_error(error, true),
