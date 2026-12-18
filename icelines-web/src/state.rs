@@ -36,11 +36,13 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::{
+    favorites::SkaterNightLine,
     stats_repository::{RepoError, StatsRepository},
     CardDocumentView,
 };
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::card_publication::MatchupCardReader;
+use icelines_query_contract::favorites_evidence::FavoritesEvidence;
 use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
 };
@@ -72,6 +74,8 @@ pub struct WebState {
     pub streak_provider: Option<Arc<dyn StreakProvider>>,
     /// Player identities supplied by the server.
     pub player_directory: Option<Arc<dyn PlayerDirectory>>,
+    /// Cached game lines and career enrichment for favorites.
+    pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
     /// Cached match evidence supplied by the server for records routes.
     pub records_provider: Option<Arc<dyn icelines_query_contract::records::RecordsProvider>>,
     /// Prepared analytics records supplied by the server.
@@ -127,6 +131,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn favorites_evidence(&self) -> Arc<dyn FavoritesEvidence<SkaterNightLine>> {
+        self.favorites_evidence_provider.clone().unwrap_or_else(|| {
+            Arc::new(icelines_fetch::favorites_evidence::LocalFavoritesEvidence)
+        })
+    }
+
     pub(crate) fn goal_analysis(&self) -> Arc<dyn GoalAnalysisProvider> {
         self.goal_analysis_provider.clone().unwrap_or_else(|| {
             Arc::new(icelines_fetch::goal_analysis::LocalGoalAnalysis::new(
@@ -239,6 +249,7 @@ impl WebState {
             game_boxscore_provider: None,
             streak_provider: None,
             player_directory: None,
+            favorites_evidence_provider: None,
             records_provider: None,
             analytics_cache_reader: None,
             career_cohort_provider: None,
@@ -266,6 +277,7 @@ impl WebState {
             game_boxscore_provider: None,
             streak_provider: None,
             player_directory: None,
+            favorites_evidence_provider: None,
             records_provider: None,
             analytics_cache_reader: None,
             career_cohort_provider: None,

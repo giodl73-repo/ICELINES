@@ -7,6 +7,7 @@ pub mod card_publication;
 pub mod career_history;
 pub mod clock;
 pub mod freshness;
+pub mod favorites_evidence;
 pub mod identity;
 pub mod leaderboard;
 pub mod management_behavior;

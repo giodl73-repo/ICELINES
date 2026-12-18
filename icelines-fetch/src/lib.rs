@@ -39,6 +39,7 @@ pub mod fantasy_matchup;
 pub mod fantasy_readiness_service;
 pub mod fantasy_today_service;
 pub mod fantasy_week_plan_service;
+pub mod favorites_evidence;
 pub mod fetch_lock;
 pub mod fletch;
 pub mod game_boxscore;

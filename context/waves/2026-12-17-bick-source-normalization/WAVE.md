@@ -441,3 +441,10 @@ The source contract owns goal selectors and discovered goal records.
 The server supplies the goal evidence provider for both web routes.
 The fetch adapter still enforces the configured live-feed policy and
 owns the local cache. Embedded routers retain their previous defaults.
+
+## Favorites evidence
+
+The server supplies the favorites evidence adapter for cached game
+lines and background career enrichment. Fetch reads and parses the
+boxscores. Web resolves the favorite names and formats the selected
+lines. The cache lookup and first-matching-game behavior are retained.
