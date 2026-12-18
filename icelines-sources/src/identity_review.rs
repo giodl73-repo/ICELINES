@@ -7,7 +7,7 @@ use crate::adapter::{
 use chrono::{DateTime, Utc};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, ContentHash, DecisionId, FreshnessClass, IdentityReviewAction,
     IdentityReviewDecision, ProposalId, ProviderId, SourceEvidence, SourceId, SourceUrl,
 };
@@ -304,7 +304,7 @@ fn fail(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::source_facts::ContentHash;
+    use icelines_source_contract::source_facts::ContentHash;
 
     #[test]
     fn parses_finalized_set_and_reject_decisions() {

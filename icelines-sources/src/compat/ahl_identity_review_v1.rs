@@ -7,7 +7,7 @@ use crate::adapter::{
 use crate::ahl::roster_stats::AhlRosterStatsOutput;
 use chrono::{DateTime, Utc};
 use icelines_core::identity::PlayerId;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, DecisionId, FreshnessClass, IdentityReviewAction,
     IdentityReviewDecision, ProposalId, ProviderId, SourceEvidence, SourceId, SourceUrl,
 };

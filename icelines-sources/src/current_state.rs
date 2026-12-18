@@ -3,7 +3,7 @@
 use crate::reconciliation::ReviewedPublicationLowering;
 use chrono::{DateTime, Utc};
 use icelines_core::identity::PlayerId;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     ClubRef, FactAssertion, FactId, FactSubject, IdentityReviewAction, IdentityReviewDecision,
     OrganizationId, PlayerOrganizationEvent, PlayerParticipationFact, ProposalId,
     ProviderIdentityProposal, SourceContractError, SourceDisclosure, SourceDisclosureCode,

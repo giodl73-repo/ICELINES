@@ -11,7 +11,7 @@ use crate::adapter::{
 use chrono::{DateTime, Utc};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, ContractKind, EffectivePrecision, EffectiveTime, FactAssertion,
     FactAuthority, FactId, FactSubject, FreshnessClass, OrganizationId, PlayerOrganizationEvent,
     ProviderId, SourceEvidence, SourceFact, SourceId, SourceUrl,
@@ -304,7 +304,7 @@ fn adapter_error(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::source_facts::ContentHash;
+    use icelines_source_contract::source_facts::ContentHash;
 
     #[test]
     fn terminal_counts_and_contract_facts_reconcile() {

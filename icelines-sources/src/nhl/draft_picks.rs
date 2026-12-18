@@ -9,7 +9,7 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, TimeZone, Utc};
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAuthority, FreshnessClass,
     OrganizationId, PlayerOrganizationEvent, ProposalId, ProviderId, ProviderIdentityProposal,
     ProviderPersonLocator, SourceEvidence, SourceFact, SourceId, SourceUrl, StagedAssertionId,
@@ -334,7 +334,7 @@ fn adapter_error(
 mod tests {
     use super::*;
     use chrono::{Datelike, TimeZone};
-    use icelines_core::source_facts::ContentHash;
+    use icelines_source_contract::source_facts::ContentHash;
 
     #[test]
     fn archived_terminal_ledger_without_broadcast_time_uses_unknown_precision() {

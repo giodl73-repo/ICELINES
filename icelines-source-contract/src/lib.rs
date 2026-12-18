@@ -1,6 +1,7 @@
 //! Decoded source records shared by IceLines parsers and normalization.
 #![deny(unsafe_code)]
 
+pub mod source_facts;
 pub mod teams;
 
 use serde::{Deserialize, Serialize};

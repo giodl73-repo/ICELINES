@@ -1,6 +1,6 @@
-pub use icelines_core::source_facts::{AdapterId, AdapterVersion, ContentHash, SourceId};
-use icelines_core::source_facts::{FreshnessClass, ProviderId};
-pub type ValidationError = icelines_core::source_facts::SourceContractError;
+pub use icelines_source_contract::source_facts::{AdapterId, AdapterVersion, ContentHash, SourceId};
+use icelines_source_contract::source_facts::{FreshnessClass, ProviderId};
+pub type ValidationError = icelines_source_contract::source_facts::SourceContractError;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SourceInput<'a> {

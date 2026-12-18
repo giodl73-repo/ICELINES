@@ -6,7 +6,7 @@ use chrono::{DateTime, TimeZone, Utc};
 use icelines_core::career_history::{CareerGameType, CareerHistory, CareerStint, LeagueAbbrev};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority,
     FactId, FactSubject, FreshnessClass, OrganizationId, PlayerOrganizationEvent, ProviderId,
     SourceEvidence, SourceFact, SourceUrl,
@@ -135,7 +135,7 @@ impl SourceAdapter for OfficialNhlDraftAdapter {
 
     fn descriptor(&self) -> SourceDescriptor {
         SourceDescriptor {
-            source_id: icelines_core::source_facts::SourceId::try_new(format!(
+            source_id: icelines_source_contract::source_facts::SourceId::try_new(format!(
                 "nhl-player-landing:{}",
                 self.player_id.0
             ))

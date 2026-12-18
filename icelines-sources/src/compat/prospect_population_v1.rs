@@ -6,7 +6,7 @@
 use chrono::{DateTime, NaiveDate, TimeZone, Utc};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterVersion, CompatibilityProspectRelationshipFact, CompatibilityProspectRelationshipKind,
     ContentHash, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority, FactId,
     FactSubject, OrganizationId, ParticipationAuthority, ParticipationKind,

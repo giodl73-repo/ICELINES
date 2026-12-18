@@ -8,6 +8,7 @@ license.workspace = true
 role = "contract"
 
 [dependencies]
+icelines-domain-kit = { path = "../icelines-domain-kit" }
 chrono.workspace = true
 serde.workspace = true
 thiserror.workspace = true

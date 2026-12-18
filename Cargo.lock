@@ -1863,6 +1863,7 @@ name = "icelines-query-contract"
 version = "0.26.0"
 dependencies = [
  "chrono",
+ "icelines-domain-kit",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -1894,8 +1895,12 @@ dependencies = [
 name = "icelines-source-contract"
 version = "0.26.0"
 dependencies = [
+ "chrono",
  "icelines-domain-kit",
  "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

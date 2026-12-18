@@ -4,7 +4,7 @@
 //! the manifest, and a missing acquisition is never converted to an empty
 //! candidate population.
 
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     OrganizationId, SourceContractError, SourceObjectOutcome, SourceObjectState, SourceRunManifest,
 };
 use std::collections::{BTreeMap, BTreeSet};
