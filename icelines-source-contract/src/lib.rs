@@ -4,6 +4,7 @@
 pub mod calendar;
 pub mod date_range;
 pub mod draft_pick_ownership;
+pub mod game_boxscore;
 pub mod gamecenter_scoring;
 pub mod official_identity_candidates;
 pub mod playoff_bracket;

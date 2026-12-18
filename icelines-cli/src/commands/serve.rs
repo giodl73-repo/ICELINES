@@ -93,6 +93,9 @@ pub async fn run(
 
     let snapshots_root = cfg.snapshot_dir();
     let state = WebState {
+        game_boxscore_provider: Some(std::sync::Arc::new(
+            icelines_fetch::game_boxscore::NhlGameBoxscores,
+        )),
         streak_provider: Some(std::sync::Arc::new(icelines_fetch::streaks_provider::CachedStreaks)),
         player_directory: Some(std::sync::Arc::new(
             icelines_fetch::stats_loader::BundledPlayerDirectory,
