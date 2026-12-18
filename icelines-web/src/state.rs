@@ -38,6 +38,7 @@ use std::sync::Arc;
 use icelines_core::stats_repository::StatsRepository;
 use icelines_query_contract::career_history::CareerCohortProvider;
 use icelines_source_contract::calendar::CalendarProvider;
+use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
@@ -53,6 +54,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Transaction rows supplied by the server.
+    pub transaction_provider: Option<Arc<dyn TransactionProvider>>,
     /// Local history inputs for the career leaderboard.
     pub career_cohort_provider: Option<Arc<dyn CareerCohortProvider>>,
     /// Historical date-window and roster capture operations.
@@ -81,7 +84,7 @@ pub struct WebState {
 
     /// `~/.icelines/snapshots/` — passed to handlers that need to
     /// reconstruct a `SnapshotStore` for non-stats payloads
-    /// (transactions, etc.). Wrapped in `Arc<PathBuf>` so the per-
+    /// (such as cached games). Wrapped in `Arc<PathBuf>` so the per-
     /// request clone is one pointer bump. `None` in unit-test
     /// constructors that don't touch disk.
     pub snapshots_root: Arc<Option<PathBuf>>,
@@ -95,6 +98,16 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
+        match self.transaction_provider.as_deref() {
+            Some(provider) => provider.load_transactions(season),
+            None => icelines_fetch::transactions::LocalTransactions::new(
+                self.snapshots_root.as_deref(),
+            )
+            .load_transactions(season),
+        }
+    }
+
     pub(crate) fn career_cohorts(&self) -> &dyn CareerCohortProvider {
         self.career_cohort_provider
             .as_deref()
@@ -131,6 +144,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
+            transaction_provider: None,
             career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,
@@ -148,6 +162,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
+            transaction_provider: None,
             career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,

@@ -6988,10 +6988,53 @@ async fn l1_transactions_json_envelope_shape() {
 }
 
 #[tokio::test]
+async fn l1_transactions_use_injected_provider() {
+    use icelines_source_contract::transactions::{Transaction, TransactionKind, TransactionProvider};
+
+    struct FixtureTransactions;
+
+    impl TransactionProvider for FixtureTransactions {
+        fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
+            assert_eq!(season, "20252026");
+            Ok(vec![Transaction {
+                date: "2026-03-01".to_owned(),
+                team: None,
+                kind: TransactionKind::Trade,
+                description: "Fixture trade".to_owned(),
+                id: "fixture-trade".to_owned(),
+                trade_group_id: None,
+                classifier_version: 1,
+            }])
+        }
+    }
+
+    let state = WebState {
+        transaction_provider: Some(std::sync::Arc::new(FixtureTransactions)),
+        ..WebState::new()
+    };
+    *state.config.write().await = icelines_web::WebConfig::new("20252026", "regular");
+    let response = router(state)
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/transactions?kind=trade")
+                .body(Body::empty())
+                .expect("request builder ok"),
+        )
+        .await
+        .expect("oneshot dispatch ok");
+
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 256 * 1024).await;
+    assert_eq!(json["meta"]["total"], 1);
+    assert_eq!(json["data"][0]["description"], "Fixture trade");
+}
+
+#[tokio::test]
 async fn l1_transactions_json_missing_source_returns_typed_error() {
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
         leaderboard_query: None,
+        transaction_provider: None,
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
@@ -7029,6 +7072,7 @@ async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usabl
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
         leaderboard_query: None,
+        transaction_provider: None,
         career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,

@@ -41,6 +41,11 @@ pub struct Transaction {
     pub classifier_version: u16,
 }
 
+/// Reads the available transaction rows for a season.
+pub trait TransactionProvider: Send + Sync {
+    fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>>;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

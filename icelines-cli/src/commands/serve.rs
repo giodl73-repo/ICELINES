@@ -91,7 +91,11 @@ pub async fn run(
         }
     };
 
+    let snapshots_root = cfg.snapshot_dir();
     let state = WebState {
+        transaction_provider: Some(std::sync::Arc::new(
+            icelines_fetch::transactions::LocalTransactions::new(Some(&snapshots_root)),
+        )),
         date_range_provider: Some(std::sync::Arc::new(icelines_fetch::date_range::NhlDateRangeProvider)),
         career_cohort_provider: Some(std::sync::Arc::new(
             icelines_fetch::career_cohort::LocalCareerCohorts,
@@ -104,7 +108,7 @@ pub async fn run(
         goal_analysis_live: crate::config::live_feeds_enabled(),
         repo: std::sync::Arc::new(tokio::sync::RwLock::new(repo)),
         config: std::sync::Arc::new(tokio::sync::RwLock::new(web_config.clone())),
-        snapshots_root: std::sync::Arc::new(Some(cfg.snapshot_dir())),
+        snapshots_root: std::sync::Arc::new(Some(snapshots_root)),
         card_data_root: std::sync::Arc::new(Some(
             icelines_fetch::CardPublicationStore::default_root(),
         )),
