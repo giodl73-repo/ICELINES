@@ -386,3 +386,11 @@ Embedded routers retain the existing local data-root lookup.
 The domain kit owns the deterministic position-eligibility rules and
 the `PositionProfile` record. Fetch aggregates boxscore appearances
 using the kit. Core retains its previous `PositionProfile` imports.
+
+## Fetch game and roster inputs
+
+The source contract owns the sealed game outcome input and playoff
+series state. Official outcome capture and series assembly use those
+types directly. AHL game classification uses the query career enums
+and domain position type. Prospect source audits use the domain team's
+canonical abbreviation table. Core retains its public type exports.

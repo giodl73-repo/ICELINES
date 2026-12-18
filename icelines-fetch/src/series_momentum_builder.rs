@@ -3,14 +3,14 @@
 //!
 //! Lives here (not icelines-core) because `PlayoffSeries` is the
 //! input type and that's an icelines-fetch shape. The output schema
-//! lives in `icelines_core::series_momentum`.
+//! lives in `icelines_source_contract::series_momentum`.
 
 use chrono::NaiveDate;
 use icelines_domain_kit::identity::GameId;
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::teams::TeamAbbr;
 #[cfg_attr(not(test), allow(unused_imports))]
-use icelines_core::series_momentum::{SeriesGameResult, SeriesLeader, SeriesMomentum};
+use icelines_source_contract::series_momentum::{SeriesGameResult, SeriesLeader, SeriesMomentum};
 
 use crate::nhl_api::{PlayoffGameResult, PlayoffRound, PlayoffSeries};
 
