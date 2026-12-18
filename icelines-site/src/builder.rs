@@ -5,8 +5,8 @@ use std::collections::HashMap;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
+use icelines_site_contract::{LineupPlayer, SiteRepository, SiteTeam};
 use icelines_source_contract::teams::CANONICAL_TEAMS;
-use icelines_site_contract::{LineupPlayer, SitePlayer, SiteRepository, SiteTeam};
 
 use crate::{
     error::SiteError,
@@ -204,7 +204,7 @@ impl SiteBuilder {
 
 fn lineup_cell(player: Option<&LineupPlayer>) -> String {
     player_cell(
-        player.map(|player| player as &dyn SitePlayer),
+        player.map(|player| &player.slot),
         player.and_then(|player| player.fit.as_ref()),
     )
 }
@@ -300,7 +300,7 @@ mod tests {
         assert_eq!(
             view.forward_lines[0][0]
                 .as_ref()
-                .map(|slot| slot.display_name.as_str()),
+                .map(|slot| slot.slot.display_name.as_str()),
             Some("Static Left Wing")
         );
 

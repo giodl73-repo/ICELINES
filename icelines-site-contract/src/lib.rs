@@ -1,6 +1,9 @@
 //! Render inputs for the static IceLines lineup site.
 #![deny(unsafe_code)]
 
+pub mod lineup;
+pub mod tokens;
+
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -21,39 +24,9 @@ pub struct SiteTeam {
     pub defense_pairs: [[Option<LineupPlayer>; 2]; DEF_PAIRS],
 }
 
-pub trait SitePlayer {
-    fn display_name(&self) -> &str;
-    fn headshot_url(&self) -> Option<&str>;
-    fn pace_82(&self) -> Option<f64>;
-    fn goals_per_82(&self) -> Option<f64>;
-    fn games_played(&self) -> Option<i64>;
-}
-
 pub struct LineupPlayer {
-    pub display_name: String,
-    pub headshot_url: Option<String>,
-    pub pace_82: Option<f64>,
-    pub goals_per_82: Option<f64>,
-    pub games_played: Option<i64>,
+    pub slot: lineup::DepthPlayerSlot,
     pub fit: Option<CrossTeamMetrics>,
-}
-
-impl SitePlayer for LineupPlayer {
-    fn display_name(&self) -> &str {
-        &self.display_name
-    }
-    fn headshot_url(&self) -> Option<&str> {
-        self.headshot_url.as_deref()
-    }
-    fn pace_82(&self) -> Option<f64> {
-        self.pace_82
-    }
-    fn goals_per_82(&self) -> Option<f64> {
-        self.goals_per_82
-    }
-    fn games_played(&self) -> Option<i64> {
-        self.games_played
-    }
 }
 
 /// Per-player cross-team metrics.

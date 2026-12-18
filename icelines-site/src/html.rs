@@ -1,9 +1,11 @@
 //! HTML fragment generation for lineup cards.
 //! Produces markdown-embedded HTML matching the existing fantasy.css contract.
 
-use icelines_site_contract::{CrossTeamMetrics, SitePlayer, WebFitClass};
+use icelines_site_contract::{
+    lineup::DepthPlayerSlot, tokens::MetricValue, CrossTeamMetrics, WebFitClass,
+};
 
-pub fn player_cell(slot: Option<&dyn SitePlayer>, metrics: Option<&CrossTeamMetrics>) -> String {
+pub fn player_cell(slot: Option<&DepthPlayerSlot>, metrics: Option<&CrossTeamMetrics>) -> String {
     let Some(s) = slot else {
         return r#"<td class="player-cell empty"><span class="player-name">—</span></td>"#
             .to_owned();
@@ -24,7 +26,11 @@ pub fn player_cell(slot: Option<&dyn SitePlayer>, metrics: Option<&CrossTeamMetr
         None => ("fit", "no metrics".to_owned()),
     };
 
-    let stat_str = match (s.pace_82(), s.goals_per_82(), s.games_played()) {
+    let stat_str = match (
+        decimal_metric(s, "pace_82"),
+        decimal_metric(s, "goals_per_82"),
+        integer_metric(s, "gp"),
+    ) {
         (Some(pace), Some(gpz), Some(gp)) => {
             let ppg = pace / 82.0;
             let gpg = gpz / 82.0;
@@ -35,13 +41,13 @@ pub fn player_cell(slot: Option<&dyn SitePlayer>, metrics: Option<&CrossTeamMetr
         _ => r#"<span class="player-gp">no pace data</span>"#.to_owned(),
     };
 
-    let photo = s.headshot_url().unwrap_or("");
+    let photo = s.headshot_canonical_url.as_deref().unwrap_or("");
     let photo_tag = if photo.is_empty() {
         String::new()
     } else {
         format!(
             r#"<img class="player-photo" src="{photo}" alt="{name}" onerror="this.style.display='none'">"#,
-            name = s.display_name()
+            name = s.display_name
         )
     };
 
@@ -49,10 +55,32 @@ pub fn player_cell(slot: Option<&dyn SitePlayer>, metrics: Option<&CrossTeamMetr
         r#"<td class="player-cell {css}">{photo}<span class="player-name">{name}</span>{stat}<span class="player-fit-label">{label}</span></td>"#,
         css = css,
         photo = photo_tag,
-        name = s.display_name(),
+        name = s.display_name,
         stat = stat_str,
         label = label,
     )
+}
+
+fn decimal_metric(slot: &DepthPlayerSlot, key: &str) -> Option<f64> {
+    slot.metrics
+        .iter()
+        .find(|metric| metric.key.0 == key)
+        .and_then(|metric| match metric.value {
+            MetricValue::Decimal(value) => Some(value),
+            MetricValue::Integer(value) => Some(value as f64),
+            MetricValue::Text(_) | MetricValue::Missing => None,
+        })
+}
+
+fn integer_metric(slot: &DepthPlayerSlot, key: &str) -> Option<i64> {
+    slot.metrics
+        .iter()
+        .find(|metric| metric.key.0 == key)
+        .and_then(|metric| match metric.value {
+            MetricValue::Integer(value) => Some(value),
+            MetricValue::Decimal(value) => Some(value.round() as i64),
+            MetricValue::Text(_) | MetricValue::Missing => None,
+        })
 }
 
 pub fn team_logo_url(team: &str) -> String {
@@ -80,8 +108,8 @@ mod tests {
         identity::PlayerId,
         model::{Position, TeamAbbr},
         view_model::{
-            DeploymentEvidence, DepthPlayerSlot, DepthSlotKind, MetricCell, MetricUnit,
-            MetricValue, SemanticToken, StatKey, ValuePrecision,
+            DeploymentEvidence, DepthSlotKind, MetricCell, MetricUnit, SemanticToken, StatKey,
+            ValuePrecision,
         },
     };
 
@@ -199,7 +227,8 @@ mod tests {
     /// hook is what the CSS targets to dim the row.
     #[test]
     fn l0_player_cell_none_renders_empty_placeholder() {
-        let html = player_cell(None, None);
+        let empty: Option<&icelines_core::view_model::DepthPlayerSlot> = None;
+        let html = player_cell(empty, None);
         assert!(html.contains(r#"class="player-cell empty""#));
         assert!(html.contains(">—<"));
     }

@@ -5,10 +5,10 @@ use crate::{
     scoring::sort_views_by_pace,
     season_stats::SeasonType,
     stats_repository::{PlayerView, StatsRepository},
-    view_model::{DepthPlayerSlot, MetricValue, TeamDepthView},
+    view_model::{DepthPlayerSlot, TeamDepthView},
 };
 use icelines_site_contract::{
-    LineupPlayer, SitePlayer, SiteRepository, SiteRoster, SiteTeam, DEF_PAIRS, FWD_LINES,
+    LineupPlayer, SiteRepository, SiteRoster, SiteTeam, DEF_PAIRS, FWD_LINES,
 };
 use std::collections::HashMap;
 
@@ -41,11 +41,7 @@ impl SiteRepository for StatsRepository {
                 );
                 let project = |slot: Option<&DepthPlayerSlot>| {
                     slot.map(|slot| LineupPlayer {
-                        display_name: slot.display_name().to_owned(),
-                        headshot_url: slot.headshot_url().map(ToOwned::to_owned),
-                        pace_82: slot.pace_82(),
-                        goals_per_82: slot.goals_per_82(),
-                        games_played: slot.games_played(),
+                        slot: slot.clone(),
                         fit: metrics.get(&slot.player_id.0).cloned(),
                     })
                 };
@@ -75,46 +71,6 @@ impl SiteRepository for StatsRepository {
             .collect();
         SiteRoster { strength, teams }
     }
-}
-
-impl SitePlayer for DepthPlayerSlot {
-    fn display_name(&self) -> &str {
-        &self.display_name
-    }
-    fn headshot_url(&self) -> Option<&str> {
-        self.headshot_canonical_url.as_deref()
-    }
-    fn pace_82(&self) -> Option<f64> {
-        decimal_metric(self, "pace_82")
-    }
-    fn goals_per_82(&self) -> Option<f64> {
-        decimal_metric(self, "goals_per_82")
-    }
-    fn games_played(&self) -> Option<i64> {
-        integer_metric(self, "gp")
-    }
-}
-
-fn decimal_metric(slot: &DepthPlayerSlot, key: &str) -> Option<f64> {
-    slot.metrics
-        .iter()
-        .find(|metric| metric.key.0 == key)
-        .and_then(|metric| match metric.value {
-            MetricValue::Decimal(value) => Some(value),
-            MetricValue::Integer(value) => Some(value as f64),
-            MetricValue::Text(_) | MetricValue::Missing => None,
-        })
-}
-
-fn integer_metric(slot: &DepthPlayerSlot, key: &str) -> Option<i64> {
-    slot.metrics
-        .iter()
-        .find(|metric| metric.key.0 == key)
-        .and_then(|metric| match metric.value {
-            MetricValue::Integer(value) => Some(value),
-            MetricValue::Decimal(value) => Some(value.round() as i64),
-            MetricValue::Text(_) | MetricValue::Missing => None,
-        })
 }
 
 fn compute_team_strength_views(views: &[PlayerView<'_>]) -> HashMap<String, f32> {

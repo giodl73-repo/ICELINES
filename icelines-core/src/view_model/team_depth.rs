@@ -1,3 +1,6 @@
+pub use icelines_site_contract::lineup::{
+    DefenseSide, DeploymentEvidence, DepthPlayerSlot, DepthSlotKind, ForwardSlot,
+};
 use serde::{Deserialize, Serialize};
 
 use crate::cross_team::{
@@ -238,19 +241,28 @@ impl TeamDepthView {
                 left: slots[0].as_ref().map(|slot| {
                     depth_slot(
                         slot,
-                        DepthSlotKind::forward(idx as u8 + 1, ForwardSlot::LeftWing),
+                        DepthSlotKind::Forward {
+                            line: idx as u8 + 1,
+                            slot: ForwardSlot::LeftWing,
+                        },
                     )
                 }),
                 center: slots[1].as_ref().map(|slot| {
                     depth_slot(
                         slot,
-                        DepthSlotKind::forward(idx as u8 + 1, ForwardSlot::Center),
+                        DepthSlotKind::Forward {
+                            line: idx as u8 + 1,
+                            slot: ForwardSlot::Center,
+                        },
                     )
                 }),
                 right: slots[2].as_ref().map(|slot| {
                     depth_slot(
                         slot,
-                        DepthSlotKind::forward(idx as u8 + 1, ForwardSlot::RightWing),
+                        DepthSlotKind::Forward {
+                            line: idx as u8 + 1,
+                            slot: ForwardSlot::RightWing,
+                        },
                     )
                 }),
             })
@@ -265,13 +277,19 @@ impl TeamDepthView {
                 left: slots[0].as_ref().map(|slot| {
                     depth_slot(
                         slot,
-                        DepthSlotKind::defense(idx as u8 + 1, DefenseSide::Left),
+                        DepthSlotKind::Defense {
+                            pair: idx as u8 + 1,
+                            side: DefenseSide::Left,
+                        },
                     )
                 }),
                 right: slots[1].as_ref().map(|slot| {
                     depth_slot(
                         slot,
-                        DepthSlotKind::defense(idx as u8 + 1, DefenseSide::Right),
+                        DepthSlotKind::Defense {
+                            pair: idx as u8 + 1,
+                            side: DefenseSide::Right,
+                        },
                     )
                 }),
             })
@@ -582,19 +600,6 @@ pub struct DepthPair {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct DepthPlayerSlot {
-    pub player_id: PlayerId,
-    pub display_name: String,
-    pub team: TeamAbbr,
-    pub headshot_canonical_url: Option<String>,
-    pub slot: DepthSlotKind,
-    pub position: Position,
-    pub evidence: DeploymentEvidence,
-    pub metrics: Vec<MetricCell>,
-    pub tokens: Vec<SemanticToken>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DepthGoalieSlot {
     pub player_id: PlayerId,
     pub display_name: String,
@@ -603,49 +608,6 @@ pub struct DepthGoalieSlot {
     pub evidence: DeploymentEvidence,
     pub metrics: Vec<MetricCell>,
     pub tokens: Vec<SemanticToken>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum DepthSlotKind {
-    Forward { line: u8, slot: ForwardSlot },
-    Defense { pair: u8, side: DefenseSide },
-    Goalie,
-    Extra,
-    Unplaced,
-}
-
-impl DepthSlotKind {
-    fn forward(line: u8, slot: ForwardSlot) -> Self {
-        Self::Forward { line, slot }
-    }
-
-    fn defense(pair: u8, side: DefenseSide) -> Self {
-        Self::Defense { pair, side }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum ForwardSlot {
-    LeftWing,
-    Center,
-    RightWing,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum DefenseSide {
-    Left,
-    Right,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum DeploymentEvidence {
-    Actual,
-    Estimated,
-    Unknown,
 }
 
 fn depth_slot(slot: &DepthChartSlot, kind: DepthSlotKind) -> DepthPlayerSlot {

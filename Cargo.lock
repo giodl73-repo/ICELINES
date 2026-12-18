@@ -1786,6 +1786,7 @@ dependencies = [
  "chrono",
  "chrono-tz",
  "csv",
+ "icelines-domain-kit",
  "icelines-query-contract",
  "icelines-site-contract",
  "icelines-source-contract",
@@ -1805,6 +1806,14 @@ name = "icelines-data"
 version = "0.26.0"
 dependencies = [
  "icelines-core",
+]
+
+[[package]]
+name = "icelines-domain-kit"
+version = "0.26.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -1877,6 +1886,7 @@ dependencies = [
 name = "icelines-site-contract"
 version = "0.26.0"
 dependencies = [
+ "icelines-domain-kit",
  "serde",
 ]
 
@@ -1884,6 +1894,7 @@ dependencies = [
 name = "icelines-source-contract"
 version = "0.26.0"
 dependencies = [
+ "icelines-domain-kit",
  "serde",
 ]
 

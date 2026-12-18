@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+icelines-domain-kit = { path = "../icelines-domain-kit" }
 serde.workspace = true
 
 [package.metadata.bick]
