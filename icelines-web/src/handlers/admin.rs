@@ -1,5 +1,4 @@
 use std::{
-    collections::BTreeMap,
     path::{Path, PathBuf},
 };
 
@@ -19,7 +18,6 @@ use icelines_fetch::game_cache::{
 use icelines_fetch::manifest::{DataKey, DataKind};
 use icelines_fetch::snapshot::SnapshotStore;
 use serde::Deserialize;
-use sha2::{Digest, Sha256};
 
 use super::favorites_data::read_group_members;
 use crate::state::WebState;
@@ -480,14 +478,6 @@ impl AdminDataMutationError {
     }
 }
 
-#[derive(Debug, serde::Serialize)]
-struct WebBundleManifest {
-    season: String,
-    sha256: BTreeMap<String, String>,
-    version: u32,
-    written_at: String,
-}
-
 fn install_bundled_season(
     req: AdminDataInstallRequest,
 ) -> Result<(DataMutationIntent, bool), AdminDataMutationError> {
@@ -511,7 +501,8 @@ fn install_bundled_season(
     std::fs::create_dir_all(&bundle_dir).map_err(|err| {
         AdminDataMutationError::internal(format!("create {}: {err}", bundle_dir.display()))
     })?;
-    write_bundled_season_files(&bundle_dir, &season).map_err(AdminDataMutationError::internal)?;
+    icelines_fetch::bundled::write_bundled_season_files(&bundle_dir, &season)
+        .map_err(AdminDataMutationError::internal)?;
     Ok((intent, true))
 }
 
@@ -532,98 +523,6 @@ fn remove_installed_season(
         AdminDataMutationError::internal(format!("remove {}: {err}", target.display()))
     })?;
     Ok((intent, true))
-}
-
-fn write_bundled_season_files(bundle_dir: &Path, season: &str) -> Result<(), String> {
-    let mut sha256 = BTreeMap::new();
-    write_json_bundle_file(
-        bundle_dir,
-        "bios.json",
-        &icelines_fetch::bundled::get_bios(season)
-            .ok_or_else(|| format!("bundled bios missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "stats.json",
-        &icelines_fetch::bundled::get_stats(season)
-            .ok_or_else(|| format!("bundled stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "goalie-stats.json",
-        &icelines_fetch::bundled::get_goalie_stats(season)
-            .ok_or_else(|| format!("bundled goalie stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "playoff-bios.json",
-        &icelines_fetch::bundled::get_playoff_bios(season)
-            .ok_or_else(|| format!("bundled playoff bios missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "playoff-stats.json",
-        &icelines_fetch::bundled::get_playoff_stats(season)
-            .ok_or_else(|| format!("bundled playoff stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "playoff-goalie-stats.json",
-        &icelines_fetch::bundled::get_playoff_goalie_stats(season)
-            .ok_or_else(|| format!("bundled playoff goalie stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    if let Some(transactions) = icelines_fetch::bundled::get_transactions(season) {
-        write_json_bundle_file(bundle_dir, "transactions.json", &transactions, &mut sha256)?;
-    }
-    if let Some(playoffs) = icelines_fetch::bundled::get_playoffs(season) {
-        write_json_bundle_file(bundle_dir, "playoffs.json", &playoffs, &mut sha256)?;
-    }
-    let manifest = WebBundleManifest {
-        season: season.to_string(),
-        sha256,
-        version: 1,
-        written_at: chrono::Utc::now().to_rfc3339(),
-    };
-    let bytes = serde_json::to_vec_pretty(&manifest).map_err(|err| err.to_string())?;
-    std::fs::write(bundle_dir.join("manifest.json"), bytes).map_err(|err| {
-        format!(
-            "write {}: {err}",
-            bundle_dir.join("manifest.json").display()
-        )
-    })?;
-    Ok(())
-}
-
-fn write_json_bundle_file<T: serde::Serialize>(
-    bundle_dir: &Path,
-    filename: &str,
-    value: &T,
-    sha256: &mut BTreeMap<String, String>,
-) -> Result<(), String> {
-    let bytes = serde_json::to_vec_pretty(value).map_err(|err| err.to_string())?;
-    std::fs::write(bundle_dir.join(filename), &bytes)
-        .map_err(|err| format!("write {}: {err}", bundle_dir.join(filename).display()))?;
-    sha256.insert(filename.to_string(), sha256_hex(&bytes));
-    Ok(())
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    const HEX: &[u8; 16] = b"0123456789abcdef";
-    let mut hasher = Sha256::new();
-    hasher.update(bytes);
-    let digest = hasher.finalize();
-    let mut out = String::with_capacity(digest.len() * 2);
-    for byte in digest {
-        out.push(HEX[(byte >> 4) as usize] as char);
-        out.push(HEX[(byte & 0x0f) as usize] as char);
-    }
-    out
 }
 
 fn validate_bundled_data_season(value: &str) -> Result<String, String> {

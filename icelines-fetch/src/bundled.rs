@@ -21,6 +21,10 @@
 //! historical queries. Release-backed installs are retired; source fetches now
 //! refresh local snapshots.
 
+use std::{collections::BTreeMap, path::Path};
+
+use sha2::{Digest, Sha256};
+
 use crate::{
     error::FetchError,
     playoffs_bundle::PlayoffsBundle,
@@ -835,6 +839,94 @@ fn read_chunked_active_playoff_for_season(
         });
     }
     store.read_chunked_stats(active, icelines_domain_kit::season_stats::SeasonType::Playoff)
+}
+
+#[derive(Debug, serde::Serialize)]
+struct InstalledBundleManifest {
+    season: String,
+    sha256: BTreeMap<String, String>,
+    version: u32,
+    written_at: String,
+}
+
+/// Write embedded season reports and their checksum manifest into an existing directory.
+pub fn write_bundled_season_files(bundle_dir: &Path, season: &str) -> Result<(), String> {
+    let mut sha256 = BTreeMap::new();
+    write_json_bundle_file(
+        bundle_dir,
+        "bios.json",
+        &get_bios(season)
+            .ok_or_else(|| format!("bundled bios missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "stats.json",
+        &get_stats(season)
+            .ok_or_else(|| format!("bundled stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "goalie-stats.json",
+        &get_goalie_stats(season)
+            .ok_or_else(|| format!("bundled goalie stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "playoff-bios.json",
+        &get_playoff_bios(season)
+            .ok_or_else(|| format!("bundled playoff bios missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "playoff-stats.json",
+        &get_playoff_stats(season)
+            .ok_or_else(|| format!("bundled playoff stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "playoff-goalie-stats.json",
+        &get_playoff_goalie_stats(season)
+            .ok_or_else(|| format!("bundled playoff goalie stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    if let Some(transactions) = get_transactions(season) {
+        write_json_bundle_file(bundle_dir, "transactions.json", &transactions, &mut sha256)?;
+    }
+    if let Some(playoffs) = get_playoffs(season) {
+        write_json_bundle_file(bundle_dir, "playoffs.json", &playoffs, &mut sha256)?;
+    }
+    let manifest = InstalledBundleManifest {
+        season: season.to_string(),
+        sha256,
+        version: 1,
+        written_at: chrono::Utc::now().to_rfc3339(),
+    };
+    let bytes = serde_json::to_vec_pretty(&manifest).map_err(|err| err.to_string())?;
+    std::fs::write(bundle_dir.join("manifest.json"), bytes).map_err(|err| {
+        format!(
+            "write {}: {err}",
+            bundle_dir.join("manifest.json").display()
+        )
+    })?;
+    Ok(())
+}
+
+fn write_json_bundle_file<T: serde::Serialize>(
+    bundle_dir: &Path,
+    filename: &str,
+    value: &T,
+    sha256: &mut BTreeMap<String, String>,
+) -> Result<(), String> {
+    let bytes = serde_json::to_vec_pretty(value).map_err(|err| err.to_string())?;
+    std::fs::write(bundle_dir.join(filename), &bytes)
+        .map_err(|err| format!("write {}: {err}", bundle_dir.join(filename).display()))?;
+    sha256.insert(filename.to_string(), format!("{:x}", Sha256::digest(&bytes)));
+    Ok(())
 }
 
 #[cfg(test)]
