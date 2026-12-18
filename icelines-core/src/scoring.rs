@@ -1,27 +1,9 @@
-use crate::model::{FitClass, PaceScore, Position, MIN_GP};
+use crate::model::{FitClass, Position};
 
-/// Compute the pace-projected score for a skater.
-/// Returns None if GP is zero or below MIN_GP.
-///
-/// Formula: pace_82 = (goals + assists) / gp * 82
-///          sort_key = pace_82 + goals_per_82 * 0.001 (goals as tiebreaker)
-pub fn compute_pace_score(goals: u32, assists: u32, gp: u32) -> Option<PaceScore> {
-    if gp < MIN_GP {
-        return None;
-    }
-    let gp_f = gp as f64;
-    // pace_82 = (goals + assists) / gp * 82
-    let pace_82 = (goals + assists) as f64 / gp_f * 82.0;
-    // goals_per_82 = goals / gp * 82
-    let goals_per_82 = goals as f64 / gp_f * 82.0;
+pub use icelines_domain_kit::season_stats::compute_pace_score;
 
-    Some(PaceScore {
-        pace_82,
-        goals_per_82,
-        raw_points: goals + assists,
-        gp,
-    })
-}
+#[cfg(test)]
+use crate::model::MIN_GP;
 
 /// Classify a player's fit relative to their line slot.
 ///
