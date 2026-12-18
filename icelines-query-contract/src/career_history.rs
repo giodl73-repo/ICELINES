@@ -227,6 +227,18 @@ impl CareerHistory {
     }
 }
 
+/// Local career histories and the bundled display names for those players.
+pub struct CareerCohort {
+    pub histories: Vec<(u32, CareerHistory)>,
+    pub names: std::collections::HashMap<u32, String>,
+}
+
+/// Supplies the inputs used by the career leaderboard.
+pub trait CareerCohortProvider: Send + Sync {
+    /// Returns `None` when the local career store has no histories.
+    fn career_cohort(&self) -> Option<CareerCohort>;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

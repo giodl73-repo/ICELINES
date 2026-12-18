@@ -6119,6 +6119,48 @@ async fn l1_api_career_rows_match_career_view() {
     assert_eq!(json_career_row_snapshots(&json), expected_rows);
 }
 
+#[tokio::test]
+async fn l1_career_uses_injected_cohort() {
+    use icelines_query_contract::career_history::{CareerCohort, CareerCohortProvider};
+
+    struct FixtureCohort;
+
+    impl CareerCohortProvider for FixtureCohort {
+        fn career_cohort(&self) -> Option<CareerCohort> {
+            Some(CareerCohort {
+                histories: vec![(
+                    990001,
+                    career_history(
+                        990001,
+                        vec![career_stint(20142015, "OHL", "ER", 60, 40, 50)],
+                    ),
+                )],
+                names: HashMap::from([(990001, "Fixture Skater".to_owned())]),
+            })
+        }
+    }
+
+    let app = router(WebState {
+        career_cohort_provider: Some(std::sync::Arc::new(FixtureCohort)),
+        ..WebState::default()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/career?league=OHL&season=20142015")
+                .body(Body::empty())
+                .expect("request builder ok"),
+        )
+        .await
+        .expect("oneshot dispatch ok");
+
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 1024 * 1024).await;
+    assert_eq!(json["meta"]["total"], 1);
+    assert_eq!(json["data"][0]["player_id"], 990001);
+    assert_eq!(json["data"][0]["name"], "Fixture Skater");
+}
+
 /// l1_depth_json_envelope_shape (T3)
 /// — `/api/v1/depth` is the JSON twin of `/depth`. Every list page on
 ///   the web surface gets one (King.2.4 convention) so external scripts
@@ -6950,6 +6992,7 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
         leaderboard_query: None,
+        career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
@@ -6986,6 +7029,7 @@ async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usabl
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
         leaderboard_query: None,
+        career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),

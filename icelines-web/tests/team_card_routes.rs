@@ -248,6 +248,7 @@ async fn player_line_matchup_route_prefers_the_published_catalog() {
         .unwrap();
     let state = WebState {
         leaderboard_query: None,
+        career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
         card_data_root: Arc::new(Some(directory.path().to_path_buf())),
@@ -282,6 +283,7 @@ async fn player_line_matchup_route_fails_closed_on_a_corrupt_catalog() {
     std::fs::write(cards.join("catalog.json"), b"{}").unwrap();
     let state = WebState {
         leaderboard_query: None,
+        career_cohort_provider: None,
         calendar_provider: None,
         date_range_provider: None,
         card_data_root: Arc::new(Some(directory.path().to_path_buf())),

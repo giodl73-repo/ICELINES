@@ -36,8 +36,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::stats_repository::StatsRepository;
-use tokio::sync::RwLock;
+use icelines_query_contract::career_history::CareerCohortProvider;
 use icelines_source_contract::calendar::CalendarProvider;
+use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
 
@@ -52,6 +53,8 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Local history inputs for the career leaderboard.
+    pub career_cohort_provider: Option<Arc<dyn CareerCohortProvider>>,
     /// Historical date-window and roster capture operations.
     pub date_range_provider: Option<Arc<dyn icelines_source_contract::date_range::DateRangeProvider>>,
     /// Calendar data adapter supplied by the server.
@@ -92,6 +95,12 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) fn career_cohorts(&self) -> &dyn CareerCohortProvider {
+        self.career_cohort_provider
+            .as_deref()
+            .unwrap_or(&icelines_fetch::career_cohort::LocalCareerCohorts)
+    }
+
     pub(crate) fn date_ranges(&self) -> &dyn icelines_source_contract::date_range::DateRangeProvider {
         self.date_range_provider
             .as_deref()
@@ -122,6 +131,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(WebConfig::default())),
             leaderboard_query: None,
+            career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,
             snapshots_root: Arc::new(None),
@@ -138,6 +148,7 @@ impl WebState {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(config)),
             leaderboard_query: None,
+            career_cohort_provider: None,
             calendar_provider: None,
             date_range_provider: None,
             snapshots_root: Arc::new(None),

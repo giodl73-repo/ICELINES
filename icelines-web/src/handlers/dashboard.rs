@@ -1302,7 +1302,7 @@ async fn workspace_summary(state: &WebState, path: &str) -> Vec<DashboardSummary
         return watchlist_workspace_summary(state).await;
     }
     if route == "/career" {
-        return career_workspace_summary(path).await;
+        return career_workspace_summary(state, path).await;
     }
     if let Some(team) = route
         .strip_prefix("/team/")
@@ -2200,9 +2200,9 @@ fn watchlist_summary_rows(view: &WatchlistView, alert_count: usize) -> Vec<Dashb
     rows
 }
 
-async fn career_workspace_summary(path: &str) -> Vec<DashboardSummaryRow> {
+async fn career_workspace_summary(state: &WebState, path: &str) -> Vec<DashboardSummaryRow> {
     let q = career_query_from_workspace(path);
-    match super::career::build_view(&q) {
+    match super::career::build_view(state, &q) {
         Ok(view) => career_summary_rows(&view),
         Err(error) => vec![summary_row("Career", "Unavailable", error)],
     }

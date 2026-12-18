@@ -56,7 +56,7 @@ fn error_meta_from_query(q: &CareerQuery) -> Meta {
 
 /// Resolve league + season + sort + top from query params,
 /// load the local store, project into a shared CareerView.
-pub(super) fn build_view(q: &CareerQuery) -> Result<CareerView, String> {
+pub(super) fn build_view(state: &crate::WebState, q: &CareerQuery) -> Result<CareerView, String> {
     let league = q
         .league
         .as_deref()
@@ -74,65 +74,27 @@ pub(super) fn build_view(q: &CareerQuery) -> Result<CareerView, String> {
         CareerSortKey::parse(sort_token).ok_or_else(|| format!("unknown sort '{sort_token}'"))?;
     let top = q.top.unwrap_or(20).min(500);
 
-    let store = icelines_fetch::career_landing::load_local_store();
-    if store.is_empty() {
-        return Err(CAREER_HISTORY_MISSING_STORE_MESSAGE.to_owned());
-    }
-
-    let histories: Vec<(u32, icelines_core::CareerHistory)> = store
-        .histories
-        .iter()
-        .filter_map(|(pid_str, history)| {
-            pid_str
-                .parse::<u32>()
-                .ok()
-                .map(|pid| (pid, history.clone()))
-        })
-        .collect();
-    let pids: Vec<u32> = histories.iter().map(|(pid, _)| *pid).collect();
-    let names = resolve_names(&pids);
+    let cohort = state
+        .career_cohorts()
+        .career_cohort()
+        .ok_or_else(|| CAREER_HISTORY_MISSING_STORE_MESSAGE.to_owned())?;
     Ok(CareerView::from_histories(
         ViewContext::new(ViewWindow::new(Season(0), SeasonType::Regular)),
         league.to_owned(),
         season,
         sort,
         top,
-        histories,
-        names,
+        cohort.histories,
+        cohort.names,
     ))
 }
 
-fn resolve_names(wanted: &[u32]) -> std::collections::HashMap<u32, String> {
-    use icelines_fetch::bundled;
-    let want: std::collections::HashSet<u32> = wanted.iter().copied().collect();
-    let mut out: std::collections::HashMap<u32, String> = Default::default();
-    for season_id in bundled::BUNDLED_SEASONS {
-        if let Some(bios) = bundled::get_bios(season_id) {
-            for b in bios {
-                if want.contains(&b.player_id) {
-                    out.entry(b.player_id)
-                        .or_insert_with(|| b.skater_full_name.clone());
-                }
-            }
-        }
-        if let Some(goalies) = bundled::get_goalie_stats(season_id) {
-            for g in goalies {
-                if want.contains(&g.player_id) {
-                    out.entry(g.player_id)
-                        .or_insert_with(|| g.goalie_full_name.clone());
-                }
-            }
-        }
-        if out.len() == want.len() {
-            break;
-        }
-    }
-    out
-}
-
 /// `GET /api/v1/career` — JSON twin. King.2.4 envelope shape.
-pub async fn get_career_json(Query(q): Query<CareerQuery>) -> Response {
-    match build_view(&q) {
+pub async fn get_career_json(
+    State(state): State<crate::WebState>,
+    Query(q): Query<CareerQuery>,
+) -> Response {
+    match build_view(&state, &q) {
         Ok(view) => {
             let meta = meta_from_view(&view);
             crate::api::json_data_meta("career", view.rows, meta)
@@ -152,7 +114,7 @@ pub async fn get_career(
     State(state): State<crate::WebState>,
     Query(q): Query<CareerQuery>,
 ) -> Response {
-    match build_view(&q) {
+    match build_view(&state, &q) {
         Ok(view) => {
             let active_label = state.config.read().await.active_label.clone();
             let tmpl = CareerTemplate {
