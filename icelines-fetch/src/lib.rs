@@ -18,6 +18,7 @@ pub mod atomic_write;
 pub mod boxscore_client;
 pub mod boxscore_to_night_line;
 pub mod bundled;
+pub mod calendar;
 pub mod cache;
 pub mod capwages;
 pub mod card_publication_store;

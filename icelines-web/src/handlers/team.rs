@@ -588,16 +588,10 @@ async fn build_team_season_view(
         )
     };
 
-    let client = super::nhl_client();
-    let standings = client
-        .fetch_standings_now()
-        .await
-        .unwrap_or_default()
-        .into_iter()
-        .map(|row| row.to_team_standing_input())
-        .collect();
-    let (games, fetch_error) = match client
-        .fetch_team_season_schedule(&team.0, &season_str)
+    let calendar = state.calendar();
+    let standings = calendar.standings().await.unwrap_or_default();
+    let (games, fetch_error) = match calendar
+        .team_schedule(&team.0, &season_str)
         .await
     {
         Ok(games) => (

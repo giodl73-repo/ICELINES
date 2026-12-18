@@ -87,13 +87,13 @@ pub(super) async fn build_scores_result(state: &WebState, q: &ScoresQuery) -> Sc
     let prev_date = active_date - Duration::days(7);
     let next_date = active_date + Duration::days(7);
 
-    let client = super::nhl_client();
+    let client = state.calendar();
     let fetch_result = if q.date.is_some() {
         client
-            .fetch_schedule_for_date(&active_date.format("%Y-%m-%d").to_string())
+            .date_schedule(&active_date.format("%Y-%m-%d").to_string())
             .await
     } else {
-        client.fetch_today_schedule().await
+        client.today_schedule().await
     };
 
     let context = ViewContext::new(ViewWindow::new(active_season, active_season_type));
@@ -127,7 +127,7 @@ pub(super) async fn build_scores_result(state: &WebState, q: &ScoresQuery) -> Sc
     }
 }
 
-fn scheduled_game_input(game: icelines_fetch::nhl_api::ScheduledGame) -> ScheduledGameInput {
+fn scheduled_game_input(game: icelines_source_contract::schedule::ScheduledGame) -> ScheduledGameInput {
     ScheduledGameInput {
         game_id: game.game_id,
         date: game.date,

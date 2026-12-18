@@ -2288,16 +2288,10 @@ async fn team_season_workspace_summary(
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
-    let client = super::nhl_client();
-    let standings = client
-        .fetch_standings_now()
-        .await
-        .unwrap_or_default()
-        .into_iter()
-        .map(|row| row.to_team_standing_input())
-        .collect();
-    let games = client
-        .fetch_team_season_schedule(&team.0, &season_str)
+    let calendar = state.calendar();
+    let standings = calendar.standings().await.unwrap_or_default();
+    let games = calendar
+        .team_schedule(&team.0, &season_str)
         .await
         .unwrap_or_default()
         .into_iter()

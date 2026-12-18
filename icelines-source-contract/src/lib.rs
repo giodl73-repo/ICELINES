@@ -1,6 +1,7 @@
 //! Decoded source records shared by IceLines parsers and normalization.
 #![deny(unsafe_code)]
 
+pub mod calendar;
 pub mod draft_pick_ownership;
 pub mod gamecenter_scoring;
 pub mod official_identity_candidates;
