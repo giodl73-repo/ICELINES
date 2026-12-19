@@ -205,7 +205,12 @@ impl WebState {
         season_type: icelines_query_contract::season_stats::SeasonType,
     ) -> Vec<icelines_query_contract::depth::DepthTeamStrengthRow> {
         let repo = self.repo.read().await;
-        icelines_core::DepthLeagueView::pace_from_repository(&repo, season, season_type).rows
+        icelines_query_contract::team_depth::DepthLeagueView::pace_from_repository(
+            &*repo,
+            season,
+            season_type,
+        )
+        .rows
     }
 
     pub(crate) async fn player_cache_context(

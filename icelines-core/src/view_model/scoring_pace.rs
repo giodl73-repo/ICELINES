@@ -1,33 +1,9 @@
-//! Repository adapter for the shared player scoring pace projection.
-
-use icelines_query_contract::scoring_pace::{PlayerScoringPaceInput, PlayerScoringPaceSource};
-
-use crate::stats_repository::PlayerView;
-use crate::view_model::ViewWindow;
+//! Compatibility exports for the shared player scoring pace projection.
 
 pub use icelines_query_contract::scoring_pace::{
     PlayerScoringPaceMetric, PlayerScoringPaceRow, PlayerScoringPaceSampleStatus,
     PlayerScoringPaceView,
 };
-
-impl PlayerScoringPaceSource for PlayerView<'_> {
-    fn scoring_pace_input(&self) -> PlayerScoringPaceInput {
-        PlayerScoringPaceInput {
-            player_id: self.id().0,
-            player_name: self.full_name().to_string(),
-            team: self.team_display().to_string(),
-            position: self.position().abbreviation().to_string(),
-            games_played: self.gp(),
-            goals: self.goals(),
-            points: self.points(),
-            shots: self.shots(),
-        }
-    }
-
-    fn scoring_pace_window(&self) -> ViewWindow {
-        ViewWindow::new(self.season(), self.season_type())
-    }
-}
 
 #[cfg(test)]
 mod tests {
@@ -36,7 +12,7 @@ mod tests {
     use crate::identity::PlayerId;
     use crate::model::{PaceScore, Position, Season, TeamAbbr};
     use crate::season_stats::{SeasonStatsBuilder, SeasonType, StatTotals, TeamStint, MIN_GP};
-    use crate::view_model::ViewContext;
+    use crate::view_model::{ViewContext, ViewWindow};
 
     #[test]
     fn l0_player_scoring_pace_known_goal_value_and_finish() {
