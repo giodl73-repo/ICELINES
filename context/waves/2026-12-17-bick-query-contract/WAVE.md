@@ -290,3 +290,11 @@ intent. Web handlers import those projections directly and use the existing
 domain primitives and evidence contract. Core retains its public import paths.
 BICK reports 15 possible web-to-core files, down from 17. The default fetch
 source compatibility feature still needs four concrete provider imports.
+
+## Team schedule and season projections
+
+The domain kit owns normalized standings inputs. The source contract still
+parses provider standings and re-exports the input type. The query contract
+owns the season, team schedule and matchup projections. Web team and dashboard
+routes and CLI schedule consumers use the contract directly. Core preserves
+the old import paths and still supplies repository-backed depth projections.

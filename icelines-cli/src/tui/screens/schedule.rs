@@ -24,11 +24,13 @@ use crate::visual::{
     tui_error_style, tui_header_style, tui_meta_style, tui_panel_block, tui_selected_style,
     tui_title_style,
 };
-use icelines_core::model::Season;
-use icelines_core::{
-    ScheduleGameRow, ScheduleMatchupView, ScheduleRecord, ScheduleView, ScheduledGameInput,
-    TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
+use icelines_query_contract::schedule::{ScheduleGameRow, ScheduleView};
+use icelines_query_contract::scores::ScheduledGameInput;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::team_schedule::{
+    ScheduleMatchupView, ScheduleRecord, TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use icelines_fetch::nhl_api::ScheduledGame;
 
 // ── Phase Norris.2 — per-screen state struct ─────────────────────────────────
