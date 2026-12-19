@@ -11,17 +11,16 @@ use crate::{
     schedule_remaining::remaining_games_by_team_from_cache,
 };
 use chrono::NaiveDate;
-use icelines_core::{
-    model::{Position, Season},
-    season_stats::SeasonType,
-    timeframe::Timeframe,
-    view_model::{
-        Completeness,
-        SourceKind, SourceState,
-    },
-    FantasyDecisionReviewView, FantasyTodayV2View, RosterShapeValidationView,
+use icelines_core::FantasyTodayV2View;
+use icelines_domain_kit::{
+    scheme::Scheme, season::Season, season_stats::SeasonType, teams::Position,
 };
-use icelines_domain_kit::scheme::Scheme;
+use icelines_query_contract::{
+    fantasy_decision_review::FantasyDecisionReviewView,
+    roster_shape::RosterShapeValidationView,
+    timeframe::Timeframe,
+    view_context::{Completeness, SourceKind, SourceState},
+};
 use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyReader, FantasyTodayQuery};
 use icelines_query_contract::fantasy_daily::{
     FantasyDailyDeltaInput, FantasyDailyDeltaView, FantasyDailyPlayerInput, FantasyDailyTeamInput,

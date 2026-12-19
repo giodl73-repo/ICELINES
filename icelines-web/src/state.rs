@@ -68,7 +68,7 @@ pub type WebFantasyReader = dyn FantasyReader<
     Today = icelines_core::FantasyTodayV2View,
     Readiness = icelines_query_contract::fantasy_readiness::FantasyReadinessView,
     Workflow = icelines_query_contract::fantasy_readiness::FantasyReadinessWorkflow,
-    DecisionReview = icelines_core::FantasyDecisionReviewView,
+    DecisionReview = icelines_query_contract::fantasy_decision_review::FantasyDecisionReviewView,
 >;
 
 pub type WebAdminData = dyn AdminData;
