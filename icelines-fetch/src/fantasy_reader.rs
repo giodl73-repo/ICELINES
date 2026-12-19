@@ -11,15 +11,8 @@ use crate::{
     schedule_remaining::remaining_games_by_team_from_cache,
 };
 use chrono::NaiveDate;
-use icelines_core::FantasyTodayV2View;
 use icelines_domain_kit::{
     scheme::Scheme, season::Season, season_stats::SeasonType, teams::Position,
-};
-use icelines_query_contract::{
-    fantasy_decision_review::FantasyDecisionReviewView,
-    roster_shape::RosterShapeValidationView,
-    timeframe::Timeframe,
-    view_context::{Completeness, SourceKind, SourceState},
 };
 use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyReader, FantasyTodayQuery};
 use icelines_query_contract::fantasy_daily::{
@@ -30,6 +23,13 @@ use icelines_query_contract::fantasy_matchup::{
     FantasyMatchupWeekView,
 };
 use icelines_query_contract::fantasy_readiness::{FantasyReadinessView, FantasyReadinessWorkflow};
+use icelines_query_contract::fantasy_today::FantasyTodayV2View;
+use icelines_query_contract::{
+    fantasy_decision_review::FantasyDecisionReviewView,
+    roster_shape::RosterShapeValidationView,
+    timeframe::Timeframe,
+    view_context::{Completeness, SourceKind, SourceState},
+};
 use std::collections::{BTreeMap, HashMap};
 
 pub struct LocalFantasyReader;
