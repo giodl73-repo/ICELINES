@@ -5,14 +5,25 @@
 
 use anyhow::{bail, Context};
 use chrono::{DateTime, NaiveDate, Utc};
-use icelines_core::{
-    model::Position, validate_fantasy_decision_outcome_timing, FantasyAcquisitionKind,
-    FantasyAssistantRules, FantasyCompetitionMode, FantasyCompetitionRules, FantasyDecisionOutcome,
-    FantasyDecisionOutcomeCompleteness, FantasyDecisionOutcomeLane, FantasyGoalieStartObservation,
-    FantasyGoalieStartState, FantasyObservationConfidence, FantasyPickupSequenceView,
-    FantasyPlatformSnapshot, FantasyPlayerAvailabilityStatus, FantasyStatusObservation,
-    FantasyWaiverWindow, RosterShape, RosterShapePlayerInput, RosterShapeValidationInput,
-    RosterShapeValidationView, FANTASY_PICKUP_SEQUENCE_SCHEMA,
+use icelines_domain_kit::teams::Position;
+use icelines_query_contract::{
+    fantasy_assistant::{
+        fantasy_waiver_window, FantasyAcquisitionKind, FantasyAssistantRules,
+        FantasyObservationConfidence, FantasyPlayerAvailabilityStatus, FantasyStatusObservation,
+        FantasyWaiverWindow,
+    },
+    fantasy_competition::{FantasyCompetitionMode, FantasyCompetitionRules},
+    fantasy_decision_review::{
+        validate_fantasy_decision_outcome_timing, FantasyDecisionOutcome,
+        FantasyDecisionOutcomeCompleteness, FantasyDecisionOutcomeLane,
+        FANTASY_DECISION_OUTCOME_SCHEMA,
+    },
+    fantasy_goalie_plan::{FantasyGoalieStartObservation, FantasyGoalieStartState},
+    fantasy_pickup_sequence::{FantasyPickupSequenceView, FANTASY_PICKUP_SEQUENCE_SCHEMA},
+    fantasy_platform_snapshot::FantasyPlatformSnapshot,
+    roster_shape::{
+        RosterShape, RosterShapePlayerInput, RosterShapeValidationInput, RosterShapeValidationView,
+    },
 };
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 use std::collections::{BTreeMap, BTreeSet};
@@ -939,7 +950,7 @@ impl FantasyDb {
             )
             .context("record fantasy acquisition")?;
         if let Some(dropped) = player_dropped {
-            let waiver = icelines_core::fantasy_waiver_window(dropped, effective_at, waiver_days);
+            let waiver = fantasy_waiver_window(dropped, effective_at, waiver_days);
             self.upsert_waiver(league_id, &waiver)?;
         }
         Ok(id)
@@ -2302,7 +2313,7 @@ impl FantasyDb {
                 id,
                 outcome.decision_id,
                 inserted_at.to_rfc3339(),
-                icelines_core::FANTASY_DECISION_OUTCOME_SCHEMA,
+                FANTASY_DECISION_OUTCOME_SCHEMA,
                 payload,
                 correction_of,
                 outcome.lane.as_str(),

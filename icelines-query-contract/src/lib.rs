@@ -20,6 +20,7 @@ pub mod home;
 pub mod favorites_evidence;
 pub mod fantasy;
 pub mod fantasy_pickup_sequence;
+pub mod fantasy_platform_snapshot;
 pub mod fantasy_matchup_strategy;
 pub mod fantasy_goalie_plan;
 pub mod fantasy_decision_review;

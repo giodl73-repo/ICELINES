@@ -225,3 +225,11 @@ pickup-sequence, and decision-review calculations. Week-plan and
 decision-review services import the contract directly. Fetch still loads
 live and stored evidence, and core keeps its public import paths.
 The optimizer and its existing property tests move together.
+
+## Fantasy platform snapshot ownership
+
+The query contract owns platform snapshots and their validation. The
+fantasy database imports the snapshot, roster, and decision contracts
+directly and continues to own SQLite persistence. The reader still
+uses the core Today view. BICK reports 21 possible fetch-to-core files,
+down from 22.
