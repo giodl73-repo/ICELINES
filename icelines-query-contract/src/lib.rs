@@ -82,6 +82,7 @@ pub mod scores;
 pub mod season;
 pub mod season_read;
 pub mod season_stats;
+pub mod skater_leaderboard;
 pub mod url_input;
 pub mod snapshot;
 pub mod stats_catalog;
