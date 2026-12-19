@@ -180,6 +180,27 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) async fn home_leaders(
+        &self,
+        season: icelines_query_contract::season::Season,
+        season_type: icelines_query_contract::season_stats::SeasonType,
+        goalie_gp_floor: u32,
+        limit: usize,
+    ) -> icelines_query_contract::home::HomeLeaders {
+        let repo = self.repo.read().await;
+        let view = icelines_core::HomeView::from_repository(
+            &repo,
+            season,
+            season_type,
+            goalie_gp_floor,
+            limit,
+        );
+        icelines_query_contract::home::HomeLeaders {
+            top_skaters: view.top_skaters,
+            top_goalies: view.top_goalies,
+        }
+    }
+
     pub(crate) async fn depth_rows(
         &self,
         season: icelines_query_contract::season::Season,

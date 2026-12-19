@@ -15,6 +15,7 @@ pub mod docs;
 pub mod clock;
 pub mod freshness;
 pub mod game_cache;
+pub mod home;
 pub mod favorites_evidence;
 pub mod fantasy;
 pub mod identity;

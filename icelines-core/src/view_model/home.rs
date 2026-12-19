@@ -1,7 +1,7 @@
+pub use icelines_query_contract::home::{HomeGoalieRow, HomeSkaterRow};
 use serde::{Deserialize, Serialize};
 
-use crate::identity::PlayerId;
-use crate::model::{Position, Season, TeamAbbr};
+use crate::model::{Season, TeamAbbr};
 use crate::season_stats::SeasonType;
 use crate::stats_repository::{PlayerView, StatsRepository};
 use crate::view_model::context::{
@@ -79,31 +79,6 @@ impl HomeView {
             empty_state: None,
         }
     }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct HomeSkaterRow {
-    pub player_id: PlayerId,
-    pub display_name: String,
-    pub position: Position,
-    pub team: TeamAbbr,
-    pub gp: u32,
-    pub goals: u32,
-    pub assists: u32,
-    pub points: u32,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct HomeGoalieRow {
-    pub player_id: PlayerId,
-    pub display_name: String,
-    pub team: TeamAbbr,
-    pub gp: u32,
-    pub wins: u32,
-    pub losses: u32,
-    pub shutouts: u32,
-    pub save_pct: Option<f32>,
-    pub goals_against_average: Option<f32>,
 }
 
 fn home_skater_row(player: PlayerView<'_>) -> HomeSkaterRow {

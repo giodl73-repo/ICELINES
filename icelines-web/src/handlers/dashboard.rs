@@ -16,7 +16,7 @@ use icelines_core::view_model::{
 };
 use icelines_core::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
-    FavoriteMemberInput, FavoritesView, HomeView, MetricCell, MetricValue, PlayerCardView,
+    FavoriteMemberInput, FavoritesView, MetricCell, MetricValue, PlayerCardView,
     PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
     TeamDepthView, TeamSeasonView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
     WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
@@ -26,6 +26,7 @@ use icelines_core::{
 };
 use icelines_query_contract::career::CareerView;
 use icelines_query_contract::depth::DepthTeamStrengthRow;
+use icelines_query_contract::home::HomeLeaders;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
@@ -1323,7 +1324,7 @@ async fn workspace_summary(state: &WebState, path: &str) -> Vec<DashboardSummary
     Vec::new()
 }
 
-async fn home_view_for_dashboard(state: &WebState) -> Option<HomeView> {
+async fn home_leaders_for_dashboard(state: &WebState) -> Option<HomeLeaders> {
     let (season_str, season_type) = {
         let cfg = state.config.read().await;
         (
@@ -1336,18 +1337,15 @@ async fn home_view_for_dashboard(state: &WebState) -> Option<HomeView> {
         SeasonType::Regular => DASHBOARD_GOALIE_GP_REGULAR,
         SeasonType::Playoff => DASHBOARD_GOALIE_GP_PLAYOFF,
     };
-    let repo = state.repo.read().await;
-    Some(HomeView::from_repository(
-        &repo,
-        season,
-        season_type,
-        goalie_floor,
-        DASHBOARD_PREVIEW_N,
-    ))
+    Some(
+        state
+            .home_leaders(season, season_type, goalie_floor, DASHBOARD_PREVIEW_N)
+            .await,
+    )
 }
 
 async fn leaders_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
-    let Some(view) = home_view_for_dashboard(state).await else {
+    let Some(view) = home_leaders_for_dashboard(state).await else {
         return Vec::new();
     };
     if view.top_skaters.is_empty() {
@@ -1372,7 +1370,7 @@ async fn leaders_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow>
 }
 
 async fn goalies_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
-    let Some(view) = home_view_for_dashboard(state).await else {
+    let Some(view) = home_leaders_for_dashboard(state).await else {
         return Vec::new();
     };
     if view.top_goalies.is_empty() {
