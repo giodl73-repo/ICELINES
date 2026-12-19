@@ -149,3 +149,11 @@ The AHL adapter now imports affiliation records and roster projection
 inputs directly from the existing domain kit. The source adapter retains
 roster acquisition and provenance checks. BICK reports 35 possible
 fetch-to-core production references, down from 36.
+
+## Daily fantasy scoring
+
+The domain kit owns fantasy scoring schemes and the query contract owns
+the daily scoring projection. Fetch still supplies cached observations and
+web still renders the daily view. Both consume the shared records.
+Core re-exports the prior API. BICK reports 34 possible fetch-to-core
+production references, down from 35.

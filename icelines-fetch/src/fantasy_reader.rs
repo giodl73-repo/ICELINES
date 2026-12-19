@@ -16,13 +16,17 @@ use icelines_core::{
     season_stats::SeasonType,
     timeframe::Timeframe,
     view_model::{
-        Completeness, FantasyDailyDeltaInput, FantasyDailyPlayerInput, FantasyDailyTeamInput,
+        Completeness,
         SourceKind, SourceState,
     },
-    FantasyDailyDeltaView, FantasyDecisionReviewView, FantasyReadinessView,
-    FantasyReadinessWorkflow, FantasyTodayV2View, RosterShapeValidationView, Scheme,
+    FantasyDecisionReviewView, FantasyReadinessView,
+    FantasyReadinessWorkflow, FantasyTodayV2View, RosterShapeValidationView,
 };
+use icelines_domain_kit::scheme::Scheme;
 use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyReader, FantasyTodayQuery};
+use icelines_query_contract::fantasy_daily::{
+    FantasyDailyDeltaInput, FantasyDailyDeltaView, FantasyDailyPlayerInput, FantasyDailyTeamInput,
+};
 use icelines_query_contract::fantasy_matchup::{
     FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput, FantasyMatchupWeekInput,
     FantasyMatchupWeekView,
@@ -196,7 +200,7 @@ fn build_fantasy_daily_missing_cache_view(
     season: Season,
     season_type: SeasonType,
     league_name: Option<&str>,
-) -> Result<icelines_core::FantasyDailyDeltaView, String> {
+) -> Result<FantasyDailyDeltaView, String> {
     let snapshot = db.league_snapshot(league_name).map_err(|e| e.to_string())?;
     let scheme = Scheme::builtin_named(&snapshot.scoring_scheme).ok_or_else(|| {
         format!(
@@ -204,7 +208,7 @@ fn build_fantasy_daily_missing_cache_view(
             snapshot.scoring_scheme
         )
     })?;
-    Ok(icelines_core::FantasyDailyDeltaView::from_input(
+    Ok(FantasyDailyDeltaView::from_input(
         FantasyDailyDeltaInput {
             season,
             season_type,
