@@ -18,6 +18,7 @@ pub mod freshness;
 pub mod game_cache;
 pub mod game_detail;
 pub mod home;
+pub mod favorites;
 pub mod favorites_evidence;
 pub mod fantasy;
 pub mod fantasy_pickup_sequence;

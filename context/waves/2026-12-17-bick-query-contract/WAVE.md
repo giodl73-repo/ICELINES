@@ -282,3 +282,11 @@ and re-exports the original pace types and confidence helper. The domain kit
 owns the shared games-played eligibility rule. The web scoring handler imports
 the query contract directly. BICK reports 17 possible web-to-core files, down
 from 18. The manifest dependency remains.
+
+## Favorites and watchlist
+
+The query contract owns favorites and watchlist views and favorite mutation
+intent. Web handlers import those projections directly and use the existing
+domain primitives and evidence contract. Core retains its public import paths.
+BICK reports 15 possible web-to-core files, down from 17. The default fetch
+source compatibility feature still needs four concrete provider imports.

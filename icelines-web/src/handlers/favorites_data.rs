@@ -1,3 +1,6 @@
+use icelines_domain_kit::{name::normalize_name, teams::TeamAbbr};
+use icelines_query_contract::favorites::{FavoriteMutationIntent, FavoritesView, WatchlistView};
+
 use std::{collections::HashMap, time::Duration};
 
 use axum::http::{header, HeaderMap};
@@ -107,7 +110,7 @@ pub(crate) struct WatchlistApiRow {
     pub(crate) updated_at: Option<String>,
 }
 
-pub(crate) fn group_api_rows_from_view(view: &icelines_core::FavoritesView) -> Vec<GroupApiRow> {
+pub(crate) fn group_api_rows_from_view(view: &FavoritesView) -> Vec<GroupApiRow> {
     view.rows
         .iter()
         .map(|row| GroupApiRow {
@@ -118,7 +121,7 @@ pub(crate) fn group_api_rows_from_view(view: &icelines_core::FavoritesView) -> V
         .collect()
 }
 
-pub(crate) fn watchlist_api_rows(view: &icelines_core::WatchlistView) -> Vec<WatchlistApiRow> {
+pub(crate) fn watchlist_api_rows(view: &WatchlistView) -> Vec<WatchlistApiRow> {
     view.rows
         .iter()
         .map(|row| WatchlistApiRow {
@@ -286,7 +289,7 @@ pub(crate) fn mutate_favorites(
     return_to: Option<&str>,
     op: MutateOp,
 ) -> Result<MutationResultView, String> {
-    let intent = icelines_core::FavoriteMutationIntent::resolve(
+    let intent = FavoriteMutationIntent::resolve(
         key,
         kind_hint,
         return_to,
@@ -529,19 +532,19 @@ fn resolve_entity_ref(key: &str, kind_hint: Option<&str>) -> Result<String, Stri
     }
     match kind_hint.map(str::trim).filter(|s| !s.is_empty()) {
         Some("team") => {
-            let abbr = icelines_core::TeamAbbr::parse(key).map_err(|e| e.to_string())?;
+            let abbr = TeamAbbr::parse(key).map_err(|e| e.to_string())?;
             Ok(format!("team:{}", abbr.0))
         }
         Some("player") => Ok(format!(
             "player:{}",
-            icelines_core::name::normalize_name(key)
+            normalize_name(key)
         )),
         Some(other) => Err(format!("unknown kind '{other}' - expected player or team")),
-        None => match icelines_core::TeamAbbr::parse(key) {
+        None => match TeamAbbr::parse(key) {
             Ok(abbr) => Ok(format!("team:{}", abbr.0)),
             Err(_) => Ok(format!(
                 "player:{}",
-                icelines_core::name::normalize_name(key)
+                normalize_name(key)
             )),
         },
     }

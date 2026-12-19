@@ -17,7 +17,7 @@ use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{
+use icelines_query_contract::favorites::{
     FavoriteMemberInput, FavoriteMemberRow, FavoritesView, WatchNoteInput, WatchlistMemberRow,
     WatchlistView,
 };
@@ -281,10 +281,10 @@ fn resolve_favorite_player(players: &dyn PlayerDirectory, key: &str) -> Option<P
         return players.candidate_by_id(pid);
     }
 
-    let needle = icelines_core::name::normalize_name(key);
+    let needle = icelines_domain_kit::name::normalize_name(key);
     let mut exact_matches: Vec<_> = players.candidates(key)
         .into_iter()
-        .filter(|candidate| icelines_core::name::normalize_name(&candidate.full_name) == needle)
+        .filter(|candidate| icelines_domain_kit::name::normalize_name(&candidate.full_name) == needle)
         .collect();
     if exact_matches.len() == 1 {
         exact_matches.pop()
@@ -539,8 +539,8 @@ pub(super) async fn compute_player_stat_lines(
         .collect()
 }
 
-fn format_skater_line_html(line: &icelines_core::favorites::SkaterNightLine) -> String {
-    use icelines_core::favorites::{GameResult, HomeAway};
+fn format_skater_line_html(line: &icelines_query_contract::favorites_evidence::SkaterNightLine) -> String {
+    use icelines_query_contract::favorites_evidence::{GameResult, HomeAway};
     let matchup = match line.home_or_away {
         HomeAway::Home => format!("{} vs {}", line.team.0, line.opponent.0),
         HomeAway::Away => format!("{} @ {}", line.team.0, line.opponent.0),
@@ -612,7 +612,7 @@ fn html_escape(s: &str) -> String {
 pub struct FavoritesMutation {
     /// Free-text key — auto-detected as a team if it parses as
     /// a TeamAbbr, otherwise treated as a player name and
-    /// normalized via `icelines_core::name::normalize_name`.
+    /// normalized via `icelines_domain_kit::name::normalize_name`.
     /// Same auto-detect as the CLI `group add` path.
     pub key: String,
     /// Optional explicit kind override (`player` / `team`). When
@@ -717,10 +717,10 @@ fn spawn_career_augment_if_player(state: &WebState, display: String, kind_hint: 
     let is_player = match kind_hint {
         Some("team") => false,
         Some("player") => true,
-        _ => icelines_core::TeamAbbr::parse(&display).is_err(),
+        _ => icelines_domain_kit::teams::TeamAbbr::parse(&display).is_err(),
     };
     if is_player && !display.is_empty() {
-        let normalized = icelines_core::name::normalize_name(&display);
+        let normalized = icelines_domain_kit::name::normalize_name(&display);
         let evidence = state.favorites_evidence();
         tokio::spawn(async move {
             evidence.augment_player(&display, &normalized).await;
