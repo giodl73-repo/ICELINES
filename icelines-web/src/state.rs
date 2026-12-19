@@ -35,12 +35,10 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use icelines_core::{
-    stats_repository::{RepoError, StatsRepository},
-    CardDocumentView,
-};
+use icelines_core::stats_repository::{RepoError, StatsRepository};
 use icelines_query_contract::admin_data::AdminData;
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
+use icelines_query_contract::card_document::CardDocumentView;
 use icelines_query_contract::card_publication::MatchupCardReader;
 use icelines_query_contract::fantasy::FantasyReader;
 use icelines_query_contract::favorites_evidence::{FavoritesEvidence, SkaterNightLine};

@@ -6,9 +6,10 @@ use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use serde::Deserialize;
 
-use icelines_core::{
+use icelines_domain_kit::metrics::{MetricUnit, MetricValue};
+use icelines_query_contract::card_document::{
     CardAssetFallback, CardAssetReference, CardDocumentView, CardKind, CardMetricComparisonView,
-    CardMetricView, CardSectionView, MetricUnit, MetricValue,
+    CardMetricView, CardPlayerRowView, CardSectionView,
 };
 
 use crate::card_store::{
@@ -1020,7 +1021,7 @@ fn initials(name: &str) -> String {
 }
 
 fn project_players(
-    rows: &[icelines_core::CardPlayerRowView],
+    rows: &[CardPlayerRowView],
     assets: &BTreeMap<&str, (String, String)>,
 ) -> Vec<TeamCardPlayer> {
     rows.iter()
