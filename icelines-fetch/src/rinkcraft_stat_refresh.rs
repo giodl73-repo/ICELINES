@@ -31,7 +31,7 @@ pub fn enrich_defending_context(
             metrics: BTreeMap::new(),
         })
         .collect::<Vec<_>>();
-    let mut measured = icelines_sources::rinkcraft_defending_context::parse(input, season, &players)?;
+    let mut measured = icelines_source_contract::rinkcraft_defending_context::parse(input, season, &players)?;
     let matched = measured.len();
     for p in profiles
         .iter_mut()
@@ -349,7 +349,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
         {
             return Err("Unexpected/oversized MoneyPuck shot member".into());
         }
-        for o in icelines_sources::rinkcraft_stat_inputs::goalie_inputs(
+        for o in icelines_source_contract::rinkcraft_stat_inputs::goalie_inputs(
             request.season,
             &rows,
             &csv,
@@ -404,7 +404,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
         let toi = store
             .nhl("skater/timeonice", request.season, &mut receipts)
             .await?;
-        let players = icelines_sources::rinkcraft_stat_inputs::skater_inputs(
+        let players = icelines_source_contract::rinkcraft_stat_inputs::skater_inputs(
             request.season,
             &summary,
             &realtime,
@@ -506,7 +506,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
                 games_store,
                 request.season,
                 teams,
-                |bytes,id,season| Ok((icelines_sources::rinkcraft_skater_context::goal_assists(bytes,id,season)?,icelines_source_contract::rinkcraft_pressure::parse_game(bytes,id,season)?,icelines_source_contract::rinkcraft_shot_inputs::parse_game(bytes,id,season)?)),
+                |bytes,id,season| Ok((icelines_source_contract::rinkcraft_skater_context::goal_assists(bytes,id,season)?,icelines_source_contract::rinkcraft_pressure::parse_game(bytes,id,season)?,icelines_source_contract::rinkcraft_shot_inputs::parse_game(bytes,id,season)?)),
             )
             .await?;
             let coverage_games=games.len() as u32;
@@ -517,7 +517,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
             unit_parent_fingerprint=Some(source_sha256.clone());
             receipts.extend(captures);
             let mut totals =
-                BTreeMap::<u32, icelines_sources::rinkcraft_skater_context::Assists>::new();
+                BTreeMap::<u32, icelines_source_contract::rinkcraft_skater_context::Assists>::new();
             for (game,draws,methods) in games {
                 for (id,types) in methods {
                     let s=shot_method_samples.entry(id).or_insert_with(||icelines_core::view_model::rinkcraft_shot_methods::Sample {player_id:id,season:request.season,roster_games:0,coverage_games,by_type:BTreeMap::new(),captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
@@ -554,7 +554,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
             if file.size() > 256 * 1024 * 1024 {
                 return Err("Shot CSV exceeds bound".into());
             }
-            shooting = Some(icelines_sources::rinkcraft_skater_context::shooting(
+            shooting = Some(icelines_source_contract::rinkcraft_skater_context::shooting(
                 file,
                 request.season,
             )?);
@@ -566,7 +566,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
             .filter(|p| p.group != "Goalies")
             .cloned()
             .collect::<Vec<_>>();
-        skater_contexts = icelines_sources::rinkcraft_skater_context::build(
+        skater_contexts = icelines_source_contract::rinkcraft_skater_context::build(
             &players,
             &summary,
             &realtime,

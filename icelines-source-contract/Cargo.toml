@@ -10,6 +10,7 @@ role = "contract"
 [dependencies]
 anyhow.workspace = true
 icelines-domain-kit = { path = "../icelines-domain-kit" }
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
 serde.workspace = true
 chrono.workspace = true
 csv.workspace = true

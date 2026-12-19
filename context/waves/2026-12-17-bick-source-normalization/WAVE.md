@@ -525,3 +525,11 @@ NHL EDGE observations, credited goalie actions, faceoff and pressure counts,
 and shot-method decoding now live alongside their source records. Refresh
 continues to own game capture and aggregation. The browser and existing
 sources callers retain their parser import paths.
+
+## Rinkcraft refresh and calibration source inputs
+
+The shared source contract decodes NHL and MoneyPuck statistics into the
+existing Rinkcraft kit records. Refresh and calibration use those decoders
+directly. Their capture, archive handling, aggregation, and calibration
+remain in fetch. The source contract depends on the existing Rinkcraft kit,
+and the sources crate retains its decoder import paths.
