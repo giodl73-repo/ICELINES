@@ -366,3 +366,11 @@ and report projections. Poach and the skater leaderboard use the same
 repository read interface and borrowed player data. Web uses the contract
 directly, and core preserves public imports. BICK reports six possible
 web-to-core source files, down from seven.
+
+## Organization Window and prospect arrival cards
+
+The query contract owns sealed Organization Window card projection, historical
+prospect conversion, and prospect arrival calibration, league summaries, and
+cards. The web card store reads these contracts directly. Core retains the
+previous module and card exports. BICK reports five possible production
+web-to-core source files, down from six. The three manifest findings remain.

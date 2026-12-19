@@ -6,15 +6,20 @@ use std::{
 };
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    build_prospect_arrival_board, build_prospect_arrival_card,
-    project_organization_window_card, OrganizationWindowCardError,
-    ProspectArrivalBoardView, ProspectArrivalCardInput, ProspectArrivalLeagueCalibrationView,
+use icelines_query_contract::prospect_arrival_board::{
+    build_prospect_arrival_board, ProspectArrivalBoardView,
+};
+use icelines_query_contract::prospect_arrival_calibration::ProspectArrivalLeagueCalibrationView;
+use icelines_query_contract::prospect_arrival_card::{
+    build_prospect_arrival_card, ProspectArrivalCardInput,
 };
 use icelines_domain_kit::teams::CANONICAL_TEAMS;
 use icelines_query_contract::organization_window::{
     load_organization_window_profile_inventory, validate_organization_window_board,
     OrganizationWindowBoardView,
+};
+use icelines_query_contract::organization_window_card::{
+    project_organization_window_card, OrganizationWindowCardError,
 };
 use icelines_query_contract::prospect_authority_closure::{
     validate_prospect_authority_closure_board, ProspectAuthorityClosureBoardView,

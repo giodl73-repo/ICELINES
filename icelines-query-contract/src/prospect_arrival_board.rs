@@ -7,10 +7,11 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
 
-use crate::{
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+
+use crate::prospect_arrival_calibration::{
     ProspectArrivalExclusionKind, ProspectArrivalLeagueCalibrationView,
-    ProspectArrivalLeagueExclusionView, CANONICAL_TEAMS,
-    PROSPECT_ARRIVAL_LEAGUE_CALIBRATION_SCHEMA,
+    ProspectArrivalLeagueExclusionView, PROSPECT_ARRIVAL_LEAGUE_CALIBRATION_SCHEMA,
 };
 
 pub const PROSPECT_ARRIVAL_BOARD_SCHEMA: &str = "prospect_arrival_board.v1";
@@ -395,7 +396,7 @@ mod tests {
 
     fn fixture() -> ProspectArrivalLeagueCalibrationView {
         serde_json::from_str(include_str!(
-            "../../../examples/icecast-prospect-arrival-league-2026-27.json"
+            "../../examples/icecast-prospect-arrival-league-2026-27.json"
         ))
         .unwrap()
     }
@@ -463,13 +464,15 @@ mod tests {
         }
         arrival.target_skaters = arrival.teams.iter().map(|team| team.target_skaters).sum();
         arrival.excluded_skaters = arrival.teams.iter().map(|team| team.excluded_skaters).sum();
-        arrival.population_authority = Some(crate::ProspectArrivalLeaguePopulationAuthorityView {
-            source_package_fingerprint: "a".repeat(64),
-            population_complete: true,
-            supplied_studies: arrival.calibrated_skaters,
-            controlled_studies: arrival.calibrated_skaters,
-            control_exclusions: 0,
-        });
+        arrival.population_authority = Some(
+            crate::prospect_arrival_calibration::ProspectArrivalLeaguePopulationAuthorityView {
+                source_package_fingerprint: "a".repeat(64),
+                population_complete: true,
+                supplied_studies: arrival.calibrated_skaters,
+                controlled_studies: arrival.calibrated_skaters,
+                control_exclusions: 0,
+            },
+        );
         let board = build_prospect_arrival_board(&arrival, "2026-09-15T12:00:00Z").unwrap();
         assert_eq!(board.rank_state, ProspectArrivalRankState::Ranked);
         assert_eq!(board.blocking_exclusions, 0);

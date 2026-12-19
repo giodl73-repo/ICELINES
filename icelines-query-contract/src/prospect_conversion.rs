@@ -1772,13 +1772,13 @@ mod tests {
 
     #[test]
     fn adapts_frozen_study_and_only_post_baseline_nhl_outcomes() {
-        use super::super::prospect_study::{
+        use crate::career_history::{CareerStint, LeagueAbbrev};
+        use crate::prospect_study::{
             ProspectAvailabilityStatus, ProspectHiddenValueClass, ProspectMarketPosition,
             ProspectNhlGamesAuthority, ProspectOpportunityStatus, ProspectSignalComponentView,
             ProspectTrajectory,
         };
-        use crate::career_history::{CareerStint, LeagueAbbrev};
-        use crate::model::Season;
+        use crate::season::Season;
 
         let components = vec![
             ProspectSignalComponentView {
@@ -1809,19 +1809,17 @@ mod tests {
             age: 20,
             nhl_games_played: 5,
             nhl_games_authority: ProspectNhlGamesAuthority::Observed,
-            seasons: vec![
-                super::super::prospect_study::ProspectDevelopmentSeasonView {
-                    season: 20222023,
-                    league: "AHL".to_owned(),
-                    games_played: 40,
-                    goals: 20,
-                    assists: 20,
-                    points: 40,
-                    points_per_game: 1.0,
-                    same_league_ppg_delta: None,
-                    same_league_ppg_change: None,
-                },
-            ],
+            seasons: vec![crate::prospect_study::ProspectDevelopmentSeasonView {
+                season: 20222023,
+                league: "AHL".to_owned(),
+                games_played: 40,
+                goals: 20,
+                assists: 20,
+                points: 40,
+                points_per_game: 1.0,
+                same_league_ppg_delta: None,
+                same_league_ppg_change: None,
+            }],
             trajectory: ProspectTrajectory::Rising,
             workload_confidence: 1.0,
             opportunity: ProspectOpportunityStatus::RecallCandidate,

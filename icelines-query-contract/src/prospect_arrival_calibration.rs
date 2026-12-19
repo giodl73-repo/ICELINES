@@ -734,12 +734,12 @@ fn round_ratio(value: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::view_model::prospect_conversion::{
+    use crate::prospect_conversion::{
         ProspectConversionConfig, ProspectConversionDisposition, ProspectConversionMethodologyView,
         ProspectConversionOrganizationView, ProspectConversionPlayerView,
         ProspectConversionResultClass, ProspectConversionSignalCalibrationView,
     };
-    use crate::view_model::prospect_study::{
+    use crate::prospect_study::{
         build_prospect_development_study, ProspectAvailabilityStatus,
         ProspectDevelopmentSeasonInput, ProspectDevelopmentStudyConfig,
         ProspectDevelopmentStudyInput, ProspectOpportunityStatus,
