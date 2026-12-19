@@ -2,7 +2,7 @@
 //! gates: confirmed production sources and the preregistered future holdout.
 
 use chrono::DateTime;
-use icelines_core::{
+use icelines_query_contract::organization_window_coverage::{
     validate_organization_window_source_coverage, OrganizationWindowSourceCoverageView,
 };
 use serde::{Deserialize, Serialize};
