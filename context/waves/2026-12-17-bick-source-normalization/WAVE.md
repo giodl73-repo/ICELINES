@@ -549,3 +549,10 @@ interface, and the CLI wires in the canonical implementation from sources.
 The selected policy version is recorded in census evidence. Existing public
 fetch entry points still select canonical replay through a compatibility
 module. That module retains the Cargo edge until direct callers migrate.
+
+## Historical draft decoder composition
+
+The CLI supplies the official draft-class decoder, and fetch assembles
+the historical curve through the shared decoder signature. The sources
+adapter retains payload normalization and source evidence. Direct library
+callers can still use the original canonical acquisition entry point.

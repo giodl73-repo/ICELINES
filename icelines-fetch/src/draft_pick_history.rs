@@ -7,15 +7,16 @@
 use crate::{bundled::get_bios, NhlApiClient};
 use chrono::{DateTime, Utc};
 use icelines_core::{
-    build_draft_pick_value_curve, source_facts::ContentHash, DraftPickOutcomeObservation,
+    build_draft_pick_value_curve, DraftPickOutcomeObservation,
     DraftPickValueConfig, DraftPickValueCurve,
 };
-use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
-use icelines_sources::nhl::draft_picks::OfficialNhlDraftPicksAdapter;
+use icelines_source_contract::draft_picks::DraftClassDecoder;
 use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use thiserror::Error;
+
+mod compat;
+pub use compat::acquire_draft_pick_value_curve;
 
 pub const DRAFT_PICK_OUTCOME_SET_SCHEMA: &str = "draft_pick_outcome_set.v1";
 pub const DRAFT_PICK_CURVE_ACQUISITION_SCHEMA: &str = "draft_pick_curve_acquisition.v1";
@@ -86,7 +87,8 @@ pub enum DraftPickOutcomeBuildError {
 
 /// Acquire complete official draft classes, combine them with bundled skater
 /// bios and official goalie bios, and fit the UI-neutral pick-value curve.
-pub async fn acquire_draft_pick_value_curve(
+pub async fn acquire_draft_pick_value_curve_with_decoder(
+    decode_draft_class: DraftClassDecoder,
     client: &NhlApiClient,
     config: DraftPickOutcomeBuildConfig,
     annual_future_discount: f64,
@@ -104,17 +106,8 @@ pub async fn acquire_draft_pick_value_curve(
                     "acquire official draft class {year}: {error}"
                 ))
             })?;
-        let adapter = OfficialNhlDraftPicksAdapter::new(year, generated_at)
+        let output = decode_draft_class(year, generated_at, &bytes)
             .map_err(DraftPickOutcomeBuildError::InvalidInput)?;
-        let hash = ContentHash::try_new(format!("{:x}", Sha256::digest(&bytes)))
-            .map_err(|error| DraftPickOutcomeBuildError::InvalidInput(error.to_string()))?;
-        let output = adapter
-            .parse(SourceInput::new(
-                &bytes,
-                adapter.descriptor().source_id,
-                hash,
-            ))
-            .map_err(|error| DraftPickOutcomeBuildError::InvalidInput(error.to_string()))?;
         classes.push(HistoricalDraftClass {
             draft_year: year,
             terminal: true,

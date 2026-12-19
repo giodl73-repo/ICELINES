@@ -281,7 +281,8 @@ pub async fn run_draft_pick_curve(
         })
         .transpose()?
         .unwrap_or_else(Utc::now);
-    let view = icelines_fetch::acquire_draft_pick_value_curve(
+    let view = icelines_fetch::draft_pick_history::acquire_draft_pick_value_curve_with_decoder(
+        icelines_sources::nhl::draft_picks::decode_official_draft_class,
         &NhlApiClient::production(),
         icelines_fetch::DraftPickOutcomeBuildConfig {
             training_start_year: start_year,
