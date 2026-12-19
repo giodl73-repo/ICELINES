@@ -438,7 +438,7 @@ pub fn load_transactions_with_fallback(
     season: &str,
     store: &crate::snapshot::SnapshotStore,
 ) -> Result<TransactionsEnvelope, FetchError> {
-    use icelines_core::transactions::CURRENT_CLASSIFIER_VERSION;
+    use icelines_domain_kit::transactions::classifier::{classify, CURRENT_CLASSIFIER_VERSION};
 
     let mut envelope = if let Ok(env) = store.read_tier::<TransactionsEnvelope>(
         &crate::snapshot::SnapshotTier::Stats,
@@ -464,7 +464,7 @@ pub fn load_transactions_with_fallback(
     if envelope.classifier_version < CURRENT_CLASSIFIER_VERSION {
         for row in &mut envelope.rows {
             if row.classifier_version < CURRENT_CLASSIFIER_VERSION {
-                row.kind = icelines_core::classify(&row.description);
+                row.kind = classify(&row.description);
                 row.classifier_version = CURRENT_CLASSIFIER_VERSION;
             }
         }
