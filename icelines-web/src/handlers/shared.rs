@@ -1,4 +1,9 @@
 use crate::templates::LeaderRow;
+use icelines_query_contract::{
+    player_read::PlayerReadSource,
+    points::{PlayerPoints, PointsMode},
+    season_read::{SeasonStatsRead, SeasonStatsReadExt},
+};
 
 /// Build the NHL CDN headshot URL for a player.
 pub(crate) fn build_headshot_url(season: u32, team: &str, nhl_id: u32) -> String {
@@ -23,28 +28,30 @@ pub(crate) fn build_headshot_url_for_display(
 
 /// Project counted points without changing the canonical all-situation statistics.
 pub(crate) fn project_leader_row_with_points_mode(
-    v: &icelines_core::stats_repository::PlayerView,
+    source: &(impl PlayerReadSource + PlayerPoints),
     prior_points: Option<u32>,
-    mode: icelines_query_contract::points::PointsMode,
+    mode: PointsMode,
 ) -> LeaderRow {
-    let gp = v.gp();
-    let points = mode.points(v);
-    let ev_goals = v
+    let player = source.player_read();
+    let stats = player.stats;
+    let totals = stats.totals();
+    let gp = stats.gp();
+    let points = mode.points(source);
+    let ev_goals = stats
         .goals()
-        .saturating_sub(v.stats.totals.pp_goals)
-        .saturating_sub(v.stats.totals.sh_goals);
-    let ev_assists = icelines_query_contract::points::PointsMode::EvenStrength
-        .points(v)
+        .saturating_sub(totals.pp_goals)
+        .saturating_sub(totals.sh_goals);
+    let ev_assists = PointsMode::EvenStrength
+        .points(source)
         .saturating_sub(ev_goals);
     let ppg_str = if gp > 0 {
         format!("{:.2}", points as f64 / gp as f64)
     } else {
         String::new()
     };
-    let totals = &v.stats.totals;
-    let plus_minus = v.plus_minus();
-    let hits = v.hits();
-    let blocks = v.blocked_shots();
+    let plus_minus = totals.plus_minus;
+    let hits = stats.hits();
+    let blocks = stats.blocked_shots();
     let shooting_pct = totals.shooting_pct;
     let faceoff_pct = totals.faceoff_win_pct;
     let opt_u = |o: Option<u32>| -> String {
@@ -65,16 +72,18 @@ pub(crate) fn project_leader_row_with_points_mode(
             None => "—".to_owned(),
         }
     };
-    let team_display = v.team_display().to_owned();
+    let team_display = player.team().map_or("—", |team| team.0.as_str()).to_owned();
     let primary_team = team_display
         .split('/')
         .next()
         .unwrap_or("")
         .trim()
         .to_owned();
-    let headshot_url = build_headshot_url(v.season().0, &primary_team, v.id().0);
-    let headshot_fallback_url =
-        format!("https://assets.nhle.com/mugs/nhl/default/{}.png", v.id().0);
+    let headshot_url = build_headshot_url(stats.season().0, &primary_team, player.identity.id.0);
+    let headshot_fallback_url = format!(
+        "https://assets.nhle.com/mugs/nhl/default/{}.png",
+        player.identity.id.0
+    );
 
     let total_toi_secs: Option<u64> = totals
         .toi_per_game_sec
@@ -88,9 +97,9 @@ pub(crate) fn project_leader_row_with_points_mode(
             None => "—".to_owned(),
         }
     };
-    let goals_per_60 = per_60(v.goals() as f64);
-    let assists_per_60 = per_60(v.assists() as f64);
-    let points_per_60 = if mode == icelines_query_contract::points::PointsMode::All {
+    let goals_per_60 = per_60(stats.goals() as f64);
+    let assists_per_60 = per_60(stats.assists() as f64);
+    let points_per_60 = if mode == PointsMode::All {
         per_60(points as f64)
     } else {
         None
@@ -109,13 +118,13 @@ pub(crate) fn project_leader_row_with_points_mode(
     LeaderRow {
         ev_goals: Some(ev_goals),
         ev_assists: Some(ev_assists),
-        nhl_id: v.id().0,
-        name: v.full_name().to_owned(),
-        position: v.position().abbreviation().to_owned(),
+        nhl_id: player.identity.id.0,
+        name: player.identity.full_name.clone(),
+        position: player.position().abbreviation().to_owned(),
         team: team_display,
         gp,
-        goals: v.goals(),
-        assists: v.assists(),
+        goals: stats.goals(),
+        assists: stats.assists(),
         points,
         ppg_str,
         plus_minus_str: format!("{:+}", plus_minus),

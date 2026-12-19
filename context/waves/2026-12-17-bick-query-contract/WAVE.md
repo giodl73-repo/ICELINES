@@ -334,3 +334,10 @@ repository window for the default pace board. Core preserves existing import
 paths and adapts its repository. The web leaders handler now imports the
 contract directly. BICK reports 12 possible web-to-core source files, down
 from 13.
+
+## Web leaderboard player reads
+
+The web leaderboard's point-mode renderer now reads borrowed player facts
+and point totals through the query contracts. It keeps the same formatting
+and authority for even-strength points, missing rates, and headshots. BICK
+reports 11 possible web-to-core source files, down from 12.
