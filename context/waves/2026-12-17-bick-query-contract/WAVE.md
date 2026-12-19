@@ -249,3 +249,12 @@ provider-neutral census projection. Fetch retains career and league
 acquisition, reviewed facts, and replay composition. Core re-exports
 its original paths. Census and league discovery now import their
 projection data and logic directly.
+
+## Organization Window contract ownership
+
+The query contract owns organization scoreboards, profile history, calibration,
+registry lifecycle, the balanced manifest, and source coverage validation.
+Core retains the original import paths and composes upstream source packages.
+Fetch history and completion import the contract directly. The existing
+schema and example fixtures stay at their published paths.
+BICK reports 16 possible fetch-to-core files, down from 18. The manifest edge still has production consumers.
