@@ -1,6 +1,6 @@
 #[cfg(test)]
-use icelines_core::WORKBENCH_CATALOG;
-use icelines_core::{
+use icelines_query_contract::workbench::WORKBENCH_CATALOG;
+use icelines_query_contract::workbench::{
     WorkbenchExperience, WorkbenchId, WorkbenchPaneBinding, WorkbenchSurface, WorkbenchZone,
     WORKBENCH_EXPERIENCES, WORKBENCH_PANE_BINDINGS,
 };
@@ -95,7 +95,7 @@ pub fn tui_experience_for_workbench(id: WorkbenchId) -> Option<&'static Workbenc
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{WorkbenchExperienceId, WorkbenchPaneBindingId};
+    use icelines_query_contract::workbench::{WorkbenchExperienceId, WorkbenchPaneBindingId};
 
     #[test]
     fn l0_tui_workbench_adapter_covers_main_no_arg_screens() {

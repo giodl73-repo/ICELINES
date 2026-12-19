@@ -166,3 +166,10 @@ to assemble database and daily evidence. The supplemental checks accept
 the fields they need from the daily view. Core re-exports the original
 types and operations. BICK reports 33 possible fetch-to-core production
 references, down from 34.
+
+## Shared workbench catalog
+
+The query contract owns the workbench IDs, fields, pane bindings, and
+experience catalog used by web and TUI. Both adapters import it directly
+and keep their own route and screen mappings. Core re-exports the same
+catalog for existing callers and continues to own layout storage.
