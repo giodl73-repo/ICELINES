@@ -233,3 +233,11 @@ fantasy database imports the snapshot, roster, and decision contracts
 directly and continues to own SQLite persistence. The reader still
 uses the core Today view. BICK reports 21 possible fetch-to-core files,
 down from 22.
+
+## Shared Today projection
+
+The query contract owns the Today cockpit and the schedule, category
+matchup, provider capability, bench coverage, and daily decision
+projections it composes. Fetch supplies cached and stored evidence, and
+the web reader uses the common Today type. Core keeps the old import
+paths. The versioned Today goldens remain byte-identical.
