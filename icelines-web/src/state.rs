@@ -35,7 +35,8 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use icelines_core::stats_repository::{RepoError, StatsRepository};
+use icelines_core::stats_repository::StatsRepository;
+use icelines_query_contract::roster_stats::RepoError;
 use icelines_query_contract::admin_data::AdminData;
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::card_document::CardDocumentView;
@@ -186,8 +187,8 @@ impl WebState {
         limit: usize,
     ) -> icelines_query_contract::home::HomeLeaders {
         let repo = self.repo.read().await;
-        let view = icelines_core::HomeView::from_repository(
-            &repo,
+        let view = icelines_query_contract::home::HomeView::from_repository(
+            &*repo,
             season,
             season_type,
             goalie_gp_floor,
