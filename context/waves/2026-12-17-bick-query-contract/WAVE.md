@@ -173,3 +173,11 @@ The query contract owns the workbench IDs, fields, pane bindings, and
 experience catalog used by web and TUI. Both adapters import it directly
 and keep their own route and screen mappings. Core re-exports the same
 catalog for existing callers and continues to own layout storage.
+
+## Team game forecast and historical prediction evidence
+
+The query contract owns the game forecast, rolling replay, and prediction
+evidence records. Fetch still assembles source evidence and seals packages.
+Core retains prediction model weights and re-exports the original forecast
+and evidence API. BICK reports 29 possible fetch-to-core production files,
+down from 33, and the same three manifest blockers.

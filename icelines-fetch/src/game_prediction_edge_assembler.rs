@@ -7,8 +7,11 @@ use chrono::{DateTime, Utc};
 use icelines_core::{
     resolve_fantasy_goalie_start, validate_player_line_matchup_forecast,
     FantasyGoalieStartObservation, FantasyGoalieStartState, PlayerLineMatchupForecastView,
-    TeamGameEvidenceState, TeamGameOpeningStrengthRow, TeamGamePredictionEvidenceInput,
-    TeamGamePredictionTeamEvidence, TeamLineupPlayerView, TeamLineupProjectionView,
+    TeamLineupPlayerView, TeamLineupProjectionView,
+};
+use icelines_query_contract::team_game_forecast::TeamGameOpeningStrengthRow;
+use icelines_query_contract::team_game_prediction_evidence::{
+    TeamGameEvidenceState, TeamGamePredictionEvidenceInput, TeamGamePredictionTeamEvidence,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -542,8 +545,9 @@ mod tests {
     use icelines_core::{
         build_player_line_matchup_forecast, OpponentTacticalStyle, PlayerForecastProfileDimensions,
         PlayerForecastProfileInput, PlayerLineMatchupForecastInput, PlayerLineMatchupTeamInput,
-        TeamGameForecastVintage, PLAYER_FORECAST_PROFILE_SCHEMA,
+        PLAYER_FORECAST_PROFILE_SCHEMA,
     };
+    use icelines_query_contract::team_game_prediction_evidence::TeamGameForecastVintage;
 
     use super::*;
 

@@ -7,9 +7,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Datelike, TimeZone, Utc};
-use icelines_core::{
-    TeamGameEvidenceState, TeamGameForecastView, TeamGameForecastVintage,
-    TeamGamePredictionEvidenceInput, TeamGamePredictionTeamEvidence,
+use icelines_query_contract::team_game_forecast::TeamGameForecastView;
+use icelines_query_contract::team_game_prediction_evidence::{
+    TeamGameEvidenceState, TeamGameForecastVintage, TeamGamePredictionEvidenceInput,
+    TeamGamePredictionTeamEvidence,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

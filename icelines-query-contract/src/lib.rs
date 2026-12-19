@@ -53,6 +53,8 @@ pub mod url_input;
 pub mod snapshot;
 pub mod stats_catalog;
 pub mod streaks;
+pub mod team_game_forecast;
+pub mod team_game_prediction_evidence;
 pub mod timeframe;
 pub mod transactions;
 pub mod view_context;

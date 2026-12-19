@@ -15,41 +15,17 @@ pub const TEAM_GAME_PREDICTION_EDGE_JSON_SCHEMA: &str =
     include_str!("../../../design/schemas/team_game_prediction_edge.v1.schema.json");
 pub const TEAM_GAME_PREDICTION_EDGE_METHOD: &str = "elo-evidence-logit.v1";
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum TeamGameForecastVintage {
-    Preseason,
-    GameMorning,
-    PregameConfirmed,
-}
+pub use icelines_query_contract::team_game_prediction_evidence::{
+    TeamGameEvidenceState, TeamGameForecastVintage, TeamGamePredictionEvidenceInput,
+    TeamGamePredictionTeamEvidence,
+};
 
-impl TeamGameForecastVintage {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Preseason => "preseason",
-            Self::GameMorning => "game_morning",
-            Self::PregameConfirmed => "pregame_confirmed",
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum TeamGameEvidenceState {
-    Confirmed,
-    Reported,
-    Modeled,
-    Unavailable,
-}
-
-impl TeamGameEvidenceState {
-    fn reliability(self) -> f64 {
-        match self {
-            Self::Confirmed => 1.0,
-            Self::Reported => 0.70,
-            Self::Modeled => 0.40,
-            Self::Unavailable => 0.0,
-        }
+fn evidence_reliability(state: TeamGameEvidenceState) -> f64 {
+    match state {
+        TeamGameEvidenceState::Confirmed => 1.0,
+        TeamGameEvidenceState::Reported => 0.70,
+        TeamGameEvidenceState::Modeled => 0.40,
+        TeamGameEvidenceState::Unavailable => 0.0,
     }
 }
 
@@ -108,24 +84,12 @@ fn is_one(value: &f64) -> bool {
     *value == 1.0
 }
 
-fn is_zero_usize(value: &usize) -> bool {
-    *value == 0
-}
-
 fn default_goalie_form_prior_appearances() -> f64 {
     5.0
 }
 
 fn is_default_goalie_form_prior_appearances(value: &f64) -> bool {
     *value == default_goalie_form_prior_appearances()
-}
-
-fn unavailable_evidence_state() -> TeamGameEvidenceState {
-    TeamGameEvidenceState::Unavailable
-}
-
-fn is_unavailable_evidence_state(value: &TeamGameEvidenceState) -> bool {
-    *value == TeamGameEvidenceState::Unavailable
 }
 
 impl TeamGamePredictionModel {
@@ -215,59 +179,6 @@ impl TeamGamePredictionModel {
         }
         Ok(())
     }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamGamePredictionTeamEvidence {
-    pub team: String,
-    pub roster_strength: Option<f64>,
-    pub roster_state: TeamGameEvidenceState,
-    pub availability_strength: Option<f64>,
-    pub availability_state: TeamGameEvidenceState,
-    /// Dressed-skater value above/below the team's frozen expected 12F/6D,
-    /// measured on the shared player-value scale.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub lineup_impact: Option<f64>,
-    #[serde(
-        default = "unavailable_evidence_state",
-        skip_serializing_if = "is_unavailable_evidence_state"
-    )]
-    pub lineup_impact_state: TeamGameEvidenceState,
-    pub goalie_quality: Option<f64>,
-    pub goalie_state: TeamGameEvidenceState,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub goalie_player_id: Option<u32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub goalie_form_quality: Option<f64>,
-    #[serde(default, skip_serializing_if = "is_zero_usize")]
-    pub goalie_form_appearances: usize,
-    #[serde(
-        default = "unavailable_evidence_state",
-        skip_serializing_if = "is_unavailable_evidence_state"
-    )]
-    pub goalie_form_state: TeamGameEvidenceState,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub goalie_workload_readiness: Option<f64>,
-    pub xg_share: Option<f64>,
-    pub xg_games: usize,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub opponent_adjusted_xg_share: Option<f64>,
-    #[serde(default, skip_serializing_if = "is_zero_usize")]
-    pub opponent_adjusted_xg_games: usize,
-    pub special_teams_strength: Option<f64>,
-    pub special_teams_games: usize,
-    pub matchup_suitability: Option<f64>,
-    pub matchup_state: TeamGameEvidenceState,
-    pub source_fingerprints: Vec<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamGamePredictionEvidenceInput {
-    pub game_id: u64,
-    pub forecast_at: DateTime<Utc>,
-    pub captured_at: DateTime<Utc>,
-    pub away: TeamGamePredictionTeamEvidence,
-    pub home: TeamGamePredictionTeamEvidence,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -837,11 +748,8 @@ fn build_features(
         evidence.away.goalie_quality,
         10.0,
     );
-    let goalie_reliability = evidence
-        .home
-        .goalie_state
-        .reliability()
-        .min(evidence.away.goalie_state.reliability());
+    let goalie_reliability = evidence_reliability(evidence.home.goalie_state)
+        .min(evidence_reliability(evidence.away.goalie_state));
     let goalie = goalie_raw.map(|value| value * goalie_reliability);
     let goalie_schedule_raw = evidence
         .home
@@ -1000,7 +908,7 @@ fn schedule_load(context: &super::team_game_forecast::TeamGameScheduleContext) -
 }
 
 fn paired_state_reliability(home: TeamGameEvidenceState, away: TeamGameEvidenceState) -> f64 {
-    home.reliability().min(away.reliability())
+    evidence_reliability(home).min(evidence_reliability(away))
 }
 
 fn difference(home: Option<f64>, away: Option<f64>, scale: f64) -> Option<f64> {
