@@ -3,10 +3,11 @@ use crate::{
     identity::PlayerId,
     model::{Position, Season},
     season_stats::SeasonType,
-    stats_catalog::StatId,
     stats_repository::ReadPlayerView,
     SeasonStatsRead,
 };
+use icelines_query_contract::rinkcraft_attributes::{definitions, AttributeDefinition};
+pub use icelines_query_contract::rinkcraft_attributes::is_attribute_key;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
@@ -40,40 +41,6 @@ pub struct Attribute {
     pub formula: String,
     pub interpretation: String,
 }
-struct Definition {
-    key: &'static str,
-    label: &'static str,
-    layer: &'static str,
-    stat: StatId,
-    per_game: bool,
-    unit: &'static str,
-    meaning: &'static str,
-}
-fn definitions(goalie: bool) -> Vec<Definition> {
-    use StatId::*;
-    if goalie {
-        return vec![
-        Definition{key:"save-outcome",label:"Observed save outcome",layer:"Observed outcome",stat:SavePct,per_game:false,unit:"Pct",meaning:"Saves relative to shots faced; not adjusted for shot quality or a goalie skill estimate."},
-        Definition{key:"shots-faced",label:"Shots faced",layer:"Workload",stat:ShotsAgainst,per_game:true,unit:"PerGame",meaning:"Shots faced per appearance, including relief appearances; workload, not save effectiveness."},
-        Definition{key:"starting-workload",label:"Starting workload",layer:"Deployment",stat:GoalieStarts,per_game:false,unit:"Count",meaning:"Starts in this loaded season; affected by season progress and team deployment, not goalie talent."},
-    ];
-    }
-    vec![
-        Definition{key:"shooting-involvement",label:"Shooting involvement",layer:"Involvement",stat:Shots,per_game:true,unit:"PerGame",meaning:"Shots on goal per appearance, excluding misses and blocked attempts; not finishing ability."},
-        Definition{key:"assist-output",label:"Assist output",layer:"Observed output",stat:Assists,per_game:true,unit:"PerGame",meaning:"Primary and secondary assists per appearance; production, not passing creativity or chance creation."},
-        Definition{key:"goal-output",label:"Goal output",layer:"Observed output",stat:Goals,per_game:true,unit:"PerGame",meaning:"Goals per appearance; scoring output, not a persistent finishing estimate."},
-        Definition{key:"recorded-contact",label:"Recorded contact",layer:"Involvement",stat:Hits,per_game:true,unit:"PerGame",meaning:"Recorded hits per appearance; not pressure, successful recovery or a hunter classification."},
-        Definition{key:"shot-blocking",label:"Shot-blocking involvement",layer:"Involvement",stat:BlockedShots,per_game:true,unit:"PerGame",meaning:"Recorded blocks per appearance; defending exposure can affect this, not complete defensive effectiveness."},
-        Definition{key:"ice-time",label:"Ice-time deployment",layer:"Deployment",stat:TotalToiPerGame,per_game:false,unit:"Seconds",meaning:"Average time on ice per appearance; usage, not ability. All manpower situations combined."},
-        Definition{key:"conversion-outcome",label:"Observed shot conversion",layer:"Observed outcome",stat:ShootingPct,per_game:false,unit:"Pct",meaning:"Goals divided by shots on goal; shot mix and sampling affect it, not a calibrated finisher grade."},
-    ]
-}
-pub fn is_attribute_key(key: &str) -> bool {
-    definitions(false)
-        .iter()
-        .chain(definitions(true).iter())
-        .any(|d| d.key == key)
-}
 fn group(p: Position) -> &'static str {
     if p.is_forward() {
         "Forwards"
@@ -83,7 +50,7 @@ fn group(p: Position) -> &'static str {
         "Defense"
     }
 }
-fn measured<R: SeasonStatsRead>(d: &Definition, v: &ReadPlayerView<'_, R>) -> Option<f64> {
+fn measured<R: SeasonStatsRead>(d: &AttributeDefinition, v: &ReadPlayerView<'_, R>) -> Option<f64> {
     if !d.stat.applies_to(v.position(), v.is_goalie()) || !d.stat.applies_to_era(v.season()) {
         return None;
     }

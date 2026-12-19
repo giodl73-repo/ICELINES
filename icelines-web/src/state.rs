@@ -77,7 +77,7 @@ pub type WebRinkcraftReader = dyn RinkcraftReader<
     Repository = icelines_core::stats_repository::StatsRepository,
     Request = icelines_core::view_model::rinkcraft_profile::RinkcraftProfileRequest,
     Profile = icelines_core::view_model::rinkcraft_profile::RinkcraftStatProfile,
-    Characters = icelines_core::view_model::rinkcraft_character::CharacterCatalog,
+    Characters = icelines_query_contract::rinkcraft_character::CharacterCatalog,
     History = icelines_core::view_model::rinkcraft_history::NumericalHistory,
 >;
 
