@@ -13,6 +13,7 @@
 
 use crate::season::Season;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 /// League code as it appears in the NHL landing response.
 ///
@@ -239,9 +240,7 @@ impl CareerHistory {
 ///   but not part of the "road to the NHL" arc
 /// - Other / youth (GTHL/CSSHL/Brick — too noisy for the card)
 /// - Playoff stints (development arc focuses on regular-season pace)
-pub fn extract_pre_nhl_stints(
-    history: &CareerHistory,
-) -> Vec<CareerStint> {
+pub fn extract_pre_nhl_stints(history: &CareerHistory) -> Vec<CareerStint> {
     history
         .stints
         .iter()
@@ -296,6 +295,118 @@ pub trait CareerStatsProvider<E>: Send + Sync {
         sink: &mut dyn CareerStatsSink<Error = E>,
         id: icelines_domain_kit::identity::PlayerId,
     ) -> anyhow::Result<usize>;
+}
+
+pub use icelines_domain_kit::error::CareerParseError;
+
+pub fn parse_career_history(
+    player_id: u32,
+    raw: &Value,
+) -> Result<CareerHistory, CareerParseError> {
+    let totals = raw
+        .get("seasonTotals")
+        .and_then(Value::as_array)
+        .ok_or(CareerParseError::MissingSeasonTotals)?;
+    let mut stints = Vec::with_capacity(totals.len());
+    for entry in totals {
+        let Some(season) = entry.get("season").and_then(Value::as_u64) else {
+            continue;
+        };
+        let Some(game_type_id) = entry.get("gameTypeId").and_then(Value::as_u64) else {
+            continue;
+        };
+        let Some(game_type) = CareerGameType::from_api_id(game_type_id as u32) else {
+            continue;
+        };
+        let Some(league) = entry.get("leagueAbbrev").and_then(Value::as_str) else {
+            continue;
+        };
+        let Some(gp) = entry.get("gamesPlayed").and_then(Value::as_u64) else {
+            continue;
+        };
+        let team = entry
+            .get("teamName")
+            .and_then(|value| value.get("default"))
+            .and_then(Value::as_str)
+            .or_else(|| {
+                entry
+                    .get("teamCommonName")
+                    .and_then(|value| value.get("default"))
+                    .and_then(Value::as_str)
+            })
+            .unwrap_or("")
+            .to_owned();
+        let sequence = entry
+            .get("sequence")
+            .and_then(Value::as_u64)
+            .map(|value| value as u8)
+            .unwrap_or(1);
+        stints.push(CareerStint {
+            season: Season(season as u32),
+            league: LeagueAbbrev::new(league),
+            team,
+            game_type,
+            sequence,
+            gp: gp as u32,
+            goals: u32_field(entry, "goals"),
+            assists: u32_field(entry, "assists"),
+            points: u32_field(entry, "points"),
+            pim: u32_field(entry, "pim"),
+            plus_minus: i32_field(entry, "plusMinus"),
+            power_play_goals: u32_field(entry, "powerPlayGoals"),
+            power_play_points: u32_field(entry, "powerPlayPoints"),
+            shorthanded_goals: u32_field(entry, "shorthandedGoals"),
+            shorthanded_points: u32_field(entry, "shorthandedPoints"),
+            game_winning_goals: u32_field(entry, "gameWinningGoals"),
+            ot_goals: u32_field(entry, "otGoals"),
+            shots: u32_field(entry, "shots"),
+            shooting_pct: f32_field(entry, "shootingPctg"),
+            avg_toi_sec: toi_field(entry, "avgToi"),
+            faceoff_win_pct: f32_field(entry, "faceoffWinningPctg"),
+            games_started: u32_field(entry, "gamesStarted"),
+            wins: u32_field(entry, "wins"),
+            losses: u32_field(entry, "losses"),
+            ot_losses: u32_field(entry, "otLosses"),
+            goals_against: u32_field(entry, "goalsAgainst"),
+            goals_against_avg: f32_field(entry, "goalsAgainstAvg"),
+            save_pct: f32_field(entry, "savePctg"),
+            shots_against: u32_field(entry, "shotsAgainst"),
+            shutouts: u32_field(entry, "shutouts"),
+            time_on_ice_sec: toi_field(entry, "timeOnIce"),
+        });
+    }
+    let mut history = CareerHistory { player_id, stints };
+    history.sort_for_display();
+    Ok(history)
+}
+
+fn u32_field(value: &Value, key: &str) -> Option<u32> {
+    value
+        .get(key)
+        .and_then(Value::as_u64)
+        .map(|value| value as u32)
+}
+
+fn i32_field(value: &Value, key: &str) -> Option<i32> {
+    value
+        .get(key)
+        .and_then(Value::as_i64)
+        .map(|value| value as i32)
+}
+
+fn f32_field(value: &Value, key: &str) -> Option<f32> {
+    value
+        .get(key)
+        .and_then(Value::as_f64)
+        .map(|value| value as f32)
+}
+
+fn toi_field(value: &Value, key: &str) -> Option<u32> {
+    let raw = value.get(key)?.as_str()?;
+    let mut parts = raw.splitn(2, ':');
+    let minutes: u32 = parts.next()?.parse().ok()?;
+    let seconds: u32 = parts.next()?.parse().ok()?;
+    Some(minutes * 60 + seconds)
 }
 
 #[cfg(test)]

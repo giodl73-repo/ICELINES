@@ -30,9 +30,10 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::path::Path;
 
-pub use icelines_sources::nhl::player_landing::{
-    parse_career_history, parse_official_nhl_organization_fact, parse_player_award_rows,
-    CareerParseError, OfficialNhlOrganizationFact,
+pub use icelines_query_contract::career_history::{parse_career_history, CareerParseError};
+pub use icelines_source_contract::player_awards::parse_player_award_rows;
+pub use icelines_source_contract::player_landing::{
+    parse_official_nhl_organization_fact, OfficialNhlOrganizationFact,
 };
 
 // ── Phase Profile.4 — awards parser + store ───────────────────────────
