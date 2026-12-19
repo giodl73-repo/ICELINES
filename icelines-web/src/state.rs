@@ -180,6 +180,44 @@ pub struct WebState {
 }
 
 impl WebState {
+    pub(crate) async fn player_cache_context(
+        &self,
+        pid: icelines_domain_kit::identity::PlayerId,
+        window: &icelines_query_contract::view_context::ViewWindow,
+        surface: &str,
+    ) -> Option<(String, Vec<String>)> {
+        {
+            let mut repo = self.repo.write().await;
+            if let Err(e) = self.career_stats().hydrate(&mut *repo, pid) {
+                eprintln!(
+                    "warn: {surface} career fan-out for pid={} failed: {e}",
+                    pid.0
+                );
+            }
+        }
+
+        let repo = self.repo.read().await;
+        let identity = repo.identity(pid)?;
+        let stats = repo
+            .season(pid, window.season, window.season_type)
+            .or_else(|| {
+                repo.career_all(pid).and_then(|rows| {
+                    rows.filter(|row| {
+                        row.season <= window.season && row.season_type == window.season_type
+                    })
+                    .max_by_key(|row| row.season)
+                })
+            });
+        let mut teams: Vec<_> = stats
+            .into_iter()
+            .flat_map(|stats| &stats.team_stints)
+            .map(|stint| stint.team.0.clone())
+            .collect();
+        teams.sort();
+        teams.dedup();
+        Some((identity.full_name.clone(), teams))
+    }
+
     pub(crate) fn missing_providers(&self) -> Vec<&'static str> {
         [
             ("admin_data", self.admin_data.is_some()),

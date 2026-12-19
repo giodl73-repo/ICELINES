@@ -42,3 +42,10 @@ Date-window report rows, filters, and sorting now live in the query
 contract. The web presentation helpers use that contract and read
 portable identifiers directly from the domain kit. Core retains
 game-level scoring aggregation and re-exports the existing report API.
+
+## Records and streaks projections
+
+The query contract owns the player and team records and streaks projections.
+Web uses the contract types directly, and core re-exports the existing public
+API. Both player routes share career hydration and cache-team selection in
+web state, preserving exact-season selection and the prior-season fallback.
