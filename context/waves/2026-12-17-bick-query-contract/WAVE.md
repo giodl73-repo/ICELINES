@@ -325,3 +325,12 @@ its original imports and adapts its repository, while the web lower-level
 projection imports the contract directly. The domain kit shares the evidence
 enum with the site contract. BICK reports 13 possible web-to-core source
 files, down from 14.
+
+## Skater leaderboard projection
+
+The query contract owns skater leaderboard rows, catalog metrics, and pace
+presentation. It reads the existing borrowed player facts and accepts a
+repository window for the default pace board. Core preserves existing import
+paths and adapts its repository. The web leaders handler now imports the
+contract directly. BICK reports 12 possible web-to-core source files, down
+from 13.

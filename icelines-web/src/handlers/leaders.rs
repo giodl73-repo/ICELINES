@@ -4,15 +4,16 @@ use askama::Template;
 use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::{Position, Season};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::metrics::{
+    MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey, ValuePrecision,
+};
+use icelines_domain_kit::teams::{Position, TeamAbbr};
+use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::skater_leaderboard::{LeaderKind, LeaderRow as LeaderViewRow, LeadersView};
 use icelines_query_contract::stats_catalog::combine_filter_exprs;
 use icelines_query_contract::view_context::RecoveryActionKind;
-use icelines_core::{
-    LeaderKind, LeadersView, MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey,
-    TeamAbbr, ValuePrecision,
-};
 use icelines_query_contract::view_context::{
     Completeness, EmptyKind, EmptyState, RecoveryAction, SortDirection, SortKey as VmSortKey,
     SortState, SourceKind, SourceState, ViewContext, ViewWarning, ViewWindow, WarningKind,
@@ -509,7 +510,7 @@ fn leaders_view_from_template_rows(
     view.rows = rows
         .iter()
         .enumerate()
-        .map(|(idx, row)| icelines_core::LeaderRow {
+        .map(|(idx, row)| LeaderViewRow {
             rank: idx as u32 + 1,
             player_id: PlayerId(row.nhl_id),
             display_name: row.name.clone(),
@@ -681,7 +682,7 @@ fn leader_primary_metric(row: &LeaderRow, sort_key: SortKey) -> MetricCell {
     }
 }
 
-fn leader_secondary_i64(row: &icelines_core::LeaderRow, key: &str) -> Option<i64> {
+fn leader_secondary_i64(row: &LeaderViewRow, key: &str) -> Option<i64> {
     row.secondary
         .iter()
         .find(|metric| metric.key.0 == key)
