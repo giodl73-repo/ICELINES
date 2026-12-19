@@ -258,3 +258,10 @@ Core retains the original import paths and composes upstream source packages.
 Fetch history and completion import the contract directly. The existing
 schema and example fixtures stay at their published paths.
 BICK reports 16 possible fetch-to-core files, down from 18. The manifest edge still has production consumers.
+
+## Prospect publication authority
+
+The query contract owns census publication readiness, authority closure, and
+authority progress. The web census page reads those contracts directly. Core
+preserves its public import paths, and the card store retains core card
+composition. BICK reports 19 possible web-to-core files, down from 20.
