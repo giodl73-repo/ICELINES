@@ -7,6 +7,7 @@ pub mod bio_input;
 pub mod card_publication;
 pub mod career;
 pub mod career_history;
+pub mod date_range_report;
 pub mod config;
 pub mod data_status;
 pub mod docs;

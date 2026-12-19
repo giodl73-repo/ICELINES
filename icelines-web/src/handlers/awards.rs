@@ -1,7 +1,7 @@
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
+use icelines_domain_kit::identity::PlayerId;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::player_awards::PlayerAwardsView;

@@ -35,3 +35,10 @@ The portable entity reference now lives in the domain kit. Favorites
 nightly rows and their stat helpers live alongside the query interface.
 Fetch and web use those shared records directly. Core re-exports the
 original public types and retains the dashboard projection.
+
+## Report filters and sort chains
+
+Date-window report rows, filters, and sorting now live in the query
+contract. The web presentation helpers use that contract and read
+portable identifiers directly from the domain kit. Core retains
+game-level scoring aggregation and re-exports the existing report API.

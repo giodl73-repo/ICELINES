@@ -7,8 +7,9 @@ use axum::{
     Form,
 };
 use chrono::{NaiveDate, Utc};
-use icelines_core::date_range::{
-    scoring_rows, select_scoring_rows, ScoringFilter, ScoringRow, SCORING_COLUMNS,
+use icelines_core::date_range::scoring_rows;
+use icelines_query_contract::date_range_report::{
+    select_scoring_rows, ScoringFilter, ScoringRow, SCORING_COLUMNS,
 };
 use icelines_source_contract::date_range::{self, CurrentRosterCapture, DateRangeCapture, DateRangeQuery};
 use serde::Deserialize;
