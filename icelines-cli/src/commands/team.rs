@@ -10,7 +10,8 @@ use icelines_query_contract::team_schedule::{
 };
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use icelines_fetch::nhl_api::{NhlApiClient, ScheduledGame};
-use icelines_fetch::{snapshot::SnapshotStore, stats_loader::load_into_repo};
+use crate::repository::load_into_repo;
+use icelines_fetch::snapshot::SnapshotStore;
 
 pub async fn run(team: String, _scheme: Option<String>, no_color: bool) -> anyhow::Result<()> {
     let cfg = Config::load()?;

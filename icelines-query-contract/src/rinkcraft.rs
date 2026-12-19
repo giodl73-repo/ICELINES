@@ -4,6 +4,15 @@ use std::path::{Path, PathBuf};
 
 use icelines_domain_kit::season::Season;
 
+use crate::{identity::PlayerIdentity, season_stats::SeasonStats};
+
+/// The resident player rows captured before local snapshot hydration.
+#[derive(Default)]
+pub struct RinkcraftProfileSeed {
+    pub identity: Option<PlayerIdentity>,
+    pub seasons: Vec<SeasonStats>,
+}
+
 pub trait RinkcraftReader: Send + Sync {
     type Repository;
     type Request;

@@ -74,7 +74,7 @@ pub async fn run(
         anyhow::anyhow!("active season '{active_season}' is not a YYYYZZZZ id: {e}")
     })?;
     let store = icelines_fetch::snapshot::SnapshotStore::new(cfg.snapshot_dir());
-    let load_outcome = icelines_fetch::stats_loader::load_into_repo(
+    let load_outcome = crate::repository::load_into_repo(
         icelines_core::model::Season(active_season_u32),
         icelines_core::season_stats::SeasonType::Regular,
         &store,

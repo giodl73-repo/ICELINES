@@ -1,21 +1,36 @@
 //! Refresh selected career rows through the canonical report-aware loader.
 use crate::{
     snapshot::SnapshotStore,
-    stats_loader::{load_into_repo, LoadError},
+    stats_loader::{load_stats_with, LoadError},
 };
-use icelines_query_contract::rinkcraft_profile::ProfileSourceWindow;
-use icelines_core::{
-    identity::PlayerId, model::Season, season_stats::SeasonType, stats_repository::StatsRepository,
+use icelines_domain_kit::{
+    identity::PlayerId,
+    season::{Season, SeasonType},
+};
+use icelines_query_contract::rinkcraft_profile::{ProfileSourceWindow, RinkcraftProfileRepository};
+use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
+
+pub use crate::stats_loader::repository_compat::{
+    attach_attribute_seasons, hydrate_profile_reports,
 };
 
 /// Reference populations come from the same canonical local season loader.
-pub fn attach_attribute_seasons(
+pub fn attach_attribute_seasons_with<R>(
     profile: &mut icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
     store: &SnapshotStore,
-) -> Result<(), LoadError> {
+    create_repository: impl Fn() -> R,
+) -> Result<(), LoadError>
+where
+    R: RinkcraftProfileRepository + RosterStatsSink<Error = RepoError>,
+{
     let mut assessments = Vec::new();
     for season in &profile.included_seasons {
-        let loaded = load_into_repo(*season, profile.request.season_type, store)?;
+        let loaded = load_stats_with(
+            *season,
+            profile.request.season_type,
+            store,
+            &create_repository,
+        )?;
         if let Some(assessment) =
             icelines_query_contract::rinkcraft_attribute_assessment::build_attribute_season(
                 profile.request.player_id,
@@ -23,7 +38,7 @@ pub fn attach_attribute_seasons(
                 profile.request.season_type,
                 loaded
                     .repo
-                    .read_league(*season, profile.request.season_type)
+                    .league_views(*season, profile.request.season_type)
                     .collect(),
             )
         {
@@ -82,7 +97,7 @@ pub enum ProfileHydrationError {
     #[error(transparent)]
     Load(#[from] LoadError),
     #[error(transparent)]
-    Repository(#[from] icelines_core::stats_repository::RepoError),
+    Repository(#[from] RepoError),
     #[error("player {player} is absent from the canonical {season} {season_type} window; refusing stale career-row fallback")]
     MissingPlayer {
         player: PlayerId,
@@ -93,40 +108,42 @@ pub enum ProfileHydrationError {
 
 /// Career summary fan-out is lean. Rehydrate selected player rows through the
 /// canonical loader before profiling. No fetch/network or durable writes occur.
-pub fn hydrate_profile_reports(
-    repo: &mut StatsRepository,
+pub fn hydrate_profile_reports_with<R>(
+    repo: &mut R,
     pid: PlayerId,
     ty: SeasonType,
     first: Option<Season>,
     last: Option<Season>,
     store: &SnapshotStore,
-) -> Result<Vec<ProfileSourceWindow>, ProfileHydrationError> {
+    create_repository: impl Fn() -> R,
+) -> Result<Vec<ProfileSourceWindow>, ProfileHydrationError>
+where
+    R: RinkcraftProfileRepository + RosterStatsSink<Error = RepoError>,
+{
     let mut seasons: Vec<_> = repo
-        .career_all(pid)
-        .into_iter()
-        .flatten()
-        .filter(|s| {
-            s.season_type == ty
-                && first.is_none_or(|f| s.season >= f)
-                && last.is_none_or(|l| s.season <= l)
+        .career_views(pid)
+        .filter(|view| {
+            view.season_type() == ty
+                && first.is_none_or(|f| view.season() >= f)
+                && last.is_none_or(|l| view.season() <= l)
         })
-        .map(|s| s.season)
+        .map(|view| view.season())
         .collect();
     seasons.sort();
     seasons.dedup();
     let mut disclosure = Vec::new();
     for season in seasons {
-        let loaded = load_into_repo(season, ty, store)?;
-        let row =
-            loaded
-                .repo
-                .season(pid, season, ty)
-                .ok_or(ProfileHydrationError::MissingPlayer {
-                    player: pid,
-                    season,
-                    season_type: ty,
-                })?;
-        repo.upsert_stats(row.clone())?;
+        let loaded = load_stats_with(season, ty, store, &create_repository)?;
+        let row = loaded
+            .repo
+            .career_views(pid)
+            .find(|view| view.season() == season && view.season_type() == ty)
+            .ok_or(ProfileHydrationError::MissingPlayer {
+                player: pid,
+                season,
+                season_type: ty,
+            })?;
+        repo.write_season(row.stats.clone())?;
         disclosure.push(ProfileSourceWindow {
             season,
             season_type: ty,
@@ -139,7 +156,8 @@ pub fn hydrate_profile_reports(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bundled;
+    use crate::{bundled, stats_loader::load_into_repo};
+    use icelines_core::stats_repository::StatsRepository;
     use icelines_core::{model::Position, stats_catalog::StatId};
 
     #[test]

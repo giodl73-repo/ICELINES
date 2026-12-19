@@ -92,7 +92,7 @@ use icelines_fetch::nhl_api::{NhlApiClient, ScheduledGame};
 use icelines_fetch::schedule_remaining::{default_data_root, remaining_games_by_team_from_cache};
 use icelines_fetch::schema::RosterResponse;
 use icelines_fetch::snapshot::{SnapshotStore, SnapshotTier};
-use icelines_fetch::stats_loader::LoadOutcome;
+use crate::repository::LoadOutcome;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 

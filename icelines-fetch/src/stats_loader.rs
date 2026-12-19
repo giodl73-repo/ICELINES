@@ -246,7 +246,7 @@ mod missing_source_tests {
     }
 }
 
-mod repository_compat;
+pub(crate) mod repository_compat;
 pub use repository_compat::{load_into_repo, LoadOutcome};
 
 /// Result of populating a statistics destination from one (season, type)

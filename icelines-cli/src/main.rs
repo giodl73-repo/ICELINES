@@ -8,6 +8,7 @@ mod event_stream;
 pub mod fantasy_db;
 mod favorites_view;
 mod render;
+mod repository;
 mod start_slug;
 #[cfg(test)]
 mod test_utils;

@@ -2,22 +2,32 @@
 
 use std::path::{Path, PathBuf};
 
-use icelines_core::{
-    model::Season,
-    season_stats::SeasonType,
-    stats_repository::StatsRepository,
-};
-use icelines_query_contract::rinkcraft::RinkcraftReader;
+pub use crate::stats_loader::repository_compat::LocalRinkcraftReader;
+use icelines_domain_kit::season::{Season, SeasonType, CURRENT_SEASON};
+use icelines_query_contract::rinkcraft::{RinkcraftProfileSeed, RinkcraftReader};
+use icelines_query_contract::rinkcraft_character::CharacterCatalog;
 use icelines_query_contract::rinkcraft_history::NumericalHistory;
 use icelines_query_contract::rinkcraft_profile::{
-    build_rinkcraft_stat_profile, RinkcraftProfileRequest, RinkcraftStatProfile,
+    build_rinkcraft_stat_profile, RinkcraftProfileRepository, RinkcraftProfileRequest,
+    RinkcraftStatProfile,
 };
-use icelines_query_contract::rinkcraft_character::CharacterCatalog;
+use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
 
-pub struct LocalRinkcraftReader;
+pub struct SnapshotRinkcraftReader<R> {
+    create_repository: fn() -> R,
+}
 
-impl RinkcraftReader for LocalRinkcraftReader {
-    type Repository = StatsRepository;
+impl<R> SnapshotRinkcraftReader<R> {
+    pub fn new(create_repository: fn() -> R) -> Self {
+        Self { create_repository }
+    }
+}
+
+impl<R> RinkcraftReader for SnapshotRinkcraftReader<R>
+where
+    R: RinkcraftProfileRepository + RosterStatsSink<Error = RepoError>,
+{
+    type Repository = RinkcraftProfileSeed;
     type Request = RinkcraftProfileRequest;
     type Profile = RinkcraftStatProfile;
     type Characters = CharacterCatalog;
@@ -33,7 +43,29 @@ impl RinkcraftReader for LocalRinkcraftReader {
 
     fn profile(
         &self,
-        mut repo: StatsRepository,
+        seed: RinkcraftProfileSeed,
+        req: RinkcraftProfileRequest,
+        root: Option<PathBuf>,
+        character_season: Option<Season>,
+    ) -> anyhow::Result<RinkcraftStatProfile> {
+        let mut repo = (self.create_repository)();
+        if let Some(identity) = seed.identity {
+            repo.write_identity(identity)?;
+            for season in seed.seasons {
+                repo.write_season(season)?;
+            }
+        }
+        self.profile_with_repository(repo, req, root, character_season)
+    }
+}
+
+impl<R> SnapshotRinkcraftReader<R>
+where
+    R: RinkcraftProfileRepository + RosterStatsSink<Error = RepoError>,
+{
+    pub(crate) fn profile_with_repository(
+        &self,
+        mut repo: R,
         req: RinkcraftProfileRequest,
         root: Option<PathBuf>,
         character_season: Option<Season>,
@@ -45,17 +77,22 @@ impl RinkcraftReader for LocalRinkcraftReader {
             req.player_id,
             &store,
         )?;
-        let sources = crate::rinkcraft_profile::hydrate_profile_reports(
+        let sources = crate::rinkcraft_profile::hydrate_profile_reports_with(
             &mut repo,
             req.player_id,
             req.season_type,
             req.first_season,
             req.last_season,
             &store,
+            self.create_repository,
         )?;
         let mut profile = build_rinkcraft_stat_profile(&repo, req)?;
         profile.source_windows = sources;
-        crate::rinkcraft_profile::attach_attribute_seasons(&mut profile, &store)?;
+        crate::rinkcraft_profile::attach_attribute_seasons_with(
+            &mut profile,
+            &store,
+            self.create_repository,
+        )?;
         if req.season_type == SeasonType::Regular {
             if let Some(path) = std::env::var_os("ICELINES_RINKCRAFT_HISTORY")
                 .or_else(|| std::env::var_os("ICELINES_RINKCRAFT_NUMBERS"))
@@ -64,7 +101,7 @@ impl RinkcraftReader for LocalRinkcraftReader {
                 let ceiling = character_season
                     .map(|s| s.0)
                     .or(req.last_season.map(|s| s.0))
-                    .unwrap_or(icelines_core::CURRENT_SEASON);
+                    .unwrap_or(CURRENT_SEASON);
                 let ceiling = ceiling.min(req.last_season.map(|s| s.0).unwrap_or(ceiling));
                 profile.numerical_history = history
                     .card(
@@ -92,7 +129,7 @@ impl RinkcraftReader for LocalRinkcraftReader {
                 let season = character_season
                     .or(req.last_season)
                     .or(profile.latest_available.as_ref().map(|s| s.season))
-                    .unwrap_or(Season(icelines_core::CURRENT_SEASON));
+                    .unwrap_or(Season(CURRENT_SEASON));
                 profile.character_sheet = catalog
                     .sheet(req.player_id, season)
                     .map_err(anyhow::Error::msg)?;
