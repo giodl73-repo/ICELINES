@@ -112,6 +112,7 @@ use icelines_fetch::prospect_census::{
     select_controlled_prospect_studies_with_replay,
 };
 use icelines_sources::current_state::CanonicalPlayerStateReplay;
+use crate::repository::load_into_repo;
 use icelines_fetch::{
     ahl::{
         affiliate_projection_input_from_reviewed_crosswalk, ahl_identity_search_name_variants,
@@ -216,7 +217,6 @@ use icelines_fetch::{
         OFFICIAL_NHL_LIVE_ROSTER_MANIFEST_FILE, OFFICIAL_NHL_LIVE_ROSTER_SCHEMA,
         OFFICIAL_NHL_LIVE_ROSTER_SOURCE,
     },
-    stats_loader::load_into_repo,
     ControlledProspectStudySelection, GamePredictionEvidencePackageBuildInput,
     GamePredictionEvidenceSource, GamePredictionEvidenceSourceAuthority,
     HistoricalMoneyPuckGoalieInput, HistoricalMoneyPuckTeamInput, HistoricalOfficialBoxscoreInput,

@@ -14,7 +14,7 @@ use icelines_core::{
 use icelines_fetch::schema::{RosterPlayer, RosterResponse};
 use icelines_fetch::snapshot::SnapshotStore;
 use icelines_fetch::snapshot::SnapshotTier;
-use icelines_fetch::stats_loader::load_into_repo;
+use crate::repository::load_into_repo;
 use icelines_fetch::{
     build_nhl_goalie_translation_ledger,
     career_landing::CareerHistoryStore,

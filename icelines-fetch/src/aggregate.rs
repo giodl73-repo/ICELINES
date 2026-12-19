@@ -8,15 +8,16 @@
 //! current and prior season. Used by `--sort improvement`.
 
 use crate::{bundled, schema::SkaterStats};
-use icelines_core::{
-    identity::{PlayerBio, PlayerId, PlayerIdentity},
-    model::{PaceScore, Season, TeamAbbr},
+use icelines_domain_kit::{
+    identity::PlayerId,
     name::normalize_name,
-    scoring::compute_pace_score,
-    season_stats::{SeasonStatsBuilder, SeasonType, StatTotals, TeamStint},
-    stats_repository::StatsRepository,
-    Position,
+    player_identity::{PlayerBio, PlayerIdentity},
+    season::Season,
+    season_stats::{compute_pace_score, SeasonStatsBuilder, SeasonType, StatTotals, TeamStint},
+    teams::{Position, TeamAbbr},
 };
+use icelines_query_contract::career_history::CareerStatsSink;
+pub use crate::stats_loader::repository_compat::load_aggregate_into_repo;
 use std::collections::{HashMap, HashSet};
 
 // ── Aggregate stat accumulator ────────────────────────────────────────────────
@@ -37,16 +38,8 @@ struct Accum {
 
 // ── Public API ────────────────────────────────────────────────────────────────
 
-/// Build an aggregate `StatsRepository` across the last `n` bundled seasons.
-///
-/// Builds a `StatsRepository` whose stats are the N-season sum, attributed
-/// to the most-recent bundled season (caller queries with that season). Bio
-/// fields come from the most recent season's roster — same semantics as
-/// `load_aggregate_players`. Goalies are skipped (skater pool only).
-///
-/// Returns `(repo, season)` where `season` is the key callers should pass
-/// to `repo.skaters(season, SeasonType::Regular)`.
-pub fn load_aggregate_into_repo(n: usize) -> (StatsRepository, Season) {
+/// Load summed bundled-season rows into a caller-owned repository.
+pub fn load_aggregate_with<S: CareerStatsSink>(n: usize, mut repo: S) -> (S, Season) {
     let n = n.min(bundled::BUNDLED_SEASONS.len());
     let seasons = &bundled::BUNDLED_SEASONS[..n];
     let current_season_str = bundled::BUNDLED_SEASONS[0];
@@ -90,7 +83,6 @@ pub fn load_aggregate_into_repo(n: usize) -> (StatsRepository, Season) {
         .rev()
         .collect();
 
-    let mut repo = StatsRepository::new();
     for bio in deduped {
         let acc = match agg.get(&bio.player_id) {
             Some(a) if a.total_gp > 0 => a,
@@ -129,7 +121,7 @@ pub fn load_aggregate_into_repo(n: usize) -> (StatsRepository, Season) {
                 rookie_season: bio.first_season_for_game_type.map(|s| s.to_string()),
             },
         };
-        let _ = repo.upsert_identity(identity);
+        let _ = repo.write_identity(identity);
 
         let totals = StatTotals {
             gp: acc.total_gp,
@@ -148,14 +140,7 @@ pub fn load_aggregate_into_repo(n: usize) -> (StatsRepository, Season) {
             gwg: acc.total_gwg,
             ot_goals: 0,
             faceoff_win_pct: None,
-            pace_score: compute_pace_score(acc.total_goals, acc.total_assists, acc.total_gp).map(
-                |s| PaceScore {
-                    pace_82: s.pace_82,
-                    goals_per_82: s.goals_per_82,
-                    raw_points: s.raw_points,
-                    gp: s.gp,
-                },
-            ),
+            pace_score: compute_pace_score(acc.total_goals, acc.total_assists, acc.total_gp),
         };
         let stint = TeamStint {
             team: TeamAbbr(team_str.to_owned()),
@@ -171,7 +156,7 @@ pub fn load_aggregate_into_repo(n: usize) -> (StatsRepository, Season) {
             .with_totals(totals)
             .add_team_stint(stint)
             .build();
-        let _ = repo.upsert_stats(stats);
+        let _ = repo.write_season(stats);
     }
 
     (repo, current_season)

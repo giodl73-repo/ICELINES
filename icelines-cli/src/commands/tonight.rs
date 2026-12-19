@@ -575,7 +575,8 @@ pub async fn run_trade(
         model::Season, name::normalize_name, season_stats::SeasonType, TeamAbbr,
         TeamTradeImpactView, TradeImpactSlot,
     };
-    use icelines_fetch::{snapshot::SnapshotStore, stats_loader::load_into_repo};
+    use crate::repository::load_into_repo;
+    use icelines_fetch::snapshot::SnapshotStore;
 
     let cfg = Config::load()?;
     let season_u32: u32 = cfg

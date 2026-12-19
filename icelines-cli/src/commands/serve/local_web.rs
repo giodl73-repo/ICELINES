@@ -16,7 +16,7 @@ use icelines_fetch::{
     player_awards::NhlPlayerAwards,
     poach_store::LocalPoachStore,
     query_provider::local_leaderboard_data,
-    rinkcraft_reader::LocalRinkcraftReader,
+    rinkcraft_reader::SnapshotRinkcraftReader,
     scoring_provider::LocalScoringReader,
     stats_loader::{BundledPlayerDirectory, LocalCareerStats},
     streaks_provider::CachedStreaks,
@@ -39,9 +39,11 @@ pub fn configure_local_providers(state: &mut WebState) {
     state
         .player_awards_provider
         .get_or_insert_with(|| Arc::new(NhlPlayerAwards));
-    state
-        .rinkcraft_reader
-        .get_or_insert_with(|| Arc::new(LocalRinkcraftReader));
+    state.rinkcraft_reader.get_or_insert_with(|| {
+        Arc::new(SnapshotRinkcraftReader::new(|| {
+            icelines_core::stats_repository::StatsRepository::with_lru_cap(80)
+        }))
+    });
     state
         .poach_store
         .get_or_insert_with(|| Arc::new(LocalPoachStore));

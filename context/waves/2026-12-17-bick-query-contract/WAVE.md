@@ -452,3 +452,13 @@ domain affiliate projection directly. Core retains the previous import paths.
 BICK reports four possible production fetch-to-core files and seven reference
 locations, down from five files and nine locations. Those files use concrete
 stats repository composition or refresh. The three manifest findings remain.
+
+## Repository composition for season loads and Rinkcraft
+
+The CLI owns its repository factory for season loads, multi-season aggregates,
+and Rinkcraft hydration. Rinkcraft web requests pass owned resident player
+facts to the reader, which hydrates those facts with its supplied repository.
+Fetch retains its previous callable defaults in one compatibility module.
+BICK reports one possible production fetch-to-core file and one web-to-core
+file. The manifest findings remain, and fantasy assembly still uses the
+compatibility loader internally.

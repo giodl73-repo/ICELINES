@@ -50,7 +50,7 @@ use icelines_query_contract::poach::PoachStore;
 use icelines_query_contract::player_awards::PlayerAwardsProvider;
 use icelines_query_contract::player_directory::PlayerDirectory;
 use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
-use icelines_query_contract::rinkcraft::RinkcraftReader;
+use icelines_query_contract::rinkcraft::{RinkcraftProfileSeed, RinkcraftReader};
 use icelines_query_contract::scoring::ScoringReader;
 use icelines_query_contract::streaks::StreakProvider;
 use icelines_source_contract::calendar::CalendarProvider;
@@ -74,7 +74,7 @@ pub type WebFantasyReader = dyn FantasyReader<
 pub type WebAdminData = dyn AdminData;
 
 pub type WebRinkcraftReader = dyn RinkcraftReader<
-    Repository = icelines_core::stats_repository::StatsRepository,
+    Repository = RinkcraftProfileSeed,
     Request = icelines_query_contract::rinkcraft_profile::RinkcraftProfileRequest,
     Profile = icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
     Characters = icelines_query_contract::rinkcraft_character::CharacterCatalog,

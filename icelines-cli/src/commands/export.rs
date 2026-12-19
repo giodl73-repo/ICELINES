@@ -133,7 +133,7 @@ pub async fn run(cmd: ExportSubcommand) -> anyhow::Result<()> {
 /// collect the skater views into a Vec the renderer borrows from. The
 /// outcome must outlive the views.
 fn load_views() -> anyhow::Result<(
-    icelines_fetch::stats_loader::LoadOutcome,
+    crate::repository::LoadOutcome,
     icelines_core::model::Season,
 )> {
     let (outcome, season, _ty) = load_repo_for_season(None, None)?;
@@ -144,7 +144,7 @@ fn load_views_for(
     season: Option<&str>,
     season_type: icelines_core::season_stats::SeasonType,
 ) -> anyhow::Result<(
-    icelines_fetch::stats_loader::LoadOutcome,
+    crate::repository::LoadOutcome,
     icelines_core::model::Season,
     icelines_core::season_stats::SeasonType,
 )> {

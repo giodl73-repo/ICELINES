@@ -75,13 +75,14 @@ pub async fn run(
             identity.full_name
         );
     }
-    let source_windows = icelines_fetch::rinkcraft_profile::hydrate_profile_reports(
+    let source_windows = icelines_fetch::rinkcraft_profile::hydrate_profile_reports_with(
         &mut loaded.repo,
         pid,
         season_type,
         first_season,
         last_season,
         &store,
+        crate::repository::new_repository,
     )?;
     let mut profile = build_rinkcraft_stat_profile(
         &loaded.repo,
@@ -93,7 +94,7 @@ pub async fn run(
         },
     )?;
     profile.source_windows = source_windows;
-    icelines_fetch::rinkcraft_profile::attach_attribute_seasons(&mut profile, &store)?;
+    icelines_fetch::rinkcraft_profile::attach_attribute_seasons_with(&mut profile, &store, crate::repository::new_repository)?;
     icelines_fetch::rinkcraft_profile::attach_configured_stat_attributes(&mut profile);
     profile.limitations.extend(
         loaded

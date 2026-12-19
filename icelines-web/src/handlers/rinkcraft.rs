@@ -5,6 +5,7 @@ use axum::{
     extract::{Path, Query, State},
     response::{Html, IntoResponse, Response},
 };
+use icelines_query_contract::rinkcraft::RinkcraftProfileSeed;
 use icelines_query_contract::rinkcraft_profile::{
     ProfileMetric, RinkcraftProfileRequest, RinkcraftStatProfile,
 };
@@ -740,20 +741,23 @@ async fn profile(
 ) -> Result<RinkcraftStatProfile, WebError> {
     let root = state.snapshots_root.as_ref().clone();
     // Preserve the active (possibly newer than bundled) window, as the CLI does.
-    let mut repo = icelines_core::stats_repository::StatsRepository::with_lru_cap(80);
-    {
+    let seed = {
         let shared = state.repo.read().await;
         if let Some(identity) = shared.identity(req.player_id) {
-            repo.upsert_identity(identity.clone())
-                .map_err(|e| WebError::Internal(e.into()))?;
-            for row in shared.iter_stats().filter(|s| s.player_id == req.player_id) {
-                repo.upsert_stats(row.clone())
-                    .map_err(|e| WebError::Internal(e.into()))?;
+            RinkcraftProfileSeed {
+                identity: Some(identity.clone()),
+                seasons: shared
+                    .iter_stats()
+                    .filter(|row| row.player_id == req.player_id)
+                    .cloned()
+                    .collect(),
             }
+        } else {
+            RinkcraftProfileSeed::default()
         }
-    }
+    };
     let reader = state.rinkcraft_reader();
-    tokio::task::spawn_blocking(move || reader.profile(repo, req, root, character_season))
+    tokio::task::spawn_blocking(move || reader.profile(seed, req, root, character_season))
     .await
     .map_err(|e| WebError::Internal(e.into()))?
     .map_err(|e| {
@@ -2032,8 +2036,7 @@ mod tests {
     use super::*;
     #[tokio::test]
     async fn rinkcraft_profile_route_uses_injected_reader() {
-        use icelines_core::stats_repository::StatsRepository;
-        use icelines_core::view_model::{
+        use icelines_query_contract::{
             rinkcraft_character::CharacterCatalog,
             rinkcraft_history::NumericalHistory,
             rinkcraft_profile::RinkcraftProfileError,
@@ -2044,7 +2047,7 @@ mod tests {
 
         struct Reader;
         impl RinkcraftReader for Reader {
-            type Repository = StatsRepository;
+            type Repository = RinkcraftProfileSeed;
             type Request = RinkcraftProfileRequest;
             type Profile = RinkcraftStatProfile;
             type Characters = CharacterCatalog;
@@ -2060,11 +2063,14 @@ mod tests {
 
             fn profile(
                 &self,
-                _: StatsRepository,
+                seed: RinkcraftProfileSeed,
                 req: RinkcraftProfileRequest,
                 root: Option<PathBuf>,
                 character_season: Option<Season>,
             ) -> anyhow::Result<RinkcraftStatProfile> {
+                assert_eq!(seed.identity.as_ref().map(|identity| identity.id), Some(PlayerId(42)));
+                assert_eq!(seed.seasons.len(), 1);
+                assert_eq!(seed.seasons[0].player_id, PlayerId(42));
                 assert_eq!(req.player_id, PlayerId(42));
                 assert_eq!(root, Some(PathBuf::from("rinkcraft-fixture")));
                 assert_eq!(character_season, Some(Season(20252026)));
@@ -2073,6 +2079,10 @@ mod tests {
         }
 
         let state = WebState {
+            repo: Arc::new(tokio::sync::RwLock::new(icelines_core::fixtures::test_repo_with(
+                icelines_core::fixtures::identity(42).build(),
+                icelines_core::fixtures::stats(42, 20252026, "EDM").build(),
+            ))),
             rinkcraft_reader: Some(Arc::new(Reader)),
             snapshots_root: Arc::new(Some(PathBuf::from("rinkcraft-fixture"))),
             ..WebState::new()
