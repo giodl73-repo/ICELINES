@@ -518,3 +518,10 @@ constructs the ledger document directly through the shared contract.
 Source adapters continue to own evidence validation and release the same
 public types through their existing import paths. The fetch dependency
 still includes concrete draft and landing adapters.
+
+## Rinkcraft event decoding boundary
+
+NHL EDGE observations, credited goalie actions, faceoff and pressure counts,
+and shot-method decoding now live alongside their source records. Refresh
+continues to own game capture and aggregation. The browser and existing
+sources callers retain their parser import paths.

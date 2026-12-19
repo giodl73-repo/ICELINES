@@ -204,7 +204,7 @@ async fn edge_observation(
     let mut selected = None;
     let mut reason = "NHL EDGE unavailable".to_string();
     let parse = |b: &[u8], c: &Capture| {
-        icelines_sources::nhl::edge::parse(
+        icelines_source_contract::rinkcraft_edge::parse(
             b,
             p.player_id,
             season,
@@ -506,7 +506,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
                 games_store,
                 request.season,
                 teams,
-                |bytes,id,season| Ok((icelines_sources::rinkcraft_skater_context::goal_assists(bytes,id,season)?,icelines_sources::rinkcraft_pressure::parse_game(bytes,id,season)?,icelines_sources::rinkcraft_shot_methods::parse_game(bytes,id,season)?)),
+                |bytes,id,season| Ok((icelines_sources::rinkcraft_skater_context::goal_assists(bytes,id,season)?,icelines_source_contract::rinkcraft_pressure::parse_game(bytes,id,season)?,icelines_source_contract::rinkcraft_shot_inputs::parse_game(bytes,id,season)?)),
             )
             .await?;
             let coverage_games=games.len() as u32;

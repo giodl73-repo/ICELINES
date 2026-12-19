@@ -1,7 +1,7 @@
 //! Source-complete ledger over selected finalized games. No capability scoring.
 use super::{Capture, Store};
 use crate::{nhl_api::NhlApiClient, teams::nhl_teams_for_season};
-use icelines_sources::nhl::goalie_puck;
+use icelines_source_contract::rinkcraft_goalie_events;
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::{
@@ -112,8 +112,13 @@ pub async fn refresh(r: Request) -> Result<Value, String> {
         offline: r.offline,
         client: NhlApiClient::production(),
     };
-    let (games, captures) =
-        capture_games(store, r.season, teams.clone(), goalie_puck::parse).await?;
+    let (games, captures) = capture_games(
+        store,
+        r.season,
+        teams.clone(),
+        rinkcraft_goalie_events::parse,
+    )
+    .await?;
     let captured_games = games.len();
     let mut summaries: BTreeMap<u64, Summary> = BTreeMap::new();
     for game in &games {
