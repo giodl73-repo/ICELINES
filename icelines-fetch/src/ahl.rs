@@ -2864,10 +2864,10 @@ pub fn affiliate_projection_input_from_snapshot(
     snapshot: &AhlRosterStatsSnapshot,
     nhl_team: &str,
     ahl_team: &str,
-    rule: icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput,
+    rule: icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput,
     enrichments: &[AhlProjectionPlayerEnrichment],
-) -> Result<icelines_core::view_model::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
-    use icelines_core::view_model::ahl_affiliate::{
+) -> Result<icelines_domain_kit::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
+    use icelines_domain_kit::ahl_affiliate::{
         AhlAffiliatePlayerInput, AhlAffiliateProjectionInput,
     };
 
@@ -2967,8 +2967,8 @@ pub fn affiliate_projection_input_from_snapshot(
         ahl_team: team.team_name.clone(),
         season: snapshot.season,
         rule,
-        pool_authority: icelines_core::AhlRosterPoolAuthority {
-            kind: icelines_core::AhlRosterPoolAuthorityKind::OfficialSnapshot,
+        pool_authority: icelines_domain_kit::ahl_affiliate::AhlRosterPoolAuthority {
+            kind: icelines_domain_kit::ahl_affiliate::AhlRosterPoolAuthorityKind::OfficialSnapshot,
             as_of: Some(snapshot.fetched_at.clone()),
             source_urls: vec![snapshot.roster_source_url.clone()],
             note: Some(format!(
@@ -3060,10 +3060,10 @@ pub fn affiliate_projection_input_from_reviewed_crosswalk(
     snapshot: &AhlRosterStatsSnapshot,
     nhl_team: &str,
     ahl_team: &str,
-    rule: icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput,
+    rule: icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput,
     crosswalk: &AhlIdentityCrosswalkView,
     facts: &[AhlProjectionPlayerFacts],
-) -> Result<icelines_core::view_model::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
+) -> Result<icelines_domain_kit::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
     validate_reviewed_ahl_identity_crosswalk(snapshot, ahl_team, crosswalk)?;
     let identities = crosswalk
         .rows
@@ -3431,10 +3431,10 @@ fn season_label(season: u32) -> Result<String, AhlFeedError> {
 }
 
 fn current_affiliates_for(season: u32) -> BTreeMap<String, String> {
-    if season != icelines_core::view_model::ahl_affiliate::CURRENT_AHL_AFFILIATION_SEASON {
+    if season != icelines_domain_kit::ahl_affiliate::CURRENT_AHL_AFFILIATION_SEASON {
         return BTreeMap::new();
     }
-    icelines_core::view_model::ahl_affiliate::current_ahl_affiliation_catalog()
+    icelines_domain_kit::ahl_affiliate::current_ahl_affiliation_catalog()
         .affiliations
         .into_iter()
         .map(|row| (row.ahl_team, row.nhl_team))
@@ -3668,7 +3668,7 @@ mod tests {
             &snapshot,
             "NYR",
             "Hartford Wolf Pack",
-            icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput::default(),
+            icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput::default(),
             &[enrichment],
         )
         .unwrap();
@@ -3676,13 +3676,13 @@ mod tests {
         assert_eq!(input.players[0].display_name, "Aidan Thompson");
         assert_eq!(
             input.pool_authority.kind,
-            icelines_core::AhlRosterPoolAuthorityKind::OfficialSnapshot
+            icelines_domain_kit::ahl_affiliate::AhlRosterPoolAuthorityKind::OfficialSnapshot
         );
         assert!(affiliate_projection_input_from_snapshot(
             &snapshot,
             "NYR",
             "Hartford Wolf Pack",
-            icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput::default(),
+            icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput::default(),
             &[],
         )
         .unwrap_err()
@@ -4295,7 +4295,7 @@ mod tests {
             &snapshot,
             "NYR",
             "Hartford Wolf Pack",
-            icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput::default(),
+            icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput::default(),
             &crosswalk,
             &[facts],
         )
