@@ -1918,6 +1918,7 @@ dependencies = [
  "chrono",
  "csv",
  "icelines-domain-kit",
+ "icelines-rinkcraft-kit",
  "serde",
  "serde_json",
  "sha2",

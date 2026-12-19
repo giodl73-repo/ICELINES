@@ -5,7 +5,7 @@ use icelines_core::view_model::{
     rinkcraft_skater_context::Context, rinkcraft_stat_scores as scores,
 };
 use icelines_source_contract::schema::SeasonPackage;
-use icelines_sources::rinkcraft_skater_context as context;
+use icelines_source_contract::rinkcraft_skater_context as context;
 use serde_json::{json, Value};
 use std::{fs, io::Cursor, path::PathBuf};
 
@@ -40,7 +40,7 @@ pub async fn capture(r: Request) -> Result<Value, String> {
     let toi = store
         .nhl("skater/timeonice", r.season, &mut receipts)
         .await?;
-    let players = icelines_sources::rinkcraft_stat_inputs::skater_inputs(
+    let players = icelines_source_contract::rinkcraft_stat_inputs::skater_inputs(
         r.season, &summary, &realtime, &penalties, &toi,
     )?;
     let url = format!(
@@ -50,7 +50,7 @@ pub async fn capture(r: Request) -> Result<Value, String> {
     receipts.push(capture);
     let csv = csv.ok_or("Missing skater CSV")?;
     let assists = context::season_assists(Cursor::new(&csv), r.season, &summary)?;
-    let mut defending = icelines_sources::rinkcraft_defending_context::parse(
+    let mut defending = icelines_source_contract::rinkcraft_defending_context::parse(
         Cursor::new(&csv),
         r.season,
         &players,
