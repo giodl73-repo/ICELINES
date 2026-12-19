@@ -571,3 +571,11 @@ ledger adapters through the source contract. Fetch retains evidence storage,
 coverage checks, replay cutoff handling, and sealing. Original audit entry
 points remain available with the same canonical adapters. The audit still
 uses concrete adapters for the remaining live source families.
+
+## Official NHL live-source audit adapter composition
+
+The CLI selects the draft-class, roster, player landing, and trade
+tracker adapter factories. The audit supplies the same capture times,
+source IDs, payload bytes, and verified hashes. Trade adapter outputs
+and their fragment conversion are shared source contracts. The AHL
+roster and historical review adapters still need separate composition.

@@ -24,6 +24,7 @@ pub mod moneypuck_skater_game;
 pub mod moneypuck_team_game;
 pub mod nhl;
 pub mod playoffs_bundle;
+pub mod prospect_live;
 pub mod prospect_population;
 pub mod prospect_review;
 pub mod reconciliation;
