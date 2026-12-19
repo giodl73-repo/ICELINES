@@ -126,3 +126,11 @@ Core retains scenario evaluation and re-exports the original public API.
 The serialized fields and existing content fingerprint calculation are
 preserved. BICK reports 39 possible fetch-to-core production references,
 down from 40.
+
+## Official identity acquisition and fantasy matchups
+
+Official identity acquisition now uses the source contract for candidate
+boards and unresolved identity workboards. The query contract owns the
+fantasy matchup week inputs and projections used by fetch and web. Core
+re-exports the existing matchup API. BICK reports 37 possible fetch-to-core
+production references, down from 39.

@@ -10,19 +10,19 @@ use crate::fletch::{
 };
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    build_official_identity_candidate_board, IdentityReviewWorkboardRow,
-    IdentityReviewWorkboardView, OfficialIdentityCandidateBoardView, OfficialIdentityCandidateRow,
-    OfficialIdentityCandidateStatus, OfficialIdentityCandidateView,
-    OfficialIdentityDraftCoordinates,
-};
 #[cfg(test)]
 use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
 use icelines_source_contract::identity_review::{
     IdentityReviewEvidence, IdentityReviewLedgerDocument, IdentityReviewLedgerRow,
     IDENTITY_REVIEW_LEDGER_V1,
 };
+use icelines_source_contract::identity_review_workboard::{
+    IdentityReviewWorkboardRow, IdentityReviewWorkboardView, IDENTITY_REVIEW_WORKBOARD_SCHEMA,
+};
 use icelines_source_contract::official_identity_candidates::{
+    build_official_identity_candidate_board, OfficialIdentityCandidateBoardView,
+    OfficialIdentityCandidateRow, OfficialIdentityCandidateStatus, OfficialIdentityCandidateView,
+    OfficialIdentityDraftCoordinates, OFFICIAL_IDENTITY_CANDIDATE_BOARD_SCHEMA,
     OfficialIdentityLandingDecoder, OfficialIdentityLandingRecord as LandingRecord,
 };
 use icelines_source_contract::source_facts::{
@@ -90,7 +90,7 @@ pub fn build_official_identity_review_ledger(
     reviewer: impl Into<String>,
     reviewed_at: DateTime<Utc>,
 ) -> Result<IdentityReviewLedgerDocument> {
-    if board.schema != icelines_core::OFFICIAL_IDENTITY_CANDIDATE_BOARD_SCHEMA
+    if board.schema != OFFICIAL_IDENTITY_CANDIDATE_BOARD_SCHEMA
         || board.evaluated_count != board.rows.len()
         || board.eligible_count
             != board
@@ -463,7 +463,7 @@ pub async fn acquire_official_identity_candidates_with_decoder(
 }
 
 fn validate_workboard(workboard: &IdentityReviewWorkboardView) -> Result<()> {
-    if workboard.schema != icelines_core::IDENTITY_REVIEW_WORKBOARD_SCHEMA
+    if workboard.schema != IDENTITY_REVIEW_WORKBOARD_SCHEMA
         || workboard.unresolved_count != workboard.rows.len()
     {
         anyhow::bail!("identity workboard schema or unresolved count is invalid");
@@ -887,7 +887,7 @@ fn hash(bytes: &[u8]) -> Result<ContentHash> {
 mod tests {
     use super::*;
     use chrono::TimeZone;
-    use icelines_core::{
+    use icelines_source_contract::identity_review_workboard::{
         IdentityReviewContextInput, IdentityReviewDraftCoordinates, IdentityReviewFamilyCount,
     };
     use icelines_sources::identity_review::IdentityReviewLedgerV1Adapter;
@@ -1137,7 +1137,7 @@ mod tests {
     async fn offline_mode_classifies_an_empty_cache_without_network() {
         let temp = tempfile::tempdir().unwrap();
         let workboard = IdentityReviewWorkboardView {
-            schema: icelines_core::IDENTITY_REVIEW_WORKBOARD_SCHEMA.to_owned(),
+            schema: IDENTITY_REVIEW_WORKBOARD_SCHEMA.to_owned(),
             evaluation_season: 20_262_027,
             source_package_id: "package".to_owned(),
             source_package_fingerprint: "a".repeat(64),
