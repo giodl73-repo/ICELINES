@@ -4,18 +4,20 @@ use std::path::Path;
 
 use anyhow::{bail, Context};
 use csv::StringRecord;
-use icelines_core::name::aliases::canonical_for;
-use icelines_domain_kit::name::normalize_name;
+use icelines_domain_kit::name::{aliases::canonical_for, normalize_name};
+use icelines_domain_kit::season::{Season, CURRENT_SEASON};
 use icelines_domain_kit::season_stats::SeasonType;
-use icelines_core::view_model::{
-    FantasyImportMode, FantasyImportRowInput, FantasyImportRowStatus, FantasyImportTeamInput,
-    FantasyImportTeamStatus, FantasyImportView, FantasyImportViewInput, SourceKind, ViewWarning,
-    WarningKind,
-};
-use icelines_core::{
-    model::{Position, Season},
-    RosterShapePlayerInput, RosterShapeStatus, RosterShapeValidationInput,
-    RosterShapeValidationView, CURRENT_SEASON,
+use icelines_domain_kit::teams::Position;
+use icelines_query_contract::{
+    fantasy_import::{
+        FantasyImportMode, FantasyImportRowInput, FantasyImportRowStatus, FantasyImportTeamInput,
+        FantasyImportTeamStatus, FantasyImportView, FantasyImportViewInput,
+    },
+    roster_shape::{
+        RosterShape, RosterShapePlayerInput, RosterShapeStatus, RosterShapeValidationInput,
+        RosterShapeValidationView,
+    },
+    view_context::{SourceKind, ViewWarning, WarningKind},
 };
 
 use crate::fantasy_db::{
@@ -671,7 +673,7 @@ fn import_warnings(
 
 fn validate_import_roster_shapes(
     league_name: &str,
-    shape: &icelines_core::RosterShape,
+    shape: &RosterShape,
     teams: &[FantasyImportTeamInput],
     rows: &[FantasyImportRowInput],
     existing_rosters: &BTreeMap<String, BTreeSet<String>>,

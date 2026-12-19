@@ -64,7 +64,7 @@ use crate::config::WebConfig;
 pub type WebFantasyReader = dyn FantasyReader<
     Daily = icelines_query_contract::fantasy_daily::FantasyDailyDeltaView,
     Matchup = icelines_query_contract::fantasy_matchup::FantasyMatchupWeekView,
-    RosterShape = icelines_core::RosterShapeValidationView,
+    RosterShape = icelines_query_contract::roster_shape::RosterShapeValidationView,
     Today = icelines_core::FantasyTodayV2View,
     Readiness = icelines_query_contract::fantasy_readiness::FantasyReadinessView,
     Workflow = icelines_query_contract::fantasy_readiness::FantasyReadinessWorkflow,
