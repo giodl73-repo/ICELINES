@@ -419,3 +419,13 @@ card types. Core preserves prior imports. AHL rollover, NHL goalie completion,
 and prospect career assembly consume the forecast contracts directly.
 BICK reports 12 possible production fetch-to-core files, down from 15.
 The manifest dependency remains.
+
+## Bench plans and player-line matchup evidence
+
+The query contract owns bench game plans, matchup roles, and player-line
+forecasts. Team roster membership and the league comparison window still
+come from the repository through the existing depth read interface.
+Fetch assembles and validates game-prediction evidence through the shared
+contract. Core preserves previous imports. BICK reports 10 possible
+production fetch-to-core files and 35 locations, down from 12 and 37.
+The three manifest findings remain.
