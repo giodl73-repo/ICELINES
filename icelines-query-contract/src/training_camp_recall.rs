@@ -2,9 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_query_contract::recall_camp::{
-    RecallCampForecast, RecallCampPlayerEvidence, RecallTrainingCamp,
-};
+use crate::recall_camp::{RecallCampForecast, RecallCampPlayerEvidence, RecallTrainingCamp};
 use sha2::{Digest, Sha256};
 
 use super::training_camp::{

@@ -2,9 +2,11 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
-    complete_lineup_goalies_from_training_camp, TeamLineupProjectionView,
-    TrainingCampAuthorityStatus, TrainingCampGoalieValueInput, TrainingCampLeagueForecastView,
+use icelines_query_contract::team_lineup::TeamLineupProjectionView;
+use icelines_query_contract::training_camp::{
+    complete_lineup_goalies_from_training_camp, TrainingCampAuthorityStatus,
+    TrainingCampGoalieValueInput, TrainingCampLeagueForecastView,
+    TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
 };
 use icelines_query_contract::{
     career_history::CareerGameType,
@@ -185,7 +187,7 @@ pub fn complete_lineup_goalies_with_training_camp(
     stats_season: u32,
     policy: &NhlGoalieTranslationPolicy,
 ) -> Result<Vec<TeamLineupProjectionView>, String> {
-    if camp.schema != icelines_core::view_model::training_camp::TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA
+    if camp.schema != TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA
         || lineups
             .iter()
             .any(|lineup| lineup.roster_season != camp.season)

@@ -410,3 +410,12 @@ Web and WASM call the same kit and core retains the previous imports. Frozen
 gameplay fixtures moved with the kit, retaining their exact contents. The
 Rinkcraft handler replaced 13 core call sites. BICK still reports two possible
 production web-to-core files because profile, history, and web state remain.
+
+## Training camp and lineup forecasts
+
+The query contract owns team ceilings, lineup projection, line combinations,
+and seeded training-camp forecasts. It reuses the existing scenario policy and
+card types. Core preserves prior imports. AHL rollover, NHL goalie completion,
+and prospect career assembly consume the forecast contracts directly.
+BICK reports 12 possible production fetch-to-core files, down from 15.
+The manifest dependency remains.
