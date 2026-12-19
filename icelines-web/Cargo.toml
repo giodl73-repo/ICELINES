@@ -10,6 +10,7 @@ path = "src/lib.rs"
 # `send-sync` drops the !Send + !Sync soft-lint on StatsRepository so
 # we can hold `Arc<RwLock<StatsRepository>>` in axum's State<_>. King.1.2.
 icelines-core = { path = "../icelines-core", features = ["send-sync"] }
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
 icelines-domain-kit = { path = "../icelines-domain-kit" }
 icelines-query-contract = { path = "../icelines-query-contract" }
 icelines-source-contract = { path = "../icelines-source-contract" }

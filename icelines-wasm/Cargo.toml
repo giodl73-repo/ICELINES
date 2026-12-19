@@ -12,6 +12,7 @@ sparse-storage = []
 
 [dependencies]
 icelines-core = { path = "../icelines-core" }
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
 icelines-query = { path = "../icelines-query" }
 icelines-sources = { path = "../icelines-sources" }
 serde.workspace = true

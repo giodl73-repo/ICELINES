@@ -2159,7 +2159,7 @@ fn game_response(value: Result<String, String>) -> Result<Response, WebError> {
 pub async fn post_game_character(
     axum::Json(payload): axum::Json<GameBuildPayload>,
 ) -> Result<Response, WebError> {
-    game_response(icelines_core::view_model::rinkcraft_game::build_from_json(
+    game_response(icelines_rinkcraft_kit::rinkcraft_game::build_from_json(
         &payload.rules.to_string(),
         &payload.request.to_string(),
     ))
@@ -2167,7 +2167,7 @@ pub async fn post_game_character(
 pub async fn post_import_game_character(
     axum::Json(payload): axum::Json<GameImportPayload>,
 ) -> Result<Response, WebError> {
-    game_response(icelines_core::view_model::rinkcraft_game::import_from_json(
+    game_response(icelines_rinkcraft_kit::rinkcraft_game::import_from_json(
         &payload.rules.to_string(),
         &payload.character.to_string(),
     ))
@@ -2201,7 +2201,7 @@ pub async fn get_game_rules() -> Result<Response, WebError> {
         });
     }
     let raw = std::fs::read_to_string(path).map_err(|e| WebError::Internal(e.into()))?;
-    let rules: icelines_core::view_model::rinkcraft_game::GameRules = serde_json::from_str(&raw)
+    let rules: icelines_rinkcraft_kit::rinkcraft_game::GameRules = serde_json::from_str(&raw)
         .map_err(|e| WebError::BadParam {
             param: "game_rules".into(),
             message: e.to_string(),
@@ -2229,7 +2229,7 @@ pub struct PossessionPayload {
 pub async fn post_possession(
     axum::Json(p): axum::Json<PossessionPayload>,
 ) -> Result<Response, WebError> {
-    let raw = icelines_core::view_model::rinkcraft_possession::from_json(
+    let raw = icelines_rinkcraft_kit::rinkcraft_possession::from_json(
         &p.character_rules.to_string(),
         &p.rules.to_string(),
         &p.request.to_string(),
@@ -2273,7 +2273,7 @@ pub async fn get_possession_rules() -> Result<Response, WebError> {
             hint: None,
         });
     }
-    let rules: icelines_core::view_model::rinkcraft_possession::Rules = serde_json::from_str(&raw)
+    let rules: icelines_rinkcraft_kit::rinkcraft_possession::Rules = serde_json::from_str(&raw)
         .map_err(|e| WebError::BadParam {
             param: "possession_rules".into(),
             message: e.to_string(),
@@ -2314,7 +2314,7 @@ pub async fn post_export_possession(
     axum::Json(p): axum::Json<PossessionPayload>,
 ) -> Result<Response, WebError> {
     possession_replay_response(
-        icelines_core::view_model::rinkcraft_possession::export_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_possession::export_replay_from_json(
             &p.character_rules.to_string(),
             &p.rules.to_string(),
             &p.request.to_string(),
@@ -2325,7 +2325,7 @@ pub async fn post_import_possession(
     axum::Json(p): axum::Json<PossessionReplayPayload>,
 ) -> Result<Response, WebError> {
     possession_replay_response(
-        icelines_core::view_model::rinkcraft_possession::import_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_possession::import_replay_from_json(
             &p.replay.to_string(),
         ),
     )
@@ -2347,7 +2347,7 @@ pub async fn post_inspect_possession(
     axum::Json(p): axum::Json<PossessionInspectPayload>,
 ) -> Result<Response, WebError> {
     possession_replay_response(
-        icelines_core::view_model::rinkcraft_possession::inspect_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_possession::inspect_replay_from_json(
             &p.replay.to_string(),
             p.step,
         ),
@@ -2357,7 +2357,7 @@ pub async fn post_branch_possession(
     axum::Json(p): axum::Json<PossessionBranchPayload>,
 ) -> Result<Response, WebError> {
     possession_replay_response(
-        icelines_core::view_model::rinkcraft_possession::branch_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_possession::branch_replay_from_json(
             &p.replay.to_string(),
             &p.fork.to_string(),
         ),
@@ -2367,7 +2367,7 @@ pub async fn post_compare_possession(
     axum::Json(p): axum::Json<PossessionReplayPayload>,
 ) -> Result<Response, WebError> {
     possession_replay_response(
-        icelines_core::view_model::rinkcraft_plan_compare::compare_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_plan_compare::compare_replay_from_json(
             &p.replay.to_string(),
         ),
     )
@@ -2375,7 +2375,7 @@ pub async fn post_compare_possession(
 pub async fn post_unit_studio(
     axum::Json(p): axum::Json<serde_json::Value>,
 ) -> Result<Response, WebError> {
-    let raw = icelines_core::view_model::rinkcraft_unit_studio::from_json(&p.to_string()).map_err(
+    let raw = icelines_rinkcraft_kit::rinkcraft_unit_studio::from_json(&p.to_string()).map_err(
         |message| WebError::BadParam {
             param: "unit_scene".into(),
             message,
@@ -2418,7 +2418,7 @@ fn read_unit_asset(env: &str, max: usize) -> Result<String, WebError> {
 }
 pub async fn get_unit_blueprint() -> Result<Response, WebError> {
     let raw = read_unit_asset("ICELINES_RINKCRAFT_UNIT_BLUEPRINT", 256 * 1024)?;
-    let value: icelines_core::view_model::rinkcraft_units::Blueprint =
+    let value: icelines_rinkcraft_kit::rinkcraft_units::Blueprint =
         serde_json::from_str(&raw).map_err(|e| WebError::BadParam {
             param: "unit_blueprint".into(),
             message: e.to_string(),
@@ -2439,7 +2439,7 @@ pub async fn get_unit_blueprint() -> Result<Response, WebError> {
 }
 pub async fn get_unit_rules() -> Result<Response, WebError> {
     let raw = read_unit_asset("ICELINES_RINKCRAFT_UNIT_RULES", 8192)?;
-    let value: icelines_core::view_model::rinkcraft_units::Rules = serde_json::from_str(&raw)
+    let value: icelines_rinkcraft_kit::rinkcraft_units::Rules = serde_json::from_str(&raw)
         .map_err(|e| WebError::BadParam {
             param: "unit_rules".into(),
             message: e.to_string(),
