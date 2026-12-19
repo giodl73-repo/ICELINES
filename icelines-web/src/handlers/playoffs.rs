@@ -4,12 +4,9 @@ use askama::Template;
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
+use icelines_query_contract::playoffs::{PlayoffsBracketInput, PlayoffsRoundRow, PlayoffsSeriesRow, PlayoffsView};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{
-    PlayoffsBracketInput, PlayoffsGameInput, PlayoffsRoundInput, PlayoffsRoundRow,
-    PlayoffsSeriesInput, PlayoffsSeriesRow, PlayoffsView,
-};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 pub(super) struct PlayoffsResult {
@@ -88,7 +85,7 @@ pub(super) async fn build_playoffs_result(state: &WebState) -> PlayoffsResult {
 
     let (bracket, source_label, fetch_error) = if let Some(bracket) = bundled {
         (
-            playoff_bracket_input(bracket),
+            PlayoffsBracketInput::from(bracket),
             "historical bundle".to_owned(),
             None,
         )
@@ -110,7 +107,7 @@ pub(super) async fn build_playoffs_result(state: &WebState) -> PlayoffsResult {
         } else {
             match state.calendar().live_playoffs(year).await {
                 Ok(bracket) => (
-                    playoff_bracket_input(bracket),
+                    PlayoffsBracketInput::from(bracket),
                     format!("live · /v1/playoff-bracket/{year}"),
                     None,
                 ),
@@ -137,48 +134,6 @@ pub(super) async fn build_playoffs_result(state: &WebState) -> PlayoffsResult {
         rounds: view.rounds.iter().map(playoffs_round_from_view).collect(),
         empty: view.empty,
         fetch_error,
-    }
-}
-
-fn playoff_bracket_input(bracket: icelines_source_contract::playoff_bracket::PlayoffBracket) -> PlayoffsBracketInput {
-    PlayoffsBracketInput {
-        rounds: bracket
-            .rounds
-            .into_iter()
-            .map(|round| PlayoffsRoundInput {
-                round_number: round.round_number,
-                label: round.label,
-                series: round
-                    .series
-                    .into_iter()
-                    .map(|series| PlayoffsSeriesInput {
-                        letter: series.letter,
-                        top_abbrev: series.top_seed_abbrev,
-                        top_name: series.top_seed_name,
-                        top_wins: series.top_seed_wins,
-                        top_seed_rank: series.top_seed_rank,
-                        bottom_abbrev: series.bottom_seed_abbrev,
-                        bottom_name: series.bottom_seed_name,
-                        bottom_wins: series.bottom_seed_wins,
-                        bottom_seed_rank: series.bottom_seed_rank,
-                        winner_abbrev: series.winner_abbrev,
-                        conference: series.conference,
-                        games: series
-                            .games
-                            .into_iter()
-                            .map(|game| PlayoffsGameInput {
-                                date: game.date,
-                                home_abbrev: game.home_abbrev,
-                                away_abbrev: game.away_abbrev,
-                                home_score: game.home_score,
-                                away_score: game.away_score,
-                                series_after: game.series_after,
-                            })
-                            .collect(),
-                    })
-                    .collect(),
-            })
-            .collect(),
     }
 }
 

@@ -6,12 +6,11 @@
 //! a populated bracket year-round, not an empty frame in the offseason.
 
 use anyhow::{Context, Result};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    PlayoffsBracketInput, PlayoffsGameInput, PlayoffsRoundInput, PlayoffsSeriesInput, PlayoffsView,
-    ViewContext, ViewWindow,
-};
+use icelines_query_contract::playoffs::{PlayoffsBracketInput, PlayoffsView};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
+
 use icelines_fetch::bundled;
 use icelines_fetch::playoffs_bundle::PlayoffsBundle;
 
@@ -64,50 +63,8 @@ pub(crate) fn playoffs_view_from_bundle(bundle: &PlayoffsBundle) -> PlayoffsView
         ViewContext::new(ViewWindow::new(Season(season), SeasonType::Playoff)),
         bundle.season.clone(),
         "historical bundle".to_string(),
-        playoff_bracket_input(bundle.to_bracket()),
+        PlayoffsBracketInput::from(bundle.to_bracket()),
     )
-}
-
-fn playoff_bracket_input(bracket: icelines_fetch::nhl_api::PlayoffBracket) -> PlayoffsBracketInput {
-    PlayoffsBracketInput {
-        rounds: bracket
-            .rounds
-            .into_iter()
-            .map(|round| PlayoffsRoundInput {
-                round_number: round.round_number,
-                label: round.label,
-                series: round
-                    .series
-                    .into_iter()
-                    .map(|series| PlayoffsSeriesInput {
-                        letter: series.letter,
-                        top_abbrev: series.top_seed_abbrev,
-                        top_name: series.top_seed_name,
-                        top_wins: series.top_seed_wins,
-                        top_seed_rank: series.top_seed_rank,
-                        bottom_abbrev: series.bottom_seed_abbrev,
-                        bottom_name: series.bottom_seed_name,
-                        bottom_wins: series.bottom_seed_wins,
-                        bottom_seed_rank: series.bottom_seed_rank,
-                        winner_abbrev: series.winner_abbrev,
-                        conference: series.conference,
-                        games: series
-                            .games
-                            .into_iter()
-                            .map(|game| PlayoffsGameInput {
-                                date: game.date,
-                                home_abbrev: game.home_abbrev,
-                                away_abbrev: game.away_abbrev,
-                                home_score: game.home_score,
-                                away_score: game.away_score,
-                                series_after: game.series_after,
-                            })
-                            .collect(),
-                    })
-                    .collect(),
-            })
-            .collect(),
-    }
 }
 
 /// Pick a default season — most recent COMPLETED playoff. We walk

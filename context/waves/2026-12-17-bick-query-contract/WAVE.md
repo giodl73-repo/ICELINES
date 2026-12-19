@@ -65,3 +65,11 @@ checks shared by capture validation and reports. The query contract aggregates
 those validated records into ranked rows. CLI and web use the same projection.
 Core and the source contract re-export their existing public paths. BICK reports
 24 possible production files on the web-to-core dependency, down from 25.
+
+## Playoff bracket projection
+
+The domain kit owns portable bracket and game records. The source contract
+retains the NHL parser and re-exports its existing record paths. The query
+contract owns the shared bracket conversion and report projection used by
+web, CLI, and TUI. Core re-exports the existing public view API. BICK now
+reports 23 possible production files on the web-to-core dependency.
