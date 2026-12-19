@@ -240,7 +240,7 @@ fn leader_row(
                 None,
             ),
         ],
-        catalog_metrics: catalog_metrics(player),
+        catalog_metrics: catalog_metrics(player.stats),
         tokens: if player.stats.pace_score().is_some() {
             vec![SemanticToken::SupportingEvidence]
         } else {
@@ -249,12 +249,12 @@ fn leader_row(
     }
 }
 
-fn catalog_metrics(player: &PlayerRead<'_, impl SeasonStatsRead + ?Sized>) -> Vec<MetricCell> {
+pub(crate) fn catalog_metrics(stats: &(impl SeasonStatsRead + ?Sized)) -> Vec<MetricCell> {
     StatId::all()
         .iter()
         .map(|sid| {
             let value = sid
-                .read(player.stats)
+                .read(stats)
                 .map(metric_value_for_stat_unit(sid.unit()))
                 .unwrap_or(MetricValue::Missing);
             MetricCell {

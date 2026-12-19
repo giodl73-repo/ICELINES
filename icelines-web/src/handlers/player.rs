@@ -4,13 +4,12 @@ use askama::Template;
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::identity::PlayerId;
+use icelines_domain_kit::{identity::PlayerId, metrics::{MetricCell, MetricValue}, name::normalize_name};
 use icelines_query_contract::career_history::CareerStint;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::stats_repository::StatsRepository;
-use icelines_core::{
-    MetricCell, MetricValue, PlayerCardView, PlayerCareerSummary, PlayerPreNhlCareerRow,
+use icelines_query_contract::player_card::{
+    PlayerCardView, PlayerCareerSummary, PlayerPreNhlCareerRow,
     PlayerSeasonSummary,
 };
 use serde::Deserialize;
@@ -31,11 +30,11 @@ pub async fn get_player_by_name(
     Path(name): Path<String>,
     Query(query): Query<PlayerByNameQuery>,
 ) -> Response {
-    let normalized_name = icelines_core::name::normalize_name(&name);
+    let normalized_name = normalize_name(&name);
     let mut candidates: Vec<_> = state.players().candidates(&name)
         .into_iter()
         .filter(|candidate| {
-            icelines_core::name::normalize_name(&candidate.full_name) == normalized_name
+            normalize_name(&candidate.full_name) == normalized_name
         })
         .collect();
 
@@ -154,7 +153,7 @@ pub async fn build_player_template(state: &WebState, id: u32) -> Result<PlayerTe
 
     let (view, compare_suggestions) = {
         let repo = state.repo.read().await;
-        let mut local_repo = player_local_repo(&repo, pid);
+        let mut local_repo = repo.snapshot_player(pid);
         if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
             eprintln!(
                 "warn: career fan-out for pid={id} failed: {e} — \
@@ -203,30 +202,6 @@ fn not_found_page(msg: String) -> Response {
         )),
     )
         .into_response()
-}
-
-fn player_local_repo(shared: &StatsRepository, pid: PlayerId) -> StatsRepository {
-    let mut local = StatsRepository::with_lru_cap(shared.lru_cap());
-    if let Some(identity) = shared.identity(pid) {
-        if let Err(err) = local.upsert_identity(identity.clone()) {
-            eprintln!(
-                "warn: local player repo identity merge for pid={} failed: {err}",
-                pid.0
-            );
-        }
-    }
-    if let Some(contract) = shared.contract(pid) {
-        local.upsert_contract(pid, contract.clone());
-    }
-    for stats in shared.iter_stats().filter(|stats| stats.player_id == pid) {
-        if let Err(err) = local.upsert_stats(stats.clone()) {
-            eprintln!(
-                "warn: local player repo stat copy for pid={} failed: {err}",
-                pid.0
-            );
-        }
-    }
-    local
 }
 
 // Shared player page projectors.
@@ -526,7 +501,7 @@ pub struct PlayerData {
 }
 
 /// Phase Calder.3 — one pre-NHL stint for the JSON twin.
-/// Mirrors `icelines_core::career_history::CareerStint` but
+/// Mirrors `CareerStint` but
 /// flattened to the fields the player card actually shows.
 #[derive(Debug, serde::Serialize)]
 pub struct PreNhlStint {
@@ -637,7 +612,7 @@ pub async fn get_player_json(State(state): State<WebState>, Path(id): Path<u32>)
 
     let mut view = {
         let repo = state.repo.read().await;
-        let mut local_repo = player_local_repo(&repo, pid);
+        let mut local_repo = repo.snapshot_player(pid);
         if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
             eprintln!(
                 "warn: career fan-out for pid={id} failed: {e} — \

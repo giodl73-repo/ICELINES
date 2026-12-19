@@ -341,3 +341,12 @@ The web leaderboard's point-mode renderer now reads borrowed player facts
 and point totals through the query contracts. It keeps the same formatting
 and authority for even-strength points, missing rates, and headshots. BICK
 reports 11 possible web-to-core source files, down from 12.
+
+## Player cards, comparison, and scouting reports
+
+The query contract owns player card, comparison, and scouting report
+projections. The repository supplies borrowed statistics and retains the
+temporary per-player snapshot used for career hydration. The card reuses the
+shared leaderboard catalog metrics rendering. Player, comparison, and
+scouting handlers now import the contracts directly. BICK reports eight
+possible web-to-core source files, down from 11.

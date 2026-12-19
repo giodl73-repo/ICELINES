@@ -277,6 +277,32 @@ impl StatsRepository {
         Some(self.career_filtered(id, Some(SeasonType::Playoff)))
     }
 
+    /// Copy one player's loaded rows into a separate repository for career hydration.
+    pub fn snapshot_player(&self, pid: PlayerId) -> Self {
+        let mut local = StatsRepository::with_lru_cap(self.lru_cap());
+        if let Some(identity) = self.identity(pid) {
+            if let Err(err) = local.upsert_identity(identity.clone()) {
+                eprintln!(
+                    "warn: local player repo identity merge for pid={} failed: {err}",
+                    pid.0
+                );
+            }
+        }
+        if let Some(contract) = self.contract(pid) {
+            local.upsert_contract(pid, contract.clone());
+        }
+        for stats in self.iter_stats().filter(|stats| stats.player_id == pid) {
+            if let Err(err) = local.upsert_stats(stats.clone()) {
+                eprintln!(
+                    "warn: local player repo stat copy for pid={} failed: {err}",
+                    pid.0
+                );
+            }
+        }
+        local
+    }
+
+
     pub fn career_all<'a>(
         &'a self,
         id: PlayerId,
