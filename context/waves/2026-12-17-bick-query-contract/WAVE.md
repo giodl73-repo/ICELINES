@@ -350,3 +350,11 @@ temporary per-player snapshot used for career hydration. The card reuses the
 shared leaderboard catalog metrics rendering. Player, comparison, and
 scouting handlers now import the contracts directly. BICK reports eight
 possible web-to-core source files, down from 11.
+
+## Signals projection ownership
+
+The query contract owns the Signals metrics, evidence rules, and player and
+team projections over borrowed season statistics. Web routes use those
+contracts and reuse the repository's player snapshot for career hydration.
+Core preserves the original import paths. BICK reports seven possible
+web-to-core source files, down from eight.
