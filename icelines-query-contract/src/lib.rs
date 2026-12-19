@@ -25,6 +25,7 @@ pub mod player_awards;
 pub mod player_contract;
 pub mod player_directory;
 pub mod player_read;
+pub mod playoffs;
 pub mod points;
 pub mod poach;
 pub mod query_provider;
