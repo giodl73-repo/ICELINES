@@ -210,3 +210,10 @@ interpretation. The query contract builds scoring reports, player and team
 profiles, and tonight views from those observations. Fetch and web now
 consume the shared types directly. The original core and source contract
 paths still export the same public API.
+
+## Fantasy import and roster validation
+
+The domain kit owns the player first-name aliases used during fantasy
+import. The query contract owns roster slot validation and import preview
+records. Fetch retains CSV decoding and database writes and imports the
+shared logic directly. Existing core paths continue to expose the same API.
