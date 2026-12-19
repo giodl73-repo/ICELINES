@@ -26,6 +26,7 @@ pub mod fantasy_today;
 pub mod identity;
 pub mod leaderboard;
 pub mod line_chemistry;
+pub mod nhl_goalie_translation;
 pub mod management_behavior;
 pub mod mutation;
 pub mod organizational_prospect;
