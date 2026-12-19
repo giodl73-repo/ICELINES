@@ -21,6 +21,7 @@ pub mod favorites_evidence;
 pub mod fantasy;
 pub mod identity;
 pub mod leaderboard;
+pub mod line_chemistry;
 pub mod management_behavior;
 pub mod mutation;
 pub mod player_awards;
