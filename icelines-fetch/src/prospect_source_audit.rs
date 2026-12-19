@@ -17,13 +17,10 @@ use icelines_source_contract::source_facts::{
     SourceInputRecord, SourceObjectState, SourcePackage, SourceRunManifest,
 };
 use icelines_domain_kit::teams::CANONICAL_TEAMS;
-use icelines_sources::ahl::roster_stats::{
-    AhlRosterStatsOutput, AhlRosterStatsV1Adapter, AHL_PROVIDER as SOURCE_AHL_PROVIDER,
-};
-use icelines_sources::compat::ahl_identity_review_v1::AhlIdentityReviewV1Adapter;
+use icelines_source_contract::ahl_hockeytech::AHL_PROVIDER as SOURCE_AHL_PROVIDER;
 use icelines_source_contract::fragment::SourcePackageFragment;
 use icelines_source_contract::prospect_live::{
-    DraftAuditAdapter, LandingAuditAdapter, ProspectLiveAdapters, RosterAuditAdapter, TradeAuditAdapter,
+    DraftAuditAdapter, LandingAuditAdapter, RosterAuditAdapter, TradeAuditAdapter,
 };
 use icelines_source_contract::prospect_population::{
     PopulationObjectResult, ProspectPopulationScope, ProspectPopulationSourceFamily,
@@ -31,7 +28,8 @@ use icelines_source_contract::prospect_population::{
 use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
 use icelines_source_contract::identity_review::IdentityReviewLedgerOutput;
 use icelines_source_contract::prospect_review::{
-    CampParticipationLedgerOutput, ContractControlLedgerOutput, ProspectReviewAdapters,
+    AhlReviewAdapter, AhlRosterStatsOutput, CampParticipationLedgerOutput,
+    ContractControlLedgerOutput, ProspectAuditAdapters,
 };
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
@@ -81,12 +79,11 @@ pub enum ProspectSourceAuditError {
 mod review_compat;
 pub use review_compat::{
     run_prospect_source_audit, run_prospect_source_audit_with_artifacts,
-    run_prospect_source_audit_with_review_adapters,
+    run_prospect_source_audit_with_adapters, run_prospect_source_audit_with_review_adapters,
 };
 
-pub async fn run_prospect_source_audit_with_adapters(
-    live_adapters: ProspectLiveAdapters,
-    review_adapters: ProspectReviewAdapters<'_>,
+pub async fn run_prospect_source_audit_with_source_adapters(
+    adapters: ProspectAuditAdapters<'_>,
     client: &NhlApiClient,
     store: &SourcePackageStore,
     catalog: &ProspectSourceCatalog,
@@ -99,8 +96,7 @@ pub async fn run_prospect_source_audit_with_adapters(
         .map(OrganizationId::try_new)
         .collect::<Result<Vec<_>, _>>()?;
     run_for_organizations(
-        live_adapters,
-        review_adapters,
+        adapters,
         client,
         store,
         catalog,
@@ -112,8 +108,7 @@ pub async fn run_prospect_source_audit_with_adapters(
 }
 
 async fn run_for_organizations(
-    live_adapters: ProspectLiveAdapters,
-    review_adapters: ProspectReviewAdapters<'_>,
+    adapters: ProspectAuditAdapters<'_>,
     client: &NhlApiClient,
     store: &SourcePackageStore,
     catalog: &ProspectSourceCatalog,
@@ -159,7 +154,7 @@ async fn run_for_organizations(
         let bytes = store.read_capture(&acquired.content_hash)?;
         let parsed = match family {
             "nhl_draft" => parse_draft(
-                live_adapters.draft,
+                adapters.live.draft,
                 catalog,
                 acquired,
                 &bytes,
@@ -167,14 +162,14 @@ async fn run_for_organizations(
                 &mut acquisition.results,
             ),
             "nhl_transaction_publication" => parse_trades(
-                live_adapters.trade,
+                adapters.live.trade,
                 catalog,
                 acquired,
                 &bytes,
                 &organizations,
                 &mut acquisition.results,
             ),
-            "nhl_current_assignment" => parse_roster(live_adapters.roster, acquired, &bytes, &mut acquisition.results),
+            "nhl_current_assignment" => parse_roster(adapters.live.roster, acquired, &bytes, &mut acquisition.results),
             _ => continue,
         };
         match parsed {
@@ -201,6 +196,7 @@ async fn run_for_organizations(
     }
     if let Some(bytes) = artifacts.ahl_roster_snapshot.as_deref() {
         let (output, evidence) = parse_ahl_snapshot(
+            adapters.ahl_roster,
             catalog,
             store,
             bytes,
@@ -216,6 +212,7 @@ async fn run_for_organizations(
         let registry_url = artifacts.ahl_review_registry_url.as_deref();
         for review in &artifacts.ahl_identity_reviews {
             let (mut decisions, evidence) = parse_ahl_identity_review(
+                adapters.ahl_review,
                 catalog,
                 store,
                 review,
@@ -237,7 +234,7 @@ async fn run_for_organizations(
 
     if let Some(bytes) = artifacts.contract_control_ledger.as_deref() {
         let (fragment, evidence) = parse_contract_control_ledger(
-            review_adapters.contract_control,
+            adapters.review.contract_control,
             catalog,
             store,
             bytes,
@@ -254,7 +251,7 @@ async fn run_for_organizations(
 
     if let Some(bytes) = artifacts.camp_participation_ledger.as_deref() {
         let (fragment, evidence) = parse_camp_participation_ledger(
-            review_adapters.camp_participation,
+            adapters.review.camp_participation,
             catalog,
             store,
             bytes,
@@ -276,7 +273,7 @@ async fn run_for_organizations(
             input.knowledge_cutoff
         };
         let (fragment, mut inputs) = acquire_roster_player_landings(
-            live_adapters.landing,
+            adapters.live.landing,
             store,
             cache_root,
             &roster_players,
@@ -291,7 +288,7 @@ async fn run_for_organizations(
 
     for bytes in &artifacts.identity_review_ledgers {
         let (mut decisions, evidence) =
-            parse_identity_review_ledger(review_adapters.identity_review, catalog, store, bytes)?;
+            parse_identity_review_ledger(adapters.review.identity_review, catalog, store, bytes)?;
         identity_review_decisions.append(&mut decisions);
         package_inputs.push(input_record(
             evidence,
@@ -346,6 +343,7 @@ async fn run_for_organizations(
 }
 
 fn parse_ahl_snapshot(
+    adapter: &dyn SourceAdapter<Output = AhlRosterStatsOutput>,
     catalog: &ProspectSourceCatalog,
     store: &SourcePackageStore,
     bytes: &[u8],
@@ -365,7 +363,6 @@ fn parse_ahl_snapshot(
         )));
     }
     let content_hash = store.store_capture(bytes)?;
-    let adapter = AhlRosterStatsV1Adapter;
     let descriptor = adapter.descriptor();
     let output = adapter
         .parse(SourceInput::new(
@@ -813,6 +810,7 @@ fn exact_draft_identity_decisions(
 }
 
 fn parse_ahl_identity_review(
+    build_adapter: AhlReviewAdapter,
     catalog: &ProspectSourceCatalog,
     store: &SourcePackageStore,
     bytes: &[u8],
@@ -852,7 +850,7 @@ fn parse_ahl_identity_review(
                 })
         })?;
     let content_hash = store.store_capture(bytes)?;
-    let adapter = AhlIdentityReviewV1Adapter::new(
+    let adapter = build_adapter(
         catalog.season,
         &review.ahl_team,
         captured_at,
@@ -1295,8 +1293,7 @@ mod tests {
         let directory = TempDir::new().unwrap();
         let store = SourcePackageStore::new(directory.path());
         let package = run_for_organizations(
-            icelines_sources::prospect_live::canonical_prospect_live_adapters(),
-            icelines_sources::prospect_review::canonical_prospect_review_adapters(),
+            icelines_sources::prospect_review::canonical_prospect_audit_adapters(),
             &NhlApiClient::new(server.base_url(), server.base_url()).with_retry_params(0, 0, 0),
             &store,
             &catalog,
