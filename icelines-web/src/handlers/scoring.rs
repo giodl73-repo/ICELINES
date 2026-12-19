@@ -6,18 +6,22 @@ use axum::response::{Html, IntoResponse, Response};
 use chrono::{NaiveDate, Utc};
 use icelines_core::identity::PlayerId;
 use icelines_core::model::{Season, TeamAbbr};
-use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
-    GameScoringReportView, PlayerScoringPaceMetric, PlayerScoringPaceRow,
-    PlayerScoringPaceSampleStatus, PlayerScoringPaceView, PlayerScoringProfileView,
-    ScoringEventInput, ScoringEventSummary, ScoringShooterSummary, ScoringSplitSummary,
-    ShotEventKind, TeamScoringProfileView,
+    PlayerScoringPaceMetric, PlayerScoringPaceRow, PlayerScoringPaceSampleStatus,
+    PlayerScoringPaceView,
 };
+use icelines_domain_kit::gamecenter_scoring::{ScoringEventInput, ShotEventKind, StrengthState};
 use icelines_query_contract::scoring::ScoringRead;
 use icelines_query_contract::scoring_outlook::{
     TeamScoringOutlookMetric, TeamScoringOutlookRow, TeamScoringOutlookSourceStatus,
     TeamScoringOutlookView,
 };
+use icelines_query_contract::scoring_projection::{
+    GameScoringReportView, PlayerScoringProfileView, ScoringEventSummary, ScoringShooterSummary,
+    ScoringSplitSummary, TeamScoringProfileView, TonightFavoritePlayerScoringRow,
+    TonightFavoriteTeamScoringRow, TonightScoringIntelView,
+};
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::view_context::{
     Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
@@ -486,7 +490,7 @@ async fn build_player_scoring_view(
         String,
         Season,
         SeasonType,
-        icelines_core::PlayerScoringProfileView,
+        PlayerScoringProfileView,
     ),
     Box<Response>,
 > {
@@ -554,7 +558,7 @@ async fn build_player_outlook_view(
 async fn build_tonight_intel_view(
     state: &WebState,
     q: &TonightIntelQuery,
-) -> Result<(String, icelines_core::TonightScoringIntelView), Box<Response>> {
+) -> Result<(String, TonightScoringIntelView), Box<Response>> {
     let (active_label, season, season_type) = active_window(state).await?;
     let date = q
         .date
@@ -585,7 +589,7 @@ async fn build_tonight_intel_view(
         )
     })? {
         Some(view) => view,
-        None => icelines_core::TonightScoringIntelView::from_favorites(
+        None => TonightScoringIntelView::from_favorites(
             context,
             date.clone(),
             0,
@@ -593,7 +597,7 @@ async fn build_tonight_intel_view(
             &[],
             favorite_teams
                 .iter()
-                .map(|team| icelines_core::TonightFavoriteTeamScoringRow {
+                .map(|team| TonightFavoriteTeamScoringRow {
                     team: team.to_ascii_uppercase(),
                     events_loaded: 0,
                     summary: ScoringEventSummary::default(),
@@ -602,7 +606,7 @@ async fn build_tonight_intel_view(
             favorite_players
                 .iter()
                 .map(
-                    |(key, player_id)| icelines_core::TonightFavoritePlayerScoringRow {
+                    |(key, player_id)| TonightFavoritePlayerScoringRow {
                         player_key: key.clone(),
                         player_id: *player_id,
                         events_loaded: 0,
@@ -715,7 +719,7 @@ fn team_scoring_page(
 }
 
 fn player_scoring_page(
-    view: &icelines_core::PlayerScoringProfileView,
+    view: &PlayerScoringProfileView,
     season: Season,
     season_type: SeasonType,
 ) -> ScoringReportPage {
@@ -804,7 +808,7 @@ fn team_outlook_page(view: &TeamScoringOutlookView) -> ScoringOutlookPage {
     }
 }
 
-fn tonight_intel_page(view: &icelines_core::TonightScoringIntelView) -> TonightIntelPage {
+fn tonight_intel_page(view: &TonightScoringIntelView) -> TonightIntelPage {
     let source_loaded = source_loaded(&view.context.source_state);
     TonightIntelPage {
         date: view.date.clone(),
@@ -1101,9 +1105,9 @@ fn split_rows(rows: &[ScoringSplitSummary]) -> Vec<ScoringSplitTemplateRow> {
             owner_strength_state: row
                 .owner_strength_state
                 .map(|state| match state {
-                    icelines_core::StrengthState::EvenStrength => "even-strength",
-                    icelines_core::StrengthState::PowerPlay => "power-play",
-                    icelines_core::StrengthState::PenaltyKill => "penalty-kill",
+                    StrengthState::EvenStrength => "even-strength",
+                    StrengthState::PowerPlay => "power-play",
+                    StrengthState::PenaltyKill => "penalty-kill",
                 })
                 .unwrap_or("")
                 .to_string(),
@@ -1143,9 +1147,9 @@ fn event_row(event: &ScoringEventInput) -> ScoringEventTemplateRow {
         owner_strength_state: event
             .owner_strength_state()
             .map(|state| match state {
-                icelines_core::StrengthState::EvenStrength => "even-strength",
-                icelines_core::StrengthState::PowerPlay => "power-play",
-                icelines_core::StrengthState::PenaltyKill => "penalty-kill",
+                StrengthState::EvenStrength => "even-strength",
+                StrengthState::PowerPlay => "power-play",
+                StrengthState::PenaltyKill => "penalty-kill",
             })
             .unwrap_or("")
             .to_string(),

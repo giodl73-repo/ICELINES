@@ -1,15 +1,18 @@
 use std::path::Path;
 
 use anyhow::Result;
-use icelines_core::{
-    GameScoringReportView, PlayerScoringProfileView, ScoringEventInput, ScoringEventSummary,
-    TeamScoringOutlookSourceStatus, TeamScoringOutlookView, TeamScoringProfileView,
-    TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow, TonightScoringIntelView,
-    ViewContext,
-};
+use icelines_domain_kit::gamecenter_scoring::ScoringEventInput;
 use icelines_domain_kit::identity::GameId;
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;
+use icelines_query_contract::scoring_outlook::{
+    TeamScoringOutlookSourceStatus, TeamScoringOutlookView,
+};
+use icelines_query_contract::scoring_projection::{
+    GameScoringReportView, PlayerScoringProfileView, ScoringEventSummary, TeamScoringProfileView,
+    TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow, TonightScoringIntelView,
+};
+use icelines_query_contract::view_context::ViewContext;
 
 use icelines_query_contract::scoring::{ScoringRead, ScoringReader};
 
@@ -352,10 +355,10 @@ mod tests {
 
     use chrono::Utc;
     use icelines_core::freshness::{FetchSource, Freshness, Ttl};
+    use icelines_core::{Completeness, SourceKind, ViewWindow};
+    use icelines_domain_kit::gamecenter_scoring::ShotEventKind;
     use icelines_domain_kit::season::Season;
     use icelines_domain_kit::season_stats::SeasonType;
-    use icelines_core::ShotEventKind;
-    use icelines_core::{Completeness, SourceKind, ViewWindow};
     use serde_json::json;
 
     use super::*;

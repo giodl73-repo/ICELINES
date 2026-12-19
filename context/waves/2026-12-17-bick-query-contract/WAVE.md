@@ -202,3 +202,11 @@ dependency remains.
 The query contract owns scoring outlook records and the schedule-only
 projection. Fetch continues to load cached schedules. The web adapter
 renders the shared projection, and core re-exports its prior paths.
+
+## Shared scoring projections
+
+The domain kit owns normalized shot-event records and strength
+interpretation. The query contract builds scoring reports, player and team
+profiles, and tonight views from those observations. Fetch and web now
+consume the shared types directly. The original core and source contract
+paths still export the same public API.
