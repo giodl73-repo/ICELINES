@@ -14,3 +14,11 @@ pub enum IcelinesError {
     #[error("GP {gp} is below minimum threshold {min}")]
     BelowMinGp { gp: u32, min: u32 },
 }
+
+#[derive(Debug, thiserror::Error)]
+pub enum CareerParseError {
+    #[error("missing or invalid `seasonTotals` array")]
+    MissingSeasonTotals,
+    #[error("official NHL landing organization fact is invalid: {0}")]
+    InvalidOrganizationFact(String),
+}

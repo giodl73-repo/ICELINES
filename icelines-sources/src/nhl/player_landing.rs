@@ -4,88 +4,21 @@ use crate::adapter::{
 };
 use chrono::{DateTime, TimeZone, Utc};
 use icelines_domain_kit::identity::PlayerId;
-use icelines_domain_kit::season::Season;
-use icelines_query_contract::career_history::{
-    CareerGameType, CareerHistory, CareerStint, LeagueAbbrev,
-};
-use icelines_source_contract::player_awards::{PlayerAwardRow, PlayerAwardSeasonRow};
 use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority,
     FactId, FactSubject, FreshnessClass, OrganizationId, PlayerOrganizationEvent, ProviderId,
     SourceEvidence, SourceFact, SourceUrl,
 };
-use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 pub use icelines_source_contract::player_landing::parse_player_landing_contract;
 
-/// Parse the provider-owned awards portion of a player landing document.
-/// View context and player presentation remain consumer responsibilities.
-pub fn parse_player_award_rows(raw: &Value) -> Vec<PlayerAwardRow> {
-    raw.get("awards")
-        .and_then(Value::as_array)
-        .map(|entries| entries.iter().filter_map(parse_award_row).collect())
-        .unwrap_or_default()
-}
-
-fn parse_award_row(entry: &Value) -> Option<PlayerAwardRow> {
-    let trophy = entry
-        .get("trophy")
-        .and_then(|value| value.get("default"))
-        .and_then(Value::as_str)
-        .filter(|name| !name.is_empty())?
-        .to_owned();
-    let seasons = entry
-        .get("seasons")
-        .and_then(Value::as_array)
-        .map(|rows| rows.iter().filter_map(parse_award_season).collect())
-        .unwrap_or_default();
-    Some(PlayerAwardRow { trophy, seasons })
-}
-
-fn parse_award_season(entry: &Value) -> Option<PlayerAwardSeasonRow> {
-    let season = entry
-        .get("seasonId")
-        .or_else(|| entry.get("season"))
-        .and_then(Value::as_u64)? as u32;
-    Some(PlayerAwardSeasonRow {
-        season: Season(season),
-        game_type_id: entry
-            .get("gameTypeId")
-            .and_then(Value::as_u64)
-            .map(|value| value as u8)
-            .unwrap_or(2),
-        games_played: u32_field(entry, "gamesPlayed"),
-        goals: u32_field(entry, "goals"),
-        assists: u32_field(entry, "assists"),
-        points: u32_field(entry, "points"),
-        plus_minus: i32_field(entry, "plusMinus"),
-        pim: u32_field(entry, "pim"),
-        hits: u32_field(entry, "hits"),
-        blocked_shots: u32_field(entry, "blockedShots"),
-    })
-}
-
-#[derive(Debug, thiserror::Error)]
-pub enum CareerParseError {
-    #[error("missing or invalid `seasonTotals` array")]
-    MissingSeasonTotals,
-    #[error("official NHL landing organization fact is invalid: {0}")]
-    InvalidOrganizationFact(String),
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OfficialNhlOrganizationFact {
-    pub player_id: u32,
-    #[serde(default)]
-    pub current_team_abbrev: Option<String>,
-    #[serde(default)]
-    pub current_team_id: Option<u32>,
-    #[serde(default)]
-    pub is_active: Option<bool>,
-    pub observed_at: String,
-    pub source_url: String,
-}
+pub use icelines_domain_kit::error::CareerParseError;
+pub use icelines_query_contract::career_history::parse_career_history;
+pub use icelines_source_contract::player_awards::parse_player_award_rows;
+pub use icelines_source_contract::player_landing::{
+    parse_official_nhl_organization_fact, OfficialNhlOrganizationFact,
+};
 
 /// Parses the official NHL player landing document into an immutable draft
 /// assertion. A missing `draftDetails` object is an authoritative empty result,
@@ -261,162 +194,6 @@ fn parse_draft_details(raw: &Value) -> Result<ParsedDraftDetails, String> {
         round,
         overall,
     })
-}
-
-pub fn parse_official_nhl_organization_fact(
-    player_id: u32,
-    observed_at: impl Into<String>,
-    raw: &Value,
-) -> Result<OfficialNhlOrganizationFact, CareerParseError> {
-    let observed_at = observed_at.into();
-    if chrono::DateTime::parse_from_rfc3339(&observed_at).is_err() {
-        return Err(CareerParseError::InvalidOrganizationFact(
-            "observed_at must be RFC 3339".to_owned(),
-        ));
-    }
-    if raw
-        .get("playerId")
-        .and_then(Value::as_u64)
-        .is_some_and(|found| found != u64::from(player_id))
-    {
-        return Err(CareerParseError::InvalidOrganizationFact(format!(
-            "landing playerId does not match requested player {player_id}"
-        )));
-    }
-    let current_team_abbrev = raw
-        .get("currentTeamAbbrev")
-        .and_then(Value::as_str)
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-        .map(str::to_ascii_uppercase);
-    if current_team_abbrev.as_deref().is_some_and(|team| {
-        !(2..=4).contains(&team.len()) || !team.bytes().all(|byte| byte.is_ascii_uppercase())
-    }) {
-        return Err(CareerParseError::InvalidOrganizationFact(
-            "currentTeamAbbrev must be a 2-4 character uppercase abbreviation".to_owned(),
-        ));
-    }
-    Ok(OfficialNhlOrganizationFact {
-        player_id,
-        current_team_abbrev,
-        current_team_id: raw
-            .get("currentTeamId")
-            .and_then(Value::as_u64)
-            .and_then(|value| u32::try_from(value).ok()),
-        is_active: raw.get("isActive").and_then(Value::as_bool),
-        observed_at,
-        source_url: format!("https://api-web.nhle.com/v1/player/{player_id}/landing"),
-    })
-}
-
-pub fn parse_career_history(
-    player_id: u32,
-    raw: &Value,
-) -> Result<CareerHistory, CareerParseError> {
-    let totals = raw
-        .get("seasonTotals")
-        .and_then(Value::as_array)
-        .ok_or(CareerParseError::MissingSeasonTotals)?;
-    let mut stints = Vec::with_capacity(totals.len());
-    for entry in totals {
-        let Some(season) = entry.get("season").and_then(Value::as_u64) else {
-            continue;
-        };
-        let Some(game_type_id) = entry.get("gameTypeId").and_then(Value::as_u64) else {
-            continue;
-        };
-        let Some(game_type) = CareerGameType::from_api_id(game_type_id as u32) else {
-            continue;
-        };
-        let Some(league) = entry.get("leagueAbbrev").and_then(Value::as_str) else {
-            continue;
-        };
-        let Some(gp) = entry.get("gamesPlayed").and_then(Value::as_u64) else {
-            continue;
-        };
-        let team = entry
-            .get("teamName")
-            .and_then(|value| value.get("default"))
-            .and_then(Value::as_str)
-            .or_else(|| {
-                entry
-                    .get("teamCommonName")
-                    .and_then(|value| value.get("default"))
-                    .and_then(Value::as_str)
-            })
-            .unwrap_or("")
-            .to_owned();
-        let sequence = entry
-            .get("sequence")
-            .and_then(Value::as_u64)
-            .map(|value| value as u8)
-            .unwrap_or(1);
-        stints.push(CareerStint {
-            season: Season(season as u32),
-            league: LeagueAbbrev::new(league),
-            team,
-            game_type,
-            sequence,
-            gp: gp as u32,
-            goals: u32_field(entry, "goals"),
-            assists: u32_field(entry, "assists"),
-            points: u32_field(entry, "points"),
-            pim: u32_field(entry, "pim"),
-            plus_minus: i32_field(entry, "plusMinus"),
-            power_play_goals: u32_field(entry, "powerPlayGoals"),
-            power_play_points: u32_field(entry, "powerPlayPoints"),
-            shorthanded_goals: u32_field(entry, "shorthandedGoals"),
-            shorthanded_points: u32_field(entry, "shorthandedPoints"),
-            game_winning_goals: u32_field(entry, "gameWinningGoals"),
-            ot_goals: u32_field(entry, "otGoals"),
-            shots: u32_field(entry, "shots"),
-            shooting_pct: f32_field(entry, "shootingPctg"),
-            avg_toi_sec: toi_field(entry, "avgToi"),
-            faceoff_win_pct: f32_field(entry, "faceoffWinningPctg"),
-            games_started: u32_field(entry, "gamesStarted"),
-            wins: u32_field(entry, "wins"),
-            losses: u32_field(entry, "losses"),
-            ot_losses: u32_field(entry, "otLosses"),
-            goals_against: u32_field(entry, "goalsAgainst"),
-            goals_against_avg: f32_field(entry, "goalsAgainstAvg"),
-            save_pct: f32_field(entry, "savePctg"),
-            shots_against: u32_field(entry, "shotsAgainst"),
-            shutouts: u32_field(entry, "shutouts"),
-            time_on_ice_sec: toi_field(entry, "timeOnIce"),
-        });
-    }
-    let mut history = CareerHistory { player_id, stints };
-    history.sort_for_display();
-    Ok(history)
-}
-
-fn u32_field(value: &Value, key: &str) -> Option<u32> {
-    value
-        .get(key)
-        .and_then(Value::as_u64)
-        .map(|value| value as u32)
-}
-
-fn i32_field(value: &Value, key: &str) -> Option<i32> {
-    value
-        .get(key)
-        .and_then(Value::as_i64)
-        .map(|value| value as i32)
-}
-
-fn f32_field(value: &Value, key: &str) -> Option<f32> {
-    value
-        .get(key)
-        .and_then(Value::as_f64)
-        .map(|value| value as f32)
-}
-
-fn toi_field(value: &Value, key: &str) -> Option<u32> {
-    let raw = value.get(key)?.as_str()?;
-    let mut parts = raw.splitn(2, ':');
-    let minutes: u32 = parts.next()?.parse().ok()?;
-    let seconds: u32 = parts.next()?.parse().ok()?;
-    Some(minutes * 60 + seconds)
 }
 
 #[cfg(test)]

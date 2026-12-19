@@ -533,3 +533,11 @@ existing Rinkcraft kit records. Refresh and calibration use those decoders
 directly. Their capture, archive handling, aggregation, and calibration
 remain in fetch. The source contract depends on the existing Rinkcraft kit,
 and the sources crate retains its decoder import paths.
+
+## Player landing career, awards, and organization decoders
+
+The query contract owns decoding for career history, and the source
+contract owns NHL award rows and current organization hints. The
+existing decode error is shared through the domain kit. The concrete
+draft evidence adapter stays in sources, and the career store stays
+in fetch. Existing parser paths remain available.
