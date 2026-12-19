@@ -103,30 +103,14 @@ async fn build_player_signals_view(
     let season = Season(season_u32);
     let pid = PlayerId(id);
 
-    let view = {
-        let repo = state.repo.read().await;
-        let mut local_repo = repo.snapshot_player(pid);
-        if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
-            eprintln!(
-                "warn: signals career fan-out for pid={id} failed: {e} - \
-                 player signals will use only seasons already loaded"
-            );
-        }
-        let player = local_repo.view(pid, season, season_type).or_else(|| {
-            let career: Vec<_> = local_repo.career_all(pid)?.collect();
-            let latest = career.last()?;
-            local_repo.view(pid, latest.season, latest.season_type)
-        });
-        let Some(player) = player else {
-            return Err((
-                StatusCode::NOT_FOUND,
-                Html(format!(
-                    "No player with NHL id {id} in the active repository."
-                )),
-            )
-                .into_response());
-        };
-        PlayerSignalsView::from_player(PlayerSignalsView::context_for_player(&player), &player)
+    let Some(view) = state.player_signals(pid, season, season_type).await else {
+        return Err((
+            StatusCode::NOT_FOUND,
+            Html(format!(
+                "No player with NHL id {id} in the active repository."
+            )),
+        )
+            .into_response());
     };
 
     Ok((active_label, view))

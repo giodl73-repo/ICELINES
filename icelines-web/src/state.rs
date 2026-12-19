@@ -36,6 +36,11 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::stats_repository::StatsRepository;
+use icelines_domain_kit::identity::PlayerId;
+use icelines_query_contract::player_card::PlayerCardView;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::signals::PlayerSignalsView;
 use icelines_query_contract::roster_stats::RepoError;
 use icelines_query_contract::admin_data::AdminData;
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
@@ -179,6 +184,45 @@ pub struct WebState {
 }
 
 impl WebState {
+    async fn hydrated_player(&self, id: PlayerId, surface: &str) -> StatsRepository {
+        let mut local = self.repo.read().await.snapshot_player(id);
+        if let Err(error) = self.career_stats().hydrate(&mut local, id) {
+            eprintln!(
+                "warn: {surface} career fan-out for pid={} failed: {error}; using loaded seasons",
+                id.0
+            );
+        }
+        local
+    }
+
+    pub(crate) async fn player_card(
+        &self,
+        id: PlayerId,
+        season: Season,
+        season_type: SeasonType,
+        surface: &str,
+    ) -> Option<PlayerCardView> {
+        let local = self.hydrated_player(id, surface).await;
+        PlayerCardView::from_repository(&local, id, season, season_type)
+    }
+
+    pub(crate) async fn player_signals(
+        &self,
+        id: PlayerId,
+        season: Season,
+        season_type: SeasonType,
+    ) -> Option<PlayerSignalsView> {
+        let local = self.hydrated_player(id, "signals").await;
+        let player = local.view(id, season, season_type).or_else(|| {
+            let latest = local.career_all(id)?.last()?;
+            local.view(id, latest.season, latest.season_type)
+        })?;
+        Some(PlayerSignalsView::from_player(
+            PlayerSignalsView::context_for_player(&player),
+            &player,
+        ))
+    }
+
     pub(crate) async fn home_leaders(
         &self,
         season: icelines_query_contract::season::Season,
@@ -531,6 +575,37 @@ mod tests {
             strong_before + 1,
             "WebState::clone must bump the repo Arc by exactly one (cheap clone, no deep copy)"
         );
+    }
+
+    #[tokio::test]
+    async fn player_hydration_releases_the_shared_repo_before_calling_the_provider() {
+        use icelines_query_contract::career_history::CareerStatsSink;
+
+        struct LockCheckingProvider(Arc<RwLock<StatsRepository>>);
+
+        impl CareerStatsProvider<RepoError> for LockCheckingProvider {
+            fn hydrate(
+                &self,
+                _sink: &mut dyn CareerStatsSink<Error = RepoError>,
+                _id: PlayerId,
+            ) -> anyhow::Result<usize> {
+                assert!(self.0.try_write().is_ok());
+                Ok(0)
+            }
+        }
+
+        let mut state = WebState::new();
+        state.career_stats_provider = Some(Arc::new(LockCheckingProvider(state.repo.clone())));
+        let id = PlayerId(8478402);
+        let season = Season(20242025);
+        assert!(state
+            .player_card(id, season, SeasonType::Regular, "player test")
+            .await
+            .is_none());
+        assert!(state
+            .player_signals(id, season, SeasonType::Regular)
+            .await
+            .is_none());
     }
 
     /// l0_repo_concurrent_reads_dont_block_each_other
