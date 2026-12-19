@@ -22,62 +22,21 @@ use super::team_game_forecast::{
 };
 use super::team_lineup::TeamLineupProjectionView;
 
+pub use icelines_query_contract::scenario_registry::{
+    TeamSeasonAdaptiveLineupChoice, TeamSeasonAdaptiveLineupPolicy, TeamSeasonOpeningRosterChoice,
+    TeamSeasonOpeningRosterPolicy, TeamSeasonScenario, TeamSeasonScenarioEvent,
+    TeamSeasonScenarioEventKind, TEAM_SEASON_SCENARIO_SCHEMA,
+};
+
 pub const TEAM_SEASON_FORECAST_SCHEMA: &str = "team_season_forecast.v1";
 pub const TEAM_SEASON_FORECAST_MOVEMENT_SCHEMA: &str = "team_season_forecast_movement.v1";
 pub const TEAM_SEASON_FORECAST_HISTORY_SCHEMA: &str = "team_season_forecast_history.v1";
-pub const TEAM_SEASON_SCENARIO_SCHEMA: &str = "team_season_scenario.v1";
 pub const TEAM_SEASON_GAME_PLAN_SCHEDULE_SCHEMA: &str = "team_season_game_plan_schedule.v1";
 pub const TEAM_SEASON_DRAFT_ORDER_POLICY_SCHEMA: &str = "team_season_draft_order_policy.v1";
 
 const NHL_DRAFT_LOTTERY_ODDS: [u16; 16] = [
     185, 135, 115, 95, 85, 75, 65, 60, 50, 35, 30, 25, 20, 15, 5, 5,
 ];
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum TeamSeasonScenarioEventKind {
-    Injury,
-    Goalie,
-    Trade,
-    Return,
-    Form,
-    Custom,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamSeasonScenarioEvent {
-    pub id: String,
-    pub kind: TeamSeasonScenarioEventKind,
-    pub team: String,
-    #[serde(default)]
-    pub player: Option<String>,
-    pub effective_date: NaiveDate,
-    #[serde(default)]
-    pub end_date: Option<NaiveDate>,
-    /// Signed 0-100 team-strength change while the event is active.
-    pub strength_delta: f64,
-    #[serde(default = "certain_probability")]
-    pub occurrence_probability: f64,
-    /// Events sharing a key use the same occurrence draw (for atomic paired effects).
-    #[serde(default)]
-    pub correlation_key: Option<String>,
-    pub label: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamSeasonScenario {
-    pub name: String,
-    #[serde(default)]
-    pub trade_deadline: Option<NaiveDate>,
-    #[serde(default)]
-    pub events: Vec<TeamSeasonScenarioEvent>,
-    /// Result-aware lineup policies evaluated independently inside each trial.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub adaptive_lineup_policies: Vec<TeamSeasonAdaptiveLineupPolicy>,
-    /// Mutually exclusive opening rosters sampled once per season trial.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub opening_roster_policies: Vec<TeamSeasonOpeningRosterPolicy>,
-}
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TeamSeasonOpponentGamePlanInput {
@@ -106,47 +65,6 @@ pub struct TeamSeasonGamePlanScheduleView {
     /// Simulation-ready scenario containing one exact-date event per plan.
     pub scenario: TeamSeasonScenario,
     pub disclosures: Vec<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamSeasonOpeningRosterChoice {
-    pub id: String,
-    pub label: String,
-    pub probability: f64,
-    /// Signed 0-100 team-strength change applied for the entire trial.
-    pub strength_delta: f64,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub roster_ids: Vec<u32>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamSeasonOpeningRosterPolicy {
-    pub team: String,
-    pub choices: Vec<TeamSeasonOpeningRosterChoice>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamSeasonAdaptiveLineupChoice {
-    pub id: String,
-    pub label: String,
-    /// Signed 0-100 team-strength change while this lineup is selected.
-    pub strength_delta: f64,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct TeamSeasonAdaptiveLineupPolicy {
-    pub team: String,
-    /// Number of this team's games evaluated before a keep/change decision.
-    pub review_games: u8,
-    /// Keep the current choice when window standings-points percentage meets this value.
-    pub minimum_points_percentage: f64,
-    pub max_changes: u8,
-    /// Ordered choices, beginning with the opening-night lineup.
-    pub choices: Vec<TeamSeasonAdaptiveLineupChoice>,
-}
-
-fn certain_probability() -> f64 {
-    1.0
 }
 
 /// Convert an opponent-specific Bench plan into a one-game IceCast scenario
