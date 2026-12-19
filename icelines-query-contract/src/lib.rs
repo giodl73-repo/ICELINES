@@ -21,6 +21,8 @@ pub mod favorites_evidence;
 pub mod fantasy;
 pub mod fantasy_daily;
 pub mod fantasy_matchup;
+pub mod fantasy_readiness;
+pub mod fantasy_today;
 pub mod identity;
 pub mod leaderboard;
 pub mod line_chemistry;

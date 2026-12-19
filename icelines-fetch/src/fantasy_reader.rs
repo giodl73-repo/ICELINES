@@ -19,8 +19,7 @@ use icelines_core::{
         Completeness,
         SourceKind, SourceState,
     },
-    FantasyDecisionReviewView, FantasyReadinessView,
-    FantasyReadinessWorkflow, FantasyTodayV2View, RosterShapeValidationView,
+    FantasyDecisionReviewView, FantasyTodayV2View, RosterShapeValidationView,
 };
 use icelines_domain_kit::scheme::Scheme;
 use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyReader, FantasyTodayQuery};
@@ -31,6 +30,7 @@ use icelines_query_contract::fantasy_matchup::{
     FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput, FantasyMatchupWeekInput,
     FantasyMatchupWeekView,
 };
+use icelines_query_contract::fantasy_readiness::{FantasyReadinessView, FantasyReadinessWorkflow};
 use std::collections::{BTreeMap, HashMap};
 
 pub struct LocalFantasyReader;

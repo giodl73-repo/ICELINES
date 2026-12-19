@@ -66,8 +66,8 @@ pub type WebFantasyReader = dyn FantasyReader<
     Matchup = icelines_query_contract::fantasy_matchup::FantasyMatchupWeekView,
     RosterShape = icelines_core::RosterShapeValidationView,
     Today = icelines_core::FantasyTodayV2View,
-    Readiness = icelines_core::FantasyReadinessView,
-    Workflow = icelines_core::FantasyReadinessWorkflow,
+    Readiness = icelines_query_contract::fantasy_readiness::FantasyReadinessView,
+    Workflow = icelines_query_contract::fantasy_readiness::FantasyReadinessWorkflow,
     DecisionReview = icelines_core::FantasyDecisionReviewView,
 >;
 

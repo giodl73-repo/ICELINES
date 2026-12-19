@@ -157,3 +157,12 @@ the daily scoring projection. Fetch still supplies cached observations and
 web still renders the daily view. Both consume the shared records.
 Core re-exports the prior API. BICK reports 34 possible fetch-to-core
 production references, down from 35.
+
+## Fantasy readiness evaluation
+
+The query contract owns readiness workflow evaluations and the daily
+evidence, acquisition, and goalie records they consume. Fetch continues
+to assemble database and daily evidence. The supplemental checks accept
+the fields they need from the daily view. Core re-exports the original
+types and operations. BICK reports 33 possible fetch-to-core production
+references, down from 34.
