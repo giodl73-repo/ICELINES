@@ -73,3 +73,11 @@ retains the NHL parser and re-exports its existing record paths. The query
 contract owns the shared bracket conversion and report projection used by
 web, CLI, and TUI. Core re-exports the existing public view API. BICK now
 reports 23 possible production files on the web-to-core dependency.
+
+## Home and dashboard leader previews
+
+The query contract owns the skater and goalie preview rows. Home and the
+dashboard get both lists through one web-state reader, using each surface's
+existing preview limit. Core keeps repository ranking and re-exports the
+existing row types. BICK now reports 22 possible production files on the
+web-to-core dependency, down from 23.

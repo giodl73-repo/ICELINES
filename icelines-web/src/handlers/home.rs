@@ -4,9 +4,9 @@ use askama::Template;
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
+use icelines_query_contract::home::{HomeGoalieRow, HomeSkaterRow};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{HomeGoalieRow, HomeSkaterRow, HomeView};
 
 /// Goalie qualified-GP floors used in the home preview.
 /// Mirrors the constants in the goalies handler — kept local
@@ -36,15 +36,17 @@ pub async fn get_home(State(state): State<WebState>) -> Response {
                 SeasonType::Regular => HOME_QUALIFIED_GP_REGULAR,
                 SeasonType::Playoff => HOME_QUALIFIED_GP_PLAYOFF,
             };
-            let repo = state.repo.read().await;
-            let view =
-                HomeView::from_repository(&repo, season, season_type, goalie_floor, HOME_PREVIEW_N);
+            let leaders = state
+                .home_leaders(season, season_type, goalie_floor, HOME_PREVIEW_N)
+                .await;
             (
-                view.top_skaters
+                leaders
+                    .top_skaters
                     .iter()
                     .map(|row| skater_preview_from_view(row, season.0))
                     .collect(),
-                view.top_goalies
+                leaders
+                    .top_goalies
                     .iter()
                     .map(|row| goalie_preview_from_view(row, season.0))
                     .collect(),
