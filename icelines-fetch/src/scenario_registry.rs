@@ -7,12 +7,13 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    scenario_content_sha256, EvidenceLabel, ScenarioRegistryContractError,
+use icelines_query_contract::scenario_registry::{
+    scenario_content_sha256, ScenarioRegistryContractError,
     ScenarioRegistryEntryView, ScenarioRegistryReferenceView, ScenarioRegistryView,
     ScenarioScopeView, TeamSeasonScenario, TeamSeasonScenarioEventKind,
     SCENARIO_REGISTRY_ENTRY_SCHEMA, TEAM_SEASON_SCENARIO_SCHEMA,
 };
+use icelines_query_contract::view_context::EvidenceLabel;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -292,7 +293,7 @@ pub enum ScenarioRegistryStoreError {
 #[cfg(test)]
 mod tests {
     use chrono::{NaiveDate, TimeZone};
-    use icelines_core::{season_stats::SeasonType, TeamSeasonScenarioEvent};
+    use icelines_query_contract::{scenario_registry::TeamSeasonScenarioEvent, season_stats::SeasonType};
 
     use super::*;
 

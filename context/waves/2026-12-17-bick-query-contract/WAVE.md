@@ -116,3 +116,13 @@ The source contract owns the identity review workboard projection and its
 source-evidence records. Historical fetch supplies the source observations
 and core preserves both public import paths. BICK reports 40 possible
 fetch-to-core production references, down from 42.
+
+## Team season scenario registry
+
+The query contract owns the registry scope, reference and scenario input
+records, including the opening roster and adaptive lineup policy shapes.
+Fetch retains filesystem persistence and uses that contract directly.
+Core retains scenario evaluation and re-exports the original public API.
+The serialized fields and existing content fingerprint calculation are
+preserved. BICK reports 39 possible fetch-to-core production references,
+down from 40.
