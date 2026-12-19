@@ -475,3 +475,14 @@ neither core nor sources. The normal CLI already disables fetch defaults.
 BICK still reports both declared optional edges under standalone defaults and
 the web-to-core edge. The fetch-to-core activation path is default,
 repository-compat, and dep:icelines-core.
+
+## Homepage projection
+
+The query contract owns the homepage player rows and builds them from
+LeaguePlayerRepository. Core re-exports the existing public types. Web uses
+the contract projection and error directly. BICK now identifies one possible
+production web-to-core reference, the concrete StatsRepository import in web
+state. The three manifest findings remain.
+
+Local validation covered the homepage projection, the root route, 24 dashboard
+routes, and the locked CLI dependency graph.
