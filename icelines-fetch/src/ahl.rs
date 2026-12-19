@@ -26,7 +26,7 @@ pub use icelines_source_contract::ahl_hockeytech::{
     AhlTeamRosterStats, AHL_PROVIDER, AHL_ROSTER_SOURCE_URL, AHL_ROSTER_STATS_SCHEMA,
     AHL_STATS_SOURCE_URL,
 };
-pub use icelines_sources::ahl::identity::{
+pub use icelines_source_contract::ahl_identity::{
     ahl_identity_search_name_variants, normalize_ahl_identity_name,
     normalized_ahl_identity_surname as normalized_surname, AhlCanonicalIdentityCandidate,
     AhlCanonicalIdentityCatalog, AHL_CANONICAL_IDENTITY_CATALOG_SCHEMA,
@@ -112,7 +112,7 @@ pub fn parse_official_nhl_search_candidates(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<Vec<AhlCanonicalIdentityCandidate>, AhlFeedError> {
-    icelines_sources::ahl::identity::parse_official_nhl_search_candidates(
+    icelines_source_contract::ahl_identity::parse_official_nhl_search_candidates(
         expected_name,
         source_url,
         bytes,
@@ -125,7 +125,7 @@ pub fn parse_official_nhl_search_candidates_by_surname(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<Vec<AhlCanonicalIdentityCandidate>, AhlFeedError> {
-    icelines_sources::ahl::identity::parse_official_nhl_search_candidates_by_surname(
+    icelines_source_contract::ahl_identity::parse_official_nhl_search_candidates_by_surname(
         expected_name,
         source_url,
         bytes,
@@ -138,7 +138,7 @@ pub fn parse_official_nhl_draft_search_candidates(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<Vec<AhlCanonicalIdentityCandidate>, AhlFeedError> {
-    icelines_sources::ahl::identity::parse_official_nhl_draft_search_candidates(
+    icelines_source_contract::ahl_identity::parse_official_nhl_draft_search_candidates(
         expected_name,
         source_url,
         bytes,
@@ -151,7 +151,7 @@ pub fn enrich_official_nhl_landing_candidate(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<AhlCanonicalIdentityCandidate, AhlFeedError> {
-    icelines_sources::ahl::identity::enrich_official_nhl_landing_candidate(
+    icelines_source_contract::ahl_identity::enrich_official_nhl_landing_candidate(
         candidate, source_url, bytes,
     )
     .map_err(map_ahl_identity_error)
@@ -161,18 +161,18 @@ pub fn merge_ahl_canonical_identity_catalogs(
     checked_at: impl Into<String>,
     catalogs: &[AhlCanonicalIdentityCatalog],
 ) -> Result<AhlCanonicalIdentityCatalog, AhlFeedError> {
-    icelines_sources::ahl::identity::merge_ahl_canonical_identity_catalogs(checked_at, catalogs)
+    icelines_source_contract::ahl_identity::merge_ahl_canonical_identity_catalogs(checked_at, catalogs)
         .map_err(map_ahl_identity_error)
 }
 
 fn map_ahl_identity_error(
-    error: icelines_sources::ahl::identity::AhlIdentityError,
+    error: icelines_source_contract::ahl_identity::AhlIdentityError,
 ) -> AhlFeedError {
     match error {
-        icelines_sources::ahl::identity::AhlIdentityError::Schema(message) => {
+        icelines_source_contract::ahl_identity::AhlIdentityError::Schema(message) => {
             AhlFeedError::Schema(message)
         }
-        icelines_sources::ahl::identity::AhlIdentityError::Validation(message) => {
+        icelines_source_contract::ahl_identity::AhlIdentityError::Validation(message) => {
             AhlFeedError::Validation(message)
         }
     }

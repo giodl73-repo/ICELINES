@@ -586,3 +586,11 @@ The CLI now also selects the AHL roster snapshot adapter and the reviewed
 historical identity adapter. The audit consumes only shared adapter
 interfaces for all source families. Its original entry points still
 select the canonical adapters via a compatibility module.
+
+## AHL identity candidate wire contract
+
+The AHL client now takes name normalization, search and landing candidate
+decoding, and catalog merging from the source contract. The original
+sources module still exports the same names. The remaining direct
+fetch-to-sources production references supply canonical defaults for public
+library entry points or re-export existing parser names.
