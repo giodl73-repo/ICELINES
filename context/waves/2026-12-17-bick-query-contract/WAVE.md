@@ -442,3 +442,13 @@ BICK reports five possible production fetch-to-core files and nine locations,
 down from 10 files and 35 locations. The two remaining web-to-core files have
 four locations, down from 55. Repository construction and refresh still use
 core, and the three manifest findings remain.
+
+## Season forecasts and Organization Window evidence
+
+The query contract owns team-season forecasts, paired scenario isolation,
+organization lineups, and the sealed sources and comparisons used by the
+Organization Window. AHL preseason facts now consume those contracts and the
+domain affiliate projection directly. Core retains the previous import paths.
+BICK reports four possible production fetch-to-core files and seven reference
+locations, down from five files and nine locations. Those files use concrete
+stats repository composition or refresh. The three manifest findings remain.

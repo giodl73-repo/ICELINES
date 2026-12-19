@@ -7,12 +7,22 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::DateTime;
-use icelines_core::{
-    build_ahl_affiliate_projection, seal_organization_profile_history,
-    seal_organization_window_source_package, AhlAffiliatePlayerInput, AhlAffiliateProjectionInput,
-    AhlDevelopmentRuleInput, AhlRosterPoolAuthority, AhlRosterPoolAuthorityKind,
-    OrganizationProfileHistoryView, OrganizationProfileInput, OrganizationWindowSourcePackageView,
-    Position, WindowEvidenceView, WindowFreshness, WindowHorizon, WindowProfileStatus,
+use icelines_domain_kit::{
+    ahl_affiliate::{
+        build_ahl_affiliate_projection, AhlAffiliatePlayerInput, AhlAffiliateProjectionInput,
+        AhlDevelopmentRuleInput, AhlRosterPoolAuthority, AhlRosterPoolAuthorityKind,
+    },
+    teams::Position,
+};
+use icelines_query_contract::organization_profile_history::{
+    seal_organization_profile_history, OrganizationProfileHistoryView,
+    ORGANIZATION_PROFILE_HISTORY_SCHEMA,
+};
+use icelines_query_contract::organization_window::{
+    OrganizationProfileInput, WindowEvidenceView, WindowFreshness, WindowHorizon, WindowProfileStatus,
+};
+use icelines_query_contract::organization_window_adapters::{
+    seal_organization_window_source_package, OrganizationWindowSourcePackageView,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -1015,7 +1025,7 @@ pub fn build_prior_season_organization_profile_history(
         )));
     }
     seal_organization_profile_history(OrganizationProfileHistoryView {
-        schema: icelines_core::ORGANIZATION_PROFILE_HISTORY_SCHEMA.to_owned(),
+        schema: ORGANIZATION_PROFILE_HISTORY_SCHEMA.to_owned(),
         history_id: history_id.into(),
         created_at: created_at.into(),
         organization_identity_version: package.organization_identity_version,
