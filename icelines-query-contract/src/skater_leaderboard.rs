@@ -18,15 +18,7 @@ use crate::view_context::{
     SourceKind, SourceState, ViewContext, ViewWarning, ViewWindow,
 };
 
-/// Repository inputs for the default skater pace leaderboard.
-pub trait SkaterLeaderboardRepository {
-    fn has_window(&self, season: Season, season_type: SeasonType) -> bool;
-    fn skaters(
-        &self,
-        season: Season,
-        season_type: SeasonType,
-    ) -> impl Iterator<Item = impl PlayerReadSource> + '_;
-}
+pub use crate::player_read::SkaterRepository as SkaterLeaderboardRepository;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct LeadersView {

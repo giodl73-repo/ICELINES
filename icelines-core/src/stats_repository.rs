@@ -981,32 +981,15 @@ impl<R: SeasonStatsRead> ReadPlayerView<'_, R> {
     }
 
     pub fn shots_per_82(&self) -> Option<f64> {
-        let gp = self.gp();
-        if gp == 0 {
-            None
-        } else {
-            Some(self.stats.totals().shots as f64 / gp as f64 * 82.0)
-        }
+        crate::season_read::SeasonStatsReadExt::shots_per_82(self)
     }
 
     pub fn hits_per_82(&self) -> Option<f64> {
-        let gp = self.gp();
-        let hits = self.hits()?;
-        if gp == 0 {
-            None
-        } else {
-            Some(hits as f64 / gp as f64 * 82.0)
-        }
+        crate::season_read::SeasonStatsReadExt::hits_per_82(self)
     }
 
     pub fn blocked_shots_per_82(&self) -> Option<f64> {
-        let gp = self.gp();
-        let b = self.blocked_shots()?;
-        if gp == 0 {
-            None
-        } else {
-            Some(b as f64 / gp as f64 * 82.0)
-        }
+        crate::season_read::SeasonStatsReadExt::blocked_shots_per_82(self)
     }
 
     /// TOI per game formatted as "MM:SS", or None if unavailable.

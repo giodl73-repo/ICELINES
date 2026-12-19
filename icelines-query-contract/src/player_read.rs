@@ -2,9 +2,13 @@
 
 use icelines_domain_kit::teams::{Position, TeamAbbr};
 
+use crate::season::Season;
+
 use crate::{
-    identity::PlayerIdentity, player_contract::PlayerContract, season_read::SeasonStatsRead,
-    season_stats::SeasonStats,
+    identity::PlayerIdentity,
+    player_contract::PlayerContract,
+    season_read::SeasonStatsRead,
+    season_stats::{SeasonStats, SeasonType},
 };
 
 /// Additive query view that does not require an assembled `SeasonStats`.
@@ -58,4 +62,14 @@ impl<P: PlayerReadSource + ?Sized> PlayerReadSource for &P {
     fn player_read(&self) -> PlayerRead<'_, Self::Stats> {
         (**self).player_read()
     }
+}
+
+/// Read-only access to skaters in a season window.
+pub trait SkaterRepository {
+    fn has_window(&self, season: Season, season_type: SeasonType) -> bool;
+    fn skaters(
+        &self,
+        season: Season,
+        season_type: SeasonType,
+    ) -> impl Iterator<Item = impl PlayerReadSource> + '_;
 }

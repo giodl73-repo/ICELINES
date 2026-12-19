@@ -61,6 +61,7 @@ pub mod player_similarity;
 pub mod playoffs;
 pub mod points;
 pub mod poach;
+pub mod poach_view;
 pub mod prospect_authority_closure;
 pub mod prospect_authority_progress;
 pub mod prospect_census;

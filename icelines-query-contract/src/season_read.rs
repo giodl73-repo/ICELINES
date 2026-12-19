@@ -211,6 +211,18 @@ pub trait SeasonStatsReadExt: SeasonStatsRead {
             .saturating_sub(self.totals().pp_goals)
     }
 
+    fn shots_per_82(&self) -> Option<f64> {
+        per_82(self.shots(), self.gp())
+    }
+
+    fn hits_per_82(&self) -> Option<f64> {
+        per_82(self.hits()?, self.gp())
+    }
+
+    fn blocked_shots_per_82(&self) -> Option<f64> {
+        per_82(self.blocked_shots()?, self.gp())
+    }
+
     fn pace_82(&self) -> Option<f64> {
         self.pace_score().map(|s| s.pace_82)
     }
@@ -222,6 +234,10 @@ pub trait SeasonStatsReadExt: SeasonStatsRead {
     fn pace_sort_key(&self) -> f64 {
         self.pace_score().map(|s| s.sort_key()).unwrap_or(0.0)
     }
+}
+
+fn per_82(count: u32, games: u32) -> Option<f64> {
+    (games > 0).then(|| count as f64 / games as f64 * 82.0)
 }
 
 impl<R: SeasonStatsRead + ?Sized> SeasonStatsReadExt for R {}
