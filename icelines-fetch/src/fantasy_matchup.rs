@@ -4,11 +4,12 @@ use anyhow::{Context, Result};
 use chrono::{Duration, NaiveDate};
 use icelines_domain_kit::season::Season;
 use icelines_domain_kit::season_stats::SeasonType;
-use icelines_core::timeframe::Timeframe;
-use icelines_core::view_model::{
-    Completeness, FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput,
-    FantasyMatchupWeekInput, FantasyMatchupWeekView, SourceKind, SourceState,
+use icelines_query_contract::fantasy_matchup::{
+    FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput, FantasyMatchupWeekInput,
+    FantasyMatchupWeekView,
 };
+use icelines_query_contract::timeframe::Timeframe;
+use icelines_query_contract::view_context::{Completeness, SourceKind, SourceState};
 
 use crate::datastore::DataStore;
 use crate::fantasy_daily::build_fantasy_daily_delta_view;

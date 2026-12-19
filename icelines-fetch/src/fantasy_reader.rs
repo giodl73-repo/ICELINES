@@ -17,13 +17,16 @@ use icelines_core::{
     timeframe::Timeframe,
     view_model::{
         Completeness, FantasyDailyDeltaInput, FantasyDailyPlayerInput, FantasyDailyTeamInput,
-        FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput, FantasyMatchupWeekInput,
         SourceKind, SourceState,
     },
-    FantasyDailyDeltaView, FantasyDecisionReviewView, FantasyMatchupWeekView, FantasyReadinessView,
+    FantasyDailyDeltaView, FantasyDecisionReviewView, FantasyReadinessView,
     FantasyReadinessWorkflow, FantasyTodayV2View, RosterShapeValidationView, Scheme,
 };
 use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyReader, FantasyTodayQuery};
+use icelines_query_contract::fantasy_matchup::{
+    FantasyMatchupScheduleInput, FantasyMatchupTeamTotalInput, FantasyMatchupWeekInput,
+    FantasyMatchupWeekView,
+};
 use std::collections::{BTreeMap, HashMap};
 
 pub struct LocalFantasyReader;
@@ -243,7 +246,7 @@ fn build_fantasy_matchup_missing_cache_view(
     season: Season,
     season_type: SeasonType,
     league_name: Option<&str>,
-) -> Result<icelines_core::FantasyMatchupWeekView, String> {
+) -> Result<FantasyMatchupWeekView, String> {
     let league = if let Some(name) = league_name {
         db.list_leagues()
             .map_err(|e| e.to_string())?
@@ -267,7 +270,7 @@ fn build_fantasy_matchup_missing_cache_view(
     } else {
         SourceState::complete(SourceKind::Schedule)
     };
-    Ok(icelines_core::FantasyMatchupWeekView::from_input(
+    Ok(FantasyMatchupWeekView::from_input(
         FantasyMatchupWeekInput {
             season,
             season_type,

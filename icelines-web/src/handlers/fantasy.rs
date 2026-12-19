@@ -1046,7 +1046,7 @@ pub(super) async fn build_fantasy_daily(
 pub(super) async fn build_fantasy_matchup(
     state: &WebState,
     q: &FantasyWebQuery,
-) -> Result<icelines_core::FantasyMatchupWeekView, String> {
+) -> Result<icelines_query_contract::fantasy_matchup::FantasyMatchupWeekView, String> {
     let date_raw = q
         .date
         .as_deref()

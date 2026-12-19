@@ -19,6 +19,7 @@ pub mod game_cache;
 pub mod home;
 pub mod favorites_evidence;
 pub mod fantasy;
+pub mod fantasy_matchup;
 pub mod identity;
 pub mod leaderboard;
 pub mod line_chemistry;
