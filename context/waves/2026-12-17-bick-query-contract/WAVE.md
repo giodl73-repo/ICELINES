@@ -217,3 +217,11 @@ The domain kit owns the player first-name aliases used during fantasy
 import. The query contract owns roster slot validation and import preview
 records. Fetch retains CSV decoding and database writes and imports the
 shared logic directly. Existing core paths continue to expose the same API.
+
+## Fantasy planning and decision review
+
+The query contract owns the shared lineup, goalie, competition, matchup,
+pickup-sequence, and decision-review calculations. Week-plan and
+decision-review services import the contract directly. Fetch still loads
+live and stored evidence, and core keeps its public import paths.
+The optimizer and its existing property tests move together.

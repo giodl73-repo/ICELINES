@@ -1873,7 +1873,10 @@ version = "0.26.0"
 dependencies = [
  "anyhow",
  "chrono",
+ "chrono-tz",
+ "csv",
  "icelines-domain-kit",
+ "proptest",
  "serde",
  "serde_json",
  "sha2",

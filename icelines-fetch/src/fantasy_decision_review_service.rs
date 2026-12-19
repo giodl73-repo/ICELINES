@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use anyhow::Context;
 use chrono::{DateTime, NaiveDate, Utc};
-use icelines_core::{
+use icelines_query_contract::fantasy_decision_review::{
     build_fantasy_decision_review, FantasyDecisionOutcome, FantasyDecisionReviewBuildInput,
     FantasyDecisionReviewView, FantasyDecisionStoredInput, FantasyDecisionStoredOutcomeInput,
     FANTASY_DECISION_OUTCOME_SCHEMA,
@@ -77,12 +77,17 @@ fn parse_utc(value: &str, field: &str) -> anyhow::Result<DateTime<Utc>> {
 #[cfg(test)]
 mod tests {
     use chrono::{Duration, TimeZone};
+    use icelines_core::FantasyTodayState;
     use icelines_domain_kit::season_stats::SeasonType;
-    use icelines_core::{
-        build_fantasy_pickup_sequence, FantasyAssistantRules, FantasyDecisionOutcomeCompleteness,
-        FantasyDecisionOutcomeLane, FantasyDecisionOutcomeSource, FantasyPickupSequenceContext,
-        FantasyPickupSequenceInput, FantasyTodayState, FantasyWeekBudgetView,
-        FANTASY_DECISION_OUTCOME_SCHEMA,
+    use icelines_query_contract::fantasy_assistant::{
+        FantasyAssistantRules, FantasyWeekBudgetView,
+    };
+    use icelines_query_contract::fantasy_decision_review::{
+        FantasyDecisionOutcomeCompleteness, FantasyDecisionOutcomeLane,
+        FantasyDecisionOutcomeSource, FANTASY_DECISION_OUTCOME_SCHEMA,
+    };
+    use icelines_query_contract::fantasy_pickup_sequence::{
+        build_fantasy_pickup_sequence, FantasyPickupSequenceContext, FantasyPickupSequenceInput,
     };
 
     use super::*;

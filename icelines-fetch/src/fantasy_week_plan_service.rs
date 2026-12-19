@@ -4,7 +4,7 @@
 //! into the versioned core input. Every interactive surface invokes this
 //! boundary so the optimizer is never reimplemented by a renderer.
 
-use icelines_core::{
+use icelines_query_contract::fantasy_pickup_sequence::{
     build_fantasy_pickup_sequence, FantasyPickupSequenceError, FantasyPickupSequenceInput,
     FantasyPickupSequenceView,
 };
