@@ -44,6 +44,7 @@ pub mod rinkcraft_attributes;
 pub mod rinkcraft_character;
 pub mod recall_camp;
 pub mod scoring;
+pub mod scoring_outlook;
 pub mod scenario_registry;
 pub mod schedule;
 pub mod scores;

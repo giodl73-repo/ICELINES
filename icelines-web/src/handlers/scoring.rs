@@ -11,10 +11,13 @@ use icelines_core::{
     GameScoringReportView, PlayerScoringPaceMetric, PlayerScoringPaceRow,
     PlayerScoringPaceSampleStatus, PlayerScoringPaceView, PlayerScoringProfileView,
     ScoringEventInput, ScoringEventSummary, ScoringShooterSummary, ScoringSplitSummary,
-    ShotEventKind, TeamScoringOutlookMetric, TeamScoringOutlookRow,
-    TeamScoringOutlookSourceStatus, TeamScoringOutlookView, TeamScoringProfileView,
+    ShotEventKind, TeamScoringProfileView,
 };
 use icelines_query_contract::scoring::ScoringRead;
+use icelines_query_contract::scoring_outlook::{
+    TeamScoringOutlookMetric, TeamScoringOutlookRow, TeamScoringOutlookSourceStatus,
+    TeamScoringOutlookView,
+};
 use icelines_query_contract::view_context::{
     Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };

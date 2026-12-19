@@ -85,8 +85,8 @@ pub type WebScoringReader = dyn ScoringReader<
     Game = icelines_core::GameScoringReportView,
     Team = icelines_core::TeamScoringProfileView,
     Player = icelines_core::PlayerScoringProfileView,
-    TeamOutlook = icelines_core::TeamScoringOutlookView,
-    ScheduleStatus = icelines_core::TeamScoringOutlookSourceStatus,
+    TeamOutlook = icelines_query_contract::scoring_outlook::TeamScoringOutlookView,
+    ScheduleStatus = icelines_query_contract::scoring_outlook::TeamScoringOutlookSourceStatus,
     Tonight = icelines_core::TonightScoringIntelView,
 >;
 
