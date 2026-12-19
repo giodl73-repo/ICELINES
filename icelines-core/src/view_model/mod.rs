@@ -116,7 +116,6 @@ pub mod trade_completion_calibration;
 pub mod trade_completion_features;
 pub mod trade_market;
 pub mod training_camp;
-mod training_camp_recall;
 pub mod transactions;
 
 pub use ahl_affiliate::{

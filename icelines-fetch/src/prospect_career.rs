@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{Datelike, NaiveDate};
-use icelines_core::{
+use icelines_query_contract::training_camp::{
     TrainingCampLeagueForecastView, TrainingCampPlayerView, TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
 };
 use icelines_query_contract::career_history::{CareerGameType, CareerHistory, LeagueTier};
