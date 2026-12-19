@@ -134,3 +134,11 @@ boards and unresolved identity workboards. The query contract owns the
 fantasy matchup week inputs and projections used by fetch and web. Core
 re-exports the existing matchup API. BICK reports 37 possible fetch-to-core
 production references, down from 39.
+
+## AHL organizational prospect eligibility
+
+The query contract owns organizational prospect policy and evaluation.
+The AHL ledger uses it and the shared career history records directly.
+Core retains its public imports. Eligibility rules and the ledger
+format are preserved. BICK reports 36 possible fetch-to-core production
+references, down from 37.

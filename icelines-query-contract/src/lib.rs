@@ -25,6 +25,7 @@ pub mod leaderboard;
 pub mod line_chemistry;
 pub mod management_behavior;
 pub mod mutation;
+pub mod organizational_prospect;
 pub mod player_awards;
 pub mod player_contract;
 pub mod player_directory;
