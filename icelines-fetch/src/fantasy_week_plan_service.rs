@@ -19,10 +19,17 @@ pub enum FantasyWeekPlanAssemblyError {
     MissingWeekPlan,
 }
 
-pub fn assemble_fantasy_week_plan_from_sources(
+#[cfg(any(test, feature = "repository-compat"))]
+pub use crate::stats_loader::repository_compat::assemble_fantasy_week_plan_from_sources;
+
+pub fn assemble_fantasy_week_plan_using(
     request: crate::fantasy_today_service::FantasyTodayAssemblyRequest,
+    assemble_today: impl FnOnce(crate::fantasy_today_service::FantasyTodayAssemblyRequest) -> Result<
+        icelines_query_contract::fantasy_today::FantasyTodayV2View,
+        crate::fantasy_today_service::FantasyTodayAssemblyError,
+    >,
 ) -> Result<FantasyPickupSequenceView, FantasyWeekPlanAssemblyError> {
-    crate::fantasy_today_service::assemble_fantasy_today(request)?
+    assemble_today(request)?
         .week_plan
         .ok_or(FantasyWeekPlanAssemblyError::MissingWeekPlan)
 }

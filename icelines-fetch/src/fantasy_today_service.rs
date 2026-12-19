@@ -44,7 +44,11 @@ use icelines_query_contract::fantasy_today::{
     FantasyTodayInput, FantasyTodayMatchupInput, FantasyTodayReadinessRow, FantasyTodayState,
     FantasyTodayV2View,
 };
-use icelines_query_contract::player_view::PlayerView;
+use icelines_query_contract::player_view::{LeaguePlayerRepository, PlayerView};
+use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
+
+#[cfg(any(test, feature = "repository-compat"))]
+pub use crate::stats_loader::repository_compat::assemble_fantasy_today;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -334,9 +338,13 @@ pub fn select_saved_points_matchup(
 ///
 /// The implementation is introduced in the next build-green slice; keeping
 /// the public boundary here lets snapshot-selection tests land independently.
-pub fn assemble_fantasy_today(
+pub fn assemble_fantasy_today_with<R>(
     request: FantasyTodayAssemblyRequest,
-) -> Result<FantasyTodayV2View, FantasyTodayAssemblyError> {
+    create_repository: impl FnOnce() -> R,
+) -> Result<FantasyTodayV2View, FantasyTodayAssemblyError>
+where
+    R: LeaguePlayerRepository + RosterStatsSink<Error = RepoError>,
+{
     if request.status_max_age_minutes < 0 {
         return Err(FantasyTodayAssemblyError::InvalidRequest(
             "status_max_age_minutes cannot be negative".to_owned(),
@@ -354,7 +362,7 @@ pub fn assemble_fantasy_today(
     }
     let league = request.league.clone();
     let team = request.team.clone();
-    assemble_fantasy_today_inner(request).map_err(|error| {
+    assemble_fantasy_today_inner(request, create_repository).map_err(|error| {
         let message = error.to_string();
         if message.starts_with("no active fantasy league") {
             FantasyTodayAssemblyError::ActiveLeagueMissing
@@ -382,9 +390,13 @@ pub fn competition_mode_supports_saved_matchup(mode: FantasyCompetitionMode) -> 
     mode == FantasyCompetitionMode::Points
 }
 
-fn assemble_fantasy_today_inner(
+fn assemble_fantasy_today_inner<R>(
     request: FantasyTodayAssemblyRequest,
-) -> anyhow::Result<FantasyTodayV2View> {
+    create_repository: impl FnOnce() -> R,
+) -> anyhow::Result<FantasyTodayV2View>
+where
+    R: LeaguePlayerRepository + RosterStatsSink<Error = RepoError>,
+{
     if request.status_max_age_minutes < 0 {
         anyhow::bail!("status_max_age_minutes cannot be negative");
     }
@@ -467,16 +479,16 @@ fn assemble_fantasy_today_inner(
     }
 
     let snapshot_store = crate::snapshot::SnapshotStore::new(&request.snapshots_root);
-    let outcome =
-        crate::stats_loader::load_into_repo(stats_season, request.season_type, &snapshot_store)?;
-    let skaters = outcome
+    let outcome = crate::stats_loader::load_stats_with(
+        stats_season,
+        request.season_type,
+        &snapshot_store,
+        create_repository,
+    )?;
+    let (goalies, skaters): (Vec<_>, Vec<_>) = outcome
         .repo
-        .skaters(stats_season, request.season_type)
-        .collect::<Vec<_>>();
-    let goalies = outcome
-        .repo
-        .goalies(stats_season, request.season_type)
-        .collect::<Vec<_>>();
+        .league_views(stats_season, request.season_type)
+        .partition(PlayerView::is_goalie);
     let scheme = load_scheme(&league.scheme, &request.schemes_root)?;
     let (current_teams, current_rosters_ready, current_rosters_detail) =
         match load_current_player_team_map(&snapshot_store, Season(request.schedule_season)) {

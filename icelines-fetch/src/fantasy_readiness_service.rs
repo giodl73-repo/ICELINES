@@ -14,7 +14,7 @@ use icelines_query_contract::fantasy_today::{
 
 use crate::fantasy_db::FantasyDb;
 use crate::fantasy_today_service::{
-    assemble_fantasy_today, FantasyTodayAssemblyError, FantasyTodayAssemblyRequest,
+    FantasyTodayAssemblyError, FantasyTodayAssemblyRequest,
 };
 
 #[derive(Debug, Clone)]
@@ -23,15 +23,22 @@ pub struct FantasyReadinessAssemblyRequest {
     pub workflow: Option<FantasyReadinessWorkflow>,
 }
 
-pub fn assemble_fantasy_readiness(
+#[cfg(any(test, feature = "repository-compat"))]
+pub use crate::stats_loader::repository_compat::assemble_fantasy_readiness;
+
+pub fn assemble_fantasy_readiness_using(
     request: FantasyReadinessAssemblyRequest,
+    assemble_today: impl FnOnce(FantasyTodayAssemblyRequest) -> Result<
+        icelines_query_contract::fantasy_today::FantasyTodayV2View,
+        FantasyTodayAssemblyError,
+    >,
 ) -> Result<FantasyReadinessView, String> {
     let stats_season = request.today.stats_season.clone();
     let evaluated_at = request.today.evaluated_at_utc;
     let selected = request
         .workflow
         .map_or_else(|| FantasyReadinessWorkflow::ALL.to_vec(), |row| vec![row]);
-    let today = match assemble_fantasy_today(request.today.clone()) {
+    let today = match assemble_today(request.today.clone()) {
         Ok(view) => view,
         Err(error) => return blocked_root_view(stats_season, evaluated_at, selected, error),
     };

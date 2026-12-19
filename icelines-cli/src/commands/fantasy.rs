@@ -82,17 +82,16 @@ use icelines_fetch::fantasy_import::{
 };
 use icelines_fetch::fantasy_matchup::build_fantasy_matchup_week_view;
 use icelines_fetch::fantasy_readiness_service::{
-    assemble_fantasy_readiness, FantasyReadinessAssemblyRequest,
+    FantasyReadinessAssemblyRequest,
 };
 use icelines_fetch::fantasy_today_service::{
-    assemble_fantasy_today, FantasyTodayAssemblyRequest, FantasyWeekPlanPolicy,
+    FantasyTodayAssemblyRequest, FantasyWeekPlanPolicy,
 };
-use icelines_fetch::fantasy_week_plan_service::assemble_fantasy_week_plan_from_sources;
+use crate::repository::{assemble_fantasy_readiness, assemble_fantasy_today, assemble_fantasy_week_plan_from_sources, LoadOutcome};
 use icelines_fetch::nhl_api::{NhlApiClient, ScheduledGame};
 use icelines_fetch::schedule_remaining::{default_data_root, remaining_games_by_team_from_cache};
 use icelines_fetch::schema::RosterResponse;
 use icelines_fetch::snapshot::{SnapshotStore, SnapshotTier};
-use crate::repository::LoadOutcome;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 

@@ -8,7 +8,7 @@ use icelines_fetch::{
     calendar::NhlCalendar,
     career_cohort::LocalCareerCohorts,
     date_range::NhlDateRangeProvider,
-    fantasy_reader::LocalFantasyReader,
+    fantasy_reader::SnapshotFantasyReader,
     favorites_evidence::LocalFavoritesEvidence,
     game_boxscore::NhlGameBoxscores,
     game_cache::LocalGameCacheLoader,
@@ -27,9 +27,13 @@ use icelines_web::WebState;
 
 /// Fill the local adapters while preserving caller-supplied readers and roots.
 pub fn configure_local_providers(state: &mut WebState) {
-    state
-        .fantasy_reader
-        .get_or_insert_with(|| Arc::new(LocalFantasyReader));
+    state.fantasy_reader.get_or_insert_with(|| {
+        Arc::new(SnapshotFantasyReader::new(|request| {
+            icelines_fetch::fantasy_today_service::assemble_fantasy_today_with(request, || {
+                icelines_core::stats_repository::StatsRepository::with_lru_cap(80)
+            })
+        }))
+    });
     state
         .admin_data
         .get_or_insert_with(|| Arc::new(LocalAdminData));

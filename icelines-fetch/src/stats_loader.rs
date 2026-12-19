@@ -246,7 +246,9 @@ mod missing_source_tests {
     }
 }
 
+#[cfg(any(test, feature = "repository-compat"))]
 pub(crate) mod repository_compat;
+#[cfg(any(test, feature = "repository-compat"))]
 pub use repository_compat::{load_into_repo, LoadOutcome};
 
 /// Result of populating a statistics destination from one (season, type)

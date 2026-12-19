@@ -376,3 +376,13 @@ impl<R: SeasonStatsRead> SeasonStatsRead for ReadPlayerView<'_, R> {
         self.stats.goalie_bios()
     }
 }
+
+
+/// Borrowed player rows from one loaded league window.
+pub trait LeaguePlayerRepository {
+    fn league_views(
+        &self,
+        season: Season,
+        season_type: SeasonType,
+    ) -> impl Iterator<Item = PlayerView<'_>> + '_;
+}

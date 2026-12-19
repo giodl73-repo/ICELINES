@@ -20,3 +20,27 @@ pub(crate) fn load_into_repo(
 ) -> Result<LoadOutcome, LoadError> {
     load_stats_with(season, season_type, store, new_repository)
 }
+
+pub(crate) fn assemble_fantasy_today(
+    request: icelines_fetch::fantasy_today_service::FantasyTodayAssemblyRequest,
+) -> Result<
+    icelines_query_contract::fantasy_today::FantasyTodayV2View,
+    icelines_fetch::fantasy_today_service::FantasyTodayAssemblyError,
+> {
+    icelines_fetch::fantasy_today_service::assemble_fantasy_today_with(request, new_repository)
+}
+
+pub(crate) fn assemble_fantasy_readiness(
+    request: icelines_fetch::fantasy_readiness_service::FantasyReadinessAssemblyRequest,
+) -> Result<icelines_query_contract::fantasy_readiness::FantasyReadinessView, String> {
+    icelines_fetch::fantasy_readiness_service::assemble_fantasy_readiness_using(request, assemble_fantasy_today)
+}
+
+pub(crate) fn assemble_fantasy_week_plan_from_sources(
+    request: icelines_fetch::fantasy_today_service::FantasyTodayAssemblyRequest,
+) -> Result<
+    icelines_query_contract::fantasy_pickup_sequence::FantasyPickupSequenceView,
+    icelines_fetch::fantasy_week_plan_service::FantasyWeekPlanAssemblyError,
+> {
+    icelines_fetch::fantasy_week_plan_service::assemble_fantasy_week_plan_using(request, assemble_fantasy_today)
+}

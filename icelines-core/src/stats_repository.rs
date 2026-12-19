@@ -185,7 +185,9 @@ impl icelines_query_contract::rinkcraft_profile::RinkcraftProfileRepository for 
             .flatten()
             .filter_map(move |row| self.view(id, row.season, row.season_type))
     }
+}
 
+impl icelines_query_contract::player_view::LeaguePlayerRepository for StatsRepository {
     fn league_views(
         &self,
         season: Season,

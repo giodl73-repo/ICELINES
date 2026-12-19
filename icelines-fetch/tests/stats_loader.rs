@@ -11,7 +11,18 @@ use icelines_core::model::{Position, Season};
 use icelines_core::season_stats::SeasonType;
 use icelines_core::stats_repository::StatsRepository;
 use icelines_fetch::snapshot::SnapshotStore;
-use icelines_fetch::stats_loader::{load_into_repo, LoadOutcome, MissingSource};
+use icelines_fetch::stats_loader::{load_stats_with, MissingSource, StatsLoadOutcome};
+
+fn load_into_repo(
+    season: Season,
+    kind: SeasonType,
+    store: &SnapshotStore,
+) -> Result<LoadOutcome, icelines_fetch::stats_loader::LoadError> {
+    load_stats_with(season, kind, store, || StatsRepository::with_lru_cap(80))
+}
+
+type LoadOutcome = StatsLoadOutcome<StatsRepository>;
+
 
 // ── Hart.4.1 v0.2 — multi-load test-helper ─────────────────────────────────
 //
