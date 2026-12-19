@@ -1153,9 +1153,13 @@ mod tests {
         };
         let mut options = OfficialIdentityAcquisitionOptions::new(temp.path());
         options.offline = true;
-        let board = acquire_official_identity_candidates(&workboard, options)
-            .await
-            .unwrap();
+        let board = acquire_official_identity_candidates_with_decoder(
+            icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
+            &workboard,
+            options,
+        )
+        .await
+        .unwrap();
         assert_eq!(board.evaluated_count, 1);
         assert_eq!(board.eligible_count, 0);
         assert_eq!(
