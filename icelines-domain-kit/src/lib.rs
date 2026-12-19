@@ -1,6 +1,7 @@
 //! Portable IceLines domain primitives.
 #![deny(unsafe_code)]
 
+pub mod gamecenter_scoring;
 pub mod ahl_affiliate;
 pub mod ahl_cross_league_value;
 pub mod ahl_player_value;

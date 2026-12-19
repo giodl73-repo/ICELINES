@@ -82,12 +82,12 @@ pub type WebRinkcraftReader = dyn RinkcraftReader<
 >;
 
 pub type WebScoringReader = dyn ScoringReader<
-    Game = icelines_core::GameScoringReportView,
-    Team = icelines_core::TeamScoringProfileView,
-    Player = icelines_core::PlayerScoringProfileView,
+    Game = icelines_query_contract::scoring_projection::GameScoringReportView,
+    Team = icelines_query_contract::scoring_projection::TeamScoringProfileView,
+    Player = icelines_query_contract::scoring_projection::PlayerScoringProfileView,
     TeamOutlook = icelines_query_contract::scoring_outlook::TeamScoringOutlookView,
     ScheduleStatus = icelines_query_contract::scoring_outlook::TeamScoringOutlookSourceStatus,
-    Tonight = icelines_core::TonightScoringIntelView,
+    Tonight = icelines_query_contract::scoring_projection::TonightScoringIntelView,
 >;
 
 /// Shared state handed to every handler via axum's
