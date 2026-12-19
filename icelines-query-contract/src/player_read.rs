@@ -3,9 +3,7 @@
 use icelines_domain_kit::teams::{Position, TeamAbbr};
 
 use crate::{
-    identity::PlayerIdentity,
-    player_contract::PlayerContract,
-    season_read::SeasonStatsRead,
+    identity::PlayerIdentity, player_contract::PlayerContract, season_read::SeasonStatsRead,
     season_stats::SeasonStats,
 };
 
@@ -51,5 +49,13 @@ impl<R: SeasonStatsRead + ?Sized> PlayerReadSource for PlayerRead<'_, R> {
             stats: self.stats,
             contract: self.contract,
         }
+    }
+}
+
+impl<P: PlayerReadSource + ?Sized> PlayerReadSource for &P {
+    type Stats = P::Stats;
+
+    fn player_read(&self) -> PlayerRead<'_, Self::Stats> {
+        (**self).player_read()
     }
 }
