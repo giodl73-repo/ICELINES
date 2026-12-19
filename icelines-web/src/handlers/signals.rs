@@ -2,14 +2,14 @@ use crate::state::WebState;
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::{Season, TeamAbbr};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::signal_metrics::{
+use icelines_query_contract::signal_metrics::{
     SignalEvidenceTier, SignalInput, SignalMetricUnit, SignalPolarity,
 };
-use icelines_core::stats_repository::StatsRepository;
-use icelines_core::view_model::signals::{
+use icelines_query_contract::signals::{
     PlayerSignalsView, SignalRosterEvidenceFilter, SignalsRosterView, SignalsSourceAuthority,
 };
 
@@ -105,7 +105,7 @@ async fn build_player_signals_view(
 
     let view = {
         let repo = state.repo.read().await;
-        let mut local_repo = player_local_repo(&repo, pid);
+        let mut local_repo = repo.snapshot_player(pid);
         if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
             eprintln!(
                 "warn: signals career fan-out for pid={id} failed: {e} - \
@@ -130,30 +130,6 @@ async fn build_player_signals_view(
     };
 
     Ok((active_label, view))
-}
-
-fn player_local_repo(shared: &StatsRepository, pid: PlayerId) -> StatsRepository {
-    let mut local = StatsRepository::with_lru_cap(shared.lru_cap());
-    if let Some(identity) = shared.identity(pid) {
-        if let Err(err) = local.upsert_identity(identity.clone()) {
-            eprintln!(
-                "warn: local signals repo identity merge for pid={} failed: {err}",
-                pid.0
-            );
-        }
-    }
-    if let Some(contract) = shared.contract(pid) {
-        local.upsert_contract(pid, contract.clone());
-    }
-    for stats in shared.iter_stats().filter(|stats| stats.player_id == pid) {
-        if let Err(err) = local.upsert_stats(stats.clone()) {
-            eprintln!(
-                "warn: local signals repo stat copy for pid={} failed: {err}",
-                pid.0
-            );
-        }
-    }
-    local
 }
 
 async fn build_team_signals_roster_view(
