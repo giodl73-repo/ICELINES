@@ -24,5 +24,6 @@ pub mod season_stats;
 pub mod source_normalization;
 pub mod source_records;
 pub mod season;
+pub mod standings;
 pub mod teams;
 pub mod transactions;

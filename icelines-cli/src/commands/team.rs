@@ -1,10 +1,14 @@
 use crate::config::Config;
 use crate::render::terminal::render_team_depth_view;
 use anyhow::{bail, Context};
-use icelines_core::{
-    model::Season, season_stats::SeasonType, ScheduleRecord, ScheduledGameInput, TeamAbbr,
-    TeamDepthView, TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
+use icelines_core::{TeamAbbr, TeamDepthView};
+use icelines_query_contract::scores::ScheduledGameInput;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::team_schedule::{
+    ScheduleRecord, TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use icelines_fetch::nhl_api::{NhlApiClient, ScheduledGame};
 use icelines_fetch::{snapshot::SnapshotStore, stats_loader::load_into_repo};
 

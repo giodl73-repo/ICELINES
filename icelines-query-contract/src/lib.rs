@@ -85,6 +85,7 @@ pub mod stats_catalog;
 pub mod streaks;
 pub mod team_game_forecast;
 pub mod team_game_prediction_evidence;
+pub mod team_schedule;
 pub mod timeframe;
 pub mod transactions;
 pub mod view_context;

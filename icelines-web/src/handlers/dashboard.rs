@@ -17,8 +17,8 @@ use icelines_core::view_model::{
 use icelines_core::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
     FavoriteMemberInput, FavoritesView, MetricCell, MetricValue, PlayerCardView,
-    PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
-    TeamDepthView, TeamSeasonView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
+    PlayerSeasonSummary, TeamAbbr,
+    TeamDepthView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
     WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
     WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding, WorkbenchPaneBindingId,
     WorkbenchPaneInteraction, WorkbenchPaneKind, WorkbenchPaneModelId, WorkbenchValueKind,
@@ -29,6 +29,7 @@ use icelines_query_contract::depth::DepthTeamStrengthRow;
 use icelines_query_contract::home::HomeLeaders;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::team_schedule::{ScheduleRecord, TeamSeasonView};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 

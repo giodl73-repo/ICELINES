@@ -7,15 +7,20 @@ use askama::Template;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::model::{Season, TeamAbbr};
+use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::view_model::{
-    DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView, TeamSeasonGameRow,
-    TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
+    DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView,
 };
 use icelines_core::{MetricCell, MetricValue};
-use icelines_query_contract::streaks::{StreakInputs, StreakSelection, TeamPlayerStreaksView};
-use icelines_query_contract::view_context::{Completeness, SourceKind, SourceState};
+use icelines_query_contract::streaks::{
+    StreakInputs, StreakSelection, TeamPlayerStreakLeaderRow, TeamPlayerStreaksView,
+};
+use icelines_query_contract::team_schedule::{
+    ScheduleRecord, TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView,
+};
+use icelines_query_contract::view_context::{Completeness, SourceKind, SourceState, ViewContext, ViewWindow};
 
 #[derive(Debug, Clone, serde::Serialize)]
 struct TeamStreakSourceAuthority {
@@ -437,7 +442,7 @@ fn team_streaks_template(
 }
 
 fn team_streaks_template_row(
-    row: &icelines_core::TeamPlayerStreakLeaderRow,
+    row: &TeamPlayerStreakLeaderRow,
 ) -> TeamPlayerStreaksTemplateRow {
     TeamPlayerStreaksTemplateRow {
         metric: row.metric.clone(),
@@ -724,7 +729,7 @@ fn team_season_template_row(row: &TeamSeasonGameRow) -> TeamSeasonTemplateRow {
     }
 }
 
-fn record_label(record: icelines_core::ScheduleRecord) -> String {
+fn record_label(record: ScheduleRecord) -> String {
     format!(
         "{}-{}-{}",
         record.wins, record.losses, record.overtime_losses
@@ -1017,7 +1022,8 @@ fn metric_f64(metrics: &[MetricCell], key: &str) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{ScheduledGameInput, Season};
+    use icelines_query_contract::scores::ScheduledGameInput;
+    use icelines_query_contract::season::Season;
     use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
     #[test]
