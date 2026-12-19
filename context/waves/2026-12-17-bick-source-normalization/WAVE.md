@@ -541,3 +541,11 @@ contract owns NHL award rows and current organization hints. The
 existing decode error is shared through the domain kit. The concrete
 draft evidence adapter stays in sources, and the career store stays
 in fetch. Existing parser paths remain available.
+
+## Prospect census replay injection
+
+The census composes sealed source facts through the player-state replay
+interface, and the CLI wires in the canonical implementation from sources.
+The selected policy version is recorded in census evidence. Existing public
+fetch entry points still select canonical replay through a compatibility
+module. That module retains the Cargo edge until direct callers migrate.

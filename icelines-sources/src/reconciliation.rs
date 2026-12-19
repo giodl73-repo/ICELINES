@@ -14,12 +14,7 @@ use icelines_source_contract::source_facts::{
 };
 use std::collections::BTreeMap;
 
-#[derive(Debug, Clone, PartialEq)]
-pub struct ReviewedPublicationLowering {
-    pub assertions: Vec<FactAssertion<SourceFact>>,
-    pub exclusions: Vec<SourceExclusion>,
-    pub disclosures: Vec<SourceDisclosure>,
-}
+pub use icelines_source_contract::current_player_state::ReviewedPublicationLowering;
 
 pub fn lower_reviewed_camp_publication(
     publication: &ClubPublicationOutput,

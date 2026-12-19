@@ -16,15 +16,15 @@ use icelines_core::{
     ProspectDevelopmentStudyView, ProspectGoalieDevelopmentStudyView, ProspectProgramBoardView,
 };
 use icelines_source_contract::current_player_state::{
-    IdentityReplayMode, ReplayCutoffs, RightsStatus, CURRENT_PLAYER_STATE_POLICY_VERSION,
-};
-use icelines_sources::current_state::{
-    reconcile_staged_player_assertions, resolve_player_current_state,
+    IdentityReplayMode, PlayerStateReplay, ReplayCutoffs, RightsStatus,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::{ProspectCareerDiscoveryView, ProspectLeagueDiscoveryView};
+
+mod compat;
+pub use compat::{build_prospect_census_from_source_package, select_controlled_prospect_studies};
 
 pub const PROSPECT_CENSUS_COMPOSER_VERSION: &str = "prospect-census-composer.v1";
 pub const PROSPECT_CENSUS_PIPELINE_SCHEMA: &str = "prospect_census_pipeline.v1";
@@ -60,7 +60,8 @@ pub struct ControlledProspectStudySelection {
 /// source-backed census. An AHL affiliation or roster row can establish an
 /// assignment, but only contract/rights facts establish NHL organization
 /// control. Unsupported and mismatched rows remain explicit exclusions.
-pub fn select_controlled_prospect_studies(
+pub fn select_controlled_prospect_studies_with_replay(
+    replay: &dyn PlayerStateReplay,
     package: &SourcePackage,
     studies: Vec<ProspectDevelopmentStudyView>,
     goalie_studies: Vec<ProspectGoalieDevelopmentStudyView>,
@@ -71,7 +72,7 @@ pub fn select_controlled_prospect_studies(
         knowledge_cutoff: package.knowledge_cutoff,
         identity_mode: IdentityReplayMode::AsKnown,
     };
-    let reconciled = reconcile_staged_player_assertions(
+    let reconciled = replay.reconcile(
         &package.identity_proposals,
         &package.staged_player_assertions,
         &package.identity_review_decisions,
@@ -88,6 +89,7 @@ pub fn select_controlled_prospect_studies(
     let mut exclusions = Vec::new();
     for study in studies {
         if let Some(exclusion) = study_control_exclusion(
+            replay,
             study.player_id,
             &study.player,
             &study.organization,
@@ -101,6 +103,7 @@ pub fn select_controlled_prospect_studies(
     }
     for study in goalie_studies {
         if let Some(exclusion) = study_control_exclusion(
+            replay,
             study.player_id,
             &study.player,
             &study.organization,
@@ -124,13 +127,14 @@ pub fn select_controlled_prospect_studies(
 }
 
 fn study_control_exclusion(
+    replay: &dyn PlayerStateReplay,
     player_id: u32,
     player: &str,
     supplied_organization: &str,
     facts: &[FactAssertion<SourceFact>],
     cutoffs: ReplayCutoffs,
 ) -> Option<ProspectStudyControlExclusion> {
-    let state = resolve_player_current_state(PlayerId(player_id), facts, cutoffs);
+    let state = replay.resolve(PlayerId(player_id), facts, cutoffs);
     let controlled_organization = state
         .rights
         .organization
@@ -345,7 +349,8 @@ fn position_group(position: &str) -> &'static str {
     }
 }
 
-pub fn build_prospect_census_from_source_package(
+pub fn build_prospect_census_from_source_package_with_replay(
+    replay: &dyn PlayerStateReplay,
     package: &SourcePackage,
     pipeline: &[ProspectCensusPlayerPipelineEvidence],
     requested_ranking_depth: usize,
@@ -364,7 +369,7 @@ pub fn build_prospect_census_from_source_package(
         knowledge_cutoff: package.knowledge_cutoff,
         identity_mode: IdentityReplayMode::AsKnown,
     };
-    let reconciled = reconcile_staged_player_assertions(
+    let reconciled = replay.reconcile(
         &package.identity_proposals,
         &package.staged_player_assertions,
         &package.identity_review_decisions,
@@ -424,7 +429,7 @@ pub fn build_prospect_census_from_source_package(
 
     let discoveries = resolved_discoveries(&canonical_facts, &organization_scope);
     for (player_id, discovery) in discoveries {
-        let state = resolve_player_current_state(player_id, &canonical_facts, cutoffs);
+        let state = replay.resolve(player_id, &canonical_facts, cutoffs);
         let (organization, source_family) = state
             .rights
             .organization
@@ -462,7 +467,7 @@ pub fn build_prospect_census_from_source_package(
         knowledge_cutoff: package.knowledge_cutoff.to_rfc3339(),
         freshness_status: package_freshness(package),
         source_package_fingerprint: package.fingerprint.as_str().to_owned(),
-        reconciliation_policy_version: CURRENT_PLAYER_STATE_POLICY_VERSION.to_owned(),
+        reconciliation_policy_version: replay.policy_version().to_owned(),
         eligibility_policy_version: eligibility_policy_version.to_owned(),
         organizations: organization_inputs,
         candidates,
