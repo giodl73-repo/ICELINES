@@ -12,7 +12,7 @@ use axum::response::{Html, IntoResponse, Redirect, Response};
 use icelines_core::identity::PlayerId;
 use icelines_core::view_model::{
     poach_report_from_board, weekly_poach_report_from_board_with_watched, AvailabilityState,
-    FantasyRosterGapView, FantasySimulationView, PoachBoardView, PoachReportView, WatchNoteInput,
+    PoachBoardView, PoachReportView, WatchNoteInput,
 };
 use icelines_core::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
@@ -26,6 +26,8 @@ use icelines_core::{
 };
 use icelines_query_contract::career::CareerView;
 use icelines_query_contract::depth::DepthTeamStrengthRow;
+use icelines_query_contract::fantasy_gap::{FantasyRosterGapAction, FantasyRosterGapView};
+use icelines_query_contract::fantasy_sim::FantasySimulationView;
 use icelines_query_contract::home::HomeLeaders;
 use icelines_query_contract::player_card::{PlayerCardView, PlayerSeasonSummary};
 use icelines_query_contract::season::Season;
@@ -1635,7 +1637,7 @@ fn fantasy_summary_rows(
         .filter(|row| {
             matches!(
                 row.action,
-                icelines_core::view_model::FantasyRosterGapAction::AddNow
+                FantasyRosterGapAction::AddNow
             )
         })
         .count();
@@ -1645,7 +1647,7 @@ fn fantasy_summary_rows(
         .filter(|row| {
             matches!(
                 row.action,
-                icelines_core::view_model::FantasyRosterGapAction::Watch
+                FantasyRosterGapAction::Watch
             )
         })
         .count();

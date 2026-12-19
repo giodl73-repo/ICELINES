@@ -7,17 +7,25 @@ use axum::extract::{Query, State};
 use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{Datelike, Duration, NaiveDate, Utc};
-use icelines_core::model::{Position, Season};
-use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{
-    build_fantasy_simulation_view, resolve_fantasy_scenario_roster_details, FantasyRosterGapInput, FantasyRosterGapView,
+use icelines_domain_kit::{scheme::Scheme, teams::Position};
+use icelines_query_contract::fantasy::FantasyTodayQuery;
+use icelines_query_contract::fantasy_decision_review::{
+    FantasyDecisionReviewView, FANTASY_DECISION_REVIEW_SCHEMA,
+};
+use icelines_query_contract::fantasy_gap::{FantasyRosterGapInput, FantasyRosterGapView};
+use icelines_query_contract::fantasy_pickup_sequence::FantasyPickupSequenceView;
+use icelines_query_contract::fantasy_readiness::{
+    FantasyReadinessView, FantasyReadinessWorkflow, FANTASY_READINESS_SCHEMA,
+};
+use icelines_query_contract::fantasy_sim::{
+    build_fantasy_simulation_view, resolve_fantasy_scenario_roster_details,
     FantasySimulationBuildInput, FantasySimulationConfidence, FantasySimulationHorizon,
     FantasySimulationRosterTeamInput, FantasySimulationScenarioRosterInput, FantasySimulationView,
-    FantasyTodayV2View, Scheme,
 };
-use icelines_query_contract::fantasy::FantasyTodayQuery;
-use icelines_query_contract::fantasy_readiness::{FantasyReadinessView, FantasyReadinessWorkflow};
-use icelines_query_contract::fantasy_today::FantasyTodayState;
+use icelines_query_contract::fantasy_today::{FantasyTodayState, FantasyTodayV2View};
+use icelines_query_contract::roster_shape::RosterShapeValidationView;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
@@ -210,7 +218,7 @@ pub async fn get_fantasy_readiness_json(
         Err(message) => (
             StatusCode::BAD_REQUEST,
             axum::Json(serde_json::json!({
-                "schema": icelines_core::FANTASY_READINESS_SCHEMA,
+                "schema": FANTASY_READINESS_SCHEMA,
                 "state": "invalid_request",
                 "error": message,
                 "recovery_command": "icelines fantasy readiness"
@@ -427,7 +435,7 @@ pub async fn get_fantasy_decision_review_json(
         Err(message) => (
             StatusCode::BAD_REQUEST,
             axum::Json(serde_json::json!({
-                "schema": icelines_core::FANTASY_DECISION_REVIEW_SCHEMA,
+                "schema": FANTASY_DECISION_REVIEW_SCHEMA,
                 "state": "invalid_request",
                 "error": message,
                 "recovery_command": "icelines fantasy decision-review"
@@ -457,7 +465,7 @@ pub async fn get_fantasy_decision_review(
 fn build_fantasy_decision_review_web(
     state: &WebState,
     q: &FantasyWebQuery,
-) -> Result<icelines_core::FantasyDecisionReviewView, String> {
+) -> Result<FantasyDecisionReviewView, String> {
     if q.week.is_some() && q.season.is_some() {
         return Err("week and season filters cannot be combined".to_owned());
     }
@@ -478,7 +486,7 @@ fn build_fantasy_decision_review_web(
     )
 }
 
-fn render_fantasy_decision_review_html(view: &icelines_core::FantasyDecisionReviewView) -> String {
+fn render_fantasy_decision_review_html(view: &FantasyDecisionReviewView) -> String {
     let filter = view
         .week
         .map(|week| format!("Week {week}"))
@@ -713,7 +721,7 @@ fn render_fantasy_today_html(v2: &FantasyTodayV2View) -> String {
     )
 }
 
-fn render_fantasy_week_plan_html(view: &icelines_core::FantasyPickupSequenceView) -> String {
+fn render_fantasy_week_plan_html(view: &FantasyPickupSequenceView) -> String {
     let moves = if view.primary_sequence.moves.is_empty() {
         "<li>Hold the current roster.</li>".to_owned()
     } else {
@@ -1070,7 +1078,7 @@ pub(super) async fn build_fantasy_matchup(
 pub(super) async fn build_fantasy_roster_shape(
     state: &WebState,
     q: &FantasyWebQuery,
-) -> Result<Vec<icelines_core::RosterShapeValidationView>, String> {
+) -> Result<Vec<RosterShapeValidationView>, String> {
     let (season_str, season_type) = {
         let cfg = state.config.read().await;
         (
@@ -1118,7 +1126,7 @@ pub(super) async fn build_fantasy_gaps(
     let all_rostered = snapshot.all_rostered();
     let user_rostered = snapshot.user_rostered();
     Ok(FantasyRosterGapView::from_repository(
-        &repo,
+        &*repo,
         FantasyRosterGapInput {
             season: Season(season_u32),
             season_type,
@@ -1149,7 +1157,7 @@ mod fantasy_today_surface_tests {
 
     #[test]
     fn web_consumes_the_sealed_surface_projection() {
-        let fixture: icelines_core::FantasyTodaySurfaceDecision =
+        let fixture: icelines_query_contract::fantasy_today::FantasyTodaySurfaceDecision =
             serde_json::from_str(include_str!(
                 "../../../icelines-core/tests/fixtures/fantasy_today_surface_decision.v1.json"
             ))
