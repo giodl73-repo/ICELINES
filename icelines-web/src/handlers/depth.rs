@@ -4,9 +4,9 @@ use askama::Template;
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
+use icelines_query_contract::depth::DepthTeamStrengthRow;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{DepthLeagueView, DepthTeamStrengthRow};
 
 pub async fn get_depth(State(state): State<WebState>) -> Response {
     let tmpl = match build_depth_template(&state).await {
@@ -49,11 +49,8 @@ pub async fn build_depth_template(state: &WebState) -> Result<DepthTemplate, Res
     };
     let season = Season(season_u32);
 
-    let view = {
-        let repo = state.repo.read().await;
-        DepthLeagueView::pace_from_repository(&repo, season, season_type)
-    };
-    let rows = view.rows.iter().map(depth_row_from_view).collect();
+    let depth_rows = state.depth_rows(season, season_type).await;
+    let rows = depth_rows.iter().map(depth_row_from_view).collect();
 
     Ok(DepthTemplate { active_label, rows })
 }
@@ -114,11 +111,8 @@ pub async fn get_depth_json(State(state): State<WebState>) -> Response {
     };
     let season = Season(season_u32);
 
-    let view = {
-        let repo = state.repo.read().await;
-        DepthLeagueView::pace_from_repository(&repo, season, season_type)
-    };
-    let rows: Vec<DepthJsonRow> = view.rows.iter().map(depth_json_row_from_view).collect();
+    let depth_rows = state.depth_rows(season, season_type).await;
+    let rows: Vec<DepthJsonRow> = depth_rows.iter().map(depth_json_row_from_view).collect();
 
     let count = rows.len();
     crate::api::json_data_meta(

@@ -10,6 +10,7 @@ pub mod career_history;
 pub mod date_range_report;
 pub mod config;
 pub mod data_status;
+pub mod depth;
 pub mod docs;
 pub mod clock;
 pub mod freshness;

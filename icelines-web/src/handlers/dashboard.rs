@@ -16,8 +16,8 @@ use icelines_core::view_model::{
 };
 use icelines_core::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
-    DepthLeagueView, DepthTeamStrengthRow, FavoriteMemberInput, FavoritesView, HomeView,
-    MetricCell, MetricValue, PlayerCardView, PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
+    FavoriteMemberInput, FavoritesView, HomeView, MetricCell, MetricValue, PlayerCardView,
+    PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
     TeamDepthView, TeamSeasonView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
     WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
     WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding, WorkbenchPaneBindingId,
@@ -25,6 +25,7 @@ use icelines_core::{
     WorkbenchZone, WORKBENCH_EXPERIENCES,
 };
 use icelines_query_contract::career::CareerView;
+use icelines_query_contract::depth::DepthTeamStrengthRow;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
@@ -1412,13 +1413,12 @@ async fn depth_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
-    let repo = state.repo.read().await;
-    let view = DepthLeagueView::pace_from_repository(&repo, season, season_type);
-    depth_summary_rows(&view)
+    let rows = state.depth_rows(season, season_type).await;
+    depth_summary_rows(&rows)
 }
 
-fn depth_summary_rows(view: &DepthLeagueView) -> Vec<DashboardSummaryRow> {
-    if view.rows.is_empty() {
+fn depth_summary_rows(rows: &[DepthTeamStrengthRow]) -> Vec<DashboardSummaryRow> {
+    if rows.is_empty() {
         return vec![summary_row(
             "Depth",
             "No rows",
@@ -1426,8 +1426,7 @@ fn depth_summary_rows(view: &DepthLeagueView) -> Vec<DashboardSummaryRow> {
         )];
     }
 
-    view.rows
-        .iter()
+    rows.iter()
         .take(DASHBOARD_PREVIEW_N)
         .enumerate()
         .map(|(idx, row)| depth_summary_row(idx, row))
@@ -3686,25 +3685,20 @@ mod tests {
 
     #[test]
     fn l0_dashboard_depth_summary_projects_league_viewmodel() {
-        let view = DepthLeagueView {
-            context: ViewContext::new(ViewWindow::new(Season(20252026), SeasonType::Regular)),
-            scoring_mode: "Pts/82".to_string(),
-            rows: vec![DepthTeamStrengthRow {
-                team: TeamAbbr("EDM".to_string()),
-                c_score: 88.0,
-                lw_score: 74.0,
-                rw_score: 72.0,
-                d_score: 80.0,
-                total: 314.0,
-                c_top: "Connor McDavid".to_string(),
-                lw_top: "Ryan Nugent-Hopkins".to_string(),
-                rw_top: "Zach Hyman".to_string(),
-                d_top: "Evan Bouchard".to_string(),
-            }],
-            warnings: Vec::new(),
-        };
+        let standings = [DepthTeamStrengthRow {
+            team: TeamAbbr("EDM".to_string()),
+            c_score: 88.0,
+            lw_score: 74.0,
+            rw_score: 72.0,
+            d_score: 80.0,
+            total: 314.0,
+            c_top: "Connor McDavid".to_string(),
+            lw_top: "Ryan Nugent-Hopkins".to_string(),
+            rw_top: "Zach Hyman".to_string(),
+            d_top: "Evan Bouchard".to_string(),
+        }];
 
-        let rows = depth_summary_rows(&view);
+        let rows = depth_summary_rows(&standings);
 
         assert_eq!(rows[0].label, "#1");
         assert_eq!(rows[0].value, "EDM");
