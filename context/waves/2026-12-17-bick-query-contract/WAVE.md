@@ -358,3 +358,11 @@ team projections over borrowed season statistics. Web routes use those
 contracts and reuse the repository's player snapshot for career hydration.
 Core preserves the original import paths. BICK reports seven possible
 web-to-core source files, down from eight.
+
+## Poach scoring and report ownership
+
+The query contract owns Poach scoring, evidence disclosures, watch alerts,
+and report projections. Poach and the skater leaderboard use the same
+repository read interface and borrowed player data. Web uses the contract
+directly, and core preserves public imports. BICK reports six possible
+web-to-core source files, down from seven.

@@ -4,19 +4,19 @@ use askama::Template;
 use axum::extract::{Form, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::model::{Position, Season, TeamAbbr};
-use icelines_core::{
-    view_model::{
-        poach_report_from_board, watch_rules_view_with_persisted,
-        weekly_poach_report_from_board_with_watched, PoachAvailabilityFilter, PoachBoardView,
-        PoachPlayerRow, PoachQuery, PoachReportView,
-    },
+use icelines_domain_kit::teams::{Position, TeamAbbr};
+use icelines_query_contract::poach_view::{
+    poach_report_from_board, watch_rules_view_with_persisted,
+    weekly_poach_report_from_board_with_watched, PoachAvailabilityFilter, PoachBoardView,
+    PoachPlayerRow, PoachQuery, PoachReportView,
+};
+use icelines_query_contract::view_context::{
     Completeness, EmptyKind, EmptyState, SourceKind, SourceState, ViewContext, ViewWindow,
 };
 use icelines_query_contract::poach::{
     AvailabilityState, DeploymentSignal, WatchRule, WatchRuleMutationIntent, WatchRuleTrigger,
 };
-use icelines_query_contract::season::CURRENT_SEASON;
+use icelines_query_contract::season::{Season, CURRENT_SEASON};
 use icelines_query_contract::season_stats::SeasonType;
 use serde::Deserialize;
 
@@ -589,7 +589,7 @@ pub(super) async fn build_poach_view(
     let view = {
         let repo = state.repo.read().await;
         if repo.has_window(season, season_type) {
-            PoachBoardView::from_repository(&repo, query)
+            PoachBoardView::from_repository(&*repo, query)
         } else {
             let mut view = PoachBoardView::new(
                 ViewContext::new(ViewWindow::new(season, season_type)),
