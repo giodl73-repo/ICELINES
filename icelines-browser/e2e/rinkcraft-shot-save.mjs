@@ -12,7 +12,7 @@ const cases=[];for(const kind of ['shooting','tracking','rebounds'])for(const sc
  const action=expected.input.request.actions.at(-1),command={kind:'step',replay:pending,action};
  expect(run({kind:'import',replay:pending}).replay).toEqual(pending);expect(run(command).replay).toEqual(expected);expect((await api(command)).data.replay).toEqual(expected);cases.push({id,pending,expected,action});
 }
-const old=JSON.parse(await readFile('icelines-core/tests/fixtures/rinkcraft-unit-v03.json','utf8'));
+const old=JSON.parse(await readFile('icelines-rinkcraft-kit/tests/fixtures/rinkcraft-unit-v03.json','utf8'));
 expect(run({kind:'import',replay:old}).replay).toEqual(old);expect((await api({kind:'import',replay:old})).data.replay).toEqual(old);
 expect(()=>run({kind:'step',replay:old,action:'shoot'})).toThrow();
 const upgraded=run({kind:'start_shooting',replay:old});expect((await api({kind:'start_shooting',replay:old})).data).toEqual(upgraded);

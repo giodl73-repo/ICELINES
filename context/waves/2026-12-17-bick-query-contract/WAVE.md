@@ -401,3 +401,12 @@ surface validation with the existing workbench catalog. Web imports the layout,
 Poach, favorites, and depth contracts directly. Core retains the previous layout
 exports. BICK reports two possible production web-to-core files, down from
 three. The remaining references are web state and the Rinkcraft handler.
+
+## Rinkcraft game and replay ownership
+
+The Rinkcraft kit owns game character creation, possession, contest rules,
+unit scenes, readiness branches, replay comparison, and plan experiments.
+Web and WASM call the same kit and core retains the previous imports. Frozen
+gameplay fixtures moved with the kit, retaining their exact contents. The
+Rinkcraft handler replaced 13 core call sites. BICK still reports two possible
+production web-to-core files because profile, history, and web state remain.

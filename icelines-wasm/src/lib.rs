@@ -422,7 +422,7 @@ impl BrowserEngine {
         serde_json::to_string(&comparison).map_err(|e| JsValue::from_str(&e.to_string()))
     }
     pub fn game_character(&self, rules: &str, request: &str) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_game::build_from_json(rules, request)
+        icelines_rinkcraft_kit::rinkcraft_game::build_from_json(rules, request)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn possession_session(
@@ -431,7 +431,7 @@ impl BrowserEngine {
         rules: &str,
         request: &str,
     ) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_possession::from_json(character_rules, rules, request)
+        icelines_rinkcraft_kit::rinkcraft_possession::from_json(character_rules, rules, request)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn export_possession_replay(
@@ -440,7 +440,7 @@ impl BrowserEngine {
         rules: &str,
         request: &str,
     ) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_possession::export_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_possession::export_replay_from_json(
             character_rules,
             rules,
             request,
@@ -448,7 +448,7 @@ impl BrowserEngine {
         .map_err(|e| JsValue::from_str(&e))
     }
     pub fn import_possession_replay(&self, replay: &str) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_possession::import_replay_from_json(replay)
+        icelines_rinkcraft_kit::rinkcraft_possession::import_replay_from_json(replay)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn inspect_possession_replay(&self, replay: &str, step: f64) -> Result<String, JsValue> {
@@ -457,26 +457,26 @@ impl BrowserEngine {
                 "Review step must be an integer from 0 to 16",
             ));
         }
-        icelines_core::view_model::rinkcraft_possession::inspect_replay_from_json(
+        icelines_rinkcraft_kit::rinkcraft_possession::inspect_replay_from_json(
             replay,
             step as usize,
         )
         .map_err(|e| JsValue::from_str(&e))
     }
     pub fn branch_possession_replay(&self, replay: &str, fork: &str) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_possession::branch_replay_from_json(replay, fork)
+        icelines_rinkcraft_kit::rinkcraft_possession::branch_replay_from_json(replay, fork)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn compare_possession_plans(&self, replay: &str) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_plan_compare::compare_replay_from_json(replay)
+        icelines_rinkcraft_kit::rinkcraft_plan_compare::compare_replay_from_json(replay)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn unit_studio(&self, command: &str) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_unit_studio::from_json(command)
+        icelines_rinkcraft_kit::rinkcraft_unit_studio::from_json(command)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn import_game_character(&self, rules: &str, character: &str) -> Result<String, JsValue> {
-        icelines_core::view_model::rinkcraft_game::import_from_json(rules, character)
+        icelines_rinkcraft_kit::rinkcraft_game::import_from_json(rules, character)
             .map_err(|e| JsValue::from_str(&e))
     }
     pub fn character_sheet(

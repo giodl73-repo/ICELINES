@@ -1,6 +1,6 @@
 // Hold actual studio builds at a promise gate; panel navigation must never accept a lost early click.
 import {chromium,expect} from '@playwright/test';import {readFile,writeFile} from 'node:fs/promises';
-const rules=JSON.parse(await readFile('icelines-browser/public/rinkcraft-game-rules.json','utf8')),snapshot=JSON.parse(await readFile('icelines-core/tests/fixtures/rinkcraft-unit-v04.json','utf8'));
+const rules=JSON.parse(await readFile('icelines-browser/public/rinkcraft-game-rules.json','utf8')),snapshot=JSON.parse(await readFile('icelines-rinkcraft-kit/tests/fixtures/rinkcraft-unit-v04.json','utf8'));
 const character=snapshot.input.request.members.find(m=>m.character.template_id===rules.templates[0].id).character;
 const browser=await chromium.launch({channel:'msedge',headless:true});
 try{for(const surface of ['native','browser']){const p=await browser.newPage({serviceWorkers:'block'});await p.goto(surface==='native'?'http://127.0.0.1:8772/rinkcraft/game':'http://127.0.0.1:8773/');
