@@ -688,7 +688,7 @@ pub struct CompareTemplate {
     pub active_label: String,
     pub a: Option<ComparePlayerCard>,
     pub b: Option<ComparePlayerCard>,
-    pub similar: Option<icelines_core::SimilarPlayersView>,
+    pub similar: Option<icelines_query_contract::player_similarity::SimilarPlayersView>,
     /// Set when `?a=` or `?b=` is missing or malformed. Renders an
     /// error block + a hint to use the player-card "Compare" form.
     pub error: Option<String>,
@@ -1412,9 +1412,9 @@ pub struct PreNhlRow {
 /// slice with formatted strings (askama can't cast floats inline).
 /// Sorts newest-first to match the existing NHL career-table convention.
 pub fn project_pre_nhl_html_rows(
-    stints: &[icelines_core::career_history::CareerStint],
+    stints: &[icelines_query_contract::career_history::CareerStint],
 ) -> Vec<PreNhlRow> {
-    use icelines_core::career_history::LeagueTier;
+    use icelines_query_contract::career_history::LeagueTier;
     let mut rows: Vec<PreNhlRow> = stints
         .iter()
         .map(|s| PreNhlRow {
@@ -1487,10 +1487,10 @@ mod tests {
         team: &str,
         gp: u32,
         p: u32,
-    ) -> icelines_core::career_history::CareerStint {
-        use icelines_core::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
+    ) -> icelines_query_contract::career_history::CareerStint {
+        use icelines_query_contract::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
         CareerStint {
-            season: icelines_core::Season(season),
+            season: icelines_query_contract::season::Season(season),
             league: LeagueAbbrev::new(league),
             team: team.into(),
             game_type: CareerGameType::Regular,
