@@ -6,14 +6,12 @@ use icelines_core::{
     model::Season,
     season_stats::SeasonType,
     stats_repository::StatsRepository,
-    view_model::{
-        rinkcraft_history::NumericalHistory,
-        rinkcraft_profile::{
-            build_rinkcraft_stat_profile, RinkcraftProfileRequest, RinkcraftStatProfile,
-        },
-    },
 };
 use icelines_query_contract::rinkcraft::RinkcraftReader;
+use icelines_query_contract::rinkcraft_history::NumericalHistory;
+use icelines_query_contract::rinkcraft_profile::{
+    build_rinkcraft_stat_profile, RinkcraftProfileRequest, RinkcraftStatProfile,
+};
 use icelines_query_contract::rinkcraft_character::CharacterCatalog;
 
 pub struct LocalRinkcraftReader;

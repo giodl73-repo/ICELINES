@@ -1,5 +1,5 @@
 //! Local verified capture ingestion; no live requests and no class inference.
-use icelines_core::view_model::{
+use icelines_query_contract::{
     rinkcraft_numbers::{NumericalCatalog, Source},
     rinkcraft_style::{self, MovementSnapshot},
 };
@@ -92,7 +92,7 @@ mod tests {
     use super::*;
     #[test]
     fn verified_capture_rejects_changed_bytes_and_incompatible_season() {
-        use icelines_core::view_model::rinkcraft_numbers::{self, InputRow};
+        use icelines_query_contract::rinkcraft_numbers::{self, InputRow};
         let dir = tempfile::tempdir().unwrap();
         let raw=br#"{"player":{"id":2,"position":"D","gamesPlayed":20},"skatingSpeed":{"speedMax":{"imperial":22.0},"burstsOver20":{"value":40}},"totalDistanceSkated":{"imperial":60.0}}"#;
         std::fs::write(dir.path().join("2.json"), raw).unwrap();

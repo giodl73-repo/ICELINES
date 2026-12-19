@@ -1876,6 +1876,7 @@ dependencies = [
  "chrono-tz",
  "csv",
  "icelines-domain-kit",
+ "icelines-rinkcraft-kit",
  "proptest",
  "serde",
  "serde_json",

@@ -1,5 +1,5 @@
 //! Bounded local source ingestion. No network, cache mutation or quote-derived scores.
-use icelines_core::view_model::rinkcraft_numbers::{
+use icelines_query_contract::rinkcraft_numbers::{
     self as core, InputRow, NumericalCatalog, Source,
 };
 use sha2::{Digest, Sha256};

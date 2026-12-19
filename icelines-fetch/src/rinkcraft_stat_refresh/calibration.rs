@@ -1,7 +1,7 @@
 //! Single-season diagnostic inputs. Skating/EDGE is intentionally not acquired.
 use super::{write, Store};
 use crate::nhl_api::NhlApiClient;
-use icelines_core::view_model::{
+use icelines_query_contract::{
     rinkcraft_skater_context::Context, rinkcraft_stat_scores as scores,
 };
 use icelines_source_contract::schema::SeasonPackage;

@@ -2,7 +2,7 @@
 pub mod puck;
 pub mod calibration;
 use crate::{error::FetchError, nhl_api::NhlApiClient};
-use icelines_core::view_model::rinkcraft_stat_scores::{self as scores, Catalog, Player};
+use icelines_query_contract::rinkcraft_stat_scores::{self as scores, Catalog, Player};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -53,7 +53,7 @@ pub fn enrich_defending_context(
             c.defending = None;
         }
     }
-    icelines_core::view_model::rinkcraft_skater_context::attach_records(profiles, season);
+    icelines_query_contract::rinkcraft_skater_context::attach_records(profiles, season);
     Ok(matched)
 }
 
@@ -358,7 +358,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
             if let Some(data) = o.shot_context {
                 shot_contexts.insert(
                     o.player.player_id,
-                    icelines_core::view_model::rinkcraft_goalie_shots::Context::new(
+                    icelines_query_contract::rinkcraft_goalie_shots::Context::new(
                         data,
                         shot_capture.url.clone(),
                         shot_capture.captured_at.clone(),
@@ -488,9 +488,9 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
     observations.sort_by_key(|p| p.player_id);
     let mut skater_contexts = BTreeMap::new();
     let mut unit_parent_fingerprint:Option<String>=None;
-    let mut shot_method_samples=BTreeMap::<u32,icelines_core::view_model::rinkcraft_shot_methods::Sample>::new();
-    let mut action_samples = BTreeMap::<u32,icelines_core::view_model::rinkcraft_under_pressure::ActionSample>::new();
-    let mut faceoff_samples = BTreeMap::<u32,icelines_core::view_model::rinkcraft_under_pressure::Faceoffs>::new();
+    let mut shot_method_samples=BTreeMap::<u32,icelines_query_contract::rinkcraft_shot_methods::Sample>::new();
+    let mut action_samples = BTreeMap::<u32,icelines_query_contract::rinkcraft_under_pressure::ActionSample>::new();
+    let mut faceoff_samples = BTreeMap::<u32,icelines_query_contract::rinkcraft_under_pressure::Faceoffs>::new();
     if let Some((summary, realtime, toi)) = skater_sources {
         let mut assists = None;
         if let Some(root) = &request.game_cache_dir {
@@ -520,13 +520,13 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
                 BTreeMap::<u32, icelines_source_contract::rinkcraft_skater_context::Assists>::new();
             for (game,draws,methods) in games {
                 for (id,types) in methods {
-                    let s=shot_method_samples.entry(id).or_insert_with(||icelines_core::view_model::rinkcraft_shot_methods::Sample {player_id:id,season:request.season,roster_games:0,coverage_games,by_type:BTreeMap::new(),captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
+                    let s=shot_method_samples.entry(id).or_insert_with(||icelines_query_contract::rinkcraft_shot_methods::Sample {player_id:id,season:request.season,roster_games:0,coverage_games,by_type:BTreeMap::new(),captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
                     s.roster_games+=1;for (key,c) in types {s.by_type.entry(key).or_default().add(&c);}
                 }
                 for (id,c) in draws {
-                    let a=action_samples.entry(id).or_insert_with(||icelines_core::view_model::rinkcraft_under_pressure::ActionSample {exposure:None,season:request.season,player_id:id,counts:Default::default(),roster_games:0,coverage_games,captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
+                    let a=action_samples.entry(id).or_insert_with(||icelines_query_contract::rinkcraft_under_pressure::ActionSample {exposure:None,season:request.season,player_id:id,counts:Default::default(),roster_games:0,coverage_games,captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
                     a.counts.add(&c.actions);a.roster_games+=c.roster_games;
-                    let f=faceoff_samples.entry(id).or_insert_with(||icelines_core::view_model::rinkcraft_under_pressure::Faceoffs {strengths:Some(BTreeMap::new()),season:request.season,player_id:id,taken:0,won:0,late_taken:0,late_won:0,late_states:Some(BTreeMap::new()),coverage_games,captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
+                    let f=faceoff_samples.entry(id).or_insert_with(||icelines_query_contract::rinkcraft_under_pressure::Faceoffs {strengths:Some(BTreeMap::new()),season:request.season,player_id:id,taken:0,won:0,late_taken:0,late_won:0,late_states:Some(BTreeMap::new()),coverage_games,captured_at:captured_at.clone(),source_sha256:source_sha256.clone()});
                     f.taken+=c.taken;f.won+=c.won;f.late_taken+=c.late_taken;f.late_won+=c.late_won;
                     for (key,n) in c.late_states {let b=f.late_states.as_mut().unwrap().entry(key).or_default();b.taken+=n.taken;b.won+=n.won;}
                     for (key,n) in c.strengths {let b=f.strengths.as_mut().unwrap().entry(key).or_default();b.taken+=n.taken;b.won+=n.won;}
@@ -588,13 +588,13 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
     for p in &mut profiles {
         p.shot_method_sample=shot_method_samples.remove(&p.player_id);
         p.skater_context = skater_contexts.remove(&p.player_id).map(|measured| {
-            icelines_core::view_model::rinkcraft_skater_context::Context::new(
+            icelines_query_contract::rinkcraft_skater_context::Context::new(
                 measured.values,
                 measured.source_credit,
                 measured.notes,
             )
         });
-        if p.group != "Goalies" {p.under_pressure=Some(icelines_core::view_model::rinkcraft_under_pressure::build_with_actions(p,faceoff_samples.remove(&p.player_id),action_samples.remove(&p.player_id)));}
+        if p.group != "Goalies" {p.under_pressure=Some(icelines_query_contract::rinkcraft_under_pressure::build_with_actions(p,faceoff_samples.remove(&p.player_id),action_samples.remove(&p.player_id)));}
         if p.group == "Goalies" {
             p.shot_context = shot_contexts.remove(&p.player_id);
             p.scope = "all strengths · NHL and MoneyPuck observations".into();
@@ -610,7 +610,7 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
     }
     if let Some((raw,capture))=defending_source {
         enrich_defending_context(&mut profiles,request.season,Cursor::new(raw),&format!("{} · {} · SHA-256 {}",capture.captured_at,capture.url,capture.sha256))?;
-    }else{icelines_core::view_model::rinkcraft_skater_context::attach_records(&mut profiles,request.season);}
+    }else{icelines_query_contract::rinkcraft_skater_context::attach_records(&mut profiles,request.season);}
     let refreshed = profiles.len();
     let complete = profiles
         .iter()
@@ -633,12 +633,12 @@ pub async fn refresh(request: Request) -> Result<Value, String> {
         let old=previous.iter().find(|o|o.player_id==p.player_id&&o.season==p.season&&o.group==p.group).and_then(|o|o.under_pressure.clone());
         if let Some(fresh)=p.under_pressure.take() {
             p.under_pressure=old;
-            p.under_pressure=Some(icelines_core::view_model::rinkcraft_under_pressure::build_with_actions(p,fresh.faceoffs,fresh.action_sample));
+            p.under_pressure=Some(icelines_query_contract::rinkcraft_under_pressure::build_with_actions(p,fresh.faceoffs,fresh.action_sample));
         }
     }
     for p in &mut profiles {
         if let (Some(parent),Some(old))=(unit_parent_fingerprint.as_deref(),previous.iter().find(|o|o.player_id==p.player_id&&o.season==p.season&&o.group==p.group).and_then(|o|o.unit_links.as_ref())) {
-            p.unit_links=icelines_core::view_model::rinkcraft_unit_links::rebind(p,old,parent);
+            p.unit_links=icelines_query_contract::rinkcraft_unit_links::rebind(p,old,parent);
         }
     }
     previous.retain(|p| {

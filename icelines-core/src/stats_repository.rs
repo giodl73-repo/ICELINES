@@ -174,6 +174,27 @@ impl icelines_query_contract::team_depth::DepthRepository for StatsRepository {
     }
 }
 
+impl icelines_query_contract::rinkcraft_profile::RinkcraftProfileRepository for StatsRepository {
+    fn identity(&self, id: PlayerId) -> Option<&PlayerIdentity> {
+        StatsRepository::identity(self, id)
+    }
+
+    fn career_views(&self, id: PlayerId) -> impl Iterator<Item = PlayerView<'_>> + '_ {
+        self.career_all(id)
+            .into_iter()
+            .flatten()
+            .filter_map(move |row| self.view(id, row.season, row.season_type))
+    }
+
+    fn league_views(
+        &self,
+        season: Season,
+        season_type: SeasonType,
+    ) -> impl Iterator<Item = PlayerView<'_>> + '_ {
+        self.league(season, season_type)
+    }
+}
+
 impl Default for StatsRepository {
     fn default() -> Self {
         Self::new()

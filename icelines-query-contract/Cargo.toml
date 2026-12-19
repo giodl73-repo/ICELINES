@@ -9,6 +9,7 @@ role = "contract"
 
 [dependencies]
 icelines-domain-kit = { path = "../icelines-domain-kit" }
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
 anyhow.workspace = true
 chrono.workspace = true
 chrono-tz.workspace = true
