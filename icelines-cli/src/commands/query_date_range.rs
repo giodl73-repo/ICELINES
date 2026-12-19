@@ -1,11 +1,12 @@
 use crate::config::{live_feeds_enabled, Config};
 use icelines_fetch::date_range::{self, DateRangeQuery};
+use icelines_query_contract::date_range_report::{scoring_rows, select_scoring_rows, ScoringFilter};
 
 #[allow(clippy::too_many_arguments)]
 pub async fn run(
     cfg: &Config,
     query: DateRangeQuery,
-    filter: &icelines_core::date_range::ScoringFilter,
+    filter: &ScoringFilter,
     refresh: bool,
     json: bool,
     envelope: bool,
@@ -40,7 +41,7 @@ pub async fn run(
     } else {
         date_range::load(&cfg.snapshot_dir(), &query)?
     };
-    let rows = icelines_core::date_range::scoring_rows(
+    let rows = scoring_rows(
         &capture.games,
         &query.team,
         query.date_from,
@@ -49,7 +50,7 @@ pub async fn run(
         &filter.sort,
     )
     .map_err(anyhow::Error::msg)?;
-    let mut rows = icelines_core::date_range::select_scoring_rows(
+    let mut rows = select_scoring_rows(
         rows,
         filter,
         roster.as_ref().map(|r| &r.player_ids),

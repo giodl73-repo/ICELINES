@@ -1188,7 +1188,7 @@ async fn dispatch(cli: Cli, cfg: Config) -> anyhow::Result<()> {
                 commands::query_date_range::run(
                     &cfg,
                     query,
-                    &icelines_core::date_range::ScoringFilter {
+                    &icelines_query_contract::date_range_report::ScoringFilter {
                         then_by: then_by.join(","),
                         position: pos.unwrap_or_default(),
                         roster_scope: roster,
@@ -1279,7 +1279,7 @@ async fn dispatch(cli: Cli, cfg: Config) -> anyhow::Result<()> {
                     commands::query_date_range::run(
                         &cfg,
                         query,
-                        &icelines_core::date_range::ScoringFilter {
+                        &icelines_query_contract::date_range_report::ScoringFilter {
                             position: pos.unwrap_or_default(),
                             roster_scope: roster,
                             sort,

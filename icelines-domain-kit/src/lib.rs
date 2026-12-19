@@ -8,6 +8,7 @@ pub mod ahl_recall_readiness;
 pub mod career_summary;
 pub mod entity;
 pub mod error;
+pub mod game_scoring;
 pub mod identity;
 pub mod metrics;
 pub mod name;
