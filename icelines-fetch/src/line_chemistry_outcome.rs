@@ -8,9 +8,9 @@
 use std::collections::BTreeSet;
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    LineChemistryEvidenceInput, LineChemistryEvidenceKind, CANONICAL_TEAMS,
-    LINE_CHEMISTRY_EVIDENCE_SCHEMA,
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+use icelines_query_contract::line_chemistry::{
+    LineChemistryEvidenceInput, LineChemistryEvidenceKind, LINE_CHEMISTRY_EVIDENCE_SCHEMA,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

@@ -107,3 +107,12 @@ catalog links and measured bands. Fetch and web use the shared character
 records. Core retains repository-backed attribute measurement and
 re-exports the prior catalog and attribute-key APIs. BICK reports 42
 possible fetch-to-core production references, down from 43.
+
+## Line chemistry and identity review records
+
+The query contract owns the line-chemistry evidence inputs shared by the
+ingestion adapter and matchup evaluator. Core still owns matchup scoring.
+The source contract owns the identity review workboard projection and its
+source-evidence records. Historical fetch supplies the source observations
+and core preserves both public import paths. BICK reports 40 possible
+fetch-to-core production references, down from 42.

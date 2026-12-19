@@ -3,7 +3,7 @@
 use icelines_source_contract::source_facts::{
     PlayerOrganizationEvent, SourceFact, SourcePackage, StagedPlayerAssertion,
 };
-use icelines_core::{
+use icelines_source_contract::identity_review_workboard::{
     build_identity_review_workboard, IdentityReviewContextInput, IdentityReviewDraftCoordinates,
     IdentityReviewProposalInput, IdentityReviewWorkboardInput, IdentityReviewWorkboardView,
 };
