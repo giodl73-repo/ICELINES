@@ -16,8 +16,8 @@ use icelines_core::view_model::{
 };
 use icelines_core::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
-    FavoriteMemberInput, FavoritesView, MetricCell, MetricValue, PlayerCardView,
-    PlayerSeasonSummary, TeamAbbr,
+    FavoriteMemberInput, FavoritesView, MetricCell, MetricValue,
+    TeamAbbr,
     TeamDepthView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
     WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
     WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding, WorkbenchPaneBindingId,
@@ -27,6 +27,7 @@ use icelines_core::{
 use icelines_query_contract::career::CareerView;
 use icelines_query_contract::depth::DepthTeamStrengthRow;
 use icelines_query_contract::home::HomeLeaders;
+use icelines_query_contract::player_card::{PlayerCardView, PlayerSeasonSummary};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::team_schedule::{ScheduleRecord, TeamSeasonView};
@@ -1075,7 +1076,7 @@ async fn player_workspace_team(state: &WebState, workspace_url: &str) -> Option<
         )
     };
     let repo = state.repo.read().await;
-    let view = PlayerCardView::from_repository(&repo, player_id, season, season_type)?;
+    let view = PlayerCardView::from_repository(&*repo, player_id, season, season_type)?;
     let team = view
         .active
         .as_ref()
@@ -1872,7 +1873,7 @@ async fn player_workspace_summary(
         )
     };
     let repo = state.repo.read().await;
-    let Some(view) = PlayerCardView::from_repository(&repo, player_id, season, season_type) else {
+    let Some(view) = PlayerCardView::from_repository(&*repo, player_id, season, season_type) else {
         return vec![summary_row(
             "Player",
             "Not found",

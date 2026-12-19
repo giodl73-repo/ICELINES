@@ -4,12 +4,11 @@ use askama::Template;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
+use icelines_domain_kit::{identity::PlayerId, metrics::{MetricCell, MetricValue}};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{
-    scouting_report_sections, MetricCell, MetricValue, PlayerCardView, ReportFormat, ReportView,
-};
+use icelines_query_contract::player_card::PlayerCardView;
+use icelines_query_contract::report::{scouting_report_sections, ReportFormat, ReportView};
 use icelines_query_contract::view_context::{ReportKind, ViewContext, ViewWindow};
 
 pub async fn get_scouting(State(state): State<WebState>, Path(id): Path<u32>) -> Response {
@@ -76,7 +75,7 @@ async fn build_scouting_report(state: &WebState, id: u32) -> Result<ReportView, 
 
     let mut card = {
         let repo = state.repo.read().await;
-        PlayerCardView::from_repository(&repo, pid, season, season_type).ok_or_else(|| {
+        PlayerCardView::from_repository(&*repo, pid, season, season_type).ok_or_else(|| {
             error_404(format!(
                 "No player with NHL id {id} in the active repository."
             ))
