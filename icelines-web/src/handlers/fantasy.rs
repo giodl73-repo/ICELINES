@@ -10,13 +10,14 @@ use chrono::{Datelike, Duration, NaiveDate, Utc};
 use icelines_core::model::{Position, Season};
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
-    build_fantasy_simulation_view, resolve_fantasy_scenario_roster_details, FantasyReadinessView,
-    FantasyReadinessWorkflow, FantasyRosterGapInput, FantasyRosterGapView,
+    build_fantasy_simulation_view, resolve_fantasy_scenario_roster_details, FantasyRosterGapInput, FantasyRosterGapView,
     FantasySimulationBuildInput, FantasySimulationConfidence, FantasySimulationHorizon,
     FantasySimulationRosterTeamInput, FantasySimulationScenarioRosterInput, FantasySimulationView,
-    FantasyTodayState, FantasyTodayV2View, Scheme,
+    FantasyTodayV2View, Scheme,
 };
 use icelines_query_contract::fantasy::FantasyTodayQuery;
+use icelines_query_contract::fantasy_readiness::{FantasyReadinessView, FantasyReadinessWorkflow};
+use icelines_query_contract::fantasy_today::FantasyTodayState;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 

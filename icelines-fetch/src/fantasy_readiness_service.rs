@@ -2,11 +2,14 @@
 
 use std::collections::HashMap;
 
-use icelines_core::{
+use icelines_query_contract::fantasy_readiness::{
     build_fantasy_readiness, FantasyReadinessBuildInput, FantasyReadinessCheckInput,
     FantasyReadinessRequirement, FantasyReadinessView, FantasyReadinessWorkflow,
-    FantasyReadinessWorkflowInput, FantasyTodayEvidenceRow, FantasyTodayReadinessRow,
-    FantasyTodayState,
+    FantasyReadinessWorkflowInput,
+};
+use icelines_query_contract::fantasy_today::{
+    FantasyTodayAcquisitionSummary, FantasyTodayEvidenceRow, FantasyTodayGoalieSummary,
+    FantasyTodayReadinessRow, FantasyTodayState,
 };
 
 use crate::fantasy_db::FantasyDb;
@@ -44,7 +47,12 @@ pub fn assemble_fantasy_readiness(
         .iter()
         .map(|row| (row.source_family.as_str(), row))
         .collect::<HashMap<_, _>>();
-    let supplemental = supplemental_checks(&request, &today)?;
+    let supplemental = supplemental_checks(
+        &request,
+        &today.today.context.league_id,
+        &today.today.acquisitions,
+        today.today.goalies.as_ref(),
+    )?;
     let workflows = selected
         .into_iter()
         .map(|workflow| FantasyReadinessWorkflowInput {
@@ -71,7 +79,9 @@ pub fn assemble_fantasy_readiness(
 
 fn supplemental_checks(
     request: &FantasyReadinessAssemblyRequest,
-    today: &icelines_core::FantasyTodayV2View,
+    league_id: &str,
+    acquisitions: &FantasyTodayAcquisitionSummary,
+    goalie: Option<&FantasyTodayGoalieSummary>,
 ) -> Result<HashMap<&'static str, FantasyReadinessCheckInput>, String> {
     let mut checks = HashMap::new();
     checks.insert(
@@ -83,7 +93,7 @@ fn supplemental_checks(
             reason_code: None,
             message: format!(
                 "weekly acquisition budget loaded: {} of {} move(s) remain",
-                today.today.acquisitions.remaining, today.today.acquisitions.limit
+                acquisitions.remaining, acquisitions.limit
             ),
             recovery_command: Some("icelines fantasy weekly-budget".to_owned()),
             source_family: Some("fantasy_local_state".to_owned()),
@@ -91,7 +101,6 @@ fn supplemental_checks(
             fetched_at: None,
         },
     );
-    let goalie = today.today.goalies.as_ref();
     let goalie_refreshes =
         goalie.map_or(0, |row| row.refreshes_due_now + row.safety_checks_due_now);
     checks.insert(
@@ -132,7 +141,7 @@ fn supplemental_checks(
     let db = FantasyDb::open_existing_read_only_path(request.today.database_path.clone())
         .map_err(|error| error.to_string())?;
     let decisions = db
-        .list_decisions(&today.today.context.league_id, 1, false)
+        .list_decisions(league_id, 1, false)
         .map_err(|error| error.to_string())?;
     checks.insert(
         "decision_journal",
@@ -159,7 +168,7 @@ fn supplemental_checks(
         },
     );
     let teams = db
-        .list_teams(&today.today.context.league_id)
+        .list_teams(league_id)
         .map_err(|error| error.to_string())?;
     let complete_teams = teams
         .iter()
@@ -361,7 +370,10 @@ mod tests {
             workflow: Some(FantasyReadinessWorkflow::Matchup),
         })
         .unwrap();
-        assert_eq!(view.schema, icelines_core::FANTASY_READINESS_SCHEMA);
+        assert_eq!(
+            view.schema,
+            icelines_query_contract::fantasy_readiness::FANTASY_READINESS_SCHEMA
+        );
         assert_eq!(view.state, FantasyTodayState::Blocked);
         assert_eq!(view.workflows.len(), 1);
         assert_eq!(
