@@ -3,6 +3,7 @@
 
 pub mod adapter;
 pub mod ahl_hockeytech;
+pub mod ahl_identity;
 pub mod ahl_transactions;
 pub mod bundled_artifact;
 pub mod calendar;
