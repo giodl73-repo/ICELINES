@@ -36,7 +36,9 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
+#[cfg(feature = "canonical-source-compat")]
 mod compat;
+#[cfg(feature = "canonical-source-compat")]
 pub use compat::acquire_official_identity_candidates;
 
 const SEARCH_BASE: &str = "https://search.d3.nhle.com/api/v1/search/player";

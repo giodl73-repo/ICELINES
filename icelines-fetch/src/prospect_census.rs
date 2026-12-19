@@ -23,7 +23,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::{ProspectCareerDiscoveryView, ProspectLeagueDiscoveryView};
 
+#[cfg(feature = "canonical-source-compat")]
 mod compat;
+#[cfg(feature = "canonical-source-compat")]
 pub use compat::{build_prospect_census_from_source_package, select_controlled_prospect_studies};
 
 pub const PROSPECT_CENSUS_COMPOSER_VERSION: &str = "prospect-census-composer.v1";
@@ -914,7 +916,8 @@ mod tests {
         )
         .unwrap();
 
-        let view = build_prospect_census_from_source_package(
+        let view = build_prospect_census_from_source_package_with_replay(
+            &icelines_sources::current_state::CanonicalPlayerStateReplay,
             &package,
             &[ProspectCensusPlayerPipelineEvidence {
                 player_id: PlayerId(42),
@@ -1027,7 +1030,8 @@ mod tests {
             )
             .unwrap()
         };
-        let selection = select_controlled_prospect_studies(
+        let selection = select_controlled_prospect_studies_with_replay(
+            &icelines_sources::current_state::CanonicalPlayerStateReplay,
             &package,
             vec![study(42, "SEA"), study(43, "NYR"), study(44, "SEA")],
             vec![],

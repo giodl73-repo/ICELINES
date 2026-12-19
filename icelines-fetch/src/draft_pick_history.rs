@@ -15,7 +15,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use thiserror::Error;
 
+#[cfg(feature = "canonical-source-compat")]
 mod compat;
+#[cfg(feature = "canonical-source-compat")]
 pub use compat::acquire_draft_pick_value_curve;
 
 pub const DRAFT_PICK_OUTCOME_SET_SCHEMA: &str = "draft_pick_outcome_set.v1";

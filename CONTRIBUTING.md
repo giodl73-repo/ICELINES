@@ -61,3 +61,12 @@ fantasy roster.
   manager-specific recommendations.
 - Historical all-league source data remains in scope when it is part of the
   documented bundled-data product rather than an individual team's scenario.
+
+## Fetch adapter compatibility
+
+The IceLines CLI selects concrete source adapters and disables the
+`icelines-fetch` default features. Standalone Rust callers retain the
+canonical convenience functions through the default
+`canonical-source-compat` feature. To supply your own adapters, set
+`default-features = false` on the fetch dependency and use the acquisition
+functions that accept adapters or decoders.

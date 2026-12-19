@@ -76,7 +76,9 @@ pub enum ProspectSourceAuditError {
     Invalid(String),
 }
 
+#[cfg(feature = "canonical-source-compat")]
 mod review_compat;
+#[cfg(feature = "canonical-source-compat")]
 pub use review_compat::{
     run_prospect_source_audit, run_prospect_source_audit_with_artifacts,
     run_prospect_source_audit_with_adapters, run_prospect_source_audit_with_review_adapters,
@@ -1476,7 +1478,8 @@ mod tests {
             package.review_registry_fingerprint,
             ContentHash::try_new(format!("{:x}", Sha256::digest(b"[]"))).unwrap()
         );
-        let census = crate::build_prospect_census_from_source_package(
+        let census = crate::prospect_census::build_prospect_census_from_source_package_with_replay(
+            &icelines_sources::current_state::CanonicalPlayerStateReplay,
             &package,
             &[],
             10,

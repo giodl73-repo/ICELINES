@@ -28,7 +28,7 @@ rusqlite = { workspace = true }
 sha2 = { workspace = true }
 
 [dev-dependencies]
-icelines-fetch = { path = "../icelines-fetch" }
+icelines-fetch = { path = "../icelines-fetch", default-features = false }
 icelines-query = { path = "../icelines-query" }
 tower = { workspace = true }
 tempfile = { workspace = true }

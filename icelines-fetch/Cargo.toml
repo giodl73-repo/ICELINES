@@ -3,12 +3,16 @@ name    = "icelines-fetch"
 version.workspace = true
 edition.workspace = true
 
+[features]
+default = ["canonical-source-compat"]
+canonical-source-compat = ["dep:icelines-sources"]
+
 [dependencies]
 icelines-domain-kit = { path = "../icelines-domain-kit" }
 icelines-query-contract = { path = "../icelines-query-contract" }
 icelines-source-contract = { path = "../icelines-source-contract" }
 icelines-core = { path = "../icelines-core" }
-icelines-sources = { path = "../icelines-sources" }
+icelines-sources = { path = "../icelines-sources", optional = true }
 thiserror.workspace   = true
 anyhow.workspace      = true
 serde.workspace       = true
@@ -28,6 +32,7 @@ toml.workspace       = true
 zip = { version = "=9.8.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [dev-dependencies]
+icelines-sources = { path = "../icelines-sources" }
 icelines-wasm = { path = "../icelines-wasm" }
 httpmock.workspace = true
 tempfile.workspace = true
