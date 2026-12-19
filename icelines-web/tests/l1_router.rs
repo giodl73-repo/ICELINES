@@ -26,7 +26,8 @@ use icelines_fetch::datastore::DataStore;
 use icelines_fetch::fantasy_db::FantasyDb;
 use icelines_fetch::manifest::{DataKey, DataKind, ManifestEntry};
 use icelines_fetch::snapshot::{SnapshotStore, SnapshotTier};
-use icelines_fetch::stats_loader::{load_into_repo, load_player_career_into_repo};
+use icelines_fetch::stats_loader::{load_stats_with, load_player_career_into_repo};
+
 mod support;
 use support::router;
 use icelines_web::{WebConfig, WebState};
@@ -139,6 +140,19 @@ fn seed_fantasy_league(name: &str, user_roster: &[&str], rival_roster: &[&str]) 
             db.add_player(&rival, player).expect("add rival player");
         }
     }
+}
+
+fn load_into_repo(
+    season: Season,
+    kind: SeasonType,
+    store: &icelines_fetch::snapshot::SnapshotStore,
+) -> Result<
+    icelines_fetch::stats_loader::StatsLoadOutcome<icelines_core::stats_repository::StatsRepository>,
+    icelines_fetch::stats_loader::LoadError,
+> {
+    load_stats_with(season, kind, store, || {
+        icelines_core::stats_repository::StatsRepository::with_lru_cap(80)
+    })
 }
 
 fn repo_with_mcdavid() -> icelines_core::stats_repository::StatsRepository {

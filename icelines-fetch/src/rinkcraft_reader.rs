@@ -2,6 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
+#[cfg(any(test, feature = "repository-compat"))]
 pub use crate::stats_loader::repository_compat::LocalRinkcraftReader;
 use icelines_domain_kit::season::{Season, SeasonType, CURRENT_SEASON};
 use icelines_query_contract::rinkcraft::{RinkcraftProfileSeed, RinkcraftReader};

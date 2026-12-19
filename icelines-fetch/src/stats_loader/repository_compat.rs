@@ -94,3 +94,27 @@ impl RinkcraftReader for LocalRinkcraftReader {
         )
     }
 }
+
+pub fn assemble_fantasy_today(
+    request: crate::fantasy_today_service::FantasyTodayAssemblyRequest,
+) -> Result<
+    icelines_query_contract::fantasy_today::FantasyTodayV2View,
+    crate::fantasy_today_service::FantasyTodayAssemblyError,
+> {
+    crate::fantasy_today_service::assemble_fantasy_today_with(request, new_repository)
+}
+
+pub fn assemble_fantasy_readiness(
+    request: crate::fantasy_readiness_service::FantasyReadinessAssemblyRequest,
+) -> Result<icelines_query_contract::fantasy_readiness::FantasyReadinessView, String> {
+    crate::fantasy_readiness_service::assemble_fantasy_readiness_using(request, assemble_fantasy_today)
+}
+
+pub fn assemble_fantasy_week_plan_from_sources(
+    request: crate::fantasy_today_service::FantasyTodayAssemblyRequest,
+) -> Result<
+    icelines_query_contract::fantasy_pickup_sequence::FantasyPickupSequenceView,
+    crate::fantasy_week_plan_service::FantasyWeekPlanAssemblyError,
+> {
+    crate::fantasy_week_plan_service::assemble_fantasy_week_plan_using(request, assemble_fantasy_today)
+}

@@ -462,3 +462,16 @@ Fetch retains its previous callable defaults in one compatibility module.
 BICK reports one possible production fetch-to-core file and one web-to-core
 file. The manifest findings remain, and fantasy assembly still uses the
 compatibility loader internally.
+
+## Fantasy repository composition and fetch features
+
+The CLI and local web provider supply the daily fantasy repository factory.
+Daily, readiness, and week-plan assembly use the same league read boundary and
+the existing season-load sink. Existing standalone fetch entry points remain
+available under the default repository-compat feature.
+
+The locked normal dependency tree for fetch with no default features contains
+neither core nor sources. The normal CLI already disables fetch defaults.
+BICK still reports both declared optional edges under standalone defaults and
+the web-to-core edge. The fetch-to-core activation path is default,
+repository-compat, and dep:icelines-core.

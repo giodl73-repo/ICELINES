@@ -9,7 +9,7 @@ use crate::season_stats::SeasonType;
 use crate::stats_catalog::{StatId, StatUnit};
 use crate::player_view::ReadPlayerView;
 use crate::identity::PlayerIdentity;
-use crate::player_view::PlayerView;
+use crate::player_view::{LeaguePlayerRepository, PlayerView};
 use crate::season_read::SeasonStatsRead;
 
 pub const RINKCRAFT_PROFILE_SCHEMA: &str = "icelines.rinkcraft-stat-profile.v1";
@@ -311,10 +311,9 @@ fn families() -> Vec<ProfileJobFamily> {
 }
 
 /// Resident player and league facts used to assemble Rinkcraft profiles.
-pub trait RinkcraftProfileRepository {
+pub trait RinkcraftProfileRepository: LeaguePlayerRepository {
     fn identity(&self, id: PlayerId) -> Option<&PlayerIdentity>;
     fn career_views(&self, id: PlayerId) -> impl Iterator<Item = PlayerView<'_>> + '_;
-    fn league_views(&self, season: Season, season_type: SeasonType) -> impl Iterator<Item = PlayerView<'_>> + '_;
 }
 
 pub fn build_rinkcraft_stat_profile(

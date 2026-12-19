@@ -6,8 +6,8 @@ use crate::{
     fantasy_db::FantasyDb,
     fantasy_decision_review_service::assemble_fantasy_decision_review,
     fantasy_matchup::build_fantasy_matchup_week_view,
-    fantasy_readiness_service::{assemble_fantasy_readiness, FantasyReadinessAssemblyRequest},
-    fantasy_today_service::{assemble_fantasy_today, FantasyTodayAssemblyRequest},
+    fantasy_readiness_service::{assemble_fantasy_readiness_using, FantasyReadinessAssemblyRequest},
+    fantasy_today_service::{FantasyTodayAssemblyError, FantasyTodayAssemblyRequest},
     schedule_remaining::remaining_games_by_team_from_cache,
 };
 use chrono::NaiveDate;
@@ -32,9 +32,29 @@ use icelines_query_contract::{
 };
 use std::collections::{BTreeMap, HashMap};
 
-pub struct LocalFantasyReader;
+/// Local fantasy storage with daily assembly supplied by the host.
+pub struct SnapshotFantasyReader {
+    assemble_today: fn(FantasyTodayAssemblyRequest) -> Result<FantasyTodayV2View, FantasyTodayAssemblyError>,
+}
 
-impl FantasyReader for LocalFantasyReader {
+impl SnapshotFantasyReader {
+    pub const fn new(
+        assemble_today: fn(FantasyTodayAssemblyRequest) -> Result<FantasyTodayV2View, FantasyTodayAssemblyError>,
+    ) -> Self {
+        Self { assemble_today }
+    }
+}
+
+#[cfg(any(test, feature = "repository-compat"))]
+pub type LocalFantasyReader = SnapshotFantasyReader;
+
+#[cfg(any(test, feature = "repository-compat"))]
+#[allow(non_upper_case_globals)]
+pub const LocalFantasyReader: LocalFantasyReader = SnapshotFantasyReader::new(
+    crate::stats_loader::repository_compat::assemble_fantasy_today,
+);
+
+impl FantasyReader for SnapshotFantasyReader {
     type Daily = FantasyDailyDeltaView;
     type Matchup = FantasyMatchupWeekView;
     type RosterShape = RosterShapeValidationView;
@@ -122,7 +142,7 @@ impl FantasyReader for LocalFantasyReader {
     }
 
     fn today(&self, query: FantasyTodayQuery) -> Result<Self::Today, String> {
-        assemble_fantasy_today(today_request(query)?).map_err(|error| error.to_string())
+        (self.assemble_today)(today_request(query)?).map_err(|error| error.to_string())
     }
 
     fn readiness(
@@ -131,7 +151,10 @@ impl FantasyReader for LocalFantasyReader {
         workflow: Option<Self::Workflow>,
     ) -> Result<Self::Readiness, String> {
         let today = today_request(query)?;
-        assemble_fantasy_readiness(FantasyReadinessAssemblyRequest { today, workflow })
+        assemble_fantasy_readiness_using(
+            FantasyReadinessAssemblyRequest { today, workflow },
+            self.assemble_today,
+        )
     }
 
     fn decision_review(

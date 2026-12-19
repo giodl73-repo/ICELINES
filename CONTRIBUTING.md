@@ -64,9 +64,13 @@ fantasy roster.
 
 ## Fetch adapter compatibility
 
-The IceLines CLI selects concrete source adapters and disables the
-`icelines-fetch` default features. Standalone Rust callers retain the
-canonical convenience functions through the default
-`canonical-source-compat` feature. To supply your own adapters, set
-`default-features = false` on the fetch dependency and use the acquisition
-functions that accept adapters or decoders.
+The IceLines CLI selects concrete source adapters and repository factories
+and disables the `icelines-fetch` default features. Standalone Rust callers
+retain the source convenience functions through the default
+`canonical-source-compat` feature and the in-memory repository convenience
+functions through the default `repository-compat` feature.
+
+To supply your own adapters, set `default-features = false` on the fetch
+dependency. Use the acquisition functions that accept adapters or decoders,
+and use `load_stats_with` and `assemble_fantasy_today_with` to supply a
+repository factory.

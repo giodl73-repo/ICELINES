@@ -10,6 +10,7 @@ use icelines_domain_kit::{
 use icelines_query_contract::rinkcraft_profile::{ProfileSourceWindow, RinkcraftProfileRepository};
 use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
 
+#[cfg(any(test, feature = "repository-compat"))]
 pub use crate::stats_loader::repository_compat::{
     attach_attribute_seasons, hydrate_profile_reports,
 };

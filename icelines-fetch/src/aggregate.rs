@@ -17,6 +17,7 @@ use icelines_domain_kit::{
     teams::{Position, TeamAbbr},
 };
 use icelines_query_contract::career_history::CareerStatsSink;
+#[cfg(any(test, feature = "repository-compat"))]
 pub use crate::stats_loader::repository_compat::load_aggregate_into_repo;
 use std::collections::{HashMap, HashSet};
 
