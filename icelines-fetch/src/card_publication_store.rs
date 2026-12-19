@@ -7,7 +7,9 @@ use std::{
 };
 
 use chrono::{DateTime, Utc};
-use icelines_core::{parse_card_document, CardDocumentError, CardDocumentView, CardKind};
+use icelines_query_contract::card_document::{
+    parse_card_document, CardDocumentError, CardDocumentView, CardKind,
+};
 use icelines_query_contract::card_publication::MatchupCardReader;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

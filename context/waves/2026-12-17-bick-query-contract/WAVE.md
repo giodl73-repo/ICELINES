@@ -81,3 +81,12 @@ dashboard get both lists through one web-state reader, using each surface's
 existing preview limit. Core keeps repository ranking and re-exports the
 existing row types. BICK now reports 22 possible production files on the
 web-to-core dependency, down from 23.
+
+## Published card document contract
+
+The query contract owns the card grammar, schema, parser, and validation.
+The publication store and team card renderer consume it directly. Core
+continues to build domain-specific cards and re-exports the existing
+document API. Serialized fields and fingerprint calculation are unchanged.
+The BICK scan reports 44 possible fetch-to-core production files and 21
+web-to-core files, down from 45 and 22 respectively.

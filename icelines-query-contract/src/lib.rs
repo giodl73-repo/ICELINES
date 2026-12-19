@@ -4,6 +4,7 @@ pub mod admin_data;
 pub mod analytics_cache;
 pub mod analytics_cache_consumer;
 pub mod bio_input;
+pub mod card_document;
 pub mod card_publication;
 pub mod career;
 pub mod career_history;
