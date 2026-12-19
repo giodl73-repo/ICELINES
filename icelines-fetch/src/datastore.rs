@@ -21,7 +21,7 @@ use std::sync::Arc;
 
 use chrono::Utc;
 use icelines_query_contract::career_history::CareerHistory;
-use icelines_core::freshness::SystemClock;
+use icelines_query_contract::clock::SystemClock;
 use icelines_query_contract::{
     clock::Clock,
     freshness::{FetchSource, Freshness, Ttl},
