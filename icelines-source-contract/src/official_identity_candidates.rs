@@ -1,7 +1,7 @@
 //! UI-neutral results of official identity evidence acquisition.
 
 use crate::source_facts::SourceEvidence;
-use chrono::DateTime;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -22,6 +22,10 @@ pub struct OfficialIdentityLandingRecord {
     pub draft: Option<OfficialIdentityDraftCoordinates>,
     pub evidence: SourceEvidence,
 }
+
+/// Decode landing identity and evidence from verified provider capture bytes.
+pub type OfficialIdentityLandingDecoder =
+    fn(u32, &[u8], DateTime<Utc>, &str) -> Result<OfficialIdentityLandingRecord, String>;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
