@@ -243,7 +243,8 @@ struct ProspectSourcesCommand {
 async fn do_prospect_sources(command: ProspectSourcesCommand) -> anyhow::Result<()> {
     use icelines_core::source_facts::OrganizationId;
     use icelines_fetch::{
-        nhl_teams_for_season, run_prospect_source_audit_with_artifacts,
+        nhl_teams_for_season,
+        prospect_source_audit::run_prospect_source_audit_with_review_adapters,
         ProspectPopulationSourceFamily, ProspectSourceAuditArtifacts, ProspectSourceAuditInput,
         ProspectSourceCatalog, SourcePackageStore,
     };
@@ -351,7 +352,8 @@ async fn do_prospect_sources(command: ProspectSourcesCommand) -> anyhow::Result<
                 .with_context(|| format!("read --identity-review-ledger {}", path.display()))
         })
         .collect::<anyhow::Result<Vec<_>>>()?;
-    let package = run_prospect_source_audit_with_artifacts(
+    let package = run_prospect_source_audit_with_review_adapters(
+        icelines_sources::prospect_review::canonical_prospect_review_adapters(),
         &NhlApiClient::production(),
         &store,
         &catalog,

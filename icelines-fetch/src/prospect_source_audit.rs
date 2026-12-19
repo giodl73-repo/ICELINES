@@ -22,9 +22,6 @@ use icelines_sources::ahl::roster_stats::{
 };
 use icelines_sources::compat::ahl_identity_review_v1::AhlIdentityReviewV1Adapter;
 use icelines_source_contract::fragment::SourcePackageFragment;
-use icelines_sources::identity_review::IdentityReviewLedgerV1Adapter;
-use icelines_sources::nhl::camp_participation::CampParticipationLedgerV1Adapter;
-use icelines_sources::nhl::contract_control::ContractControlLedgerV1Adapter;
 use icelines_sources::nhl::draft_picks::OfficialNhlDraftPicksAdapter;
 use icelines_sources::nhl::player_landing::OfficialNhlDraftAdapter;
 use icelines_sources::nhl::roster::OfficialNhlRosterAdapter;
@@ -33,6 +30,10 @@ use icelines_source_contract::prospect_population::{
     PopulationObjectResult, ProspectPopulationScope, ProspectPopulationSourceFamily,
 };
 use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
+use icelines_source_contract::identity_review::IdentityReviewLedgerOutput;
+use icelines_source_contract::prospect_review::{
+    CampParticipationLedgerOutput, ContractControlLedgerOutput, ProspectReviewAdapters,
+};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -78,23 +79,11 @@ pub enum ProspectSourceAuditError {
     Invalid(String),
 }
 
-pub async fn run_prospect_source_audit(
-    client: &NhlApiClient,
-    store: &SourcePackageStore,
-    catalog: &ProspectSourceCatalog,
-    input: ProspectSourceAuditInput,
-) -> Result<SourcePackage, ProspectSourceAuditError> {
-    run_prospect_source_audit_with_artifacts(
-        client,
-        store,
-        catalog,
-        input,
-        ProspectSourceAuditArtifacts::default(),
-    )
-    .await
-}
+mod review_compat;
+pub use review_compat::{run_prospect_source_audit, run_prospect_source_audit_with_artifacts};
 
-pub async fn run_prospect_source_audit_with_artifacts(
+pub async fn run_prospect_source_audit_with_review_adapters(
+    review_adapters: ProspectReviewAdapters<'_>,
     client: &NhlApiClient,
     store: &SourcePackageStore,
     catalog: &ProspectSourceCatalog,
@@ -106,10 +95,20 @@ pub async fn run_prospect_source_audit_with_artifacts(
         .into_iter()
         .map(OrganizationId::try_new)
         .collect::<Result<Vec<_>, _>>()?;
-    run_for_organizations(client, store, catalog, input, organizations, artifacts).await
+    run_for_organizations(
+        review_adapters,
+        client,
+        store,
+        catalog,
+        input,
+        organizations,
+        artifacts,
+    )
+    .await
 }
 
 async fn run_for_organizations(
+    review_adapters: ProspectReviewAdapters<'_>,
     client: &NhlApiClient,
     store: &SourcePackageStore,
     catalog: &ProspectSourceCatalog,
@@ -231,6 +230,7 @@ async fn run_for_organizations(
 
     if let Some(bytes) = artifacts.contract_control_ledger.as_deref() {
         let (fragment, evidence) = parse_contract_control_ledger(
+            review_adapters.contract_control,
             catalog,
             store,
             bytes,
@@ -247,6 +247,7 @@ async fn run_for_organizations(
 
     if let Some(bytes) = artifacts.camp_participation_ledger.as_deref() {
         let (fragment, evidence) = parse_camp_participation_ledger(
+            review_adapters.camp_participation,
             catalog,
             store,
             bytes,
@@ -281,7 +282,8 @@ async fn run_for_organizations(
     }
 
     for bytes in &artifacts.identity_review_ledgers {
-        let (mut decisions, evidence) = parse_identity_review_ledger(catalog, store, bytes)?;
+        let (mut decisions, evidence) =
+            parse_identity_review_ledger(review_adapters.identity_review, catalog, store, bytes)?;
         identity_review_decisions.append(&mut decisions);
         package_inputs.push(input_record(
             evidence,
@@ -414,6 +416,7 @@ fn parse_ahl_snapshot(
 }
 
 fn parse_contract_control_ledger(
+    adapter: &dyn SourceAdapter<Output = ContractControlLedgerOutput>,
     catalog: &ProspectSourceCatalog,
     store: &SourcePackageStore,
     bytes: &[u8],
@@ -421,7 +424,6 @@ fn parse_contract_control_ledger(
     results: &mut BTreeMap<String, PopulationObjectResult>,
 ) -> Result<(SourcePackageFragment, SourceEvidence), ProspectSourceAuditError> {
     let content_hash = store.store_capture(bytes)?;
-    let adapter = ContractControlLedgerV1Adapter;
     let descriptor = adapter.descriptor();
     let output = adapter
         .parse(SourceInput::new(
@@ -461,6 +463,7 @@ fn parse_contract_control_ledger(
 }
 
 fn parse_camp_participation_ledger(
+    adapter: &dyn SourceAdapter<Output = CampParticipationLedgerOutput>,
     catalog: &ProspectSourceCatalog,
     store: &SourcePackageStore,
     bytes: &[u8],
@@ -468,7 +471,6 @@ fn parse_camp_participation_ledger(
     results: &mut BTreeMap<String, PopulationObjectResult>,
 ) -> Result<(SourcePackageFragment, SourceEvidence), ProspectSourceAuditError> {
     let content_hash = store.store_capture(bytes)?;
-    let adapter = CampParticipationLedgerV1Adapter;
     let descriptor = adapter.descriptor();
     let output = adapter
         .parse(SourceInput::new(
@@ -869,12 +871,12 @@ fn parse_ahl_identity_review(
 }
 
 fn parse_identity_review_ledger(
+    adapter: &dyn SourceAdapter<Output = IdentityReviewLedgerOutput>,
     catalog: &ProspectSourceCatalog,
     store: &SourcePackageStore,
     bytes: &[u8],
 ) -> Result<(Vec<IdentityReviewDecision>, SourceEvidence), ProspectSourceAuditError> {
     let content_hash = store.store_capture(bytes)?;
-    let adapter = IdentityReviewLedgerV1Adapter;
     let descriptor = adapter.descriptor();
     let output = adapter
         .parse(SourceInput::new(
@@ -1198,6 +1200,7 @@ mod tests {
         let store = SourcePackageStore::new(directory.path());
         let mut results = BTreeMap::new();
         let error = parse_contract_control_ledger(
+            icelines_sources::prospect_review::canonical_prospect_review_adapters().contract_control,
             &catalog,
             &store,
             br#"{
@@ -1278,6 +1281,7 @@ mod tests {
         let directory = TempDir::new().unwrap();
         let store = SourcePackageStore::new(directory.path());
         let package = run_for_organizations(
+            icelines_sources::prospect_review::canonical_prospect_review_adapters(),
             &NhlApiClient::new(server.base_url(), server.base_url()).with_retry_params(0, 0, 0),
             &store,
             &catalog,

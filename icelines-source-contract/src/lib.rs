@@ -29,6 +29,7 @@ pub mod player_awards;
 pub mod player_landing;
 pub mod position_boxscore;
 pub mod prospect_population;
+pub mod prospect_review;
 pub mod rinkcraft_achievements;
 pub mod rinkcraft_defending_context;
 pub mod rinkcraft_deployment;

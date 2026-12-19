@@ -563,3 +563,11 @@ The CLI selects the official landing decoder through the shared source
 contract. Fetch continues to own search requests, verified cache reads,
 replay cutoffs, and candidate matching. The original acquisition function
 selects the same decoder through a library compatibility wrapper.
+
+## Reviewed source audit adapter composition
+
+The CLI supplies the contract-control, camp-participation, and identity-review
+ledger adapters through the source contract. Fetch retains evidence storage,
+coverage checks, replay cutoff handling, and sealing. Original audit entry
+points remain available with the same canonical adapters. The audit still
+uses concrete adapters for the remaining live source families.
