@@ -181,3 +181,11 @@ evidence records. Fetch still assembles source evidence and seals packages.
 Core retains prediction model weights and re-exports the original forecast
 and evidence API. BICK reports 29 possible fetch-to-core production files,
 down from 33, and the same three manifest blockers.
+
+## Goalie translation and sealed ledger
+
+The query contract owns the AHL-to-NHL goalie calibration and ledger records
+used by fetch and reporting. Fetch still reads the career store and
+assembles and validates the ledger. Core retains the training-camp lineup
+solver and re-exports the original calibration API. The fetch-to-core
+manifest dependency remains for the training-camp completion adapter.

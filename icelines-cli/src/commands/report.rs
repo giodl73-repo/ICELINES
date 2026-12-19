@@ -20,6 +20,9 @@ use icelines_fetch::{
     career_landing::CareerHistoryStore,
     prospect_population::{ProspectPopulationCandidate, ProspectPopulationOverlay},
 };
+use icelines_query_contract::nhl_goalie_translation::{
+    NhlGoalieTranslationEstimate, NhlGoalieTranslationPolicy,
+};
 use serde::Serialize;
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -424,7 +427,7 @@ fn lineup_input(
     roster_season: Season,
     stats_season: Season,
     repo: &icelines_core::stats_repository::StatsRepository,
-    goalie_fallback: Option<&icelines_core::NhlGoalieTranslationEstimate>,
+    goalie_fallback: Option<&NhlGoalieTranslationEstimate>,
 ) -> Option<TeamLineupPlayerInput> {
     let mut ceiling = roster_input(player, team, roster_season, stats_season, repo)?;
     let used_goalie_fallback = ceiling.position == icelines_core::Position::Goalie
@@ -477,7 +480,7 @@ fn lineup_input(
 
 #[derive(Debug, Default)]
 struct GoalieTranslationFallbacks {
-    values: std::collections::BTreeMap<u32, icelines_core::NhlGoalieTranslationEstimate>,
+    values: std::collections::BTreeMap<u32, NhlGoalieTranslationEstimate>,
     warning: Option<String>,
 }
 
@@ -529,7 +532,7 @@ fn load_goalie_translation_fallbacks(
         roster_season.0,
         stats_season.0,
         candidate_ids,
-        &icelines_core::NhlGoalieTranslationPolicy::default(),
+        &NhlGoalieTranslationPolicy::default(),
     ) {
         Ok(ledger) => ledger,
         Err(error) => {
