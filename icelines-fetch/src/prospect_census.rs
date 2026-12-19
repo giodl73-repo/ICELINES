@@ -2,21 +2,21 @@
 //! the provider-neutral census view.
 
 use icelines_domain_kit::identity::PlayerId;
-use icelines_source_contract::source_facts::{
-    FactAssertion, FactSubject, FreshnessStatus, IdentityReviewAction, OrganizationId,
-    PlayerOrganizationEvent, SourceFact, SourceObjectState, SourcePackage,
-};
-use icelines_core::view_model::prospect_census::{
+use icelines_query_contract::prospect_census::{
     build_prospect_census, ProspectCensusAuthorityGap, ProspectCensusAuthorityGapState,
     ProspectCensusCandidateInput, ProspectCensusFreshnessStatus, ProspectCensusInput,
     ProspectCensusLossReason, ProspectCensusOrganizationInput, ProspectCensusStage,
     ProspectCensusView, ProspectPopulationAuthorityStatus,
 };
-use icelines_core::{
+use icelines_query_contract::prospect_study::{
     ProspectDevelopmentStudyView, ProspectGoalieDevelopmentStudyView, ProspectProgramBoardView,
 };
 use icelines_source_contract::current_player_state::{
     IdentityReplayMode, PlayerStateReplay, ReplayCutoffs, RightsStatus,
+};
+use icelines_source_contract::source_facts::{
+    FactAssertion, FactSubject, FreshnessStatus, IdentityReviewAction, OrganizationId,
+    PlayerOrganizationEvent, SourceFact, SourceObjectState, SourcePackage,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
