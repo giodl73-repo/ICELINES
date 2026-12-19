@@ -111,3 +111,4 @@ pub mod timeframe;
 pub mod transactions;
 pub mod view_context;
 pub mod workbench;
+pub mod workbench_layout;

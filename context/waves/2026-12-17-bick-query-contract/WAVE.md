@@ -393,3 +393,11 @@ consumes these projections directly, and daily fantasy assembly shares the
 simulation scoring adapters. Core preserves previous imports. BICK reports
 three possible production web-to-core files and 15 fetch-to-core files,
 each down by one. The three manifest findings remain.
+
+## Dashboard workbench layout
+
+Web and terminal workbenches share the layout records, JSON store format, and
+surface validation with the existing workbench catalog. Web imports the layout,
+Poach, favorites, and depth contracts directly. Core retains the previous layout
+exports. BICK reports two possible production web-to-core files, down from
+three. The remaining references are web state and the Rinkcraft handler.
