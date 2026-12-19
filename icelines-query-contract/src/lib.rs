@@ -2,6 +2,7 @@
 
 pub mod admin_data;
 pub mod analytics_cache;
+pub mod bench_game_plan;
 pub mod analytics_cache_consumer;
 pub mod bio_input;
 pub mod card_document;
@@ -50,6 +51,7 @@ pub mod line_chemistry;
 pub mod line_combination;
 pub mod nhl_goalie_translation;
 pub mod management_behavior;
+pub mod matchup_evidence;
 pub mod mutation;
 pub mod organization_profile_history;
 pub mod organization_window;
@@ -62,6 +64,7 @@ pub mod player_awards;
 pub mod player_card;
 pub mod player_contract;
 pub mod player_directory;
+pub mod player_line_matchup;
 pub mod player_read;
 pub mod player_view;
 pub mod player_similarity;

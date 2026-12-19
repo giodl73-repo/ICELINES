@@ -4,11 +4,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    resolve_fantasy_goalie_start, validate_player_line_matchup_forecast,
-    FantasyGoalieStartObservation, FantasyGoalieStartState, PlayerLineMatchupForecastView,
-    TeamLineupPlayerView, TeamLineupProjectionView,
+use icelines_query_contract::fantasy_goalie_plan::{
+    resolve_fantasy_goalie_start, FantasyGoalieStartObservation, FantasyGoalieStartState,
 };
+use icelines_query_contract::player_line_matchup::{
+    validate_player_line_matchup_forecast, PlayerLineMatchupForecastView,
+};
+use icelines_query_contract::team_lineup::{TeamLineupPlayerView, TeamLineupProjectionView};
 use icelines_query_contract::team_game_forecast::TeamGameOpeningStrengthRow;
 use icelines_query_contract::team_game_prediction_evidence::{
     TeamGameEvidenceState, TeamGamePredictionEvidenceInput, TeamGamePredictionTeamEvidence,

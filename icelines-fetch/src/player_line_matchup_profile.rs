@@ -4,12 +4,17 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    LineChemistryEvidenceInput, LineChemistryEvidenceKind, PlayerForecastProfileDimensions,
-    PlayerForecastProfileInput, TeamCeilingLens, TeamLineupPlayerView, TeamLineupProjectionView,
-    TeamPlayerMatchupRoleEvidenceView, LINE_CHEMISTRY_EVIDENCE_SCHEMA,
-    PLAYER_FORECAST_PROFILE_SCHEMA, TEAM_PLAYER_MATCHUP_ROLE_EVIDENCE_SCHEMA,
+use icelines_query_contract::line_chemistry::{
+    LineChemistryEvidenceInput, LineChemistryEvidenceKind, LINE_CHEMISTRY_EVIDENCE_SCHEMA,
 };
+use icelines_query_contract::matchup_evidence::{
+    TeamPlayerMatchupRoleEvidenceView, TEAM_PLAYER_MATCHUP_ROLE_EVIDENCE_SCHEMA,
+};
+use icelines_query_contract::player_line_matchup::{
+    PlayerForecastProfileDimensions, PlayerForecastProfileInput, PLAYER_FORECAST_PROFILE_SCHEMA,
+};
+use icelines_query_contract::team_ceiling::TeamCeilingLens;
+use icelines_query_contract::team_lineup::{TeamLineupPlayerView, TeamLineupProjectionView};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
