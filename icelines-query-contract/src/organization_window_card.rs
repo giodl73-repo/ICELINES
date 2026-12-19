@@ -6,14 +6,18 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
-use super::*;
-use crate::teams::CANONICAL_TEAMS;
-use crate::view_model::{
-    load_organization_window_profile_inventory, validate_organization_window_board, Completeness,
-    EvidenceLabel, MetricCell, MetricUnit, MetricValue, OrganizationWindowBoardView,
-    OrganizationWindowError, SemanticToken, SourceKind, StatKey, ValuePrecision, ViewContext,
-    ViewWindow, WindowRankState, ORGANIZATION_WINDOW_BOARD_SCHEMA,
+use icelines_domain_kit::metrics::{
+    MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey, ValuePrecision,
 };
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+
+use crate::card_document::*;
+use crate::organization_window::{
+    load_organization_window_profile_inventory, validate_organization_window_board,
+    OrganizationWindowBoardView, OrganizationWindowError, WindowRankState,
+    ORGANIZATION_WINDOW_BOARD_SCHEMA,
+};
+use crate::view_context::{Completeness, EvidenceLabel, SourceKind, ViewContext, ViewWindow};
 
 pub const ORGANIZATION_WINDOW_CARD_VERSION: &str = "organization_window_card.v1";
 
@@ -62,7 +66,7 @@ pub fn project_organization_window_card(
         .map(|(_, name)| *name)
         .ok_or_else(|| OrganizationWindowCardError::InvalidTeam(team.clone()))?;
     let mut view = ViewContext::new(ViewWindow::new(
-        crate::model::Season(board.season),
+        crate::season::Season(board.season),
         crate::season_stats::SeasonType::Regular,
     ));
     view.generated_at = evidence_at;
@@ -515,7 +519,7 @@ mod tests {
 
     fn board() -> OrganizationWindowBoardView {
         serde_json::from_str(include_str!(
-            "../../../../examples/organization-window-board-partial-2026-07-28.json"
+            "../../examples/organization-window-board-partial-2026-07-28.json"
         ))
         .expect("sealed organization Window board fixture")
     }
@@ -542,9 +546,9 @@ mod tests {
     #[test]
     fn current_partial_board_matches_its_14_of_16_source_audit() {
         let board = board();
-        let audit: crate::view_model::OrganizationWindowSourceCoverageView =
+        let audit: crate::organization_window_coverage::OrganizationWindowSourceCoverageView =
             serde_json::from_str(include_str!(
-                "../../../../examples/organization-window-source-audit-partial-2026-07-28.json"
+                "../../examples/organization-window-source-audit-partial-2026-07-28.json"
             ))
             .expect("sealed partial source audit fixture");
 

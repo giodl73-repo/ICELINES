@@ -7,12 +7,17 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
 
-use super::*;
-use crate::view_model::{
-    Completeness, EvidenceLabel, MetricCell, MetricUnit, MetricValue,
-    ProspectArrivalLeagueCalibrationView, ProspectArrivalLeagueTeamView, SemanticToken, SourceKind,
-    StatKey, ValuePrecision, ViewContext, ViewWarning, WarningKind,
-    PROSPECT_ARRIVAL_LEAGUE_CALIBRATION_SCHEMA,
+use icelines_domain_kit::metrics::{
+    MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey, ValuePrecision,
+};
+
+use crate::card_document::*;
+use crate::prospect_arrival_calibration::{
+    ProspectArrivalLeagueCalibrationView, ProspectArrivalLeaguePopulationAuthorityView,
+    ProspectArrivalLeagueTeamView, PROSPECT_ARRIVAL_LEAGUE_CALIBRATION_SCHEMA,
+};
+use crate::view_context::{
+    Completeness, EvidenceLabel, SourceKind, ViewContext, ViewWarning, WarningKind,
 };
 
 pub const PROSPECT_ARRIVAL_CARD_VERSION: &str = "prospect_arrival_card.v1";
@@ -308,7 +313,7 @@ fn depth_chart_sections(
 fn insider_sections(
     view: &ProspectArrivalLeagueCalibrationView,
     row: &ProspectArrivalLeagueTeamView,
-    authority: Option<&crate::view_model::ProspectArrivalLeaguePopulationAuthorityView>,
+    authority: Option<&ProspectArrivalLeaguePopulationAuthorityView>,
 ) -> Vec<CardSectionView> {
     let (title, detail, token) = match authority {
         Some(authority) if authority.population_complete => (
@@ -388,7 +393,7 @@ fn insider_sections(
 }
 
 fn authority_warnings(
-    authority: Option<&crate::view_model::ProspectArrivalLeaguePopulationAuthorityView>,
+    authority: Option<&ProspectArrivalLeaguePopulationAuthorityView>,
 ) -> Vec<ViewWarning> {
     match authority {
         Some(authority) if authority.population_complete => Vec::new(),
@@ -494,11 +499,11 @@ fn is_sha256(value: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{model::Season, season_stats::SeasonType, ViewWindow};
+    use crate::{season::Season, season_stats::SeasonType, view_context::ViewWindow};
 
     fn arrival() -> ProspectArrivalLeagueCalibrationView {
         serde_json::from_str(include_str!(
-            "../../../../examples/icecast-prospect-arrival-league-2026-27.json"
+            "../../examples/icecast-prospect-arrival-league-2026-27.json"
         ))
         .unwrap()
     }
@@ -533,15 +538,13 @@ mod tests {
     #[test]
     fn complete_population_authority_is_fingerprinted_without_warning() {
         let mut arrival = arrival();
-        arrival.population_authority = Some(
-            crate::view_model::ProspectArrivalLeaguePopulationAuthorityView {
-                source_package_fingerprint: "a".repeat(64),
-                population_complete: true,
-                supplied_studies: arrival.target_skaters,
-                controlled_studies: arrival.target_skaters,
-                control_exclusions: 0,
-            },
-        );
+        arrival.population_authority = Some(ProspectArrivalLeaguePopulationAuthorityView {
+            source_package_fingerprint: "a".repeat(64),
+            population_complete: true,
+            supplied_studies: arrival.target_skaters,
+            controlled_studies: arrival.target_skaters,
+            control_exclusions: 0,
+        });
 
         let card = build_prospect_arrival_card(input(arrival)).unwrap();
         assert!(card.warnings.is_empty());
