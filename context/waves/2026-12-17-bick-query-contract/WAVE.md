@@ -98,3 +98,12 @@ deterministic calculations. Historical fetch supplies observations directly
 through that boundary. Core still assembles trade-market views and
 re-exports the existing valuation API. BICK reports 43 possible
 fetch-to-core production references, down from 44.
+
+## Rinkcraft character catalog
+
+The query contract owns the character catalog, its evidence records and
+validation, and the descriptive attribute definitions used for both
+catalog links and measured bands. Fetch and web use the shared character
+records. Core retains repository-backed attribute measurement and
+re-exports the prior catalog and attribute-key APIs. BICK reports 42
+possible fetch-to-core production references, down from 43.

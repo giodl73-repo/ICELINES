@@ -223,11 +223,11 @@ fn context_comparison_view(
 }
 struct ComparisonIdentityView {
     name: String,
-    sheet: Option<icelines_core::view_model::rinkcraft_character::CharacterSheet>,
+    sheet: Option<icelines_query_contract::rinkcraft_character::CharacterSheet>,
     unavailable_label: String,
 }
 fn comparison_character_catalog(state: &WebState) -> (
-    Option<icelines_core::view_model::rinkcraft_character::CharacterCatalog>,
+    Option<icelines_query_contract::rinkcraft_character::CharacterCatalog>,
     String,
 ) {
     let Some(path) = std::env::var_os("ICELINES_RINKCRAFT_SHEETS") else {
@@ -1552,7 +1552,7 @@ struct FeatureCard {
     evidence: String,
     stats: Vec<FeatureReadout>,
     gaps: Vec<String>,
-    sources: Vec<icelines_core::view_model::rinkcraft_character::CharacterSource>,
+    sources: Vec<icelines_query_contract::rinkcraft_character::CharacterSource>,
 }
 struct FeatureReadout {
     key: String,

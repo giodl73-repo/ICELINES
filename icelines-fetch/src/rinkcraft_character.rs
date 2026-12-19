@@ -1,5 +1,5 @@
 //! Optional, explicitly configured Rinkcraft research catalog. No discovery or network fetch.
-use icelines_core::view_model::rinkcraft_character::CharacterCatalog;
+use icelines_query_contract::rinkcraft_character::CharacterCatalog;
 use std::path::Path;
 pub fn load_character_catalog(path: &Path) -> Result<CharacterCatalog, String> {
     if std::fs::metadata(path).map_err(|e| e.to_string())?.len() > 128 * 1024 {

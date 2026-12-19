@@ -33,6 +33,8 @@ pub mod poach;
 pub mod query_provider;
 pub mod records;
 pub mod rinkcraft;
+pub mod rinkcraft_attributes;
+pub mod rinkcraft_character;
 pub mod recall_camp;
 pub mod scoring;
 pub mod schedule;
