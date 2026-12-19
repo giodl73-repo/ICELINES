@@ -9,20 +9,29 @@ use askama::Template;
 use axum::extract::{Form, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::view_model::{
-    poach_report_from_board, weekly_poach_report_from_board_with_watched, AvailabilityState,
-    PoachBoardView, PoachReportView, WatchNoteInput,
+use icelines_domain_kit::{
+    identity::PlayerId,
+    metrics::{MetricCell, MetricValue},
+    teams::TeamAbbr,
 };
-use icelines_core::{
+use icelines_query_contract::favorites::{
+    FavoriteMemberInput, FavoritesView, WatchNoteInput, WatchlistView,
+};
+use icelines_query_contract::poach::AvailabilityState;
+use icelines_query_contract::poach_view::{
+    poach_report_from_board, weekly_poach_report_from_board_with_watched, PoachBoardView,
+    PoachReportView,
+};
+use icelines_query_contract::team_depth::TeamDepthView;
+use icelines_query_contract::workbench::{
     workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
-    FavoriteMemberInput, FavoritesView, MetricCell, MetricValue,
-    TeamAbbr,
-    TeamDepthView, WatchlistView, WorkbenchEntry, WorkbenchExperience,
-    WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
-    WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding, WorkbenchPaneBindingId,
-    WorkbenchPaneInteraction, WorkbenchPaneKind, WorkbenchPaneModelId, WorkbenchValueKind,
-    WorkbenchZone, WORKBENCH_EXPERIENCES,
+    WorkbenchDocumentKind, WorkbenchEntry, WorkbenchExperience, WorkbenchFieldId,
+    WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
+    WorkbenchPaneBinding, WorkbenchPaneBindingId, WorkbenchPaneInteraction, WorkbenchPaneKind,
+    WorkbenchPaneModelId, WorkbenchSurface, WorkbenchValueKind, WorkbenchZone, WORKBENCH_EXPERIENCES,
+};
+use icelines_query_contract::workbench_layout::{
+    WorkbenchLayoutError, WorkbenchLayoutRecord, WorkbenchLayoutStore,
 };
 use icelines_query_contract::career::CareerView;
 use icelines_query_contract::depth::DepthTeamStrengthRow;
@@ -461,8 +470,8 @@ pub async fn get_dashboard(
 fn apply_query_layout(
     q: &mut DashboardQuery,
     layout: &WorkbenchLayoutRecord,
-) -> Result<(), icelines_core::WorkbenchLayoutError> {
-    layout.validate_for_surface(icelines_core::WorkbenchSurface::Web)?;
+) -> Result<(), WorkbenchLayoutError> {
+    layout.validate_for_surface(WorkbenchSurface::Web)?;
     q.workspace = crate::workbench::route_for_workbench(layout.center_id()?).map(ToOwned::to_owned);
     q.left = Some(layout.left.clone());
     q.right = Some(layout.right.clone());
@@ -3042,25 +3051,25 @@ fn workbench_group_label(group: WorkbenchGroup) -> &'static str {
     }
 }
 
-fn workbench_zone_label(zone: icelines_core::WorkbenchZone) -> &'static str {
+fn workbench_zone_label(zone: WorkbenchZone) -> &'static str {
     match zone {
-        icelines_core::WorkbenchZone::ActivityRail => "Activity rail",
-        icelines_core::WorkbenchZone::Center => "Center workspace",
-        icelines_core::WorkbenchZone::LeftPane => "Left pane",
-        icelines_core::WorkbenchZone::RightPane => "Right pane",
-        icelines_core::WorkbenchZone::TopRibbon => "Top ribbon",
-        icelines_core::WorkbenchZone::BottomStatus => "Command/status",
-        icelines_core::WorkbenchZone::Overlay => "Overlay",
+        WorkbenchZone::ActivityRail => "Activity rail",
+        WorkbenchZone::Center => "Center workspace",
+        WorkbenchZone::LeftPane => "Left pane",
+        WorkbenchZone::RightPane => "Right pane",
+        WorkbenchZone::TopRibbon => "Top ribbon",
+        WorkbenchZone::BottomStatus => "Command/status",
+        WorkbenchZone::Overlay => "Overlay",
     }
 }
 
-fn document_kind_label(kind: icelines_core::WorkbenchDocumentKind) -> &'static str {
+fn document_kind_label(kind: WorkbenchDocumentKind) -> &'static str {
     match kind {
-        icelines_core::WorkbenchDocumentKind::Main => "main",
-        icelines_core::WorkbenchDocumentKind::Drilldown => "drilldown",
-        icelines_core::WorkbenchDocumentKind::Context => "context",
-        icelines_core::WorkbenchDocumentKind::Admin => "admin",
-        icelines_core::WorkbenchDocumentKind::Docs => "docs",
+        WorkbenchDocumentKind::Main => "main",
+        WorkbenchDocumentKind::Drilldown => "drilldown",
+        WorkbenchDocumentKind::Context => "context",
+        WorkbenchDocumentKind::Admin => "admin",
+        WorkbenchDocumentKind::Docs => "docs",
     }
 }
 
@@ -3494,7 +3503,7 @@ mod tests {
             WorkbenchId::Scores,
             WorkbenchPaneBindingId::FavoritesLeft,
             WorkbenchPaneBindingId::ScheduleRight,
-            Some(icelines_core::WorkbenchExperienceId::TonightBench),
+            Some(icelines_query_contract::workbench::WorkbenchExperienceId::TonightBench),
         )
         .expect("valid layout");
 
@@ -3710,7 +3719,7 @@ mod tests {
 
     #[test]
     fn l0_dashboard_poach_summary_projects_empty_viewmodel() {
-        let query = icelines_core::view_model::PoachQuery::new(
+        let query = icelines_query_contract::poach_view::PoachQuery::new(
             Season(20252026),
             SeasonType::Regular,
             "yahoo-standard",
@@ -4020,11 +4029,11 @@ mod tests {
             },
             scoring_scheme: "yahoo-standard".to_string(),
             scoring_categories: vec!["shots".to_string(), "hits".to_string()],
-            window: icelines_core::view_model::PoachWindow::Days14,
+            window: icelines_query_contract::poach_view::PoachWindow::Days14,
             source_state: Vec::new(),
             warnings: Vec::new(),
             omissions: Vec::new(),
-            sections: vec![icelines_core::view_model::PoachReportSection {
+            sections: vec![icelines_query_contract::poach_view::PoachReportSection {
                 id: "streamers".to_string(),
                 title: "Streamers".to_string(),
                 rows: Vec::new(),
