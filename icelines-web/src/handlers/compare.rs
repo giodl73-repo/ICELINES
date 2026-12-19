@@ -8,8 +8,9 @@ use icelines_core::identity::PlayerId;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::{
-    CompareView, MetricCell, MetricValue, PlayerCardView, PlayerCareerSummary, SimilarPlayersView,
+    CompareView, MetricCell, MetricValue, PlayerCardView, PlayerCareerSummary,
 };
+use icelines_query_contract::player_similarity::SimilarPlayersView;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]

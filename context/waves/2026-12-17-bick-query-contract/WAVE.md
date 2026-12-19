@@ -307,3 +307,12 @@ membership to a caller-supplied destination. The legacy loader composes the
 same repository with its existing capacity. BICK now locates the concrete
 repository reference only in that compatibility module for the loader. The
 fetch-to-core manifest dependency remains.
+
+## Comparable-player projection
+
+The query contract owns the comparable-player record and cohort scoring.
+The existing repository view supplies borrowed identity and season records.
+Web templates read comparison and career data directly from their contracts,
+and core preserves the comparison imports. The compare handler still uses
+the core player card builder. BICK reports 14 possible web-to-core source
+files, down from 15.
