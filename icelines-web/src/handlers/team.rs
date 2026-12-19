@@ -10,11 +10,11 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_core::model::{Season, TeamAbbr};
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_core::view_model::{
-    DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView, TeamPlayerStreaksView,
-    TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
+    DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView, TeamSeasonGameRow,
+    TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
 };
 use icelines_core::{MetricCell, MetricValue};
-use icelines_query_contract::streaks::{StreakInputs, StreakSelection};
+use icelines_query_contract::streaks::{StreakInputs, StreakSelection, TeamPlayerStreaksView};
 use icelines_query_contract::view_context::{Completeness, SourceKind, SourceState};
 
 #[derive(Debug, Clone, serde::Serialize)]
