@@ -90,3 +90,11 @@ continues to build domain-specific cards and re-exports the existing
 document API. Serialized fields and fingerprint calculation are unchanged.
 The BICK scan reports 44 possible fetch-to-core production files and 21
 web-to-core files, down from 45 and 22 respectively.
+
+## Draft-pick value calculation
+
+The domain kit owns the draft-pick outcome and valuation records and their
+deterministic calculations. Historical fetch supplies observations directly
+through that boundary. Core still assembles trade-market views and
+re-exports the existing valuation API. BICK reports 43 possible
+fetch-to-core production references, down from 44.
