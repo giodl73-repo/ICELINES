@@ -212,3 +212,11 @@ mod tests {
         assert_eq!(SemanticToken::GameShootout.ascii_label(), "SO");
     }
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DeploymentEvidence {
+    Actual,
+    Estimated,
+    Unknown,
+}

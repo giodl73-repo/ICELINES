@@ -726,6 +726,20 @@ impl<'a> From<&PlayerView<'a>> for icelines_query_contract::player_read::PlayerR
     }
 }
 
+impl<R: SeasonStatsRead> icelines_query_contract::player_read::PlayerReadSource
+    for ReadPlayerView<'_, R>
+{
+    type Stats = R;
+
+    fn player_read(&self) -> icelines_query_contract::player_read::PlayerRead<'_, R> {
+        icelines_query_contract::player_read::PlayerRead {
+            identity: self.identity,
+            stats: &self.stats,
+            contract: self.contract,
+        }
+    }
+}
+
 impl<R: SeasonStatsRead> icelines_query_contract::points::PlayerPoints for ReadPlayerView<'_, R> {
     fn points_by_situation(&self) -> icelines_query_contract::points::SituationPoints {
         let totals = self.stats.totals();

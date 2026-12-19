@@ -44,10 +44,4 @@ pub enum DefenseSide {
     Right,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum DeploymentEvidence {
-    Actual,
-    Estimated,
-    Unknown,
-}
+pub use icelines_domain_kit::metrics::DeploymentEvidence;

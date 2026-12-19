@@ -6,7 +6,10 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{GoaliesView, MetricValue};
+use icelines_domain_kit::metrics::MetricValue;
+use icelines_query_contract::goalie_leaderboard::{
+    GoalieLeaderboardSort, GoalieRow as LeaderboardRow, GoaliesView, qualified_goalie_games,
+};
 use icelines_query_contract::view_context::{
     Completeness, SortDirection, SortKey, SortState, SourceKind, ViewContext, ViewWindow,
 };
@@ -82,15 +85,15 @@ impl GoalieSort {
         self.leaderboard_sort().direction()
     }
 
-    pub fn leaderboard_sort(self) -> icelines_core::GoalieLeaderboardSort {
+    pub fn leaderboard_sort(self) -> GoalieLeaderboardSort {
         match self {
-            Self::SavePct => icelines_core::GoalieLeaderboardSort::SavePct,
-            Self::Wins => icelines_core::GoalieLeaderboardSort::Wins,
-            Self::Losses => icelines_core::GoalieLeaderboardSort::Losses,
-            Self::Games => icelines_core::GoalieLeaderboardSort::Games,
-            Self::Saves => icelines_core::GoalieLeaderboardSort::Saves,
-            Self::Shutouts => icelines_core::GoalieLeaderboardSort::Shutouts,
-            Self::GaaAsc => icelines_core::GoalieLeaderboardSort::Gaa,
+            Self::SavePct => GoalieLeaderboardSort::SavePct,
+            Self::Wins => GoalieLeaderboardSort::Wins,
+            Self::Losses => GoalieLeaderboardSort::Losses,
+            Self::Games => GoalieLeaderboardSort::Games,
+            Self::Saves => GoalieLeaderboardSort::Saves,
+            Self::Shutouts => GoalieLeaderboardSort::Shutouts,
+            Self::GaaAsc => GoalieLeaderboardSort::Gaa,
         }
     }
 }
@@ -132,7 +135,7 @@ async fn build_goalie_result(state: &WebState, q: &GoaliesQuery) -> Result<Goali
         .map_err(|_| error_500(format!("active season '{season_str}' is not a YYYYZZZZ id")))?;
     let season = Season(season_u32);
     let qualified_threshold =
-        icelines_core::view_model::goalies::qualified_goalie_games(season_type);
+        qualified_goalie_games(season_type);
     let include_below_threshold = q.include_below_threshold.unwrap_or(false);
     let requested_floor = q.gp_min.unwrap_or(qualified_threshold);
     let effective_floor = if include_below_threshold {
@@ -149,7 +152,7 @@ async fn build_goalie_result(state: &WebState, q: &GoaliesQuery) -> Result<Goali
             .goalies(season, season_type)
             .filter(|v| v.gp() >= effective_floor)
             .collect();
-        all.sort_by(|a, b| compare_goalie_views(a, b, sort));
+        all.sort_by(|a, b| sort.leaderboard_sort().compare_player_views(a, b));
         let total = all.len();
         all.truncate(top_n);
 
@@ -184,15 +187,7 @@ async fn build_goalie_result(state: &WebState, q: &GoaliesQuery) -> Result<Goali
     })
 }
 
-fn compare_goalie_views(
-    a: &icelines_core::stats_repository::PlayerView<'_>,
-    b: &icelines_core::stats_repository::PlayerView<'_>,
-    sort: GoalieSort,
-) -> std::cmp::Ordering {
-    sort.leaderboard_sort().compare_player_views(a, b)
-}
-
-fn goalie_template_row_from_view(row: &icelines_core::GoalieRow, season: Season) -> GoalieRow {
+fn goalie_template_row_from_view(row: &LeaderboardRow, season: Season) -> GoalieRow {
     let team = row.team.0.clone();
     GoalieRow {
         nhl_id: row.player_id.0,
@@ -229,7 +224,7 @@ fn goalie_template_row_from_view(row: &icelines_core::GoalieRow, season: Season)
     }
 }
 
-fn goalie_metric_u32(row: &icelines_core::GoalieRow, key: &str) -> u32 {
+fn goalie_metric_u32(row: &LeaderboardRow, key: &str) -> u32 {
     row.metrics
         .iter()
         .find_map(|metric| {
@@ -245,7 +240,7 @@ fn goalie_metric_u32(row: &icelines_core::GoalieRow, key: &str) -> u32 {
         .unwrap_or(0)
 }
 
-fn goalie_metric_f64(row: &icelines_core::GoalieRow, key: &str) -> Option<f64> {
+fn goalie_metric_f64(row: &LeaderboardRow, key: &str) -> Option<f64> {
     row.metrics.iter().find_map(|metric| {
         if metric.key.0 == key {
             match metric.value {

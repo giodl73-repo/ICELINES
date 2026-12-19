@@ -34,3 +34,22 @@ impl<R: SeasonStatsRead + ?Sized> PlayerRead<'_, R> {
         self.stats.team_stints().last().map(|s| &s.team)
     }
 }
+
+/// Supplies a borrowed player without prescribing repository storage.
+pub trait PlayerReadSource {
+    type Stats: SeasonStatsRead + ?Sized;
+
+    fn player_read(&self) -> PlayerRead<'_, Self::Stats>;
+}
+
+impl<R: SeasonStatsRead + ?Sized> PlayerReadSource for PlayerRead<'_, R> {
+    type Stats = R;
+
+    fn player_read(&self) -> PlayerRead<'_, R> {
+        PlayerRead {
+            identity: self.identity,
+            stats: self.stats,
+            contract: self.contract,
+        }
+    }
+}
