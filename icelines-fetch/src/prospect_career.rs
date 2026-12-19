@@ -7,8 +7,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{Datelike, NaiveDate};
-use icelines_query_contract::career_history::{CareerGameType, CareerHistory, LeagueTier};
 use icelines_core::{
+    TrainingCampLeagueForecastView, TrainingCampPlayerView, TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
+};
+use icelines_query_contract::career_history::{CareerGameType, CareerHistory, LeagueTier};
+use icelines_query_contract::prospect_study::{
     build_prospect_development_study, build_prospect_discovery_board,
     build_prospect_goalie_development_study, build_prospect_program_board_with_goalies,
     ProspectAvailabilityStatus, ProspectDevelopmentSeasonInput, ProspectDevelopmentStudyConfig,
@@ -16,8 +19,7 @@ use icelines_core::{
     ProspectGoalieDevelopmentSeasonInput, ProspectGoalieDevelopmentStudyConfig,
     ProspectGoalieDevelopmentStudyInput, ProspectGoalieDevelopmentStudyView,
     ProspectNhlGamesAuthority, ProspectOpportunityStatus, ProspectProgramBoardConfig,
-    ProspectProgramBoardView, ProspectStudyEvidenceInput, TrainingCampLeagueForecastView,
-    TrainingCampPlayerView, TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
+    ProspectProgramBoardView, ProspectStudyEvidenceInput,
 };
 use serde::{Deserialize, Serialize};
 
@@ -579,9 +581,9 @@ fn exclusion(
 mod tests {
     use super::*;
     use crate::prospect_discovery::{ProspectLeagueContextAuthority, ProspectLeaguePlayerContext};
-    use icelines_query_contract::career_history::{CareerStint, LeagueAbbrev};
     use icelines_domain_kit::season::Season;
-    use icelines_core::{
+    use icelines_query_contract::career_history::{CareerStint, LeagueAbbrev};
+    use icelines_query_contract::prospect_study::{
         ProspectAvailabilityStatus, ProspectOpportunityStatus, ProspectTrajectory,
     };
 

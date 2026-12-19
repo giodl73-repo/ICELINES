@@ -50,6 +50,8 @@ pub mod player_read;
 pub mod playoffs;
 pub mod points;
 pub mod poach;
+pub mod prospect_census;
+pub mod prospect_study;
 pub mod query_provider;
 pub mod records;
 pub mod roster_shape;

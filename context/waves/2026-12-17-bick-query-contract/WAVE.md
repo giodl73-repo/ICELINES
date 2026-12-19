@@ -241,3 +241,11 @@ matchup, provider capability, bench coverage, and daily decision
 projections it composes. Fetch supplies cached and stored evidence, and
 the web reader uses the common Today type. Core keeps the old import
 paths. The versioned Today goldens remain byte-identical.
+
+## Prospect projection ownership
+
+The query contract owns prospect development and program studies and the
+provider-neutral census projection. Fetch retains career and league
+acquisition, reviewed facts, and replay composition. Core re-exports
+its original paths. Census and league discovery now import their
+projection data and logic directly.
