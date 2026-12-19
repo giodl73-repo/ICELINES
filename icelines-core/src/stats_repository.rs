@@ -43,10 +43,11 @@ use std::marker::PhantomData;
 use static_assertions::assert_impl_all;
 #[cfg(not(feature = "send-sync"))]
 use static_assertions::assert_not_impl_any;
-use thiserror::Error;
 
 use crate::contract::PlayerContract;
-use crate::identity::{IdentityMergeError, PlayerId, PlayerIdentity};
+#[cfg(test)]
+use crate::identity::IdentityMergeError;
+use crate::identity::{PlayerId, PlayerIdentity};
 use crate::model::{PaceScore, Position, Season, TeamAbbr};
 use crate::season_stats::SeasonStats;
 use crate::season_stats::SeasonType;
@@ -60,21 +61,7 @@ pub const DEFAULT_LRU_CAP: usize = 8;
 /// Errors returned by repository mutators. Hart.3's `LoadError` (in
 /// `icelines-fetch`) wraps this with `#[from]` so the loader's caller
 /// gets a single error surface.
-#[derive(Debug, Error, PartialEq)]
-#[non_exhaustive]
-pub enum RepoError {
-    #[error("identity merge failed: {0}")]
-    IdentityMerge(#[from] IdentityMergeError),
-    #[error(
-        "stats upserted before identity for player {id} at \
-         {season}/{season_type}"
-    )]
-    StatsWithoutIdentity {
-        id: PlayerId,
-        season: Season,
-        season_type: SeasonType,
-    },
-}
+pub use icelines_query_contract::roster_stats::RepoError;
 
 /// Phase Lindsay L.2.5 — `ExtraReports` cache key. Full window identity
 /// so DI-12 cascade-eviction can match by `(season, season_type)` prefix.
@@ -185,6 +172,22 @@ impl icelines_query_contract::career_history::CareerStatsSink for StatsRepositor
 
     fn write_season(&mut self, stats: SeasonStats) -> Result<(), Self::Error> {
         self.upsert_stats(stats)
+    }
+}
+
+impl icelines_query_contract::roster_stats::RosterStatsSink for StatsRepository {
+    fn write_contract(&mut self, id: PlayerId, contract: PlayerContract) {
+        self.upsert_contract(id, contract);
+    }
+
+    fn write_current_roster(
+        &mut self,
+        team: TeamAbbr,
+        season: Season,
+        season_type: SeasonType,
+        player_ids: impl IntoIterator<Item = PlayerId>,
+    ) {
+        self.set_current_roster(team, season, season_type, player_ids);
     }
 }
 

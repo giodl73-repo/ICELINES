@@ -298,3 +298,12 @@ parses provider standings and re-exports the input type. The query contract
 owns the season, team schedule and matchup projections. Web team and dashboard
 routes and CLI schedule consumers use the contract directly. Core preserves
 the old import paths and still supplies repository-backed depth projections.
+
+## Statistics loader destination
+
+The query contract defines the statistics write boundary. The fetch loader
+writes normalized identities, season totals, contracts, and current roster
+membership to a caller-supplied destination. The legacy loader composes the
+same repository with its existing capacity. BICK now locates the concrete
+repository reference only in that compatibility module for the loader. The
+fetch-to-core manifest dependency remains.

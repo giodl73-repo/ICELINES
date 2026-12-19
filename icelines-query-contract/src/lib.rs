@@ -65,6 +65,7 @@ pub mod prospect_study;
 pub mod query_provider;
 pub mod records;
 pub mod roster_shape;
+pub mod roster_stats;
 pub mod rinkcraft;
 pub mod rinkcraft_attributes;
 pub mod rinkcraft_character;

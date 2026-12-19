@@ -15,7 +15,7 @@ use icelines_domain_kit::source_normalization::{
 };
 use std::collections::HashMap;
 
-use icelines_core::contract::PlayerContract;
+use icelines_query_contract::player_contract::PlayerContract;
 use icelines_domain_kit::identity::PlayerId;
 use icelines_domain_kit::name::normalize_name;
 use icelines_domain_kit::player_identity::{PlayerBio, PlayerIdentity};
@@ -25,7 +25,7 @@ use icelines_domain_kit::teams::{Position, TeamAbbr};
 use icelines_query_contract::career_history::{CareerStatsProvider, CareerStatsSink};
 use icelines_query_contract::stats_catalog::{ReportKind, Tier1ReportFile, TIER1_REPORTS};
 use icelines_source_contract::Tier1Row;
-use icelines_core::stats_repository::{RepoError, StatsRepository};
+use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
 use icelines_source_contract::bundled_artifact::parse_tier1_report;
 use serde::de::DeserializeOwned;
 use thiserror::Error;
@@ -246,13 +246,16 @@ mod missing_source_tests {
     }
 }
 
-/// Result of populating a `StatsRepository` from one (season, type)
+mod repository_compat;
+pub use repository_compat::{load_into_repo, LoadOutcome};
+
+/// Result of populating a statistics destination from one (season, type)
 /// load. `missing` is empty for a clean load; non-empty entries identify
 /// specific tiers that didn't materialize. `missing_files` is a
 /// finer-grained diagnostic — file names attempted but not found.
 #[derive(Debug)]
-pub struct LoadOutcome {
-    pub repo: StatsRepository,
+pub struct StatsLoadOutcome<S> {
+    pub repo: S,
     pub missing: Vec<MissingSource>,
     pub missing_files: Vec<String>,
     pub fetched_at: String,
@@ -260,7 +263,7 @@ pub struct LoadOutcome {
 
 // ── Loader ──────────────────────────────────────────────────────────────────
 
-/// Populate a fresh `StatsRepository` for the given (season, type).
+/// Populate a fresh caller-provided statistics destination for the given season and type.
 ///
 /// Source order:
 /// - bios + stats: snapshot first, bundled fallback (the existing
@@ -274,11 +277,15 @@ pub struct LoadOutcome {
 /// the parallel `load_playoff_*_with_fallback` chain (Hart.6.2).
 /// Empty playoff bios surfaces as `MissingBundle { season_type: Playoff }`
 /// per Forge F4. Cross-season rows surface as `SeasonIdMismatch`.
-pub fn load_into_repo(
+pub fn load_stats_with<S: RosterStatsSink>(
     season: Season,
     season_type: SeasonType,
     store: &SnapshotStore,
-) -> Result<LoadOutcome, LoadError> {
+    create_sink: impl FnOnce() -> S,
+) -> Result<StatsLoadOutcome<S>, LoadError>
+where
+    LoadError: From<S::Error>,
+{
     let season_str = season.as_str();
 
     // Schema-version gate (DI-28 / Lindsay L.1.3). Missing _meta.json
@@ -547,12 +554,7 @@ pub fn load_into_repo(
 
     // ── Populate repository ─────────────────────────────────────────────────
 
-    // Gaps.2/3 — bump the LRU cap to 80 windows so a downstream lazy
-    // career fan-out doesn't evict the active season (38 historical
-    // seasons × 2 types ≈ 76 windows + active = 77; cap of 80 gives
-    // headroom). Memory cost is bounded by actual rows inserted —
-    // single-player career windows hold ~1 row each.
-    let mut repo = StatsRepository::with_lru_cap(80);
+    let mut repo = create_sink();
 
     // 1. Skater identities + stats.
     for bio in &bios_dedup {
@@ -565,7 +567,7 @@ pub fn load_into_repo(
         }
         let pid = PlayerId(bio.player_id);
         let identity = build_identity(pid, bio);
-        repo.upsert_identity(identity)?;
+        repo.write_identity(identity)?;
 
         let stats_row = stats_idx.get(&bio.player_id).copied();
         let realtime_row = realtime_idx.get(&bio.player_id).copied();
@@ -582,10 +584,10 @@ pub fn load_into_repo(
             time_on_ice_row,
             mp_row,
         )?;
-        repo.upsert_stats(stats)?;
+        repo.write_season(stats)?;
 
         if let Some(c) = contracts_idx.get(&bio.player_id) {
-            repo.upsert_contract(pid, build_contract(c));
+            repo.write_contract(pid, build_contract(c));
         }
     }
 
@@ -594,13 +596,13 @@ pub fn load_into_repo(
         let pid = PlayerId(g.player_id);
         // A goalie's identity may already exist from contracts; insert
         // bare-bones identity if not.
-        if repo.identity(pid).is_none() {
-            repo.upsert_identity(build_goalie_identity(g))?;
+        if !repo.has_identity(pid) {
+            repo.write_identity(build_goalie_identity(g))?;
         }
         let stats = build_goalie_season_stats(pid, season, season_type, g)?;
-        repo.upsert_stats(stats)?;
+        repo.write_season(stats)?;
         if let Some(c) = contracts_idx.get(&g.player_id) {
-            repo.upsert_contract(pid, build_contract(c));
+            repo.write_contract(pid, build_contract(c));
         }
     }
 
@@ -625,11 +627,11 @@ pub fn load_into_repo(
                 .chain(&roster.defensemen)
                 .chain(&roster.goalies)
                 .map(|player| PlayerId(player.id));
-            repo.set_current_roster(TeamAbbr(team.to_owned()), season, season_type, player_ids);
+            repo.write_current_roster(TeamAbbr(team.to_owned()), season, season_type, player_ids);
         }
     }
 
-    Ok(LoadOutcome {
+    Ok(StatsLoadOutcome {
         repo,
         missing,
         missing_files,
