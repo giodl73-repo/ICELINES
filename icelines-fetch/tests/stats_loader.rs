@@ -1758,3 +1758,70 @@ fn l1_ux1_load_player_career_idempotent_on_repeat_call() {
         "repeat call must not duplicate rows"
     );
 }
+
+#[test]
+fn l1_stats_loader_accepts_a_non_repository_sink() {
+    use std::collections::HashSet;
+
+    use icelines_query_contract::career_history::CareerStatsSink;
+    use icelines_query_contract::identity::PlayerIdentity;
+    use icelines_query_contract::player_contract::PlayerContract;
+    use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
+    use icelines_query_contract::season_stats::SeasonStats;
+
+    #[derive(Default)]
+    struct CountingSink {
+        identities: HashSet<PlayerId>,
+        season_rows: usize,
+    }
+
+    impl CareerStatsSink for CountingSink {
+        type Error = RepoError;
+
+        fn has_identity(&self, id: PlayerId) -> bool {
+            self.identities.contains(&id)
+        }
+
+        fn write_identity(&mut self, identity: PlayerIdentity) -> Result<(), Self::Error> {
+            self.identities.insert(identity.id);
+            Ok(())
+        }
+
+        fn write_season(&mut self, stats: SeasonStats) -> Result<(), Self::Error> {
+            assert!(self.has_identity(stats.player_id));
+            assert_eq!(stats.season, Season(20242025));
+            assert_eq!(stats.season_type, SeasonType::Regular);
+            self.season_rows += 1;
+            Ok(())
+        }
+    }
+
+    impl RosterStatsSink for CountingSink {
+        fn write_contract(&mut self, _: PlayerId, _: PlayerContract) {}
+
+        fn write_current_roster(
+            &mut self,
+            _: icelines_domain_kit::teams::TeamAbbr,
+            _: Season,
+            _: SeasonType,
+            _: impl IntoIterator<Item = PlayerId>,
+        ) {
+        }
+    }
+
+    let (_dir, store) = cold_store();
+    let outcome = icelines_fetch::stats_loader::load_stats_with(
+        Season(20242025),
+        SeasonType::Regular,
+        &store,
+        CountingSink::default,
+    )
+    .expect("bundled load into a non-repository sink must succeed");
+
+    assert!(outcome.repo.identities.len() > 500);
+    assert!(outcome.repo.season_rows > 500);
+    assert!(outcome
+        .missing
+        .iter()
+        .any(|source| matches!(source, MissingSource::Contracts { .. })));
+}
