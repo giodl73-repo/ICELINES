@@ -3,9 +3,7 @@
 use icelines_domain_kit::teams::{Position, TeamAbbr};
 
 use crate::{
-    identity::PlayerIdentity,
-    player_contract::PlayerContract,
-    season_read::SeasonStatsRead,
+    identity::PlayerIdentity, player_contract::PlayerContract, season_read::SeasonStatsRead,
     season_stats::SeasonStats,
 };
 
@@ -32,5 +30,32 @@ impl<R: SeasonStatsRead + ?Sized> PlayerRead<'_, R> {
     /// Same last-stint semantics as the existing PlayerView.
     pub fn team(&self) -> Option<&TeamAbbr> {
         self.stats.team_stints().last().map(|s| &s.team)
+    }
+}
+
+/// Supplies a borrowed player without prescribing repository storage.
+pub trait PlayerReadSource {
+    type Stats: SeasonStatsRead + ?Sized;
+
+    fn player_read(&self) -> PlayerRead<'_, Self::Stats>;
+}
+
+impl<R: SeasonStatsRead + ?Sized> PlayerReadSource for PlayerRead<'_, R> {
+    type Stats = R;
+
+    fn player_read(&self) -> PlayerRead<'_, R> {
+        PlayerRead {
+            identity: self.identity,
+            stats: self.stats,
+            contract: self.contract,
+        }
+    }
+}
+
+impl<P: PlayerReadSource + ?Sized> PlayerReadSource for &P {
+    type Stats = P::Stats;
+
+    fn player_read(&self) -> PlayerRead<'_, Self::Stats> {
+        (**self).player_read()
     }
 }

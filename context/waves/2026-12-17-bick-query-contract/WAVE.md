@@ -316,3 +316,12 @@ Web templates read comparison and career data directly from their contracts,
 and core preserves the comparison imports. The compare handler still uses
 the core player card builder. BICK reports 14 possible web-to-core source
 files, down from 15.
+
+## Goalie leaderboard projection
+
+The query contract owns goalie ranking, qualification, and metric rows. It
+uses borrowed player data and a small repository read interface. Core preserves
+its original imports and adapts its repository, while the web lower-level
+projection imports the contract directly. The domain kit shares the evidence
+enum with the site contract. BICK reports 13 possible web-to-core source
+files, down from 14.
