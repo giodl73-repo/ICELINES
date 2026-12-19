@@ -384,3 +384,12 @@ historical last-stint fallback. The web team routes call the shared projection,
 and core and the static site retain their previous public imports. BICK reports
 four possible production web-to-core source files, down from five, with the
 same three manifest findings.
+
+## Fantasy roster gaps and simulation
+
+The query contract owns the roster gap analysis and simulation projections.
+Roster gaps borrow skater facts through the existing read interface. Web
+consumes these projections directly, and daily fantasy assembly shares the
+simulation scoring adapters. Core preserves previous imports. BICK reports
+three possible production web-to-core files and 15 fetch-to-core files,
+each down by one. The three manifest findings remain.

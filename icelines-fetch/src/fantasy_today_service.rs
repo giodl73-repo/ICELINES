@@ -6,7 +6,6 @@ use std::time::Instant;
 
 use anyhow::Context as _;
 use chrono::{DateTime, Datelike, Duration, NaiveDate, TimeZone, Utc};
-use icelines_core::{goalie_scheme_stats_from_view, skater_scheme_stats_from_view};
 use icelines_domain_kit::name::normalize_name;
 use icelines_domain_kit::scheme::{compute_fantasy_score, compute_goalie_fantasy_score, Scheme};
 use icelines_domain_kit::season::Season;
@@ -37,11 +36,15 @@ use icelines_query_contract::fantasy_pickup_sequence::{
     FantasyPickupSequenceView, FantasyPickupTransitionInput,
 };
 use icelines_query_contract::fantasy_platform_snapshot::FantasyPlatformSnapshot;
+use icelines_query_contract::fantasy_sim::{
+    goalie_scheme_stats_from_view, skater_scheme_stats_from_view,
+};
 use icelines_query_contract::fantasy_today::{
     build_fantasy_today, build_fantasy_today_v2, FantasyTodayContext, FantasyTodayEvidenceRow,
     FantasyTodayInput, FantasyTodayMatchupInput, FantasyTodayReadinessRow, FantasyTodayState,
     FantasyTodayV2View,
 };
+use icelines_query_contract::player_view::PlayerView;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -985,8 +988,8 @@ fn build_week_plan(
     team: &crate::fantasy_db::TeamRow,
     rules: &FantasyAssistantRules,
     budget: &icelines_query_contract::fantasy_assistant::FantasyWeekBudgetView,
-    skaters: &[icelines_core::stats_repository::PlayerView<'_>],
-    goalies: &[icelines_core::stats_repository::PlayerView<'_>],
+    skaters: &[PlayerView<'_>],
+    goalies: &[PlayerView<'_>],
     scores: &HashMap<String, f64>,
     eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
@@ -1338,8 +1341,8 @@ fn build_bounded_transaction_candidate(
     roster: &[String],
     rules: &FantasyAssistantRules,
     budget: &icelines_query_contract::fantasy_assistant::FantasyWeekBudgetView,
-    skaters: &[icelines_core::stats_repository::PlayerView<'_>],
-    goalies: &[icelines_core::stats_repository::PlayerView<'_>],
+    skaters: &[PlayerView<'_>],
+    goalies: &[PlayerView<'_>],
     scores: &HashMap<String, f64>,
     eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
@@ -1653,7 +1656,7 @@ fn assign_candidate_slot(
 }
 
 fn value_per_game(
-    view: icelines_core::stats_repository::PlayerView<'_>,
+    view: PlayerView<'_>,
     scores: &HashMap<String, f64>,
 ) -> f64 {
     if view.gp() == 0 {
@@ -1770,7 +1773,7 @@ fn build_points_matchup(
     user: &crate::fantasy_db::TeamRow,
     opponent: &crate::fantasy_db::TeamRow,
     rules: &FantasyAssistantRules,
-    views: &HashMap<String, &icelines_core::stats_repository::PlayerView<'_>>,
+    views: &HashMap<String, &PlayerView<'_>>,
     scores: &HashMap<String, f64>,
     eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
@@ -1840,8 +1843,8 @@ fn build_goalie_plan(
     team: &crate::fantasy_db::TeamRow,
     rules: &FantasyAssistantRules,
     scheme: &Scheme,
-    skaters: &[icelines_core::stats_repository::PlayerView<'_>],
-    goalies: &[icelines_core::stats_repository::PlayerView<'_>],
+    skaters: &[PlayerView<'_>],
+    goalies: &[PlayerView<'_>],
     current_teams: &HashMap<String, String>,
     schedule: &[crate::nhl_api::ScheduledGame],
     week_start: NaiveDate,
