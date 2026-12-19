@@ -13,6 +13,7 @@ pub mod error;
 pub mod game_scoring;
 pub mod game_boxscore;
 pub mod identity;
+pub mod lineup;
 pub mod metrics;
 pub mod name;
 pub mod player_awards;

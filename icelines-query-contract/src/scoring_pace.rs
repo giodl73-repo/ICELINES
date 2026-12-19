@@ -194,3 +194,22 @@ pub fn per_game_sigma(ppg: f64, gp: u32) -> f64 {
     // Typical NHL skater point variance ≈ 0.65 per game
     0.65 / (gp as f64).sqrt()
 }
+
+impl PlayerScoringPaceSource for crate::player_view::PlayerView<'_> {
+    fn scoring_pace_input(&self) -> PlayerScoringPaceInput {
+        PlayerScoringPaceInput {
+            player_id: self.id().0,
+            player_name: self.full_name().to_string(),
+            team: self.team_display().to_string(),
+            position: self.position().abbreviation().to_string(),
+            games_played: self.gp(),
+            goals: self.goals(),
+            points: self.points(),
+            shots: self.shots(),
+        }
+    }
+
+    fn scoring_pace_window(&self) -> ViewWindow {
+        ViewWindow::new(self.season(), self.season_type())
+    }
+}

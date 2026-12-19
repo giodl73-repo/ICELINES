@@ -264,3 +264,9 @@ fn zscore(value: f64, mean: f64, std: f64) -> f64 {
 fn team_display<'a>(view: &'a PlayerRead<'_>) -> &'a str {
     view.team().map(|team| team.0.as_str()).unwrap_or("—")
 }
+
+impl SimilarityPlayer for crate::player_view::PlayerView<'_> {
+    fn similarity_player(&self) -> crate::player_read::PlayerRead<'_> {
+        self.into()
+    }
+}

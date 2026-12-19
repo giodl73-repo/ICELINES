@@ -10,10 +10,10 @@ use axum::response::{Html, IntoResponse, Response};
 use icelines_domain_kit::teams::TeamAbbr;
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::view_model::{
+use icelines_query_contract::team_depth::{
     DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView,
 };
-use icelines_core::{MetricCell, MetricValue};
+use icelines_domain_kit::metrics::{MetricCell, MetricValue};
 use icelines_query_contract::streaks::{
     StreakInputs, StreakSelection, TeamPlayerStreakLeaderRow, TeamPlayerStreaksView,
 };
@@ -90,7 +90,7 @@ pub async fn build_team_template(
 
     let (skaters, goalies) = {
         let repo = state.repo.read().await;
-        let view = TeamDepthView::from_repository(&repo, team.clone(), season, season_type);
+        let view = TeamDepthView::from_repository(&*repo, team.clone(), season, season_type);
 
         let mut skaters: Vec<LeaderRow> = skater_slots(&view)
             .into_iter()
@@ -201,7 +201,7 @@ pub async fn get_team_json(
 
     let (skaters, goalies) = {
         let repo = state.repo.read().await;
-        let view = TeamDepthView::from_repository(&repo, team.clone(), season, season_type);
+        let view = TeamDepthView::from_repository(&*repo, team.clone(), season, season_type);
 
         let mut skaters: Vec<TeamSkaterRow> = skater_slots(&view)
             .into_iter()

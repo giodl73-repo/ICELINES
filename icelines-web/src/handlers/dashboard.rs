@@ -2330,7 +2330,7 @@ async fn team_depth_workspace_summary(
         )
     };
     let repo = state.repo.read().await;
-    let view = TeamDepthView::from_repository(&repo, team, season, season_type);
+    let view = TeamDepthView::from_repository(&*repo, team, season, season_type);
     team_depth_summary_rows(&view)
 }
 

@@ -374,3 +374,13 @@ prospect conversion, and prospect arrival calibration, league summaries, and
 cards. The web card store reads these contracts directly. Core retains the
 previous module and card exports. BICK reports five possible production
 web-to-core source files, down from six. The three manifest findings remain.
+
+## Team depth and league strength
+
+The query contract owns borrowed player views, depth chart assignment,
+team depth projections, and league strength calculations. The repository
+supplies roster and skater reads, retaining the current-roster overlay and
+historical last-stint fallback. The web team routes call the shared projection,
+and core and the static site retain their previous public imports. BICK reports
+four possible production web-to-core source files, down from five, with the
+same three manifest findings.

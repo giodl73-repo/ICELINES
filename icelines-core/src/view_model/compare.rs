@@ -1,15 +1,7 @@
-use crate::stats_repository::PlayerView;
-
 pub use icelines_query_contract::compare::CompareView;
 pub use icelines_query_contract::player_similarity::{
     SimilarPlayerRow, SimilarPlayerTarget, SimilarPlayersView,
 };
-
-impl icelines_query_contract::player_similarity::SimilarityPlayer for PlayerView<'_> {
-    fn similarity_player(&self) -> icelines_query_contract::player_read::PlayerRead<'_> {
-        self.into()
-    }
-}
 
 #[cfg(test)]
 mod tests {
