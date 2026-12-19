@@ -3,21 +3,21 @@ use crate::{
     snapshot::SnapshotStore,
     stats_loader::{load_into_repo, LoadError},
 };
-use icelines_core::view_model::rinkcraft_profile::ProfileSourceWindow;
+use icelines_query_contract::rinkcraft_profile::ProfileSourceWindow;
 use icelines_core::{
     identity::PlayerId, model::Season, season_stats::SeasonType, stats_repository::StatsRepository,
 };
 
 /// Reference populations come from the same canonical local season loader.
 pub fn attach_attribute_seasons(
-    profile: &mut icelines_core::view_model::rinkcraft_profile::RinkcraftStatProfile,
+    profile: &mut icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
     store: &SnapshotStore,
 ) -> Result<(), LoadError> {
     let mut assessments = Vec::new();
     for season in &profile.included_seasons {
         let loaded = load_into_repo(*season, profile.request.season_type, store)?;
         if let Some(assessment) =
-            icelines_core::view_model::rinkcraft_attributes::build_attribute_season(
+            icelines_query_contract::rinkcraft_attribute_assessment::build_attribute_season(
                 profile.request.player_id,
                 *season,
                 profile.request.season_type,
@@ -36,7 +36,7 @@ pub fn attach_attribute_seasons(
 
 /// Shared optional source for the native CLI and HTML profile entry points.
 pub fn attach_configured_stat_attributes(
-    profile: &mut icelines_core::view_model::rinkcraft_profile::RinkcraftStatProfile,
+    profile: &mut icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
 ) {
     if let Some(path) = std::env::var_os("ICELINES_RINKCRAFT_GOALIE_PUCK") {
         let result = (|| {
@@ -45,7 +45,7 @@ pub fn attach_configured_stat_attributes(
                 return Err("Goalie puck ledger exceeds 16 MiB".into());
             }
             let source = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-            icelines_core::view_model::rinkcraft_goalie_puck::attach(profile, &source)
+            icelines_query_contract::rinkcraft_goalie_puck::attach(profile, &source)
         })();
         if let Err(cause) = result {
             profile.goalie_puck_events = None;
@@ -66,15 +66,15 @@ pub fn attach_configured_stat_attributes(
 }
 
 pub fn attach_stat_attribute_catalog(
-    profile: &mut icelines_core::view_model::rinkcraft_profile::RinkcraftStatProfile,
+    profile: &mut icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
     path: &std::path::Path,
 ) -> Result<(), String> {
     if std::fs::metadata(path).map_err(|e| e.to_string())?.len() > 32 * 1024 * 1024 {
         return Err("Stat attribute catalog exceeds 32 MiB".into());
     }
     let source = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-    let catalog = icelines_core::view_model::rinkcraft_stat_scores::Catalog::from_json(&source)?;
-    icelines_core::view_model::rinkcraft_profile::attach_stat_attribute_catalog(profile, &catalog)
+    let catalog = icelines_query_contract::rinkcraft_stat_scores::Catalog::from_json(&source)?;
+    icelines_query_contract::rinkcraft_profile::attach_stat_attribute_catalog(profile, &catalog)
 }
 
 #[derive(Debug, thiserror::Error)]

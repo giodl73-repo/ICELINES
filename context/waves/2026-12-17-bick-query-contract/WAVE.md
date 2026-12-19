@@ -429,3 +429,16 @@ Fetch assembles and validates game-prediction evidence through the shared
 contract. Core preserves previous imports. BICK reports 10 possible
 production fetch-to-core files and 35 locations, down from 12 and 37.
 The three manifest findings remain.
+
+## Rinkcraft evidence and profile projections
+
+The query contract owns Rinkcraft profiles, numerical history, comparisons,
+attributes, and evidence projections. Profile assembly uses resident player
+and league reads through a repository interface. Feed parsers retain source
+admission, while the Rinkcraft and domain kits own the shared observation and
+deployment records. Previous core and source-contract imports are preserved.
+
+BICK reports five possible production fetch-to-core files and nine locations,
+down from 10 files and 35 locations. The two remaining web-to-core files have
+four locations, down from 55. Repository construction and refresh still use
+core, and the three manifest findings remain.

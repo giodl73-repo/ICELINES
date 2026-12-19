@@ -28,3 +28,4 @@ pub mod season;
 pub mod standings;
 pub mod teams;
 pub mod transactions;
+pub mod rinkcraft_deployment;

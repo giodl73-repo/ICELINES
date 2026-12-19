@@ -1,4 +1,4 @@
-use icelines_core::view_model::rinkcraft_history::{self, NumericalHistory};
+use icelines_query_contract::rinkcraft_history::{self, NumericalHistory};
 use std::path::Path;
 pub fn load(path: &Path) -> anyhow::Result<NumericalHistory> {
     anyhow::ensure!(

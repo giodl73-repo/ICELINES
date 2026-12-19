@@ -75,10 +75,10 @@ pub type WebAdminData = dyn AdminData;
 
 pub type WebRinkcraftReader = dyn RinkcraftReader<
     Repository = icelines_core::stats_repository::StatsRepository,
-    Request = icelines_core::view_model::rinkcraft_profile::RinkcraftProfileRequest,
-    Profile = icelines_core::view_model::rinkcraft_profile::RinkcraftStatProfile,
+    Request = icelines_query_contract::rinkcraft_profile::RinkcraftProfileRequest,
+    Profile = icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
     Characters = icelines_query_contract::rinkcraft_character::CharacterCatalog,
-    History = icelines_core::view_model::rinkcraft_history::NumericalHistory,
+    History = icelines_query_contract::rinkcraft_history::NumericalHistory,
 >;
 
 pub type WebScoringReader = dyn ScoringReader<

@@ -5,10 +5,10 @@ use axum::{
     extract::{Path, Query, State},
     response::{Html, IntoResponse, Response},
 };
-use icelines_core::view_model::rinkcraft_profile::{
+use icelines_query_contract::rinkcraft_profile::{
     ProfileMetric, RinkcraftProfileRequest, RinkcraftStatProfile,
 };
-use icelines_core::{identity::PlayerId, model::Season, season_stats::SeasonType};
+use icelines_domain_kit::{identity::PlayerId, season::{Season, SeasonType}, teams::Position};
 use serde::Deserialize;
 
 #[derive(Default, Deserialize)]
@@ -57,7 +57,7 @@ struct NumbersTemplate {
     seasons: Vec<NumberChoice>,
     season: u32,
     credit: String,
-    sources: Vec<icelines_core::view_model::rinkcraft_numbers::Source>,
+    sources: Vec<icelines_query_contract::rinkcraft_numbers::Source>,
     limits: Vec<String>,
     cards: Vec<NumberCard>,
     comparison: Option<ComparisonView>,
@@ -135,7 +135,7 @@ struct ContextComparisonRowView {
     point_gap: String,
     limit: String,
 }
-fn context_value(m: Option<&icelines_core::view_model::rinkcraft_numbers::Measurement>) -> String {
+fn context_value(m: Option<&icelines_query_contract::rinkcraft_numbers::Measurement>) -> String {
     m.map(|m| {
         format!(
             "{}{}",
@@ -149,13 +149,13 @@ fn context_value(m: Option<&icelines_core::view_model::rinkcraft_numbers::Measur
     })
     .unwrap_or_else(|| "Unavailable".into())
 }
-fn context_rank(m: Option<&icelines_core::view_model::rinkcraft_numbers::Measurement>) -> String {
+fn context_rank(m: Option<&icelines_query_contract::rinkcraft_numbers::Measurement>) -> String {
     m.filter(|m| m.state == "ranked" && m.value.is_some())
         .and_then(|m| m.percentile)
         .map(percentile_label)
         .unwrap_or_else(|| "Unranked".into())
 }
-fn context_view(c: &icelines_core::view_model::rinkcraft_context::ContextEvidence) -> ContextView {
+fn context_view(c: &icelines_query_contract::rinkcraft_context::ContextEvidence) -> ContextView {
     ContextView {title:c.title.clone(),note:c.note.clone(),coverage:format!("{}/{} values available · {}/{} ranked. Higher means a larger recorded value, not always better.",c.measured_facets,c.facet_count,c.ranked_facets,c.facet_count),
         groups:c.groups.iter().map(|g|ContextGroupView {label:g.label.clone(),note:g.note.clone(),rows:g.facets.iter().map(|f| {let m=f.measurement.as_ref();ContextRowView {
             key:f.key.clone(),label:f.label.clone(),value:context_value(m),rank:context_rank(m),peers:m.map(|m|format!("n={}",m.measured_peers)).unwrap_or_else(||"No reference".into()),
@@ -165,7 +165,7 @@ fn context_view(c: &icelines_core::view_model::rinkcraft_context::ContextEvidenc
         }}).collect()}).collect() }
 }
 fn context_comparison_view(
-    c: &icelines_core::view_model::rinkcraft_numbers::NumericalComparison,
+    c: &icelines_query_contract::rinkcraft_numbers::NumericalComparison,
 ) -> Option<ContextComparisonView> {
     let (a, b) = c
         .left
@@ -246,7 +246,7 @@ struct ContrastView {
     ranked_facets: usize,
     equal_rank_facets: usize,
     highlights: Vec<ContrastHighlightView>,
-    omitted: Vec<icelines_core::view_model::rinkcraft_contrast::ContrastOmission>,
+    omitted: Vec<icelines_query_contract::rinkcraft_contrast::ContrastOmission>,
     selection_note: String,
 }
 struct ContrastHighlightView {
@@ -274,7 +274,7 @@ struct ComparisonViewRow {
 }
 struct StyleComparisonView {
     rows: Vec<StyleComparisonRowView>,
-    gaps: Vec<icelines_core::view_model::rinkcraft_style::StyleGap>,
+    gaps: Vec<icelines_query_contract::rinkcraft_style::StyleGap>,
 }
 struct StyleComparisonRowView {
     key: String,
@@ -303,7 +303,7 @@ struct NumberRow {
 }
 fn numerical_source(
     state: &WebState,
-) -> Result<icelines_core::view_model::rinkcraft_history::NumericalHistory, WebError> {
+) -> Result<icelines_query_contract::rinkcraft_history::NumericalHistory, WebError> {
     let path = std::env::var_os("ICELINES_RINKCRAFT_HISTORY")
         .or_else(|| std::env::var_os("ICELINES_RINKCRAFT_NUMBERS"))
         .ok_or_else(|| WebError::NotFound {
@@ -315,7 +315,7 @@ fn numerical_source(
 fn numerical_catalog(
     state: &WebState,
     season: Option<u32>,
-) -> Result<icelines_core::view_model::rinkcraft_history::CatalogView, WebError> {
+) -> Result<icelines_query_contract::rinkcraft_history::CatalogView, WebError> {
     numerical_source(state)?
         .catalog_view(season)
         .map_err(|message| WebError::BadParam {
@@ -760,7 +760,7 @@ async fn profile(
         if matches!(
             e.downcast_ref(),
             Some(
-                icelines_core::view_model::rinkcraft_profile::RinkcraftProfileError::UnknownPlayer(
+                icelines_query_contract::rinkcraft_profile::RinkcraftProfileError::UnknownPlayer(
                     _
                 )
             )
@@ -791,23 +791,23 @@ pub async fn get_json(
 #[derive(Template)]
 #[template(path = "rinkcraft.html")]
 struct ProfileTemplate {
-    stat_identity: Option<icelines_core::view_model::rinkcraft_task_repertoire::Repertoire>,
+    stat_identity: Option<icelines_query_contract::rinkcraft_task_repertoire::Repertoire>,
     stat_identity_scope: String,
-    power_play_context: Option<icelines_core::view_model::rinkcraft_power_play_context::Record>,
-    production_mix: Option<icelines_core::view_model::rinkcraft_production_mix::Record>,
-    penalty_balance: Option<icelines_core::view_model::rinkcraft_penalty_balance::Record>,
-    shot_methods: Option<icelines_core::view_model::rinkcraft_shot_methods::Record>,
-    skating_detail: Option<icelines_core::view_model::rinkcraft_skating_detail::Record>,
-    unit_links: Option<icelines_core::view_model::rinkcraft_unit_links::Record>,
-    pressure_record: Option<icelines_core::view_model::rinkcraft_under_pressure::Record>,
-    record_projection: Option<icelines_core::view_model::rinkcraft_stat_scores::EstimatedRecord>,
-    stat_attributes: Option<icelines_core::view_model::rinkcraft_stat_scores::Profile>,
+    power_play_context: Option<icelines_query_contract::rinkcraft_power_play_context::Record>,
+    production_mix: Option<icelines_query_contract::rinkcraft_production_mix::Record>,
+    penalty_balance: Option<icelines_query_contract::rinkcraft_penalty_balance::Record>,
+    shot_methods: Option<icelines_query_contract::rinkcraft_shot_methods::Record>,
+    skating_detail: Option<icelines_query_contract::rinkcraft_skating_detail::Record>,
+    unit_links: Option<icelines_query_contract::rinkcraft_unit_links::Record>,
+    pressure_record: Option<icelines_query_contract::rinkcraft_under_pressure::Record>,
+    record_projection: Option<icelines_query_contract::rinkcraft_stat_scores::EstimatedRecord>,
+    stat_attributes: Option<icelines_query_contract::rinkcraft_stat_scores::Profile>,
     role_feats: Option<FeatSectionView>,
     skills_feats: Option<FeatSectionView>,
     tendency_feats: Option<FeatSectionView>,
     distinctive_feats: Option<FeatSectionView>,
     risk_feats: Option<FeatSectionView>,
-    deployment: Option<icelines_core::view_model::rinkcraft_deployment::DeploymentEvidence>,
+    deployment: Option<icelines_query_contract::rinkcraft_deployment::DeploymentEvidence>,
     front_position: String,
     documentary_catalog_available: bool,
     brief_gaps: Vec<String>,
@@ -840,7 +840,7 @@ impl ProfileTemplate {
     fn stat_change(
         &self,
         season: &u32,
-    ) -> Option<&icelines_core::view_model::rinkcraft_stat_scores::SeasonChange> {
+    ) -> Option<&icelines_query_contract::rinkcraft_stat_scores::SeasonChange> {
         self.profile
             .stat_attribute_changes
             .iter()
@@ -862,7 +862,7 @@ impl ProfileTemplate {
 struct EvidenceView {
     front_maximum_speed: Option<String>,
     context: Option<ContextView>,
-    sources: Vec<icelines_core::view_model::rinkcraft_numbers::Source>,
+    sources: Vec<icelines_query_contract::rinkcraft_numbers::Source>,
     season: u32,
     style: Option<StyleView>,
     scope: String,
@@ -894,7 +894,7 @@ struct FeatRowView {
     note: String,
 }
 fn plain_feat_condition(
-    c: &icelines_core::view_model::rinkcraft_achievements::Condition,
+    c: &icelines_query_contract::rinkcraft_achievements::Condition,
     tier: Option<&str>,
 ) -> String {
     let key = match tier {
@@ -927,7 +927,7 @@ fn plain_feat_condition(
         )
     }
 }
-fn matched_achievements(view: &RinkcraftStatProfile) -> Option<&icelines_core::view_model::rinkcraft_achievements::AchievementProfile> {
+fn matched_achievements(view: &RinkcraftStatProfile) -> Option<&icelines_query_contract::rinkcraft_achievements::AchievementProfile> {
     let a = view.achievements.as_ref()?;
     let target = view
         .numerical_evidence
@@ -935,8 +935,8 @@ fn matched_achievements(view: &RinkcraftStatProfile) -> Option<&icelines_core::v
         .map(|n| n.season)
         .or_else(|| view.latest_available.as_ref().map(|s| s.season.0));
     let group = view.latest_available.as_ref().map(|s| match s.position {
-        icelines_core::model::Position::Goalie => "Goalies",
-        icelines_core::model::Position::Defense => "Defense",
+        Position::Goalie => "Goalies",
+        Position::Defense => "Defense",
         _ => "Forwards",
     });
     if a.player_id != view.request.player_id.0
@@ -960,7 +960,7 @@ fn feat_section(
         .filter(|f| f.placements.iter().any(|p| p == placement))
         .collect();
     feats.sort_by(|a, b| {
-        let score = |f: &icelines_core::view_model::rinkcraft_achievements::Feat| {
+        let score = |f: &icelines_query_contract::rinkcraft_achievements::Feat| {
             f.conditions
                 .iter()
                 .filter_map(|c| c.percentile)
@@ -972,7 +972,7 @@ fn feat_section(
             .then_with(|| score(b).total_cmp(&score(a)))
             .then_with(|| a.id.cmp(&b.id))
     });
-    let repertoire = icelines_core::view_model::rinkcraft_task_repertoire::select(a);
+    let repertoire = icelines_query_contract::rinkcraft_task_repertoire::select(a);
     if placement == "task_skills" {
         feats.sort_by_key(|f| repertoire.skills.iter().position(|s| s.feat_id == f.id).unwrap_or(usize::MAX));
     }
@@ -1048,7 +1048,7 @@ fn feat_section(
 struct HistoryView {
     changes: Vec<HistoryChangeView>,
     assessment: Option<AssessmentView>,
-    sources: Vec<icelines_core::view_model::rinkcraft_numbers::Source>,
+    sources: Vec<icelines_query_contract::rinkcraft_numbers::Source>,
     scope: String,
     seasons: Vec<String>,
     rows: Vec<HistoryRowView>,
@@ -1101,7 +1101,7 @@ struct RecentView {
     raw: String,
 }
 fn assessment_view(
-    h: &icelines_core::view_model::rinkcraft_history::HistoryCard,
+    h: &icelines_query_contract::rinkcraft_history::HistoryCard,
 ) -> Option<AssessmentView> {
     h.assessment.as_ref().map(|a| AssessmentView {
         scope: format!(
@@ -1182,7 +1182,7 @@ fn assessment_view(
             .join(" · "),
     })
 }
-fn history_view(h: &icelines_core::view_model::rinkcraft_history::HistoryCard) -> HistoryView {
+fn history_view(h: &icelines_query_contract::rinkcraft_history::HistoryCard) -> HistoryView {
     let change_value = |unit: &str, value: Option<f64>, signed: bool| -> String {
         value
             .map(|v| {
@@ -1283,7 +1283,7 @@ struct SupportView {
 }
 struct FacetView {
     explanation:
-        Option<icelines_core::view_model::rinkcraft_attribute_evidence::AttributeExplanation>,
+        Option<icelines_query_contract::rinkcraft_attribute_evidence::AttributeExplanation>,
     support: Vec<SupportView>,
     label: String,
     key: String,
@@ -1297,7 +1297,7 @@ struct FacetView {
 struct StyleView {
     season: String,
     measured: Vec<StyleMeasureView>,
-    gaps: Vec<icelines_core::view_model::rinkcraft_style::StyleGap>,
+    gaps: Vec<icelines_query_contract::rinkcraft_style::StyleGap>,
     limitations: Vec<String>,
 }
 struct StyleMeasureView {
@@ -1307,9 +1307,9 @@ struct StyleMeasureView {
     scope: String,
     meaning: String,
     formula: String,
-    sources: Vec<icelines_core::view_model::rinkcraft_numbers::Source>,
+    sources: Vec<icelines_query_contract::rinkcraft_numbers::Source>,
 }
-fn measurement_value(m: &icelines_core::view_model::rinkcraft_numbers::Measurement) -> String {
+fn measurement_value(m: &icelines_query_contract::rinkcraft_numbers::Measurement) -> String {
     m.value
         .map(|v| {
             if m.unit == "Pct" {
@@ -1320,7 +1320,7 @@ fn measurement_value(m: &icelines_core::view_model::rinkcraft_numbers::Measureme
         })
         .unwrap_or_else(|| "—".into())
 }
-fn evidence_view(c: &icelines_core::view_model::rinkcraft_numbers::EvidenceCard) -> EvidenceView {
+fn evidence_view(c: &icelines_query_contract::rinkcraft_numbers::EvidenceCard) -> EvidenceView {
     EvidenceView {
         front_maximum_speed: c
             .style_evidence
@@ -1567,7 +1567,7 @@ fn stat_line(view: &RinkcraftStatProfile, selected: Option<u32>) -> Vec<StatCell
         .and_then(|s| view.timeline.iter().find(|r| r.season.0 == s))
         .or(view.latest_available.as_ref());
     let Some(row) = row else { return Vec::new() };
-    let goalie = row.position == icelines_core::model::Position::Goalie;
+    let goalie = row.position == Position::Goalie;
     let slots = if goalie {
         vec![
             ("goalie-starts", "GS"),
@@ -1869,8 +1869,8 @@ pub async fn get_html(
                         .iter()
                         .filter(|row| row.season.0 == n.season)
                         .all(|row| match row.position {
-                            icelines_core::model::Position::Goalie => s.group == "Goalies",
-                            icelines_core::model::Position::Defense => s.group == "Defense",
+                            Position::Goalie => s.group == "Goalies",
+                            Position::Defense => s.group == "Defense",
                             _ => s.group == "Forwards",
                         })
                     && matches!(s.group.as_str(), "Forwards" | "Defense" | "Goalies")
@@ -1885,12 +1885,12 @@ pub async fn get_html(
     let record_projection = stat_attributes.as_ref().and_then(|s|s.estimated_record.clone()).or_else(|| view.numerical_evidence.as_ref().and_then(|n|n.estimated_record.clone()));
     let pressure_record = stat_attributes.as_ref().and_then(|s|s.under_pressure.clone());
     let unit_links=stat_attributes.as_ref().and_then(|s|s.unit_links.clone());
-    let skating_detail=stat_attributes.as_ref().and_then(icelines_core::view_model::rinkcraft_skating_detail::build);
-    let shot_methods=stat_attributes.as_ref().and_then(icelines_core::view_model::rinkcraft_shot_methods::build);
-    let penalty_balance=stat_attributes.as_ref().and_then(icelines_core::view_model::rinkcraft_penalty_balance::build);
-    let production_mix=stat_attributes.as_ref().and_then(icelines_core::view_model::rinkcraft_production_mix::build);
-    let power_play_context=stat_attributes.as_ref().and_then(icelines_core::view_model::rinkcraft_power_play_context::build);
-    let stat_identity=matched_achievements(&view).map(icelines_core::view_model::rinkcraft_task_repertoire::select);
+    let skating_detail=stat_attributes.as_ref().and_then(icelines_query_contract::rinkcraft_skating_detail::build);
+    let shot_methods=stat_attributes.as_ref().and_then(icelines_query_contract::rinkcraft_shot_methods::build);
+    let penalty_balance=stat_attributes.as_ref().and_then(icelines_query_contract::rinkcraft_penalty_balance::build);
+    let production_mix=stat_attributes.as_ref().and_then(icelines_query_contract::rinkcraft_production_mix::build);
+    let power_play_context=stat_attributes.as_ref().and_then(icelines_query_contract::rinkcraft_power_play_context::build);
+    let stat_identity=matched_achievements(&view).map(icelines_query_contract::rinkcraft_task_repertoire::select);
     let stat_identity_scope=stat_identity.as_ref().map(|r|format!("{}–{:02} · {} GP",r.season/10000,r.season%100,r.games)).unwrap_or_default();
     let template = ProfileTemplate {
         stat_identity, stat_identity_scope,
@@ -1925,7 +1925,7 @@ pub async fn get_html(
                         == view
                             .latest_available
                             .as_ref()
-                            .is_some_and(|s| s.position == icelines_core::model::Position::Goalie)
+                            .is_some_and(|s| s.position == Position::Goalie)
             })
             .cloned(),
         front_position: view
