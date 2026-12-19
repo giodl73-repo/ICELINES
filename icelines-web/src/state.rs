@@ -62,7 +62,7 @@ use tokio::sync::RwLock;
 use crate::config::WebConfig;
 
 pub type WebFantasyReader = dyn FantasyReader<
-    Daily = icelines_core::FantasyDailyDeltaView,
+    Daily = icelines_query_contract::fantasy_daily::FantasyDailyDeltaView,
     Matchup = icelines_query_contract::fantasy_matchup::FantasyMatchupWeekView,
     RosterShape = icelines_core::RosterShapeValidationView,
     Today = icelines_core::FantasyTodayV2View,

@@ -17,6 +17,7 @@ pub mod player_awards;
 pub mod player_identity;
 pub mod playoff_bracket;
 pub mod position_profile;
+pub mod scheme;
 pub mod season_stats;
 pub mod source_normalization;
 pub mod source_records;

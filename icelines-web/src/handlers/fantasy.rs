@@ -1023,7 +1023,7 @@ pub(super) async fn build_fantasy_simulation(
 pub(super) async fn build_fantasy_daily(
     state: &WebState,
     q: &FantasyWebQuery,
-) -> Result<icelines_core::FantasyDailyDeltaView, String> {
+) -> Result<icelines_query_contract::fantasy_daily::FantasyDailyDeltaView, String> {
     let date_raw = q
         .date
         .as_deref()
