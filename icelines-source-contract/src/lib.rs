@@ -28,6 +28,7 @@ pub mod playoffs_bundle;
 pub mod player_awards;
 pub mod player_landing;
 pub mod position_boxscore;
+pub mod prospect_live;
 pub mod prospect_population;
 pub mod prospect_review;
 pub mod rinkcraft_achievements;
