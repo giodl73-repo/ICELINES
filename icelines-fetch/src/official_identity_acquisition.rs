@@ -22,18 +22,22 @@ use icelines_source_contract::identity_review::{
     IdentityReviewEvidence, IdentityReviewLedgerDocument, IdentityReviewLedgerRow,
     IDENTITY_REVIEW_LEDGER_V1,
 };
-use icelines_source_contract::official_identity_candidates::OfficialIdentityLandingRecord as LandingRecord;
+use icelines_source_contract::official_identity_candidates::{
+    OfficialIdentityLandingDecoder, OfficialIdentityLandingRecord as LandingRecord,
+};
 use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, IdentityReviewAction, ProviderId, SourceEvidence, SourceId,
     SourceUrl,
 };
-use icelines_sources::nhl::official_identity_landing::parse_official_identity_landing;
 use reqwest::Url;
 #[cfg(test)]
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
+
+mod compat;
+pub use compat::acquire_official_identity_candidates;
 
 const SEARCH_BASE: &str = "https://search.d3.nhle.com/api/v1/search/player";
 // Keep provider retries from withholding a large completed cohort from the
@@ -203,7 +207,8 @@ fn review_evidence(
 /// discovery-only; exact names are preferred and a surname fallback can widen
 /// discovery. Eligibility is set only when all retained candidates have valid
 /// landings and exactly one has identical draft coordinates.
-pub async fn acquire_official_identity_candidates(
+pub async fn acquire_official_identity_candidates_with_decoder(
+    decode_landing: OfficialIdentityLandingDecoder,
     workboard: &IdentityReviewWorkboardView,
     options: OfficialIdentityAcquisitionOptions,
 ) -> Result<OfficialIdentityCandidateBoardView> {
@@ -423,6 +428,7 @@ pub async fn acquire_official_identity_candidates(
     let mut rows = Vec::with_capacity(draft_rows.len());
     for row in draft_rows {
         rows.push(classify_row(
+            decode_landing,
             row,
             &requests,
             &dataset_by_proposal,
@@ -482,6 +488,7 @@ fn validate_workboard(workboard: &IdentityReviewWorkboardView) -> Result<()> {
 
 #[allow(clippy::too_many_arguments)]
 fn classify_row(
+    decode_landing: OfficialIdentityLandingDecoder,
     row: &IdentityReviewWorkboardRow,
     requests: &BTreeMap<String, SearchRequest>,
     dataset_by_proposal: &BTreeMap<String, String>,
@@ -583,7 +590,7 @@ fn classify_row(
             ));
             continue;
         }
-        match parse_landing(*player_id, bytes, landing_capture) {
+        match parse_landing(decode_landing, *player_id, bytes, landing_capture) {
             Ok(landing)
                 if normalize_ahl_identity_name(&landing.display_name)
                     == normalize_ahl_identity_name(search_name)
@@ -651,6 +658,7 @@ fn classify_row(
 }
 
 fn parse_landing(
+    decode_landing: OfficialIdentityLandingDecoder,
     player_id: u32,
     bytes: &[u8],
     captured_at: DateTime<Utc>,
@@ -660,8 +668,7 @@ fn parse_landing(
         player_id,
         FletchPlayerLandingArtifact::Landing,
     );
-    parse_official_identity_landing(player_id, bytes, captured_at, &source_url)
-        .map_err(anyhow::Error::msg)
+    decode_landing(player_id, bytes, captured_at, &source_url).map_err(anyhow::Error::msg)
 }
 
 fn row_with(
@@ -969,6 +976,7 @@ mod tests {
             captures.insert(format!("icelines.player.landing.{player_id}"), captured_at);
         }
         classify_row(
+            icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
             &row,
             &BTreeMap::from([(request.dataset_id.clone(), request.clone())]),
             &BTreeMap::from([(row.proposal_id.clone(), request.dataset_id.clone())]),

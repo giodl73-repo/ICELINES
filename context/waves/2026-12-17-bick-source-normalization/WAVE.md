@@ -556,3 +556,10 @@ The CLI supplies the official draft-class decoder, and fetch assembles
 the historical curve through the shared decoder signature. The sources
 adapter retains payload normalization and source evidence. Direct library
 callers can still use the original canonical acquisition entry point.
+
+## Official identity landing decoder composition
+
+The CLI selects the official landing decoder through the shared source
+contract. Fetch continues to own search requests, verified cache reads,
+replay cutoffs, and candidate matching. The original acquisition function
+selects the same decoder through a library compatibility wrapper.

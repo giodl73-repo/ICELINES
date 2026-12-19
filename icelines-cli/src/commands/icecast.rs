@@ -9895,7 +9895,12 @@ pub async fn run_official_identity_candidates(
             })
             .transpose()?,
     };
-    let view = icelines_fetch::acquire_official_identity_candidates(&workboard, options).await?;
+    let view = icelines_fetch::official_identity_acquisition::acquire_official_identity_candidates_with_decoder(
+        icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
+        &workboard,
+        options,
+    )
+    .await?;
     let output = if json {
         format!("{}\n", serde_json::to_string_pretty(&view)?)
     } else {
