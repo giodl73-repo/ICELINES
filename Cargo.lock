@@ -1757,6 +1757,7 @@ dependencies = [
  "icelines-core",
  "icelines-fetch",
  "icelines-query",
+ "icelines-query-contract",
  "icelines-sources",
  "icelines-web",
  "image",
@@ -1813,6 +1814,7 @@ dependencies = [
 name = "icelines-domain-kit"
 version = "0.26.0"
 dependencies = [
+ "chrono",
  "once_cell",
  "proptest",
  "regex",

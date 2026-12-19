@@ -57,3 +57,11 @@ depth page, its JSON route, and the dashboard preview. Web state supplies
 the ranked rows through one repository read path. Core retains the league
 depth calculation and re-exports the existing row type. BICK identifies 25
 possible production files on the web-to-core dependency, down from 26.
+
+## Date-window scoring
+
+The domain kit owns the per-game scoring record and the scope and reconciliation
+checks shared by capture validation and reports. The query contract aggregates
+those validated records into ranked rows. CLI and web use the same projection.
+Core and the source contract re-export their existing public paths. BICK reports
+24 possible production files on the web-to-core dependency, down from 25.

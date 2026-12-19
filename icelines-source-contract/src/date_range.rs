@@ -11,23 +11,9 @@ use std::{
     pin::Pin,
 };
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct GameScoring {
-    pub player_id: u32,
-    pub skater_full_name: String,
-    pub position_code: String,
-    pub team_abbrev: String,
-    pub game_id: u64,
-    pub game_date: NaiveDate,
-    pub games_played: u32,
-    pub goals: u32,
-    pub assists: u32,
-    pub points: u32,
-    pub ev_points: u32,
-    pub pp_points: u32,
-    pub sh_points: u32,
-}
+pub use icelines_domain_kit::game_scoring::{
+    validate_scoring_rows, validate_scoring_window, GameScoring,
+};
 
 pub const METHOD: &str = "Inclusive NHL game dates; only games played for the selected team. Regular season and playoffs remain separate. EV points are official NHL evPoints (all even-strength situations, including 3-on-3 and 4-on-4), not 5-on-5 only. Competition ranks share ties and are recalculated among selected players. P/G and EVP/G use each player's games in this window. Roster filters use the separately dated official current-roster capture; players outside it may have departed or been assigned elsewhere.";
 
@@ -183,49 +169,6 @@ impl DateRangeCapture {
         Ok(())
     }
 }
-/// Validate the limits shared by capture validation and scoring.
-pub fn validate_scoring_window(
-    from: NaiveDate,
-    to: NaiveDate,
-    game_type: u8,
-) -> Result<(), String> {
-    if from > to {
-        return Err("start date must be on or before end date".into());
-    }
-    if !matches!(game_type, 2 | 3) {
-        return Err("game type must be regular or playoff".into());
-    }
-    Ok(())
-}
-
-/// Validate the per-game payload before any aggregation.
-pub fn validate_scoring_rows(
-    games: &[GameScoring],
-    team: &str,
-    from: NaiveDate,
-    to: NaiveDate,
-    game_type: u8,
-) -> Result<(), String> {
-    let mut seen = BTreeSet::new();
-    for g in games {
-        if g.team_abbrev != team
-            || g.game_date < from
-            || g.game_date > to
-            || g.game_id / 10000 % 100 != u64::from(game_type)
-            || g.games_played != 1
-        {
-            return Err("source row is outside requested team/date/game-type scope".into());
-        }
-        if !seen.insert((g.game_id, g.player_id)) {
-            return Err("duplicate player/game record".into());
-        }
-        if g.points != g.goals + g.assists || g.points != g.ev_points + g.pp_points + g.sh_points {
-            return Err("source scoring breakdown does not reconcile".into());
-        }
-    }
-    Ok(())
-}
-
 pub type CaptureResponse<'a, T> = Pin<Box<dyn Future<Output = Result<T>> + Send + 'a>>;
 
 pub trait DateRangeProvider: Send + Sync {
