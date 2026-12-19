@@ -21,15 +21,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const CONTRACT_CONTROL_LEDGER_V1: &str = "contract_control_ledger.v1";
 
-#[derive(Debug, Clone, PartialEq)]
-pub struct ContractControlLedgerOutput {
-    pub season: Season,
-    pub captured_at: DateTime<Utc>,
-    pub coverage_source_url: SourceUrl,
-    pub provider: ProviderId,
-    pub records_by_organization: BTreeMap<OrganizationId, usize>,
-    pub facts: Vec<FactAssertion<SourceFact>>,
-}
+pub use icelines_source_contract::prospect_review::ContractControlLedgerOutput;
 
 #[derive(Debug, Clone, Default)]
 pub struct ContractControlLedgerV1Adapter;

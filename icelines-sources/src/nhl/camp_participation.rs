@@ -21,15 +21,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const CAMP_PARTICIPATION_LEDGER_V1: &str = "camp_participation_ledger.v1";
 
-#[derive(Debug, Clone, PartialEq)]
-pub struct CampParticipationLedgerOutput {
-    pub season: Season,
-    pub captured_at: DateTime<Utc>,
-    pub coverage_source_url: SourceUrl,
-    pub provider: ProviderId,
-    pub records_by_organization: BTreeMap<OrganizationId, usize>,
-    pub facts: Vec<FactAssertion<SourceFact>>,
-}
+pub use icelines_source_contract::prospect_review::CampParticipationLedgerOutput;
 
 #[derive(Debug, Clone, Default)]
 pub struct CampParticipationLedgerV1Adapter;
