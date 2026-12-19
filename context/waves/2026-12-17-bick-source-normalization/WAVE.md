@@ -579,3 +579,10 @@ tracker adapter factories. The audit supplies the same capture times,
 source IDs, payload bytes, and verified hashes. Trade adapter outputs
 and their fragment conversion are shared source contracts. The AHL
 roster and historical review adapters still need separate composition.
+
+## AHL prospect audit adapter composition
+
+The CLI now also selects the AHL roster snapshot adapter and the reviewed
+historical identity adapter. The audit consumes only shared adapter
+interfaces for all source families. Its original entry points still
+select the canonical adapters via a compatibility module.

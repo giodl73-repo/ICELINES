@@ -2,6 +2,7 @@
 
 use crate::draft_picks::DraftPicksOutput;
 use crate::prospect_live::TradeTrackerOutput;
+use crate::prospect_review::AhlRosterStatsOutput;
 use crate::source_facts::{
     FactAssertion, ProviderIdentityProposal, SourceExclusion, SourceFact, StagedPlayerAssertion,
 };
@@ -69,6 +70,16 @@ impl From<&TradeTrackerOutput> for SourcePackageFragment {
             identity_proposals: output.identity_proposals.clone(),
             staged_player_assertions: output.staged_assertions.clone(),
             exclusions,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<&AhlRosterStatsOutput> for SourcePackageFragment {
+    fn from(output: &AhlRosterStatsOutput) -> Self {
+        Self {
+            identity_proposals: output.identity_proposals.clone(),
+            staged_player_assertions: output.staged_assertions.clone(),
             ..Self::default()
         }
     }
