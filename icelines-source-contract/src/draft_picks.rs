@@ -1,5 +1,7 @@
 //! Staged official draft selections and identity evidence.
 
+use chrono::{DateTime, Utc};
+
 use crate::source_facts::{
     EffectiveTime, OrganizationId, ProposalId, ProviderIdentityProposal, StagedPlayerAssertion,
 };
@@ -29,3 +31,6 @@ pub struct DraftPicksOutput {
     pub staged_assertions: Vec<StagedPlayerAssertion>,
     pub forfeited_slots: Vec<ForfeitedDraftSlot>,
 }
+
+/// Decode the captured official draft class for the given season and capture time.
+pub type DraftClassDecoder = fn(u16, DateTime<Utc>, &[u8]) -> Result<DraftPicksOutput, String>;

@@ -10,12 +10,13 @@ use crate::adapter::{
 };
 use chrono::{DateTime, TimeZone, Utc};
 use icelines_source_contract::source_facts::{
-    AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAuthority, FreshnessClass,
-    OrganizationId, PlayerOrganizationEvent, ProposalId, ProviderId, ProviderIdentityProposal,
-    ProviderPersonLocator, SourceEvidence, SourceFact, SourceId, SourceUrl, StagedAssertionId,
-    StagedPlayerAssertion,
+    AdapterId, AdapterVersion, ContentHash, EffectivePrecision, EffectiveTime, FactAuthority,
+    FreshnessClass, OrganizationId, PlayerOrganizationEvent, ProposalId, ProviderId,
+    ProviderIdentityProposal, ProviderPersonLocator, SourceEvidence, SourceFact, SourceId,
+    SourceUrl, StagedAssertionId, StagedPlayerAssertion,
 };
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
 
 pub use icelines_source_contract::draft_picks::{
@@ -35,6 +36,24 @@ impl OfficialNhlDraftPicksAdapter {
         }
         Ok(Self { year, captured_at })
     }
+}
+
+/// Decode a captured full draft class with its original source evidence.
+pub fn decode_official_draft_class(
+    year: u16,
+    captured_at: DateTime<Utc>,
+    bytes: &[u8],
+) -> Result<DraftPicksOutput, String> {
+    let adapter = OfficialNhlDraftPicksAdapter::new(year, captured_at)?;
+    let hash = ContentHash::try_new(format!("{:x}", Sha256::digest(bytes)))
+        .map_err(|error| error.to_string())?;
+    adapter
+        .parse(SourceInput::new(
+            bytes,
+            adapter.descriptor().source_id,
+            hash,
+        ))
+        .map_err(|error| error.to_string())
 }
 
 impl SourceAdapter for OfficialNhlDraftPicksAdapter {
@@ -312,7 +331,6 @@ fn adapter_error(
 mod tests {
     use super::*;
     use chrono::{Datelike, TimeZone};
-    use icelines_source_contract::source_facts::ContentHash;
 
     #[test]
     fn archived_terminal_ledger_without_broadcast_time_uses_unknown_precision() {
@@ -329,20 +347,11 @@ mod tests {
                 "positionCode":"LW"
             }]
         }"#;
-        let adapter = OfficialNhlDraftPicksAdapter::new(
-            2022,
-            Utc.with_ymd_and_hms(2026, 7, 31, 12, 0, 0)
-                .single()
-                .unwrap(),
-        )
-        .unwrap();
-        let output = adapter
-            .parse(SourceInput::new(
-                bytes,
-                adapter.descriptor().source_id,
-                ContentHash::try_new("a".repeat(64)).unwrap(),
-            ))
+        let captured_at = Utc
+            .with_ymd_and_hms(2026, 7, 31, 12, 0, 0)
+            .single()
             .unwrap();
+        let output = decode_official_draft_class(2022, captured_at, bytes).unwrap();
 
         assert_eq!(output.selections.len(), 1);
         assert_eq!(
