@@ -196,3 +196,9 @@ Fetch uses the domain kit classifier to upgrade stale transaction snapshots
 and the query contract clock for snapshot loading. BICK reports 27 possible
 fetch-to-core production files, down from 29. The fetch-to-core manifest
 dependency remains.
+
+## Team scoring outlook
+
+The query contract owns scoring outlook records and the schedule-only
+projection. Fetch continues to load cached schedules. The web adapter
+renders the shared projection, and core re-exports its prior paths.
