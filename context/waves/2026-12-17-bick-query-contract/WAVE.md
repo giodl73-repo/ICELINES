@@ -142,3 +142,10 @@ The AHL ledger uses it and the shared career history records directly.
 Core retains its public imports. Eligibility rules and the ledger
 format are preserved. BICK reports 36 possible fetch-to-core production
 references, down from 37.
+
+## AHL affiliation and roster projection inputs
+
+The AHL adapter now imports affiliation records and roster projection
+inputs directly from the existing domain kit. The source adapter retains
+roster acquisition and provenance checks. BICK reports 35 possible
+fetch-to-core production references, down from 36.
