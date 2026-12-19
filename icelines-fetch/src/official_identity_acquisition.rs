@@ -36,7 +36,9 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
+#[cfg(feature = "canonical-source-compat")]
 mod compat;
+#[cfg(feature = "canonical-source-compat")]
 pub use compat::acquire_official_identity_candidates;
 
 const SEARCH_BASE: &str = "https://search.d3.nhle.com/api/v1/search/player";
@@ -1151,9 +1153,13 @@ mod tests {
         };
         let mut options = OfficialIdentityAcquisitionOptions::new(temp.path());
         options.offline = true;
-        let board = acquire_official_identity_candidates(&workboard, options)
-            .await
-            .unwrap();
+        let board = acquire_official_identity_candidates_with_decoder(
+            icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
+            &workboard,
+            options,
+        )
+        .await
+        .unwrap();
         assert_eq!(board.evaluated_count, 1);
         assert_eq!(board.eligible_count, 0);
         assert_eq!(

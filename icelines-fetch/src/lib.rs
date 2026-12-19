@@ -137,8 +137,10 @@ pub use card_publication_store::{
     CARD_PUBLICATION_CATALOG_SCHEMA,
 };
 pub use career::load_career;
+#[cfg(feature = "canonical-source-compat")]
+pub use draft_pick_history::acquire_draft_pick_value_curve;
 pub use draft_pick_history::{
-    acquire_draft_pick_value_curve, build_draft_pick_outcome_set, DraftPickCurveAcquisitionView,
+    build_draft_pick_outcome_set, DraftPickCurveAcquisitionView,
     DraftPickOutcomeBuildConfig, DraftPickOutcomeBuildError, DraftPickOutcomeSet,
     DraftPickSeasonAppearance, HistoricalDraftClass, HistoricalDraftSelection,
     DRAFT_PICK_CURVE_ACQUISITION_SCHEMA, DRAFT_PICK_OUTCOME_SET_SCHEMA,
@@ -232,8 +234,10 @@ pub use nhl_goalie_translation::{
     NhlGoalieTranslationLedgerView, NhlGoalieTranslationUnavailableRow,
     NHL_GOALIE_TRANSLATION_LEDGER_SCHEMA,
 };
+#[cfg(feature = "canonical-source-compat")]
+pub use official_identity_acquisition::acquire_official_identity_candidates;
 pub use official_identity_acquisition::{
-    acquire_official_identity_candidates, build_official_identity_review_ledger,
+    build_official_identity_review_ledger,
     fetch_official_player_landing_cachelines, fetch_official_player_search_cachelines,
     official_player_search_request, OfficialIdentityAcquisitionOptions,
 };
@@ -275,9 +279,12 @@ pub use prospect_career::{
     ProspectCareerExclusionView, ProspectCareerProgramComposition, ProspectCareerProgramConfig,
     PROSPECT_CAREER_DISCOVERY_SCHEMA,
 };
+#[cfg(feature = "canonical-source-compat")]
 pub use prospect_census::{
-    build_prospect_census_from_source_package, build_prospect_census_pipeline_from_discoveries,
-    select_controlled_prospect_studies, ControlledProspectStudySelection,
+    build_prospect_census_from_source_package, select_controlled_prospect_studies,
+};
+pub use prospect_census::{
+    build_prospect_census_pipeline_from_discoveries, ControlledProspectStudySelection,
     ProspectCensusPipelineEvidence, ProspectCensusPlayerPipelineEvidence,
     ProspectStudyControlExclusion, ProspectStudyControlExclusionReason,
     PROSPECT_CENSUS_COMPOSER_VERSION, PROSPECT_CENSUS_PIPELINE_SCHEMA,
@@ -294,8 +301,9 @@ pub use prospect_population::{
     ProspectPopulationRelationship, ProspectPopulationTeamAuditView,
     PROSPECT_POPULATION_AUDIT_SCHEMA, PROSPECT_POPULATION_OVERLAY_SCHEMA,
 };
+#[cfg(feature = "canonical-source-compat")]
+pub use prospect_source_audit::{run_prospect_source_audit, run_prospect_source_audit_with_artifacts};
 pub use prospect_source_audit::{
-    run_prospect_source_audit, run_prospect_source_audit_with_artifacts,
     ProspectSourceAuditArtifacts, ProspectSourceAuditError, ProspectSourceAuditInput,
 };
 pub use resolver::PlayerResolver;

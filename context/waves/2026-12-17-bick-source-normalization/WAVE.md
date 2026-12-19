@@ -602,3 +602,12 @@ transaction normalization now live in the source contract. Fetch and
 sources preserve the existing public parser paths with shared exports.
 The remaining fetch-to-sources edge supplies canonical adapter selection
 for the historic public acquisition functions.
+
+## Optional canonical source compatibility
+
+The canonical default adapters for direct fetch callers are behind
+`canonical-source-compat`. The feature stays enabled by default for
+library compatibility. The CLI and web test dependency disable it and
+use the common data and adapter interfaces. Cargo's normal dependency
+tree for fetch omits sources with default features disabled. BICK still
+reports the optional edge during a full manifest audit.

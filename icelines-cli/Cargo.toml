@@ -14,7 +14,7 @@ path = "src/main.rs"
 [dependencies]
 icelines-core  = { path = "../icelines-core" }
 icelines-sources = { path = "../icelines-sources" }
-icelines-fetch = { path = "../icelines-fetch" }
+icelines-fetch = { path = "../icelines-fetch", default-features = false }
 icelines-query = { path = "../icelines-query" }
 icelines-web   = { path = "../icelines-web" }
 # icelines-site dropped 2026-05-04 alongside the mkdocs-frontend cut.
