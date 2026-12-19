@@ -28,3 +28,10 @@ mutation intent used by the SQLite store and web adapters. Core continues
 to own Poach scoring and report assembly, and re-exports the shared types.
 The BICK scan clears the SQLite Poach store from the fetch-to-core
 production references.
+
+## Favorites nightly line interface
+
+The portable entity reference now lives in the domain kit. Favorites
+nightly rows and their stat helpers live alongside the query interface.
+Fetch and web use those shared records directly. Core re-exports the
+original public types and retains the dashboard projection.

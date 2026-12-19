@@ -36,7 +36,6 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::{
-    favorites::SkaterNightLine,
     stats_repository::{RepoError, StatsRepository},
     CardDocumentView,
 };
@@ -44,7 +43,7 @@ use icelines_query_contract::admin_data::AdminData;
 use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
 use icelines_query_contract::card_publication::MatchupCardReader;
 use icelines_query_contract::fantasy::FantasyReader;
-use icelines_query_contract::favorites_evidence::FavoritesEvidence;
+use icelines_query_contract::favorites_evidence::{FavoritesEvidence, SkaterNightLine};
 use icelines_query_contract::game_cache::GameCacheLoader;
 use icelines_query_contract::career_history::{
     extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
