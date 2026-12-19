@@ -6,9 +6,9 @@
 
 use crate::{bundled::get_bios, NhlApiClient};
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    build_draft_pick_value_curve, DraftPickOutcomeObservation,
-    DraftPickValueConfig, DraftPickValueCurve,
+use icelines_domain_kit::draft_pick_value::{
+    build_draft_pick_value_curve, DraftPickOutcomeObservation, DraftPickValueConfig,
+    DraftPickValueCurve,
 };
 use icelines_source_contract::draft_picks::DraftClassDecoder;
 use serde::{Deserialize, Serialize};
