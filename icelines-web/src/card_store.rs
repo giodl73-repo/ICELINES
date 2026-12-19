@@ -8,14 +8,21 @@ use std::{
 use chrono::{DateTime, Utc};
 use icelines_core::{
     build_prospect_arrival_board, build_prospect_arrival_card,
-    load_organization_window_profile_inventory,
-    project_organization_window_card, season_stats::SeasonType,
-    validate_organization_window_board, validate_prospect_authority_closure_board,
-    OrganizationWindowBoardView, OrganizationWindowCardError,
+    project_organization_window_card, OrganizationWindowCardError,
     ProspectArrivalBoardView, ProspectArrivalCardInput, ProspectArrivalLeagueCalibrationView,
-    ProspectAuthorityClosureBoardView, ProspectAuthorityProgressView,
-    ProspectCensusReadinessBoardView, Season, CANONICAL_TEAMS,
 };
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+use icelines_query_contract::organization_window::{
+    load_organization_window_profile_inventory, validate_organization_window_board,
+    OrganizationWindowBoardView,
+};
+use icelines_query_contract::prospect_authority_closure::{
+    validate_prospect_authority_closure_board, ProspectAuthorityClosureBoardView,
+};
+use icelines_query_contract::prospect_authority_progress::ProspectAuthorityProgressView;
+use icelines_query_contract::prospect_census_readiness::ProspectCensusReadinessBoardView;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use icelines_query_contract::card_document::{parse_card_document, CardDocumentView};
 use icelines_query_contract::card_publication::MatchupCardReader;
@@ -624,7 +631,7 @@ mod tests {
             prospect_arrival_card(20262027, "XYZ"),
             Err(CardStoreError::UnsupportedProspectArrivalTeam(_))
         ));
-        for (team, _) in icelines_core::CANONICAL_TEAMS {
+        for (team, _) in CANONICAL_TEAMS {
             let card = organization_window_card(20262027, team).unwrap();
             assert_eq!(card.context.joins.team_ids, [*team]);
             assert!(card
