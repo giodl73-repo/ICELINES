@@ -1,6 +1,6 @@
 //! Shared presentation model for season and date-window leader queries.
 use crate::templates::{LeaderRow, LeadersTemplate};
-use icelines_core::date_range::{parse_sort_chain, SortTerm};
+use icelines_query_contract::date_range_report::{parse_sort_chain, SortTerm};
 
 #[derive(Clone, Default)]
 pub struct ReportColumn {
@@ -96,7 +96,7 @@ pub fn select(
     }
 }
 pub fn franchise_label(team: &str) -> String {
-    icelines_core::TeamAbbr::parse(team)
+    icelines_domain_kit::teams::TeamAbbr::parse(team)
         .ok()
         .and_then(|t| t.full_name())
         .map(|name| format!("{team} — {name}"))

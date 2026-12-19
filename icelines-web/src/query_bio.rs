@@ -2,7 +2,8 @@
 use crate::query_report::{select, QueryReport, ReportCell, ReportColumn};
 use crate::WebState;
 use chrono::{NaiveDate, Utc};
-use icelines_core::identity::{PlayerBio, PlayerId};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_query_contract::identity::PlayerBio;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

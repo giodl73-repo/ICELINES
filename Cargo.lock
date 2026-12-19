@@ -1970,6 +1970,7 @@ dependencies = [
  "axum",
  "chrono",
  "icelines-core",
+ "icelines-domain-kit",
  "icelines-fetch",
  "icelines-query",
  "icelines-query-contract",
