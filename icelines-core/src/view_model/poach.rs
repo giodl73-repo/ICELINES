@@ -9,8 +9,7 @@ mod tests {
     use crate::model::{Position, Season, TeamAbbr};
     use crate::season_stats::SeasonType;
     use crate::view_model::{
-        Completeness, EmptyKind, ReportKind, SemanticToken, SortState, SourceKind, ViewContext,
-        ViewWindow,
+        Completeness, EmptyKind, SemanticToken, SortState, SourceKind, ViewContext, ViewWindow,
     };
     use crate::view_model::{MetricUnit, SortDirection, SortKey};
 
