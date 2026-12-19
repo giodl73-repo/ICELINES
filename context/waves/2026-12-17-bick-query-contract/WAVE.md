@@ -265,3 +265,11 @@ The query contract owns census publication readiness, authority closure, and
 authority progress. The web census page reads those contracts directly. Core
 preserves its public import paths, and the card store retains core card
 composition. BICK reports 19 possible web-to-core files, down from 20.
+
+## Game detail contract ownership
+
+The domain kit owns normalized box-score records. The source contract retains
+the provider interface and existing input import paths. The query contract owns
+the game detail projection, including status and top-skater rows. The web
+handler imports the projection directly, and core keeps its public re-exports.
+BICK reports 18 possible web-to-core source files, down from 19.

@@ -11,6 +11,7 @@ pub mod draft_pick_value;
 pub mod entity;
 pub mod error;
 pub mod game_scoring;
+pub mod game_boxscore;
 pub mod identity;
 pub mod metrics;
 pub mod name;
