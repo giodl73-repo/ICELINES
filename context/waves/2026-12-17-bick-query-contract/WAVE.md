@@ -486,3 +486,11 @@ state. The three manifest findings remain.
 
 Local validation covered the homepage projection, the root route, 24 dashboard
 routes, and the locked CLI dependency graph.
+
+## Request-local player hydration
+
+Web state owns the player snapshot and career hydration used by HTML player
+cards, their JSON endpoint, and player signals. The shared repository read
+guard ends after capturing the snapshot, before career hydration. Handlers
+consume the owned player-card and signals views through state methods.
+The concrete StatsRepository and its manifest edge remain in web state.

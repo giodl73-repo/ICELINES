@@ -152,15 +152,10 @@ pub async fn build_player_template(state: &WebState, id: u32) -> Result<PlayerTe
     let pid = PlayerId(id);
 
     let (view, compare_suggestions) = {
-        let repo = state.repo.read().await;
-        let mut local_repo = repo.snapshot_player(pid);
-        if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
-            eprintln!(
-                "warn: career fan-out for pid={id} failed: {e} — \
-                         player card will show only seasons already loaded"
-            );
-        }
-        let view = match PlayerCardView::from_repository(&local_repo, pid, season, season_type) {
+        let view = match state
+            .player_card(pid, season, season_type, "player card")
+            .await
+        {
             Some(view) => view,
             None => {
                 return Err(not_found_page(format!(
@@ -171,6 +166,7 @@ pub async fn build_player_template(state: &WebState, id: u32) -> Result<PlayerTe
             }
         };
 
+        let repo = state.repo.read().await;
         let mut compare_suggestions: Vec<(String, u32)> = repo
             .iter_identities()
             .filter(|i| i.id.0 != pid.0)
@@ -611,15 +607,7 @@ pub async fn get_player_json(State(state): State<WebState>, Path(id): Path<u32>)
     let pid = PlayerId(id);
 
     let mut view = {
-        let repo = state.repo.read().await;
-        let mut local_repo = repo.snapshot_player(pid);
-        if let Err(e) = state.career_stats().hydrate(&mut local_repo, pid) {
-            eprintln!(
-                "warn: career fan-out for pid={id} failed: {e} — \
-                         /api/v1/player/:id will return only seasons already loaded"
-            );
-        }
-        match PlayerCardView::from_repository(&local_repo, pid, season, season_type) {
+        match state.player_card(pid, season, season_type, "player API").await {
             Some(view) => view,
             None => {
                 return crate::api::json_error_meta(
