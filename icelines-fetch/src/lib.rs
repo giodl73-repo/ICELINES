@@ -179,12 +179,12 @@ pub use historical_prediction_edge::{
 pub use icelines_source_contract::draft_pick_ownership_csv::{
     parse_draft_pick_ownership_csv, DraftPickOwnershipCsvError,
 };
-pub use icelines_sources::moneypuck_line_game::{
+pub use icelines_source_contract::moneypuck_line_game::{
     moneypuck_line_game_url, moneypuck_line_summary_url, parse_moneypuck_line_games,
     parse_moneypuck_line_summary, MoneyPuckLineGameError, MoneyPuckLineGameRow,
     MoneyPuckLineSummaryRow,
 };
-pub use icelines_sources::moneypuck_skater_game::{
+pub use icelines_source_contract::moneypuck_skater_game::{
     moneypuck_skater_career_game_url, parse_moneypuck_skater_games, MoneyPuckSkaterGameError,
     MoneyPuckSkaterGameRow,
 };

@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 pub use icelines_source_contract::moneypuck::{MoneyPuckGoalieGameError, MoneyPuckGoalieGameRow};
-pub use icelines_sources::moneypuck_goalie_game::parse_moneypuck_goalie_games;
+pub use icelines_source_contract::moneypuck_goalie_game::parse_moneypuck_goalie_games;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MoneyPuckTrailingGoalieForm {

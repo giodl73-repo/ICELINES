@@ -594,3 +594,11 @@ decoding, and catalog merging from the source contract. The original
 sources module still exports the same names. The remaining direct
 fetch-to-sources production references supply canonical defaults for public
 library entry points or re-export existing parser names.
+
+## Parser compatibility exports
+
+MoneyPuck CSV decoders, season-aware provider team mapping, and raw
+transaction normalization now live in the source contract. Fetch and
+sources preserve the existing public parser paths with shared exports.
+The remaining fetch-to-sources edge supplies canonical adapter selection
+for the historic public acquisition functions.
