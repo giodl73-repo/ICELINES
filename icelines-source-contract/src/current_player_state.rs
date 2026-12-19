@@ -5,7 +5,9 @@ use icelines_domain_kit::identity::PlayerId;
 use serde::{Deserialize, Serialize};
 
 use crate::source_facts::{
-    ClubRef, FactId, OrganizationId, PlayerParticipationFact, SourceDisclosure,
+    ClubRef, FactAssertion, FactId, IdentityReviewDecision, OrganizationId,
+    PlayerParticipationFact, ProviderIdentityProposal, SourceContractError, SourceDisclosure,
+    SourceExclusion, SourceFact, StagedPlayerAssertion,
 };
 
 pub const CURRENT_PLAYER_STATE_POLICY_VERSION: &str = "current-player-state.v1";
@@ -80,4 +82,31 @@ pub struct PlayerCurrentState {
     pub assignment: AssignmentResolution,
     pub participation_only: Vec<ParticipationObservation>,
     pub disclosures: Vec<SourceDisclosure>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct ReviewedPublicationLowering {
+    pub assertions: Vec<FactAssertion<SourceFact>>,
+    pub exclusions: Vec<SourceExclusion>,
+    pub disclosures: Vec<SourceDisclosure>,
+}
+
+/// Replay policy supplied by the source implementation.
+pub trait PlayerStateReplay {
+    fn policy_version(&self) -> &'static str;
+
+    fn reconcile(
+        &self,
+        proposals: &[ProviderIdentityProposal],
+        staged: &[StagedPlayerAssertion],
+        decisions: &[IdentityReviewDecision],
+        cutoffs: ReplayCutoffs,
+    ) -> Result<ReviewedPublicationLowering, SourceContractError>;
+
+    fn resolve(
+        &self,
+        player_id: PlayerId,
+        facts: &[FactAssertion<SourceFact>],
+        cutoffs: ReplayCutoffs,
+    ) -> PlayerCurrentState;
 }

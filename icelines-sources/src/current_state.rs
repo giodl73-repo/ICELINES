@@ -16,6 +16,34 @@ pub use icelines_source_contract::current_player_state::{
     CURRENT_PLAYER_STATE_POLICY_VERSION,
 };
 
+/// The canonical versioned source replay implementation.
+pub struct CanonicalPlayerStateReplay;
+
+impl icelines_source_contract::current_player_state::PlayerStateReplay for CanonicalPlayerStateReplay {
+    fn policy_version(&self) -> &'static str {
+        CURRENT_PLAYER_STATE_POLICY_VERSION
+    }
+
+    fn reconcile(
+        &self,
+        proposals: &[ProviderIdentityProposal],
+        staged: &[StagedPlayerAssertion],
+        decisions: &[IdentityReviewDecision],
+        cutoffs: ReplayCutoffs,
+    ) -> Result<ReviewedPublicationLowering, SourceContractError> {
+        reconcile_staged_player_assertions(proposals, staged, decisions, cutoffs)
+    }
+
+    fn resolve(
+        &self,
+        player_id: PlayerId,
+        facts: &[FactAssertion<SourceFact>],
+        cutoffs: ReplayCutoffs,
+    ) -> PlayerCurrentState {
+        resolve_player_current_state(player_id, facts, cutoffs)
+    }
+}
+
 /// Lowers reviewed staged facts at explicit replay cutoffs.
 ///
 /// Reconstructed-identity mode may use a later identity decision, but the
