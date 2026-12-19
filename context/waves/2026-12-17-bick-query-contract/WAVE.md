@@ -49,3 +49,11 @@ The query contract owns the player and team records and streaks projections.
 Web uses the contract types directly, and core re-exports the existing public
 API. Both player routes share career hydration and cache-team selection in
 web state, preserving exact-season selection and the prior-season fallback.
+
+## Depth report rows
+
+The query contract owns the league depth team-strength row consumed by the
+depth page, its JSON route, and the dashboard preview. Web state supplies
+the ranked rows through one repository read path. Core retains the league
+depth calculation and re-exports the existing row type. BICK identifies 25
+possible production files on the web-to-core dependency, down from 26.
