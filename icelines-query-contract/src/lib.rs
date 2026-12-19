@@ -70,6 +70,7 @@ pub mod rinkcraft_character;
 pub mod recall_camp;
 pub mod scoring;
 pub mod scoring_outlook;
+pub mod scoring_pace;
 pub mod scoring_projection;
 pub mod scenario_registry;
 pub mod schedule;

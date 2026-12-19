@@ -4,9 +4,10 @@ use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{NaiveDate, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::{
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::scoring_pace::{
     PlayerScoringPaceMetric, PlayerScoringPaceRow, PlayerScoringPaceSampleStatus,
     PlayerScoringPaceView,
 };

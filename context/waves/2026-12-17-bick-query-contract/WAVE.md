@@ -273,3 +273,12 @@ the provider interface and existing input import paths. The query contract owns
 the game detail projection, including status and top-skater rows. The web
 handler imports the projection directly, and core keeps its public re-exports.
 BICK reports 18 possible web-to-core source files, down from 19.
+
+## Player scoring pace
+
+The query contract owns the scoring pace projection and consumes normalized
+season totals through a typed input. Core adapts its repository player type
+and re-exports the original pace types and confidence helper. The domain kit
+owns the shared games-played eligibility rule. The web scoring handler imports
+the query contract directly. BICK reports 17 possible web-to-core files, down
+from 18. The manifest dependency remains.
