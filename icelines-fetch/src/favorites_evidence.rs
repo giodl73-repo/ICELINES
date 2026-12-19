@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use icelines_core::favorites::SkaterNightLine;
+use icelines_query_contract::favorites_evidence::SkaterNightLine;
 use icelines_query_contract::favorites_evidence::{FavoritesEvidence, PlayerAugmentation};
 
 use crate::{boxscore_to_night_line::extract_skater_line, nhl_api::parse_boxscore};

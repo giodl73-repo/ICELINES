@@ -2,7 +2,7 @@
 //!
 //! Pure projection from the NHL `/v1/gamecenter/{id}/boxscore`
 //! response into the per-night row schemas defined in
-//! `icelines_core::favorites`. Foster.3 persisted the raw JSON
+//! `icelines_query_contract::favorites_evidence`. Foster.3 persisted the raw JSON
 //! body; Foster +3's `DataStore::load_boxscore_raw` reads it back;
 //! this module turns it into rendered content.
 //!
@@ -14,10 +14,12 @@
 //! per SCOUT B2 — NHL API zero-defaults those fields mid-game and we
 //! must not record "0 hits tonight" until the boxscore finalizes.
 
-use icelines_core::entity::EntityRef;
-use icelines_core::favorites::{GameResult, GameState, GoalieNightLine, HomeAway, SkaterNightLine};
+use icelines_domain_kit::entity::EntityRef;
 use icelines_domain_kit::identity::PlayerId;
 use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::favorites_evidence::{
+    GameResult, GameState, GoalieNightLine, HomeAway, SkaterNightLine,
+};
 
 use crate::nhl_api::Boxscore;
 
@@ -164,9 +166,9 @@ pub fn extract_goalie_line(
     let gaa = GoalieNightLine::compute_gaa(goals_against, assumed_toi_secs);
 
     let decision = match g.decision.as_deref() {
-        Some("W") => Some(icelines_core::favorites::Decision::Win),
-        Some("L") => Some(icelines_core::favorites::Decision::Loss),
-        Some("OTL") => Some(icelines_core::favorites::Decision::OtLoss),
+        Some("W") => Some(icelines_query_contract::favorites_evidence::Decision::Win),
+        Some("L") => Some(icelines_query_contract::favorites_evidence::Decision::Loss),
+        Some("OTL") => Some(icelines_query_contract::favorites_evidence::Decision::OtLoss),
         _ => None,
     };
 
@@ -362,7 +364,7 @@ mod tests {
         assert!(gl.shutout, "0 GA on >0 SA at FINAL = shutout");
         assert!(matches!(
             gl.decision,
-            Some(icelines_core::favorites::Decision::Win)
+            Some(icelines_query_contract::favorites_evidence::Decision::Win)
         ));
         assert!(matches!(gl.home_or_away, HomeAway::Home));
     }

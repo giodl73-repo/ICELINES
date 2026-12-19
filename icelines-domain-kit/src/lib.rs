@@ -6,6 +6,7 @@ pub mod ahl_cross_league_value;
 pub mod ahl_player_value;
 pub mod ahl_recall_readiness;
 pub mod career_summary;
+pub mod entity;
 pub mod error;
 pub mod identity;
 pub mod metrics;
