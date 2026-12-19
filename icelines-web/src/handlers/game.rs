@@ -5,7 +5,7 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
-use icelines_core::{GameGoalRow, GameGoalieRow, GameSkaterRow, GameView};
+use icelines_query_contract::game_detail::{GameGoalRow, GameGoalieRow, GameSkaterRow, GameView};
 use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 #[derive(Template)]
