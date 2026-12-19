@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 pub use icelines_source_contract::moneypuck::{MoneyPuckTeamGameError, MoneyPuckTeamGameRow};
-pub use icelines_sources::moneypuck_team_game::parse_moneypuck_team_games;
+pub use icelines_source_contract::moneypuck_team_game::parse_moneypuck_team_games;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MoneyPuckTrailingXgForm {

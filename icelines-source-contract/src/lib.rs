@@ -23,6 +23,11 @@ pub mod gamecenter_scoring;
 pub mod goal_analysis;
 pub mod identity_review;
 pub mod moneypuck;
+pub mod moneypuck_csv;
+pub mod moneypuck_goalie_game;
+pub mod moneypuck_team_game;
+pub mod moneypuck_line_game;
+pub mod moneypuck_skater_game;
 pub mod official_identity_candidates;
 pub mod playoff_bracket;
 pub mod playoffs_bundle;
@@ -77,4 +82,5 @@ impl Tier1Row for SkaterTimeOnIce {
     }
 }
 
+pub mod transaction_normalization;
 pub mod transactions;

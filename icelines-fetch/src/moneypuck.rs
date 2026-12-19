@@ -5,7 +5,7 @@
 //! None when data hasn't been fetched. Removing this module only requires
 //! removing the Option fields from Player and the sort metrics that use them.
 
-pub use icelines_sources::moneypuck::{
+pub use icelines_source_contract::moneypuck_csv::{
     index, parse_csv, parse_csv_checked, MoneyPuckCsvError, MoneyPuckRow, MoneyPuckStats,
 };
 

@@ -253,7 +253,7 @@ fn fingerprint<T: Serialize>(value: &T) -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use chrono::TimeZone;
-    use icelines_sources::moneypuck_line_game::parse_moneypuck_line_games;
+    use icelines_source_contract::moneypuck_line_game::parse_moneypuck_line_games;
 
     use super::*;
 
