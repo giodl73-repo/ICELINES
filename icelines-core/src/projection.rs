@@ -94,16 +94,7 @@ pub fn age_factor(age: u8) -> f64 {
 
 // ── Per-game standard deviation (for confidence band) ─────────────────────────
 
-/// Estimate σ of per-game point production from sample size.
-/// Smaller GP → wider band (more uncertainty).
-/// Uses empirical approximation: σ ≈ 0.65 / sqrt(GP)
-pub fn per_game_sigma(ppg: f64, gp: u32) -> f64 {
-    if gp == 0 {
-        return ppg;
-    }
-    // Typical NHL skater point variance ≈ 0.65 per game
-    0.65 / (gp as f64).sqrt()
-}
+pub use icelines_query_contract::scoring_pace::per_game_sigma;
 
 // ── Main projection function ──────────────────────────────────────────────────
 

@@ -10,41 +10,7 @@ pub use icelines_query_contract::season::{Season, SeasonParseError};
 
 pub use icelines_domain_kit::teams::{Position, TeamAbbr};
 
-/// Games-played status for a player this season.
-/// Using a proper enum prevents silent GP=0 and un-fetched states from
-/// being treated the same way.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum GpStatus {
-    /// GP data has not been fetched yet.
-    Unfetched,
-    /// Player dressed for zero games (not on active roster, AHL, injury from day 1).
-    Zero,
-    /// Player dressed but below MIN_GP threshold — pace projection unreliable.
-    BelowThreshold(u32),
-    /// Player is eligible for pace ranking.
-    Eligible(u32),
-}
-
-impl GpStatus {
-    pub fn from_gp(gp: u32) -> Self {
-        match gp {
-            0 => Self::Zero,
-            n if n < MIN_GP => Self::BelowThreshold(n),
-            n => Self::Eligible(n),
-        }
-    }
-
-    pub fn gp(self) -> Option<u32> {
-        match self {
-            Self::BelowThreshold(n) | Self::Eligible(n) => Some(n),
-            _ => None,
-        }
-    }
-
-    pub fn is_eligible(self) -> bool {
-        matches!(self, Self::Eligible(_))
-    }
-}
+pub use icelines_query_contract::season_stats::GpStatus;
 
 // ── PaceScore ────────────────────────────────────────────────────────────────
 
