@@ -671,7 +671,9 @@ fn parse_mmss(s: &str) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_boxscore, parse_play_by_play, ShotEventKind, TeamSide};
+    use super::{
+        boxscore_has_skater_scoring, parse_boxscore, parse_play_by_play, ShotEventKind, TeamSide,
+    };
     use serde_json::json;
 
     #[test]

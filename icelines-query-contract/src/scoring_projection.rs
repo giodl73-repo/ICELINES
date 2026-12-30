@@ -1224,40 +1224,41 @@ mod tests {
 
     #[test]
     fn l0_scoring_situation_labels_preserve_owner_strength_state_and_raw_code() {
+        let descriptor = |code: &str, side| {
+            let mut sample = event(ShotEventKind::ShotOnGoal);
+            sample.situation_code = Some(code.to_string());
+            sample.event_owner_side = side;
+            strength_state_descriptor(code, sample.owner_strength_state())
+        };
         assert_eq!(
-            strength_state_descriptor("1551", Some(TeamSide::Away))
+            descriptor("1551", Some(TeamSide::Away))
                 .map(|split| split.label)
                 .as_deref(),
             Some("even strength 5v5 (1551)")
         );
         assert_eq!(
-            strength_state_descriptor("1451", Some(TeamSide::Away))
+            descriptor("1451", Some(TeamSide::Away))
                 .map(|split| split.label)
                 .as_deref(),
             Some("penalty kill 4v5 (1451)")
         );
         assert_eq!(
-            strength_state_descriptor("1541", Some(TeamSide::Away))
+            descriptor("1541", Some(TeamSide::Away))
                 .map(|split| split.label)
                 .as_deref(),
             Some("power play 5v4 (1541)")
         );
         assert_eq!(
-            strength_state_descriptor("1541", Some(TeamSide::Home))
+            descriptor("1541", Some(TeamSide::Home))
                 .map(|split| split.label)
                 .as_deref(),
             Some("penalty kill 5v4 (1541)")
         );
         assert_eq!(
-            strength_state_descriptor("1551", None)
-                .map(|split| split.label)
-                .as_deref(),
+            descriptor("1551", None).map(|split| split.label).as_deref(),
             Some("5v5 (1551)")
         );
-        assert_eq!(
-            strength_state_descriptor("invalid", Some(TeamSide::Away)),
-            None
-        );
+        assert_eq!(descriptor("invalid", Some(TeamSide::Away)), None);
     }
 
     #[test]
