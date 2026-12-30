@@ -5,14 +5,25 @@
 
 use anyhow::{bail, Context};
 use chrono::{DateTime, NaiveDate, Utc};
-use icelines_core::{
-    model::Position, validate_fantasy_decision_outcome_timing, FantasyAcquisitionKind,
-    FantasyAssistantRules, FantasyCompetitionMode, FantasyCompetitionRules, FantasyDecisionOutcome,
-    FantasyDecisionOutcomeCompleteness, FantasyDecisionOutcomeLane, FantasyGoalieStartObservation,
-    FantasyGoalieStartState, FantasyObservationConfidence, FantasyPickupSequenceView,
-    FantasyPlatformSnapshot, FantasyPlayerAvailabilityStatus, FantasyStatusObservation,
-    FantasyWaiverWindow, RosterShape, RosterShapePlayerInput, RosterShapeValidationInput,
-    RosterShapeValidationView, FANTASY_PICKUP_SEQUENCE_SCHEMA,
+use icelines_domain_kit::teams::Position;
+use icelines_query_contract::{
+    fantasy_assistant::{
+        fantasy_waiver_window, FantasyAcquisitionKind, FantasyAssistantRules,
+        FantasyObservationConfidence, FantasyPlayerAvailabilityStatus, FantasyStatusObservation,
+        FantasyWaiverWindow,
+    },
+    fantasy_competition::{FantasyCompetitionMode, FantasyCompetitionRules},
+    fantasy_decision_review::{
+        validate_fantasy_decision_outcome_timing, FantasyDecisionOutcome,
+        FantasyDecisionOutcomeCompleteness, FantasyDecisionOutcomeLane,
+        FANTASY_DECISION_OUTCOME_SCHEMA,
+    },
+    fantasy_goalie_plan::{FantasyGoalieStartObservation, FantasyGoalieStartState},
+    fantasy_pickup_sequence::{FantasyPickupSequenceView, FANTASY_PICKUP_SEQUENCE_SCHEMA},
+    fantasy_platform_snapshot::FantasyPlatformSnapshot,
+    roster_shape::{
+        RosterShape, RosterShapePlayerInput, RosterShapeValidationInput, RosterShapeValidationView,
+    },
 };
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 use std::collections::{BTreeMap, BTreeSet};
@@ -42,23 +53,7 @@ pub struct TeamRow {
     pub player_count: usize,
 }
 
-/// A full fantasy league snapshot: league metadata, user team, teams, and rosters.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FantasyLeagueSnapshot {
-    pub league: String,
-    pub user_team: String,
-    pub scoring_scheme: String,
-    pub roster_shape: String,
-    pub teams: Vec<FantasyTeamSnapshot>,
-}
-
-/// One team plus its normalized roster names.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FantasyTeamSnapshot {
-    pub name: String,
-    pub owner: String,
-    pub roster: Vec<String>,
-}
+pub use icelines_query_contract::fantasy::{FantasyLeagueSnapshot, FantasyTeamSnapshot};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FantasyMatchupScheduleRow {
@@ -144,23 +139,6 @@ pub struct FantasyDecisionOutcomeRow {
     pub material_fingerprint: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub private_notes: Option<String>,
-}
-
-impl FantasyLeagueSnapshot {
-    pub fn all_rostered(&self) -> Vec<String> {
-        self.teams
-            .iter()
-            .flat_map(|team| team.roster.iter().cloned())
-            .collect()
-    }
-
-    pub fn user_rostered(&self) -> Vec<String> {
-        self.teams
-            .iter()
-            .find(|team| team.name == self.user_team)
-            .map(|team| team.roster.clone())
-            .unwrap_or_default()
-    }
 }
 
 /// Opaque handle to the fantasy database.
@@ -972,7 +950,7 @@ impl FantasyDb {
             )
             .context("record fantasy acquisition")?;
         if let Some(dropped) = player_dropped {
-            let waiver = icelines_core::fantasy_waiver_window(dropped, effective_at, waiver_days);
+            let waiver = fantasy_waiver_window(dropped, effective_at, waiver_days);
             self.upsert_waiver(league_id, &waiver)?;
         }
         Ok(id)
@@ -2335,7 +2313,7 @@ impl FantasyDb {
                 id,
                 outcome.decision_id,
                 inserted_at.to_rfc3339(),
-                icelines_core::FANTASY_DECISION_OUTCOME_SCHEMA,
+                FANTASY_DECISION_OUTCOME_SCHEMA,
                 payload,
                 correction_of,
                 outcome.lane.as_str(),

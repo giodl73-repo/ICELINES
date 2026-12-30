@@ -1,4 +1,4 @@
-use icelines_core::{
+use icelines_query_contract::workbench::{
     WorkbenchExperience, WorkbenchId, WorkbenchPaneBinding, WorkbenchSurface, WorkbenchZone,
     WORKBENCH_CATALOG, WORKBENCH_EXPERIENCES, WORKBENCH_PANE_BINDINGS,
 };
@@ -52,7 +52,7 @@ pub fn web_bound_experiences() -> impl Iterator<Item = &'static WorkbenchExperie
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{WorkbenchExperienceId, WorkbenchPaneBindingId};
+    use icelines_query_contract::workbench::{WorkbenchExperienceId, WorkbenchPaneBindingId};
     use std::collections::HashSet;
 
     #[test]

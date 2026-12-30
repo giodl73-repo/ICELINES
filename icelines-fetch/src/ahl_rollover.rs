@@ -6,9 +6,13 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
-    normalize_name, AhlAffiliationCatalogView, Position, TrainingCampForecastView,
-    TrainingCampLeagueForecastView, TrainingCampSimulationInput, AHL_AFFILIATION_CATALOG_SCHEMA,
+use icelines_domain_kit::{
+    ahl_affiliate::{AhlAffiliationCatalogView, AHL_AFFILIATION_CATALOG_SCHEMA},
+    name::normalize_name,
+    teams::Position,
+};
+use icelines_query_contract::training_camp::{
+    TrainingCampForecastView, TrainingCampLeagueForecastView, TrainingCampSimulationInput,
     TRAINING_CAMP_FORECAST_SCHEMA, TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
 };
 use serde::{Deserialize, Serialize};

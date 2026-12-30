@@ -1,20 +1,105 @@
+use std::path::Path;
+
 use anyhow::Result;
-use icelines_core::identity::GameId;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::view_model::{
-    HighStickingSummary, NaturalHatTrick, NaturalHatTrickSummary, RegulationGoalSequence,
-    RegulationWinningGoalSummary, ThreeShotHatTrick, ThreeShotHatTrickSummary,
+use icelines_domain_kit::gamecenter_scoring::ScoringEventInput;
+use icelines_domain_kit::identity::GameId;
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::SeasonType;
+use icelines_query_contract::scoring_outlook::{
+    TeamScoringOutlookSourceStatus, TeamScoringOutlookView,
 };
-use icelines_core::{
-    GameScoringReportView, PlayerScoringProfileView, ScoringEventInput, ScoringEventSummary,
-    TeamScoringProfileView, TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow,
-    TonightScoringIntelView, ViewContext,
+use icelines_query_contract::scoring_projection::{
+    GameScoringReportView, HighStickingSummary, NaturalHatTrick, NaturalHatTrickSummary,
+    PlayerScoringProfileView, RegulationGoalSequence, RegulationWinningGoalSummary,
+    ScoringEventSummary, TeamScoringProfileView, ThreeShotHatTrick, ThreeShotHatTrickSummary,
+    TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow, TonightScoringIntelView,
 };
+use icelines_query_contract::view_context::ViewContext;
+
+use icelines_query_contract::scoring::{ScoringRead, ScoringReader};
 
 use crate::datastore::DataStore;
 use crate::manifest::{DataKey, DataKind};
 use crate::nhl_api::{parse_boxscore, parse_play_by_play};
-use icelines_sources::nhl::gamecenter::boxscore_has_skater_scoring;
+use icelines_source_contract::gamecenter::boxscore_has_skater_scoring;
+
+pub struct LocalScoringReader;
+
+impl ScoringReader for LocalScoringReader {
+    type Game = GameScoringReportView;
+    type Team = TeamScoringProfileView;
+    type Player = PlayerScoringProfileView;
+    type TeamOutlook = TeamScoringOutlookView;
+    type ScheduleStatus = TeamScoringOutlookSourceStatus;
+    type Tonight = TonightScoringIntelView;
+
+    fn game(&self, root: &Path, context: ViewContext, game_id: u64) -> ScoringRead<Self::Game> {
+        read_installed(root, |store| {
+            load_game_scoring_report(store, context, game_id)
+        })
+    }
+
+    fn team(&self, root: &Path, context: ViewContext, team: &str) -> ScoringRead<Self::Team> {
+        read_installed(root, |store| {
+            load_team_scoring_profile(store, context, team)
+        })
+    }
+
+    fn player(
+        &self,
+        root: &Path,
+        context: ViewContext,
+        id: u32,
+        name: String,
+    ) -> ScoringRead<Self::Player> {
+        read_installed(root, |store| {
+            load_player_scoring_profile(store, context, id, name)
+        })
+    }
+
+    fn team_outlook(
+        &self,
+        root: &Path,
+        context: ViewContext,
+        team: &str,
+    ) -> ScoringRead<Self::TeamOutlook> {
+        read_installed(root, |store| {
+            crate::scoring_outlook_provider::load_team_scoring_outlook(store, context, team)
+        })
+    }
+
+    fn schedule_remaining(
+        &self,
+        root: &Path,
+        season: Season,
+        team: &str,
+    ) -> ScoringRead<(Option<u32>, Self::ScheduleStatus)> {
+        read_installed(root, |store| {
+            crate::scoring_outlook_provider::schedule_remaining_for_team(store, season, team)
+        })
+    }
+
+    fn tonight(
+        &self,
+        root: &Path,
+        context: ViewContext,
+        date: &str,
+        teams: &[String],
+        players: &[(String, Option<u32>)],
+    ) -> ScoringRead<Self::Tonight> {
+        read_installed(root, |store| {
+            load_tonight_scoring_intel(store, context, date, teams, players)
+        })
+    }
+}
+
+fn read_installed<T>(root: &Path, read: impl FnOnce(&DataStore) -> T) -> ScoringRead<T> {
+    if !root.join("manifest").is_dir() {
+        return Ok(None);
+    }
+    let store = DataStore::open(root).map_err(|err| err.to_string())?;
+    Ok(Some(read(&store)))
+}
 
 pub fn load_scoring_event_inputs(store: &DataStore) -> Result<Vec<ScoringEventInput>> {
     let mut out = Vec::new();
@@ -384,10 +469,10 @@ mod tests {
 
     use chrono::Utc;
     use icelines_core::freshness::{FetchSource, Freshness, Ttl};
-    use icelines_core::model::Season;
-    use icelines_core::season_stats::SeasonType;
-    use icelines_core::ShotEventKind;
     use icelines_core::{Completeness, SourceKind, ViewWindow};
+    use icelines_domain_kit::gamecenter_scoring::ShotEventKind;
+    use icelines_domain_kit::season::Season;
+    use icelines_domain_kit::season_stats::SeasonType;
     use serde_json::json;
 
     use super::*;

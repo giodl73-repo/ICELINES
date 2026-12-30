@@ -21,13 +21,17 @@
 //! historical queries. Release-backed installs are retired; source fetches now
 //! refresh local snapshots.
 
+use std::{collections::BTreeMap, path::Path};
+
+use sha2::{Digest, Sha256};
+
 use crate::{
     error::FetchError,
     playoffs_bundle::PlayoffsBundle,
     schema::{GoalieStats, SkaterBio, SkaterStats},
 };
-pub use icelines_sources::bundled_artifact::TransactionsEnvelope;
-use icelines_sources::bundled_artifact::{
+pub use icelines_source_contract::bundled_artifact::TransactionsEnvelope;
+use icelines_source_contract::bundled_artifact::{
     parse_bios, parse_goalie_stats, parse_playoffs_bundle, parse_stats, parse_transactions,
 };
 
@@ -367,8 +371,8 @@ pub const MODERN_BUNDLED_SEASONS: &[&str] =
 /// (season, season_type, kind), or `None` when not bundled.
 pub fn report_for_lindsay(
     _season: &str,
-    _season_type: icelines_core::season_stats::SeasonType,
-    _kind: icelines_core::stats_catalog::ReportKind,
+    _season_type: icelines_domain_kit::season_stats::SeasonType,
+    _kind: icelines_query_contract::stats_catalog::ReportKind,
 ) -> Option<Vec<u8>> {
     // L.7 will replace this with a per-(season, season_type, kind)
     // dispatch returning `Some(include_bytes!(…).to_vec())`.
@@ -434,7 +438,7 @@ pub fn load_transactions_with_fallback(
     season: &str,
     store: &crate::snapshot::SnapshotStore,
 ) -> Result<TransactionsEnvelope, FetchError> {
-    use icelines_core::transactions::CURRENT_CLASSIFIER_VERSION;
+    use icelines_domain_kit::transactions::classifier::{classify, CURRENT_CLASSIFIER_VERSION};
 
     let mut envelope = if let Ok(env) = store.read_tier::<TransactionsEnvelope>(
         &crate::snapshot::SnapshotTier::Stats,
@@ -460,7 +464,7 @@ pub fn load_transactions_with_fallback(
     if envelope.classifier_version < CURRENT_CLASSIFIER_VERSION {
         for row in &mut envelope.rows {
             if row.classifier_version < CURRENT_CLASSIFIER_VERSION {
-                row.kind = icelines_core::classify(&row.description);
+                row.kind = classify(&row.description);
                 row.classifier_version = CURRENT_CLASSIFIER_VERSION;
             }
         }
@@ -479,9 +483,11 @@ pub fn load_goalies_with_fallback(
     store: &crate::snapshot::SnapshotStore,
 ) -> Result<Vec<GoalieStats>, FetchError> {
     // 1. Legacy file-per-tier active snapshot (chunked path lands in G.2+).
-    if let Ok(rows) = store
-        .read_tier::<Vec<GoalieStats>>(&crate::snapshot::SnapshotTier::Stats, "goalie-stats.json")
-    {
+    if let Ok(rows) = store.read_tier_for_season::<Vec<GoalieStats>>(
+        &crate::snapshot::SnapshotTier::Stats,
+        "goalie-stats.json",
+        season,
+    ) {
         return Ok(rows);
     }
     // 2. Bundled data.
@@ -642,19 +648,21 @@ pub fn load_playoffs(season_id: &str) -> Option<PlayoffsBundle> {
 /// Load bios: try the snapshot store first, falling back to bundled data.
 ///
 /// Resolution order (Phase 8h):
-/// 1. Active snapshot — chunked layout (`chunked.json`) if present
-/// 2. Active snapshot — legacy `stats/bios.json`
+/// 1. Matching-season active snapshot — chunked layout (`chunked.json`) if present
+/// 2. Matching-season snapshot chain — legacy `stats/bios.json`
 /// 3. Bundled data shipped with the binary
 pub fn load_bios_with_fallback(
     season: &str,
     store: &crate::snapshot::SnapshotStore,
 ) -> Result<Vec<SkaterBio>, FetchError> {
     // 1. Chunked active snapshot
-    if let Ok((bios, _)) = read_chunked_active(store) {
+    if let Ok((bios, _)) = read_chunked_active(store, season) {
         return Ok(bios);
     }
     // 2. Legacy file-per-tier active snapshot
-    if let Ok(bios) = store.read_tier(&crate::snapshot::SnapshotTier::Stats, "bios.json") {
+    if let Ok(bios) =
+        store.read_tier_for_season(&crate::snapshot::SnapshotTier::Stats, "bios.json", season)
+    {
         return Ok(bios);
     }
     // 3. Bundled data shipped with binary
@@ -670,11 +678,13 @@ pub fn load_stats_with_fallback(
     store: &crate::snapshot::SnapshotStore,
 ) -> Result<Vec<SkaterStats>, FetchError> {
     // 1. Chunked active snapshot
-    if let Ok((_, stats)) = read_chunked_active(store) {
+    if let Ok((_, stats)) = read_chunked_active(store, season) {
         return Ok(stats);
     }
     // 2. Legacy file-per-tier active snapshot
-    if let Ok(stats) = store.read_tier(&crate::snapshot::SnapshotTier::Stats, "stats.json") {
+    if let Ok(stats) =
+        store.read_tier_for_season(&crate::snapshot::SnapshotTier::Stats, "stats.json", season)
+    {
         return Ok(stats);
     }
     get_stats(season).ok_or_else(|| FetchError::PlayerNotFound {
@@ -776,18 +786,28 @@ pub fn load_playoff_goalies_with_fallback(
 /// any chunk fails its integrity check.
 fn read_chunked_active(
     store: &crate::snapshot::SnapshotStore,
+    requested_season: &str,
 ) -> Result<(Vec<SkaterBio>, Vec<SkaterStats>), crate::snapshot::SnapshotError> {
     let manifest = store.load_manifest()?;
     let active = manifest
         .active
         .as_deref()
         .ok_or(crate::snapshot::SnapshotError::NoActiveSnapshot)?;
+    let meta = store.load_meta(active)?;
+    if meta.season != requested_season {
+        return Err(crate::snapshot::SnapshotError::NotFound {
+            name: format!(
+                "{active}/chunked.json: snapshot season {} != requested {requested_season}",
+                meta.season
+            ),
+        });
+    }
     if !store.is_chunked(active) {
         return Err(crate::snapshot::SnapshotError::NotFound {
             name: format!("{active}/chunked.json"),
         });
     }
-    store.read_chunked_stats(active, icelines_core::season_stats::SeasonType::Regular)
+    store.read_chunked_stats(active, icelines_domain_kit::season_stats::SeasonType::Regular)
 }
 
 /// Hart.6.2 — same as `read_chunked_active` but for the playoff
@@ -818,13 +838,138 @@ fn read_chunked_active_playoff_for_season(
             name: format!("{active}/chunked.json"),
         });
     }
-    store.read_chunked_stats(active, icelines_core::season_stats::SeasonType::Playoff)
+    store.read_chunked_stats(active, icelines_domain_kit::season_stats::SeasonType::Playoff)
+}
+
+#[derive(Debug, serde::Serialize)]
+struct InstalledBundleManifest {
+    season: String,
+    sha256: BTreeMap<String, String>,
+    version: u32,
+    written_at: String,
+}
+
+/// Write embedded season reports and their checksum manifest into an existing directory.
+pub fn write_bundled_season_files(bundle_dir: &Path, season: &str) -> Result<(), String> {
+    let mut sha256 = BTreeMap::new();
+    write_json_bundle_file(
+        bundle_dir,
+        "bios.json",
+        &get_bios(season)
+            .ok_or_else(|| format!("bundled bios missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "stats.json",
+        &get_stats(season)
+            .ok_or_else(|| format!("bundled stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "goalie-stats.json",
+        &get_goalie_stats(season)
+            .ok_or_else(|| format!("bundled goalie stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "playoff-bios.json",
+        &get_playoff_bios(season)
+            .ok_or_else(|| format!("bundled playoff bios missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "playoff-stats.json",
+        &get_playoff_stats(season)
+            .ok_or_else(|| format!("bundled playoff stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    write_json_bundle_file(
+        bundle_dir,
+        "playoff-goalie-stats.json",
+        &get_playoff_goalie_stats(season)
+            .ok_or_else(|| format!("bundled playoff goalie stats missing for {season}"))?,
+        &mut sha256,
+    )?;
+    if let Some(transactions) = get_transactions(season) {
+        write_json_bundle_file(bundle_dir, "transactions.json", &transactions, &mut sha256)?;
+    }
+    if let Some(playoffs) = get_playoffs(season) {
+        write_json_bundle_file(bundle_dir, "playoffs.json", &playoffs, &mut sha256)?;
+    }
+    let manifest = InstalledBundleManifest {
+        season: season.to_string(),
+        sha256,
+        version: 1,
+        written_at: chrono::Utc::now().to_rfc3339(),
+    };
+    let bytes = serde_json::to_vec_pretty(&manifest).map_err(|err| err.to_string())?;
+    std::fs::write(bundle_dir.join("manifest.json"), bytes).map_err(|err| {
+        format!(
+            "write {}: {err}",
+            bundle_dir.join("manifest.json").display()
+        )
+    })?;
+    Ok(())
+}
+
+fn write_json_bundle_file<T: serde::Serialize>(
+    bundle_dir: &Path,
+    filename: &str,
+    value: &T,
+    sha256: &mut BTreeMap<String, String>,
+) -> Result<(), String> {
+    let bytes = serde_json::to_vec_pretty(value).map_err(|err| err.to_string())?;
+    std::fs::write(bundle_dir.join(filename), &bytes)
+        .map_err(|err| format!("write {}: {err}", bundle_dir.join(filename).display()))?;
+    sha256.insert(filename.to_string(), format!("{:x}", Sha256::digest(&bytes)));
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use icelines_core::CURRENT_SEASON_STR;
+
+    #[test]
+    fn rinkcraft_profile_regular_and_goalie_fallback_do_not_read_another_season() {
+        use crate::snapshot::{SnapshotStore, SnapshotTier};
+        let dir = tempfile::tempdir().unwrap();
+        let store = SnapshotStore::new(dir.path());
+        let requested = BUNDLED_SEASONS[0];
+        let other = BUNDLED_SEASONS[1];
+        store
+            .create(
+                "other-season",
+                other,
+                SnapshotTier::Stats,
+                None,
+                "2000-01-01",
+            )
+            .unwrap();
+        // Empty source payloads are enough to reveal shadowing without real-player fixtures.
+        for file in ["bios.json", "stats.json", "goalie-stats.json"] {
+            store
+                .write_file("other-season", &SnapshotTier::Stats, file, b"[]")
+                .unwrap();
+        }
+        store.seal("other-season").unwrap();
+        store.set_active("other-season").unwrap();
+        assert!(!load_bios_with_fallback(requested, &store)
+            .unwrap()
+            .is_empty());
+        assert!(!load_stats_with_fallback(requested, &store)
+            .unwrap()
+            .is_empty());
+        assert!(!load_goalies_with_fallback(requested, &store)
+            .unwrap()
+            .is_empty());
+        // The same payload remains authoritative for its actual season.
+        assert!(load_bios_with_fallback(other, &store).unwrap().is_empty());
+    }
 
     #[test]
     fn l0_bundled_current_season_bios_parse() {
@@ -1147,8 +1292,8 @@ mod tests {
     /// validating that the embedded bytes deserialize cleanly.
     #[test]
     fn l1_lindsay_l7_each_tier1_report_parses_for_all_bundled_seasons() {
-        use icelines_core::season_stats::SeasonType;
-        use icelines_core::stats_catalog::{ReportKind, Tier};
+        use icelines_domain_kit::season_stats::SeasonType;
+        use icelines_query_contract::stats_catalog::{ReportKind, Tier};
 
         let tier1_kinds: Vec<ReportKind> = ReportKind::all()
             .iter()

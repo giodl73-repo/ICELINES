@@ -9,8 +9,8 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_domain_kit::season::Season;
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, ClubRef, EffectivePrecision, EffectiveTime, FactAuthority,
     FreshnessClass, OrganizationId, PlayerOrganizationEvent, ProposalId, ProviderId,
     ProviderIdentityProposal, ProviderPersonLocator, SourceEvidence, SourceFact, SourceId,
@@ -20,24 +20,11 @@ use serde::Deserialize;
 use std::collections::BTreeSet;
 
 pub const AHL_ROSTER_STATS_V1: &str = "ahl_roster_stats.v1";
-pub const AHL_PROVIDER: &str = "ahl_hockeytech_statview";
+pub use icelines_source_contract::ahl_hockeytech::AHL_PROVIDER;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct StagedAhlRosterObservation {
-    pub proposal_id: ProposalId,
-    pub provider_player_id: String,
-    pub season: Season,
-    pub ahl_club: ClubRef,
-    pub nhl_affiliate: Option<OrganizationId>,
-    pub observed_at: DateTime<Utc>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct AhlRosterStatsOutput {
-    pub identity_proposals: Vec<ProviderIdentityProposal>,
-    pub roster_observations: Vec<StagedAhlRosterObservation>,
-    pub staged_assertions: Vec<StagedPlayerAssertion>,
-}
+pub use icelines_source_contract::prospect_review::{
+    AhlRosterStatsOutput, StagedAhlRosterObservation,
+};
 
 #[derive(Debug, Clone, Default)]
 pub struct AhlRosterStatsV1Adapter;

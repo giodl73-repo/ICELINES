@@ -1,5 +1,6 @@
 #![deny(unsafe_code)]
 
+pub mod admin_data;
 pub mod aggregate;
 pub mod ahl;
 pub mod ahl_cross_league_value;
@@ -18,10 +19,12 @@ pub mod atomic_write;
 pub mod boxscore_client;
 pub mod boxscore_to_night_line;
 pub mod bundled;
+pub mod calendar;
 pub mod cache;
 pub mod capwages;
 pub mod card_publication_store;
 pub mod career;
+pub mod career_cohort;
 pub mod career_landing;
 pub mod chunkstore;
 pub mod contracts_csv;
@@ -31,19 +34,34 @@ pub mod draft_pick_history;
 pub mod error;
 pub mod fantasy_daily;
 pub mod fantasy_db;
+pub mod poach_store;
 pub mod fantasy_decision_review_service;
 pub mod fantasy_import;
 pub mod fantasy_matchup;
 pub mod fantasy_readiness_service;
+pub mod fantasy_reader;
 pub mod fantasy_today_service;
 pub mod fantasy_week_plan_service;
+pub mod favorites_evidence;
 pub mod fetch_lock;
 pub mod fletch;
+pub mod game_boxscore;
 pub mod game_cache;
 pub mod game_prediction_edge_assembler;
 pub mod game_prediction_edge_package;
 pub mod game_prediction_outcomes;
+pub mod goal_analysis;
+pub mod goal_control_candidates;
+pub mod goal_event_windows;
+pub mod goal_geometry;
+pub mod goal_marker_motion;
+pub mod goal_puck_distance_history;
+pub mod goal_sample_proximity;
+pub mod goal_sample_scene;
+pub mod goal_sequence_audit;
+pub mod goal_sequence_summary;
 pub mod goal_visualizer;
+pub mod goalie_geometry;
 pub mod historical_goalie_prediction_edge;
 pub mod historical_official_prediction_edge;
 pub mod historical_prediction_edge;
@@ -58,8 +76,10 @@ pub mod moneypuck_line_baseline;
 pub mod moneypuck_line_chemistry;
 pub mod moneypuck_team_game;
 pub mod nhl_api;
+pub mod player_awards;
 pub mod nhl_goalie_translation;
 pub mod official_identity_acquisition;
+pub mod opposition_geometry;
 pub mod organization_window_completion;
 pub mod organization_window_history;
 pub mod player_line_matchup_profile;
@@ -72,6 +92,12 @@ pub mod prospect_source_audit;
 pub mod query_provider;
 pub mod records_provider;
 pub mod resolver;
+pub mod rinkcraft_character;
+pub mod rinkcraft_history;
+pub mod rinkcraft_numbers;
+pub mod rinkcraft_profile;
+pub mod rinkcraft_reader;
+pub mod rinkcraft_style;
 pub mod scenario_registry;
 pub mod schedule_remaining;
 pub mod schema;
@@ -111,8 +137,10 @@ pub use card_publication_store::{
     CARD_PUBLICATION_CATALOG_SCHEMA,
 };
 pub use career::load_career;
+#[cfg(feature = "canonical-source-compat")]
+pub use draft_pick_history::acquire_draft_pick_value_curve;
 pub use draft_pick_history::{
-    acquire_draft_pick_value_curve, build_draft_pick_outcome_set, DraftPickCurveAcquisitionView,
+    build_draft_pick_outcome_set, DraftPickCurveAcquisitionView,
     DraftPickOutcomeBuildConfig, DraftPickOutcomeBuildError, DraftPickOutcomeSet,
     DraftPickSeasonAppearance, HistoricalDraftClass, HistoricalDraftSelection,
     DRAFT_PICK_CURVE_ACQUISITION_SCHEMA, DRAFT_PICK_OUTCOME_SET_SCHEMA,
@@ -150,19 +178,19 @@ pub use historical_prediction_edge::{
     build_historical_moneypuck_edge_package, HistoricalMoneyPuckTeamInput,
     HistoricalPredictionEdgeBuildResult, HistoricalPredictionEdgeError,
 };
-pub use icelines_sources::draft_pick_ownership_csv::{
+pub use icelines_source_contract::draft_pick_ownership_csv::{
     parse_draft_pick_ownership_csv, DraftPickOwnershipCsvError,
 };
-pub use icelines_sources::moneypuck_line_game::{
+pub use icelines_source_contract::moneypuck_line_game::{
     moneypuck_line_game_url, moneypuck_line_summary_url, parse_moneypuck_line_games,
     parse_moneypuck_line_summary, MoneyPuckLineGameError, MoneyPuckLineGameRow,
     MoneyPuckLineSummaryRow,
 };
-pub use icelines_sources::moneypuck_skater_game::{
+pub use icelines_source_contract::moneypuck_skater_game::{
     moneypuck_skater_career_game_url, parse_moneypuck_skater_games, MoneyPuckSkaterGameError,
     MoneyPuckSkaterGameRow,
 };
-pub use icelines_sources::prospect_population::ProspectPopulationSourceFamily;
+pub use icelines_source_contract::prospect_population::ProspectPopulationSourceFamily;
 pub use identity_review_workboard::build_identity_review_workboard_from_source_package;
 pub use line_chemistry_outcome::{
     build_shift_adjusted_chemistry_evidence, ShiftAdjustedChemistryAdapterView,
@@ -206,8 +234,10 @@ pub use nhl_goalie_translation::{
     NhlGoalieTranslationLedgerView, NhlGoalieTranslationUnavailableRow,
     NHL_GOALIE_TRANSLATION_LEDGER_SCHEMA,
 };
+#[cfg(feature = "canonical-source-compat")]
+pub use official_identity_acquisition::acquire_official_identity_candidates;
 pub use official_identity_acquisition::{
-    acquire_official_identity_candidates, build_official_identity_review_ledger,
+    build_official_identity_review_ledger,
     fetch_official_player_landing_cachelines, fetch_official_player_search_cachelines,
     official_player_search_request, OfficialIdentityAcquisitionOptions,
 };
@@ -249,9 +279,12 @@ pub use prospect_career::{
     ProspectCareerExclusionView, ProspectCareerProgramComposition, ProspectCareerProgramConfig,
     PROSPECT_CAREER_DISCOVERY_SCHEMA,
 };
+#[cfg(feature = "canonical-source-compat")]
 pub use prospect_census::{
-    build_prospect_census_from_source_package, build_prospect_census_pipeline_from_discoveries,
-    select_controlled_prospect_studies, ControlledProspectStudySelection,
+    build_prospect_census_from_source_package, select_controlled_prospect_studies,
+};
+pub use prospect_census::{
+    build_prospect_census_pipeline_from_discoveries, ControlledProspectStudySelection,
     ProspectCensusPipelineEvidence, ProspectCensusPlayerPipelineEvidence,
     ProspectStudyControlExclusion, ProspectStudyControlExclusionReason,
     PROSPECT_CENSUS_COMPOSER_VERSION, PROSPECT_CENSUS_PIPELINE_SCHEMA,
@@ -268,8 +301,9 @@ pub use prospect_population::{
     ProspectPopulationRelationship, ProspectPopulationTeamAuditView,
     PROSPECT_POPULATION_AUDIT_SCHEMA, PROSPECT_POPULATION_OVERLAY_SCHEMA,
 };
+#[cfg(feature = "canonical-source-compat")]
+pub use prospect_source_audit::{run_prospect_source_audit, run_prospect_source_audit_with_artifacts};
 pub use prospect_source_audit::{
-    run_prospect_source_audit, run_prospect_source_audit_with_artifacts,
     ProspectSourceAuditArtifacts, ProspectSourceAuditError, ProspectSourceAuditInput,
 };
 pub use resolver::PlayerResolver;
@@ -294,3 +328,5 @@ pub use source_catalog::{
 pub use source_package_builder::{build_source_package, SourcePackageBuildInput};
 pub use source_package_store::{SourcePackageStore, SourcePackageStoreError};
 pub use teams::{nhl_teams_for_season, ALL_NHL_TEAMS};
+pub mod date_range;
+pub mod rinkcraft_stat_refresh;

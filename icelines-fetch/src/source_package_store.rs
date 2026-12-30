@@ -5,7 +5,7 @@
 //! changes the active pointer only for complete packages.
 
 use crate::atomic_write::{write_bytes_atomic, write_json_atomic};
-use icelines_core::source_facts::{ContentHash, PackageId, SourceContractError, SourcePackage};
+use icelines_source_contract::source_facts::{ContentHash, PackageId, SourceContractError, SourcePackage};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::path::PathBuf;
@@ -181,8 +181,8 @@ fn verify_capture(expected: &ContentHash, bytes: &[u8]) -> Result<(), SourcePack
 mod tests {
     use super::*;
     use chrono::{TimeZone, Utc};
-    use icelines_core::model::Season;
-    use icelines_core::source_facts::{
+    use icelines_domain_kit::season::Season;
+    use icelines_source_contract::source_facts::{
         AdapterVersion, PolicyVersion, SourceObjectOutcome, SourceObjectState, SourceRunManifest,
     };
     use tempfile::TempDir;

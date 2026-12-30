@@ -3,10 +3,12 @@ use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use serde::Deserialize;
 
-use icelines_core::{
-    ProspectAuthorityClosureDisposition, ProspectAuthorityProgressChangeKind,
-    ProspectCensusAuthorityGapState, CANONICAL_TEAMS,
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+use icelines_query_contract::prospect_authority_closure::{
+    ProspectAuthorityClosureDisposition, ProspectAuthorityClosureGate,
 };
+use icelines_query_contract::prospect_authority_progress::ProspectAuthorityProgressChangeKind;
+use icelines_query_contract::prospect_census::ProspectCensusAuthorityGapState;
 
 use crate::card_store::{
     prospect_authority_closure_board, prospect_authority_progress, prospect_census_readiness_board,
@@ -195,10 +197,10 @@ fn authority_gap_state_label(state: ProspectCensusAuthorityGapState) -> &'static
     }
 }
 
-fn authority_gate_label(gate: icelines_core::ProspectAuthorityClosureGate) -> &'static str {
+fn authority_gate_label(gate: ProspectAuthorityClosureGate) -> &'static str {
     match gate {
-        icelines_core::ProspectAuthorityClosureGate::PopulationAuthority => "population authority",
-        icelines_core::ProspectAuthorityClosureGate::OrganizationalControl => {
+        ProspectAuthorityClosureGate::PopulationAuthority => "population authority",
+        ProspectAuthorityClosureGate::OrganizationalControl => {
             "organizational control"
         }
     }

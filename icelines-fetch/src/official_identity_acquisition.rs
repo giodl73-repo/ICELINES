@@ -10,24 +10,24 @@ use crate::fletch::{
 };
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
-use icelines_core::source_facts::{
-    AdapterVersion, ContentHash, IdentityReviewAction, ProviderId, SourceEvidence, SourceId,
-    SourceUrl,
-};
-use icelines_core::{
-    build_official_identity_candidate_board, IdentityReviewWorkboardRow,
-    IdentityReviewWorkboardView, OfficialIdentityCandidateBoardView, OfficialIdentityCandidateRow,
-    OfficialIdentityCandidateStatus, OfficialIdentityCandidateView,
-    OfficialIdentityDraftCoordinates,
-};
 #[cfg(test)]
-use icelines_sources::adapter::{SourceAdapter, SourceInput};
-use icelines_sources::identity_review::{
+use icelines_source_contract::adapter::{SourceAdapter, SourceInput};
+use icelines_source_contract::identity_review::{
     IdentityReviewEvidence, IdentityReviewLedgerDocument, IdentityReviewLedgerRow,
     IDENTITY_REVIEW_LEDGER_V1,
 };
-use icelines_sources::nhl::official_identity_landing::{
-    parse_official_identity_landing, OfficialIdentityLandingRecord as LandingRecord,
+use icelines_source_contract::identity_review_workboard::{
+    IdentityReviewWorkboardRow, IdentityReviewWorkboardView, IDENTITY_REVIEW_WORKBOARD_SCHEMA,
+};
+use icelines_source_contract::official_identity_candidates::{
+    build_official_identity_candidate_board, OfficialIdentityCandidateBoardView,
+    OfficialIdentityCandidateRow, OfficialIdentityCandidateStatus, OfficialIdentityCandidateView,
+    OfficialIdentityDraftCoordinates, OFFICIAL_IDENTITY_CANDIDATE_BOARD_SCHEMA,
+    OfficialIdentityLandingDecoder, OfficialIdentityLandingRecord as LandingRecord,
+};
+use icelines_source_contract::source_facts::{
+    AdapterVersion, ContentHash, IdentityReviewAction, ProviderId, SourceEvidence, SourceId,
+    SourceUrl,
 };
 use reqwest::Url;
 #[cfg(test)]
@@ -35,6 +35,11 @@ use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
+
+#[cfg(feature = "canonical-source-compat")]
+mod compat;
+#[cfg(feature = "canonical-source-compat")]
+pub use compat::acquire_official_identity_candidates;
 
 const SEARCH_BASE: &str = "https://search.d3.nhle.com/api/v1/search/player";
 // Keep provider retries from withholding a large completed cohort from the
@@ -85,7 +90,7 @@ pub fn build_official_identity_review_ledger(
     reviewer: impl Into<String>,
     reviewed_at: DateTime<Utc>,
 ) -> Result<IdentityReviewLedgerDocument> {
-    if board.schema != icelines_core::OFFICIAL_IDENTITY_CANDIDATE_BOARD_SCHEMA
+    if board.schema != OFFICIAL_IDENTITY_CANDIDATE_BOARD_SCHEMA
         || board.evaluated_count != board.rows.len()
         || board.eligible_count
             != board
@@ -204,7 +209,8 @@ fn review_evidence(
 /// discovery-only; exact names are preferred and a surname fallback can widen
 /// discovery. Eligibility is set only when all retained candidates have valid
 /// landings and exactly one has identical draft coordinates.
-pub async fn acquire_official_identity_candidates(
+pub async fn acquire_official_identity_candidates_with_decoder(
+    decode_landing: OfficialIdentityLandingDecoder,
     workboard: &IdentityReviewWorkboardView,
     options: OfficialIdentityAcquisitionOptions,
 ) -> Result<OfficialIdentityCandidateBoardView> {
@@ -424,6 +430,7 @@ pub async fn acquire_official_identity_candidates(
     let mut rows = Vec::with_capacity(draft_rows.len());
     for row in draft_rows {
         rows.push(classify_row(
+            decode_landing,
             row,
             &requests,
             &dataset_by_proposal,
@@ -456,7 +463,7 @@ pub async fn acquire_official_identity_candidates(
 }
 
 fn validate_workboard(workboard: &IdentityReviewWorkboardView) -> Result<()> {
-    if workboard.schema != icelines_core::IDENTITY_REVIEW_WORKBOARD_SCHEMA
+    if workboard.schema != IDENTITY_REVIEW_WORKBOARD_SCHEMA
         || workboard.unresolved_count != workboard.rows.len()
     {
         anyhow::bail!("identity workboard schema or unresolved count is invalid");
@@ -483,6 +490,7 @@ fn validate_workboard(workboard: &IdentityReviewWorkboardView) -> Result<()> {
 
 #[allow(clippy::too_many_arguments)]
 fn classify_row(
+    decode_landing: OfficialIdentityLandingDecoder,
     row: &IdentityReviewWorkboardRow,
     requests: &BTreeMap<String, SearchRequest>,
     dataset_by_proposal: &BTreeMap<String, String>,
@@ -584,7 +592,7 @@ fn classify_row(
             ));
             continue;
         }
-        match parse_landing(*player_id, bytes, landing_capture) {
+        match parse_landing(decode_landing, *player_id, bytes, landing_capture) {
             Ok(landing)
                 if normalize_ahl_identity_name(&landing.display_name)
                     == normalize_ahl_identity_name(search_name)
@@ -652,6 +660,7 @@ fn classify_row(
 }
 
 fn parse_landing(
+    decode_landing: OfficialIdentityLandingDecoder,
     player_id: u32,
     bytes: &[u8],
     captured_at: DateTime<Utc>,
@@ -661,8 +670,7 @@ fn parse_landing(
         player_id,
         FletchPlayerLandingArtifact::Landing,
     );
-    parse_official_identity_landing(player_id, bytes, captured_at, &source_url)
-        .map_err(anyhow::Error::msg)
+    decode_landing(player_id, bytes, captured_at, &source_url).map_err(anyhow::Error::msg)
 }
 
 fn row_with(
@@ -703,7 +711,7 @@ fn failure_row(
 }
 
 pub fn official_player_search_request(query: &str) -> Result<(String, String)> {
-    let normalized = icelines_core::normalize_name(query);
+    let normalized = icelines_domain_kit::name::normalize_name(query);
     let mut url = Url::parse(SEARCH_BASE)?;
     url.query_pairs_mut()
         .append_pair("culture", "en-us")
@@ -879,7 +887,7 @@ fn hash(bytes: &[u8]) -> Result<ContentHash> {
 mod tests {
     use super::*;
     use chrono::TimeZone;
-    use icelines_core::{
+    use icelines_source_contract::identity_review_workboard::{
         IdentityReviewContextInput, IdentityReviewDraftCoordinates, IdentityReviewFamilyCount,
     };
     use icelines_sources::identity_review::IdentityReviewLedgerV1Adapter;
@@ -970,6 +978,7 @@ mod tests {
             captures.insert(format!("icelines.player.landing.{player_id}"), captured_at);
         }
         classify_row(
+            icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
             &row,
             &BTreeMap::from([(request.dataset_id.clone(), request.clone())]),
             &BTreeMap::from([(row.proposal_id.clone(), request.dataset_id.clone())]),
@@ -1128,7 +1137,7 @@ mod tests {
     async fn offline_mode_classifies_an_empty_cache_without_network() {
         let temp = tempfile::tempdir().unwrap();
         let workboard = IdentityReviewWorkboardView {
-            schema: icelines_core::IDENTITY_REVIEW_WORKBOARD_SCHEMA.to_owned(),
+            schema: IDENTITY_REVIEW_WORKBOARD_SCHEMA.to_owned(),
             evaluation_season: 20_262_027,
             source_package_id: "package".to_owned(),
             source_package_fingerprint: "a".repeat(64),
@@ -1144,9 +1153,13 @@ mod tests {
         };
         let mut options = OfficialIdentityAcquisitionOptions::new(temp.path());
         options.offline = true;
-        let board = acquire_official_identity_candidates(&workboard, options)
-            .await
-            .unwrap();
+        let board = acquire_official_identity_candidates_with_decoder(
+            icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
+            &workboard,
+            options,
+        )
+        .await
+        .unwrap();
         assert_eq!(board.evaluated_count, 1);
         assert_eq!(board.eligible_count, 0);
         assert_eq!(

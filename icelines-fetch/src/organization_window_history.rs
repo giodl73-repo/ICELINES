@@ -3,18 +3,23 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{Datelike, NaiveDate};
-use icelines_core::{
-    build_organization_window_board, calibrate_organization_window,
-    load_organization_window_profile_inventory, load_organization_window_registry_lifecycle,
-    seal_new_organization_window_manifest, OrganizationProfileInput, OrganizationWindowBoardInput,
-    OrganizationWindowBoardView, OrganizationWindowCalibrationView, OrganizationWindowManifestView,
-    WindowCalibrationEvaluationOriginInput, WindowCalibrationOriginInput,
-    WindowCalibrationOriginRole, WindowCohortKind, WindowCohortManifest, WindowDimensionManifest,
-    WindowEvidenceView, WindowFreshness, WindowHorizon, WindowLeakageAuditRow,
-    WindowManifestLifecyclePolicy, WindowMissingPolicy, WindowNormalizationMethod,
-    WindowOutcomeRow, WindowProfileStatus, WindowProfileWeight, WindowTrialNoiseInput,
-    CANONICAL_TEAMS, ORGANIZATION_WINDOW_CLASSIFICATION_METHOD,
-    ORGANIZATION_WINDOW_MANIFEST_SCHEMA,
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+use icelines_query_contract::organization_window::{
+    build_organization_window_board, load_organization_window_profile_inventory,
+    validate_organization_window_board, OrganizationProfileInput, OrganizationWindowBoardInput,
+    OrganizationWindowBoardView, OrganizationWindowManifestView, WindowCohortKind,
+    WindowCohortManifest, WindowDimensionManifest, WindowEvidenceView, WindowFreshness,
+    WindowHorizon, WindowMissingPolicy, WindowNormalizationMethod, WindowProfileStatus,
+    WindowProfileWeight, ORGANIZATION_WINDOW_CLASSIFICATION_METHOD, ORGANIZATION_WINDOW_MANIFEST_SCHEMA,
+};
+use icelines_query_contract::organization_window_calibration::{
+    calibrate_organization_window, OrganizationWindowCalibrationView,
+    WindowCalibrationEvaluationOriginInput, WindowCalibrationOriginInput, WindowCalibrationOriginRole,
+    WindowLeakageAuditRow, WindowOutcomeRow, WindowTrialNoiseInput,
+};
+use icelines_query_contract::organization_window_registry::{
+    load_organization_window_registry_lifecycle, seal_new_organization_window_manifest,
+    WindowManifestLifecyclePolicy,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -246,7 +251,7 @@ impl OrganizationWindowFutureHoldoutRegistration {
         {
             return Err(OrganizationWindowHistoryError::InvalidFutureHoldoutRegistration);
         }
-        icelines_core::validate_organization_window_board(&self.board, &inventory)
+        validate_organization_window_board(&self.board, &inventory)
             .map_err(|error| OrganizationWindowHistoryError::Board(error.to_string()))
     }
 }
@@ -326,7 +331,7 @@ impl OrganizationWindowHistoricalOriginArtifact {
         {
             return Err(OrganizationWindowHistoryError::InvalidHistoricalOrigin);
         }
-        icelines_core::validate_organization_window_board(&self.origin.board, &inventory)
+        validate_organization_window_board(&self.origin.board, &inventory)
             .map_err(|error| OrganizationWindowHistoryError::Board(error.to_string()))
     }
 }
@@ -1321,7 +1326,7 @@ mod tests {
             wire.validate()
                 .unwrap_or_else(|error| panic!("{source}->{target} wire artifact: {error}"));
             let inventory = load_organization_window_profile_inventory().unwrap();
-            icelines_core::validate_organization_window_board(&wire.origin.board, &inventory)
+            validate_organization_window_board(&wire.origin.board, &inventory)
                 .unwrap_or_else(|error| panic!("{source}->{target} wire board: {error}"));
             if source == 20212022 {
                 let mut tampered = wire;

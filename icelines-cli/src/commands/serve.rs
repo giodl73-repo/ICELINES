@@ -18,6 +18,8 @@
 //!    auto-bump (auto-bump silently changes the printed URL).
 //! 6. `--bind 0.0.0.0`: print a `WARNING: LAN mode...` banner.
 
+pub(crate) mod local_web;
+
 use std::net::SocketAddr;
 use std::process;
 
@@ -59,8 +61,9 @@ pub async fn run(
         .unwrap_or_else(|| CURRENT_SEASON_STR.to_owned());
     // King.6 will introduce a per-user season-type setting; for
     // now everyone defaults to regular season.
-    let web_config = WebConfig::new(active_season.clone(), "regular")
+    let mut web_config = WebConfig::new(active_season.clone(), "regular")
         .with_layout_store_path(cfg.layout_store_path());
+    web_config.date_range_refresh_enabled = crate::config::live_feeds_enabled();
 
     // King.2.1 — load the active season's skater + goalie data into
     // the repo at boot. Same code path the CLI's query commands use.
@@ -71,7 +74,7 @@ pub async fn run(
         anyhow::anyhow!("active season '{active_season}' is not a YYYYZZZZ id: {e}")
     })?;
     let store = icelines_fetch::snapshot::SnapshotStore::new(cfg.snapshot_dir());
-    let load_outcome = icelines_fetch::stats_loader::load_into_repo(
+    let load_outcome = crate::repository::load_into_repo(
         icelines_core::model::Season(active_season_u32),
         icelines_core::season_stats::SeasonType::Regular,
         &store,
@@ -90,14 +93,22 @@ pub async fn run(
         }
     };
 
-    let state = WebState {
-        repo: std::sync::Arc::new(tokio::sync::RwLock::new(repo)),
-        config: std::sync::Arc::new(tokio::sync::RwLock::new(web_config.clone())),
-        snapshots_root: std::sync::Arc::new(Some(cfg.snapshot_dir())),
-        card_data_root: std::sync::Arc::new(Some(
-            icelines_fetch::CardPublicationStore::default_root(),
+    let snapshots_root = cfg.snapshot_dir();
+    let card_data_root = icelines_fetch::CardPublicationStore::default_root();
+    let goal_analysis_root = icelines_fetch::goal_analysis::default_data_root();
+    let goal_analysis_live = crate::config::live_feeds_enabled();
+    let mut state = WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
         )),
+        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        goal_analysis_root: std::sync::Arc::new(Some(goal_analysis_root)),
+        goal_analysis_live,
+        snapshots_root: std::sync::Arc::new(Some(snapshots_root)),
+        card_data_root: std::sync::Arc::new(Some(card_data_root)),
+        ..WebState::with_repo_and_config(repo, web_config.clone())
     };
+    local_web::configure_local_providers(&mut state);
 
     let app = router(state);
 

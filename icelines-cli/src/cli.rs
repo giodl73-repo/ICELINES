@@ -79,6 +79,201 @@ pub struct Cli {
 
 #[derive(Debug, Subcommand)]
 pub enum Commands {
+    /// Analyze one NHL goal using published tracking and explicit evidence limits.
+    AnalyzeGoal {
+        /// NHL Goal Visualizer URL or GAME_ID/EVENT_ID.
+        #[arg(required_unless_present = "game_id", conflicts_with = "game_id")]
+        target: Option<String>,
+        #[arg(long, requires = "event_id", conflicts_with = "target")]
+        game_id: Option<u64>,
+        #[arg(long, requires = "game_id", conflicts_with = "target")]
+        event_id: Option<u32>,
+        #[arg(long)]
+        output_dir: PathBuf,
+        /// Explicit source capture directory for offline analysis.
+        #[arg(long)]
+        offline_dir: Option<PathBuf>,
+        /// Override the local goal evidence cache.
+        #[arg(long)]
+        data_root: Option<PathBuf>,
+    },
+    /// Project a measured assessment and annual evidence from an explicit local history archive.
+    ProfileAssess {
+        #[arg(long)]
+        history: PathBuf,
+        #[arg(long)]
+        player: u32,
+        /// First whole season ID (YYYYZZZZ).
+        #[arg(long)]
+        first_season: Option<u32>,
+        /// Last whole season ID (YYYYZZZZ).
+        #[arg(long)]
+        last_season: Option<u32>,
+    },
+    /// Assemble validated numerical season snapshots without pooling their ranks.
+    ProfileHistory {
+        #[arg(long, num_args=1.., required=true)]
+        catalog: Vec<PathBuf>,
+    },
+    /// Add measured playing-method evidence from a verified local EDGE capture directory.
+    ProfileStyle {
+        #[arg(long)]
+        numbers: PathBuf,
+        #[arg(long)]
+        edge_captures: PathBuf,
+    },
+    /// Compute source-backed numerical Rinkcraft evidence and league percentiles.
+    ProfileNumbers {
+        #[arg(long)]
+        season: u32,
+        /// Local MoneyPuck season-summary skater CSV.
+        #[arg(long)]
+        skaters: PathBuf,
+        /// Local MoneyPuck season-summary goalie CSV.
+        #[arg(long)]
+        goalies: PathBuf,
+        /// Limit output after ranking against the full source population.
+        #[arg(long, value_delimiter = ',')]
+        player: Vec<u32>,
+    },
+    /// Collect credited goalie puck events; does not invent pass/touch statistics.
+    ProfilePuckPlay {
+        #[arg(long)]
+        season: u32,
+        /// Optional teams (comma-separated); default all NHL teams.
+        #[arg(long, value_delimiter = ',')]
+        team: Vec<String>,
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+        #[arg(long)]
+        offline: bool,
+    },
+    /// Acquire one season of diagnostic inputs without EDGE requests.
+    ProfileCalibrationInputs {
+        #[arg(long)]
+        season: u32,
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+        #[arg(long)]
+        offline: bool,
+    },
+    /// Compare unchanged recipes across consecutive seasons.
+    ProfileCarryover {
+        #[arg(long, required=true, num_args=2..)]
+        reports: Vec<PathBuf>,
+        #[arg(long)]
+        output_dir: PathBuf,
+    },
+    /// Import window-matched defensive records without changing grades.
+    ProfileDefendingRecords {
+        #[arg(long)]
+        season: u32,
+        #[arg(long)]
+        catalog: PathBuf,
+        #[arg(long)]
+        season_summary: PathBuf,
+        #[arg(long)]
+        captured_at: String,
+        #[arg(long)]
+        output_dir: PathBuf,
+    },
+    /// Rebuild descriptive records from an existing stat catalog, without fetching.
+    ProfileRecords {
+        #[arg(long)]
+        season: u32,
+        #[arg(long)]
+        catalog: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+        /// Optional checksum-verified finalized NHL game cache, read offline.
+        #[arg(long)]
+        game_cache_dir: Option<PathBuf>,
+    },
+    /// Import observed shot types from a verified public game cache.
+    ProfileShotMethods {
+        #[arg(long)] season:u32,
+        #[arg(long)] catalog:PathBuf,
+        #[arg(long)] game_cache_dir:PathBuf,
+        #[arg(long)] output_dir:PathBuf,
+    },
+    /// Import observed personnel groups from explicitly paired shift captures.
+    ProfileUnitLinks {
+        #[arg(long)] season:u32,
+        #[arg(long)] catalog:PathBuf,
+        #[arg(long)] game_cache_dir:PathBuf,
+        #[arg(long)] shift_manifest:PathBuf,
+        #[arg(long)] output_dir:PathBuf,
+    },
+    /// Import explicitly paired late-lead exposure without fetching or changing grades.
+    ProfilePressureExposure {
+        #[arg(long)]
+        season: u32,
+        #[arg(long)]
+        catalog: PathBuf,
+        #[arg(long)]
+        game_cache_dir: PathBuf,
+        #[arg(long)]
+        shift_manifest: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+    },
+    /// Compare experimental skater attribute recipes.
+    ProfileCalibrate {
+        #[arg(long,default_value="passing-shooting",value_parser=["passing-shooting","defending"])]
+        focus: String,
+        #[arg(long)]
+        season: u32,
+        #[arg(long)]
+        catalog: PathBuf,
+        #[arg(long)]
+        season_package: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+    },
+    /// Refresh public-source six-attribute estimates for a whole season.
+    ProfileRefresh {
+        #[arg(long)]
+        season: u32,
+        #[arg(long,default_value="all",value_parser=["all","skaters","goalies"])]
+        kind: String,
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+        /// Preserve other seasons and unselected position families.
+        #[arg(long)]
+        previous_catalog: Option<PathBuf>,
+        /// Optional retained NHL EDGE source captures, grouped by season/id.json.
+        #[arg(long)]
+        edge_captures: Option<PathBuf>,
+        /// Optional complete NHL game-source cache for assist detail and contextual faceoffs.
+        #[arg(long)]
+        game_cache_dir: Option<PathBuf>,
+        /// Replay checksum-verified local sources without network requests.
+        #[arg(long)]
+        offline: bool,
+    },
+    /// Compute a source-aware career/season statistical profile for one player.
+    Profile {
+        /// Full player name or numeric NHL player id.
+        player: String,
+        /// First whole season to include (YYYYZZZZ).
+        #[arg(long)]
+        first_season: Option<String>,
+        /// Last whole season to include (YYYYZZZZ).
+        #[arg(long)]
+        last_season: Option<String>,
+        /// Regular season or playoffs, kept separate.
+        #[arg(long = "type", value_enum, default_value_t = QuerySeasonType::Regular)]
+        season_type: QuerySeasonType,
+        /// Emit the complete shared profile, all catalog metrics and season changes.
+        #[arg(long)]
+        json: bool,
+    },
     /// Fetch NHL data from the API or a CSV export.
     #[command(subcommand)]
     Fetch(FetchSubcommand),
@@ -10403,7 +10598,43 @@ pub enum SnapshotSubcommand {
 // ── Phase 5 query subcommands ─────────────────────────────────────────────────
 
 #[derive(Debug, Subcommand)]
+// Clap parses these flag bags once; boxing individual options obscures their
+// command-line types without reducing a resident application data structure.
+#[allow(clippy::large_enum_variant)]
 pub enum QuerySubcommand {
+    /// Team scoring between inclusive NHL game dates, including cross-season windows.
+    #[command(hide = true)]
+    DateRange {
+        #[arg(long = "then", value_delimiter = ',')]
+        then_by: Vec<String>,
+        #[arg(long)]
+        team: String,
+        #[arg(long)]
+        date_from: chrono::NaiveDate,
+        #[arg(long)]
+        date_to: chrono::NaiveDate,
+        #[arg(long = "type", default_value = "regular")]
+        season_type: QuerySeasonType,
+        /// Position group; F includes centers and both wings.
+        #[arg(long, value_parser = ["F", "C", "LW", "RW", "D"])]
+        pos: Option<String>,
+        /// Membership in the official current roster captured at refresh time.
+        #[arg(long, default_value = "all", value_parser = ["all", "current", "former"])]
+        roster: String,
+        #[arg(long, default_value = "points", value_parser = ["points", "ev-points", "ppg", "ev-ppg", "name", "position", "games", "goals", "assists", "pp-points", "sh-points", "points-rank", "ev-rank"])]
+        sort: String,
+        #[arg(long, default_value = "desc", value_parser = ["asc", "desc"])]
+        order: String,
+        /// Acquire and validate official per-game scoring and schedule coverage.
+        #[arg(long)]
+        refresh: bool,
+        #[arg(long, conflicts_with = "csv")]
+        json: bool,
+        #[arg(long)]
+        csv: bool,
+        #[arg(long)]
+        out: Option<std::path::PathBuf>,
+    },
     /// Ranked leaderboard — filter by any combination of demographics and stats.
     #[command(long_about = r#"
 icelines query leaders — top-N players by any of 30+ sort metrics.
@@ -10451,6 +10682,21 @@ OUTPUT
   --json / --csv to stdout, or --out PATH to a file.
 "#)]
     Leaders {
+        /// Inclusive NHL game dates; both bounds are required.
+        #[arg(long, requires = "date_to", conflicts_with_all = ["week", "month", "playoff", "season", "seasons"])]
+        date_from: Option<chrono::NaiveDate>,
+        #[arg(long, requires = "date_from")]
+        date_to: Option<chrono::NaiveDate>,
+        /// Refresh date-window evidence (including current roster when selected).
+        #[arg(long)]
+        refresh: bool,
+        #[arg(long, default_value = "all", value_parser = ["all", "current", "former"])]
+        roster: String,
+        #[arg(long, default_value = "desc", value_parser = ["asc", "desc"])]
+        order: String,
+        /// Additional sort priorities, e.g. --then ev-ppg:desc.
+        #[arg(long = "then", value_delimiter = ',')]
+        then_by: Vec<String>,
         /// Position filter: C, LW, RW, D, F (all forwards), G
         #[arg(long)]
         pos: Option<String>,

@@ -48,6 +48,9 @@ pub struct WebConfig {
     pub active_label: String,
     /// Durable named layout store passed in by the CLI boot layer.
     pub layout_store_path: PathBuf,
+    /// Runtime acquisition permission supplied by the CLI's live-feed policy.
+    #[serde(default = "refresh_enabled")]
+    pub date_range_refresh_enabled: bool,
 }
 
 impl Default for WebConfig {
@@ -55,13 +58,14 @@ impl Default for WebConfig {
     /// safe boot value before `commands::serve` overwrites with the
     /// real config-derived value.
     fn default() -> Self {
-        let active_season = icelines_core::CURRENT_SEASON_STR.to_owned();
+        let active_season = icelines_query_contract::season::CURRENT_SEASON_STR.to_owned();
         let active_season_type = "regular".to_owned();
         Self {
             active_label: format_label(&active_season, &active_season_type),
             active_season,
             active_season_type,
             layout_store_path: default_layout_store_path(),
+            date_range_refresh_enabled: true,
         }
     }
 }
@@ -75,6 +79,7 @@ impl WebConfig {
             active_season,
             active_season_type,
             layout_store_path: default_layout_store_path(),
+            date_range_refresh_enabled: true,
         }
     }
 
@@ -82,6 +87,10 @@ impl WebConfig {
         self.layout_store_path = path;
         self
     }
+}
+
+fn refresh_enabled() -> bool {
+    true
 }
 
 /// Format a `YYYYZZZZ` season + type into the header label used by
@@ -137,7 +146,7 @@ mod tests {
     #[test]
     fn l0_default_uses_current_season() {
         let cfg = WebConfig::default();
-        assert_eq!(cfg.active_season, icelines_core::CURRENT_SEASON_STR);
+        assert_eq!(cfg.active_season, icelines_query_contract::season::CURRENT_SEASON_STR);
         assert_eq!(cfg.active_season_type, "regular");
     }
 

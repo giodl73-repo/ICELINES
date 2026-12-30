@@ -3,9 +3,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    TeamGameEvidenceState, TeamGameForecastView, TeamGameForecastVintage,
-    TeamGamePredictionTeamEvidence,
+use icelines_query_contract::team_game_forecast::TeamGameForecastView;
+use icelines_query_contract::team_game_prediction_evidence::{
+    TeamGameEvidenceState, TeamGameForecastVintage, TeamGamePredictionTeamEvidence,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -222,10 +222,11 @@ fn fingerprint<T: Serialize>(value: &T) -> Result<String, HistoricalGoalieEdgeEr
 #[cfg(test)]
 mod tests {
     use chrono::{NaiveDate, TimeZone};
-    use icelines_core::{
+    use icelines_query_contract::team_game_forecast::{
         build_team_game_forecast, TeamForecastGameInput, TeamForecastParameters,
-        TeamForecastStrengthInput, TeamGamePredictionEvidenceInput,
+        TeamForecastStrengthInput,
     };
+    use icelines_query_contract::team_game_prediction_evidence::TeamGamePredictionEvidenceInput;
 
     use super::*;
 

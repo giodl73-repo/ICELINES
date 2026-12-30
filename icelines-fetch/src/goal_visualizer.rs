@@ -17,29 +17,7 @@ use std::path::Path;
 pub const BUNDLE_SCHEMA: &str = "icelines.goal-visualizer.v0.1";
 pub const COORDINATE_SYSTEM: &str = "nhl-edge-goal-visualizer-feed-native-unspecified";
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct GoalVisualizerAssist {
-    pub player_id: Option<u32>,
-    pub name: Option<String>,
-    pub sweater_number: Option<u16>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct GoalVisualizerGoal {
-    pub event_id: u32,
-    pub period: u8,
-    pub period_type: String,
-    pub time_in_period: String,
-    pub situation_code: Option<String>,
-    pub strength: Option<String>,
-    pub scorer_id: Option<u32>,
-    pub scorer_name: Option<String>,
-    pub team_abbrev: Option<String>,
-    pub shot_type: Option<String>,
-    pub home_team_defending_side: Option<String>,
-    pub assists: Vec<GoalVisualizerAssist>,
-    pub replay_url: Option<String>,
-}
+pub use icelines_source_contract::goal_analysis::{GoalVisualizerAssist, GoalVisualizerGoal};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct GoalTrackedObject {

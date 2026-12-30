@@ -18,7 +18,7 @@
 //! See `design/specs/phase-art-ross-overview.md` for the locked
 //! decisions that shaped this IR.
 
-use icelines_core::stats_catalog::StatId;
+use icelines_query_contract::stats_catalog::StatId;
 
 /// The query plan IR root. Built by `parse_query`; consumed by
 /// `requirements()` (planner) and `execute()` (evaluator).
@@ -245,15 +245,15 @@ pub enum LeagueAtom {
     Code(String),
     /// `league IN (OHL, WHL, QMJHL)`. Empty set rejected at parse.
     InSet(Vec<String>),
-    /// `league.tier=Junior` — uses `icelines_core::career_history::
+    /// `league.tier=Junior` — uses `icelines_query_contract::career_history::
     /// LeagueTier`'s canonical classification (Phase Calder).
     Tier(LeagueTier),
 }
 
-/// Re-exported from `icelines_core::career_history` so callers
+/// Re-exported from `icelines_query_contract::career_history` so callers
 /// don't have to import both crates. Same enum the canonical
 /// `LeagueAbbrev::tier()` returns.
-pub use icelines_core::career_history::LeagueTier;
+pub use icelines_query_contract::career_history::LeagueTier;
 
 // ── Predicates: shape-by-construction ───────────────────────────
 
@@ -451,19 +451,7 @@ impl NumericRange {
 
 // ── Strict mode ─────────────────────────────────────────────────
 
-/// Whether to reject queries whose plan would produce partial
-/// answers (fallback seasons or short windows). Off by default.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum StrictMode {
-    #[default]
-    Off,
-    /// Any season that would emit `[fallback: <season>]` errors.
-    RejectPartialSeasons,
-    /// Any window emitting `[short-window: Ng]` errors.
-    RejectPartialWindows,
-    /// Both.
-    RejectAll,
-}
+pub use icelines_query_contract::query_provider::StrictMode;
 
 // ── Tests ───────────────────────────────────────────────────────
 
@@ -582,7 +570,7 @@ mod tests {
     #[test]
     fn l0_a24_needs_provider_true_for_sliding_window() {
         let c = Constraint::SlidingWindow(SlidingWindowConstraint {
-            stat: icelines_core::stats_catalog::StatId::from_cli_key("goals").unwrap(),
+            stat: icelines_query_contract::stats_catalog::StatId::from_cli_key("goals").unwrap(),
             window: SlidingWindow::LastN_GP {
                 n: 10,
                 scope: WindowScope::CurrentTeamCurrentSeason,
@@ -601,7 +589,7 @@ mod tests {
             predicate: Predicate::Scalar(ScalarOp::Le, ScalarValue::Number(24.0)),
         });
         let sw = Constraint::SlidingWindow(SlidingWindowConstraint {
-            stat: icelines_core::stats_catalog::StatId::from_cli_key("goals").unwrap(),
+            stat: icelines_query_contract::stats_catalog::StatId::from_cli_key("goals").unwrap(),
             window: SlidingWindow::LastN_GP {
                 n: 10,
                 scope: WindowScope::CurrentTeamCurrentSeason,
@@ -617,7 +605,7 @@ mod tests {
     #[test]
     fn l0_a24_needs_provider_propagates_through_not() {
         let inner = Constraint::SlidingWindow(SlidingWindowConstraint {
-            stat: icelines_core::stats_catalog::StatId::from_cli_key("goals").unwrap(),
+            stat: icelines_query_contract::stats_catalog::StatId::from_cli_key("goals").unwrap(),
             window: SlidingWindow::LastN_GP {
                 n: 10,
                 scope: WindowScope::CurrentTeamCurrentSeason,

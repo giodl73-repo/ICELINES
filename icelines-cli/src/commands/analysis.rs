@@ -13,7 +13,7 @@ use icelines_core::stats_repository::PlayerView;
 /// Hart.5b2: load all skaters as PlayerView for the configured season.
 /// The shared loader also supplies the effective season so July/October
 /// rollover builds can fall back to the newest bundled completed season.
-fn load_views() -> anyhow::Result<(icelines_fetch::stats_loader::LoadOutcome, Season)> {
+fn load_views() -> anyhow::Result<(crate::repository::LoadOutcome, Season)> {
     let (outcome, season, _) =
         crate::commands::players::load_repo_for_season(None, Some(SeasonType::Regular))?;
     Ok((outcome, season))

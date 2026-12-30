@@ -1,3 +1,3 @@
 //! Compatibility facade for source-owned historical playoff bundle parsing.
 
-pub use icelines_sources::playoffs_bundle::*;
+pub use icelines_source_contract::playoffs_bundle::*;

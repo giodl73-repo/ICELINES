@@ -1,79 +1,91 @@
-use icelines_core::stats_catalog::{parse_filter_expr, FilterExpr, FilterParseError};
+pub use icelines_query_contract::stats_catalog::combine_filter_exprs;
+pub use icelines_query_contract::url_input::parse_filters_from_query;
 
-/// Pull every `filter=...` occurrence out of a raw URL query string,
-/// preserving order. Empty values are dropped.
+/// Wave 17 fix — partition raw filter strings into the
+/// new-pipeline plans (handled by `parse_query`) vs
+/// legacy-residue (handled by `combine_filter_exprs` →
+/// `parse_filter_expr`). Mirrors the CLI's dispatch.
 ///
-/// Repeated filters are a platform query contract, not a web-handler detail:
-/// repeated keys compose as top-level AND constraints.
-pub fn parse_filters_from_query(qs: &str) -> Vec<String> {
-    qs.split('&')
-        .filter_map(|pair| {
-            let (key, value) = pair.split_once('=')?;
-            if key != "filter" {
-                return None;
-            }
-            let decoded = url_decode_form_value(value);
-            if decoded.is_empty() {
-                None
-            } else {
-                Some(decoded)
-            }
-        })
-        .collect()
-}
-
-/// Combine multiple filter strings into one catalog `FilterExpr`.
-///
-/// Each string is parsed independently, then repeated filters are joined with
-/// top-level AND. This mirrors repeated CLI `--filter` semantics.
-pub fn combine_filter_exprs(raw: &[String]) -> Result<Option<FilterExpr>, FilterParseError> {
-    let mut combined: Option<FilterExpr> = None;
+/// Returns `(new_plans, legacy_residue, helpful_errors)`:
+///   - `new_plans`: parsed via the new pipeline; eval via
+///     `Constraint::matches`.
+///   - `legacy_residue`: filter strings the new parser
+///     rejected for non-helpful reasons; pass to legacy.
+///   - `helpful_errors`: parse errors with helpful
+///     diagnostics (IncompatiblePredicate / EmptySet /
+///     FeatureNotYet / UnknownWindowUnit / ZeroWindowSize
+///     / WindowSizeOutOfRange) — surface these instead
+///     of falling through to the legacy parser which
+///     would give a worse "no op" error.
+pub fn partition_new_pipeline_filters(
+    raw: &[String],
+) -> (Vec<crate::QueryPlan>, Vec<String>, Vec<String>) {
+    let mut plans: Vec<crate::QueryPlan> = Vec::new();
+    let mut legacy: Vec<String> = Vec::new();
+    let mut helpful: Vec<String> = Vec::new();
     for raw_str in raw {
-        let parsed = parse_filter_expr(raw_str)?;
-        combined = Some(match combined {
-            None => parsed,
-            Some(existing) => FilterExpr::And(Box::new(existing), Box::new(parsed)),
-        });
-    }
-    Ok(combined)
-}
-
-fn url_decode_form_value(value: &str) -> String {
-    let bytes = value.as_bytes();
-    let mut out = Vec::with_capacity(bytes.len());
-    let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
-            b'+' => {
-                out.push(b' ');
-                i += 1;
-            }
-            b'%' if i + 2 < bytes.len() => {
-                let hex = std::str::from_utf8(&bytes[i + 1..i + 3]).unwrap_or("");
-                match u8::from_str_radix(hex, 16) {
-                    Ok(byte) => {
-                        out.push(byte);
-                        i += 3;
+        match crate::parse_query(crate::FilterInput::Cli(raw_str.clone())) {
+            Ok(plan) => plans.push(plan),
+            Err(es) => {
+                let prefer_new = es.iter().any(|e| {
+                    matches!(
+                        e,
+                        crate::ParseError::IncompatiblePredicate { .. }
+                            | crate::ParseError::EmptySet { .. }
+                            | crate::ParseError::FeatureNotYet { .. }
+                            | crate::ParseError::UnknownWindowUnit { .. }
+                            | crate::ParseError::ZeroWindowSize { .. }
+                            | crate::ParseError::WindowSizeOutOfRange { .. }
+                    )
+                });
+                if prefer_new {
+                    for e in es {
+                        helpful.push(format!("--filter {raw_str:?}: {e}"));
                     }
-                    Err(_) => {
-                        out.push(bytes[i]);
-                        i += 1;
-                    }
+                } else {
+                    legacy.push(raw_str.clone());
                 }
-            }
-            other => {
-                out.push(other);
-                i += 1;
             }
         }
     }
-    String::from_utf8(out).unwrap_or_default()
+    (plans, legacy, helpful)
+}
+
+/// Prepare filters for a surface that uses the query contract.
+pub fn prepare_leaderboard_filters(
+    raw: &[String],
+) -> icelines_query_contract::leaderboard::LeaderboardFilters {
+    use icelines_query_contract::leaderboard::{LeaderboardFilter, LeaderboardFilters};
+
+    let (plans, legacy, errors) = partition_new_pipeline_filters(raw);
+    let prepared = plans
+        .into_iter()
+        .map(|plan| Box::new(plan) as Box<dyn LeaderboardFilter>)
+        .collect();
+    LeaderboardFilters {
+        prepared,
+        legacy,
+        errors,
+    }
+}
+
+impl icelines_query_contract::leaderboard::LeaderboardFilter for crate::QueryPlan {
+    fn matches(
+        &self,
+        player: &icelines_query_contract::player_read::PlayerRead<'_>,
+        provider: &dyn icelines_query_contract::query_provider::DataProvider,
+        season: u32,
+        today: chrono::NaiveDate,
+    ) -> bool {
+        let context = crate::EvalCtx::new(provider, crate::StrictMode::Off, false, today, season);
+        self.root.matches_read(player, &context)
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::stats_catalog::{FilterOp, StatId};
+    use icelines_query_contract::stats_catalog::{FilterExpr, FilterOp, StatId};
 
     #[test]
     fn repeated_filters_preserve_order_and_decode_form_values() {

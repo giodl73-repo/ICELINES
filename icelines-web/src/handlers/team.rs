@@ -7,13 +7,20 @@ use askama::Template;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
-use icelines_core::view_model::{
-    DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView, TeamPlayerStreaksView,
-    TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView, ViewContext, ViewWindow,
+use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::team_depth::{
+    DepthGoalieSlot, DepthLine, DepthPair, DepthPlayerSlot, TeamDepthView,
 };
-use icelines_core::{Completeness, MetricCell, MetricValue, SourceKind, SourceState};
+use icelines_domain_kit::metrics::{MetricCell, MetricValue};
+use icelines_query_contract::streaks::{
+    StreakInputs, StreakSelection, TeamPlayerStreakLeaderRow, TeamPlayerStreaksView,
+};
+use icelines_query_contract::team_schedule::{
+    ScheduleRecord, TeamSeasonGameRow, TeamSeasonVenue, TeamSeasonView,
+};
+use icelines_query_contract::view_context::{Completeness, SourceKind, SourceState, ViewContext, ViewWindow};
 
 #[derive(Debug, Clone, serde::Serialize)]
 struct TeamStreakSourceAuthority {
@@ -83,7 +90,7 @@ pub async fn build_team_template(
 
     let (skaters, goalies) = {
         let repo = state.repo.read().await;
-        let view = TeamDepthView::from_repository(&repo, team.clone(), season, season_type);
+        let view = TeamDepthView::from_repository(&*repo, team.clone(), season, season_type);
 
         let mut skaters: Vec<LeaderRow> = skater_slots(&view)
             .into_iter()
@@ -194,7 +201,7 @@ pub async fn get_team_json(
 
     let (skaters, goalies) = {
         let repo = state.repo.read().await;
-        let view = TeamDepthView::from_repository(&repo, team.clone(), season, season_type);
+        let view = TeamDepthView::from_repository(&*repo, team.clone(), season, season_type);
 
         let mut skaters: Vec<TeamSkaterRow> = skater_slots(&view)
             .into_iter()
@@ -383,32 +390,29 @@ async fn build_team_streaks_view(
             "cannot determine home directory".to_string(),
         )
     })?;
-    let (lines, shot_lines, play_by_play_source_loaded) = if data_root.join("manifest").is_dir() {
-        let store = icelines_fetch::datastore::DataStore::open(&data_root).map_err(|err| {
+    let StreakInputs {
+        lines,
+        shot_lines,
+        play_by_play_source_loaded,
+    } = state
+        .streaks()
+        .load(
+            &data_root,
+            StreakSelection::Team {
+                team: &team.0,
+                season,
+                season_type,
+            },
+        )
+        .map_err(|err| {
             crate::api::json_error_meta(
                 StatusCode::INTERNAL_SERVER_ERROR,
                 "team-streaks",
                 serde_json::json!({ "team": team.0 }),
                 serde_json::json!({ "data_root": data_root.display().to_string() }),
-                err.to_string(),
+                err,
             )
         })?;
-        let lines = icelines_fetch::streaks_provider::load_team_game_lines(
-            &store,
-            &team.0,
-            season,
-            season_type,
-        );
-        let (shot_lines, source_loaded) = icelines_fetch::streaks_provider::load_team_shot_lines(
-            &store,
-            &team.0,
-            season,
-            season_type,
-        );
-        (lines, shot_lines, source_loaded)
-    } else {
-        (Vec::new(), Vec::new(), false)
-    };
     let context = ViewContext::new(ViewWindow::new(season, season_type));
     let view = TeamPlayerStreaksView::from_game_and_shot_lines(
         context,
@@ -438,7 +442,7 @@ fn team_streaks_template(
 }
 
 fn team_streaks_template_row(
-    row: &icelines_core::TeamPlayerStreakLeaderRow,
+    row: &TeamPlayerStreakLeaderRow,
 ) -> TeamPlayerStreaksTemplateRow {
     TeamPlayerStreaksTemplateRow {
         metric: row.metric.clone(),
@@ -588,16 +592,10 @@ async fn build_team_season_view(
         )
     };
 
-    let client = super::nhl_client();
-    let standings = client
-        .fetch_standings_now()
-        .await
-        .unwrap_or_default()
-        .into_iter()
-        .map(|row| row.to_team_standing_input())
-        .collect();
-    let (games, fetch_error) = match client
-        .fetch_team_season_schedule(&team.0, &season_str)
+    let calendar = state.calendar();
+    let standings = calendar.standings().await.unwrap_or_default();
+    let (games, fetch_error) = match calendar
+        .team_schedule(&team.0, &season_str)
         .await
     {
         Ok(games) => (
@@ -610,7 +608,7 @@ async fn build_team_season_view(
         Err(e) => (Vec::new(), Some(e.to_string())),
     };
     let view = TeamSeasonView::from_games_and_standings(
-        icelines_core::ViewContext::new(icelines_core::ViewWindow::new(season, season_type)),
+        icelines_query_contract::view_context::ViewContext::new(icelines_query_contract::view_context::ViewWindow::new(season, season_type)),
         season_str,
         team.0.to_string(),
         games,
@@ -731,7 +729,7 @@ fn team_season_template_row(row: &TeamSeasonGameRow) -> TeamSeasonTemplateRow {
     }
 }
 
-fn record_label(record: icelines_core::ScheduleRecord) -> String {
+fn record_label(record: ScheduleRecord) -> String {
     format!(
         "{}-{}-{}",
         record.wins, record.losses, record.overtime_losses
@@ -821,6 +819,9 @@ fn leader_row_from_depth_slot(slot: &DepthPlayerSlot, season: Season) -> LeaderR
     };
 
     LeaderRow {
+        ev_goals: None,
+
+        ev_assists: None,
         nhl_id: slot.player_id.0,
         name: slot.display_name.clone(),
         position: slot.position.abbreviation().to_owned(),
@@ -1021,7 +1022,9 @@ fn metric_f64(metrics: &[MetricCell], key: &str) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{ScheduledGameInput, Season, ViewContext, ViewWindow};
+    use icelines_query_contract::scores::ScheduledGameInput;
+    use icelines_query_contract::season::Season;
+    use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
     #[test]
     fn l0_team_season_template_projects_viewmodel_summary() {

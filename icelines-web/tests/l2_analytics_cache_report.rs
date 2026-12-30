@@ -12,7 +12,9 @@ use icelines_core::{
     SemanticToken, SourceKind, SourceProvenance, SourceState, StatKey, ValuePrecision, ViewWindow,
 };
 use icelines_fetch::analytics_cache_store::AnalyticsCacheStore;
-use icelines_web::{router, WebConfig, WebState};
+mod support;
+use support::router;
+use icelines_web::{WebConfig, WebState};
 use tempfile::TempDir;
 use tokio::sync::Mutex;
 use tower::util::ServiceExt;
@@ -424,12 +426,17 @@ async fn l2_wp009_coach_dashboard_defaults_to_active_cache_and_explicit_unavaila
 async fn l2_wp009_coach_dashboard_renders_default_cache_without_generic_query_contract() {
     let _guard = env_lock().await;
     let fixture = DataRootFixture::new();
-    let store = AnalyticsCacheStore::under_data_root(fixture.path());
+    let store = AnalyticsCacheStore::under_data_root(fixture.path().join("injected"));
     let record = coach_record("coach_dashboard:20252026:regular");
     store
         .write_record(&record, &supported_metric_keys())
         .expect("write analytics cache record");
-    let app = app_with_config("20252026", "regular").await;
+    let state = WebState {
+        analytics_cache_reader: Some(std::sync::Arc::new(store)),
+        ..WebState::new()
+    };
+    *state.config.write().await = WebConfig::new("20252026", "regular");
+    let app = router(state);
 
     let response = app
         .clone()

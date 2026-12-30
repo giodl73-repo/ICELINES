@@ -70,16 +70,30 @@ pub mod player_line_matchup;
 pub mod player_line_matchup_validation;
 pub mod playoffs;
 pub mod poach;
-pub mod prospect_arrival_board;
-pub mod prospect_arrival_calibration;
+pub use icelines_query_contract::prospect_arrival_board;
+pub use icelines_query_contract::prospect_arrival_calibration;
 pub mod prospect_authority_closure;
 pub mod prospect_authority_progress;
 pub mod prospect_census;
 pub mod prospect_census_readiness;
-pub mod prospect_conversion;
+pub use icelines_query_contract::prospect_conversion;
 pub mod prospect_study;
 pub mod records;
 pub mod report;
+pub mod rinkcraft_annotation_agreement;
+pub mod rinkcraft_assessment;
+pub mod rinkcraft_attribute_evidence;
+pub mod rinkcraft_attributes;
+pub mod rinkcraft_character;
+pub mod rinkcraft_context;
+pub mod rinkcraft_contrast;
+pub mod rinkcraft_evidence_guide;
+pub mod rinkcraft_history;
+pub mod rinkcraft_history_changes;
+pub mod rinkcraft_measurement_plan;
+pub mod rinkcraft_numbers;
+pub mod rinkcraft_profile;
+pub mod rinkcraft_style;
 pub mod scenario_development_calibration;
 pub mod scenario_registry;
 pub mod schedule;
@@ -2325,3 +2339,58 @@ mod tests {
         assert_eq!(json["home_top_skaters"][0]["points"], 3);
     }
 }
+
+pub mod rinkcraft_achievements;
+pub mod rinkcraft_task_repertoire;
+pub mod rinkcraft_contest;
+pub mod rinkcraft_deployment;
+pub mod rinkcraft_events;
+pub mod rinkcraft_finishing;
+pub mod rinkcraft_finishing_evidence;
+pub mod rinkcraft_game;
+pub mod rinkcraft_goalie_readiness;
+pub mod rinkcraft_plan_compare;
+pub mod rinkcraft_plan_experiment;
+pub mod rinkcraft_possession;
+pub mod rinkcraft_readiness_followup;
+pub mod rinkcraft_record_milestones;
+pub mod rinkcraft_season;
+pub mod rinkcraft_task_season;
+pub mod rinkcraft_unit_studio;
+pub mod rinkcraft_units;
+
+pub mod rinkcraft_capability_index;
+pub mod rinkcraft_edge;
+pub mod rinkcraft_edge_exposure;
+pub mod rinkcraft_finishing_fit;
+pub mod rinkcraft_seasonal_records;
+pub mod rinkcraft_stat_scores;
+pub mod rinkcraft_under_pressure;
+pub mod rinkcraft_snapshot_record;
+pub mod rinkcraft_goalie_puck;
+pub mod rinkcraft_goalie_shots;
+pub mod rinkcraft_skater_context;
+pub mod rinkcraft_attribute_calibration;
+pub mod rinkcraft_attribute_carryover;
+pub mod rinkcraft_defending_calibration;
+pub mod rinkcraft_defending_record;
+pub mod rinkcraft_handling_record;
+pub mod rinkcraft_reading_record;
+pub mod rinkcraft_passing_record;
+pub mod rinkcraft_shooting_record;
+pub mod rinkcraft_task_measurements;
+pub mod rinkcraft_whistle;
+
+pub mod rinkcraft_unit_links;
+
+pub mod rinkcraft_skating_detail;
+
+pub mod rinkcraft_shot_methods;
+
+pub mod rinkcraft_penalty_balance;
+
+pub mod rinkcraft_production_mix;
+
+pub mod rinkcraft_power_play_context;
+
+pub mod rinkcraft_goalie_feat_trial;

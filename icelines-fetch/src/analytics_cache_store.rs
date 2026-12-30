@@ -1,43 +1,64 @@
 use std::path::{Path, PathBuf};
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
+use icelines_query_contract::analytics_cache::{
     analytics_cache_consumer_envelope, analytics_cache_read_disposition,
     parse_analytics_cache_record_json, AnalyticsCacheConsumerEnvelope, AnalyticsCacheConsumerKind,
-    AnalyticsCacheError, AnalyticsCacheReadDisposition, AnalyticsCacheRecord, StatKey,
+    AnalyticsCacheError, AnalyticsCacheReader, AnalyticsCacheRecord, StatKey,
     ANALYTICS_CACHE_CONSUMER_CONTRACT_VERSION,
 };
-use thiserror::Error;
 
 use crate::atomic_write::write_bytes_atomic;
 
-#[derive(Debug, Error)]
-pub enum AnalyticsCacheStoreError {
-    #[error("analytics cache key is empty")]
-    EmptyCacheKey,
-    #[error("analytics cache invalidation key is empty")]
-    EmptyInvalidationKey,
-    #[error("analytics cache entry is missing: {cache_key}")]
-    MissingCache { cache_key: String },
-    #[error("analytics cache store IO at {path}: {source}")]
-    Io {
-        path: PathBuf,
-        #[source]
-        source: std::io::Error,
-    },
-    #[error(transparent)]
-    Contract(#[from] AnalyticsCacheError),
-}
-
-#[derive(Debug, Clone, PartialEq)]
-pub struct AnalyticsCacheRead {
-    pub record: AnalyticsCacheRecord,
-    pub disposition: AnalyticsCacheReadDisposition,
-}
+pub use icelines_query_contract::analytics_cache::{AnalyticsCacheRead, AnalyticsCacheStoreError};
 
 #[derive(Debug, Clone)]
 pub struct AnalyticsCacheStore {
     root: PathBuf,
+}
+
+impl AnalyticsCacheReader for AnalyticsCacheStore {
+    fn read_record(
+        &self,
+        cache_key: &str,
+        supported_metric_keys: &[StatKey],
+        now: DateTime<Utc>,
+    ) -> Result<AnalyticsCacheRead, AnalyticsCacheStoreError> {
+        AnalyticsCacheStore::read_record(self, cache_key, supported_metric_keys, now)
+    }
+}
+
+/// Resolves the existing local data root on each read.
+pub struct LocalAnalyticsCache;
+
+impl AnalyticsCacheReader for LocalAnalyticsCache {
+    fn data_root(&self) -> Option<PathBuf> {
+        Some(data_root())
+    }
+
+    fn read_record(
+        &self,
+        cache_key: &str,
+        supported_metric_keys: &[StatKey],
+        now: DateTime<Utc>,
+    ) -> Result<AnalyticsCacheRead, AnalyticsCacheStoreError> {
+        AnalyticsCacheStore::under_data_root(data_root()).read_record(
+            cache_key,
+            supported_metric_keys,
+            now,
+        )
+    }
+}
+
+fn data_root() -> PathBuf {
+    if let Some(root) = std::env::var_os("ICELINES_DATA_ROOT") {
+        return PathBuf::from(root);
+    }
+
+    let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"));
+    home.map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."))
+        .join(".icelines")
 }
 
 impl AnalyticsCacheStore {
@@ -188,12 +209,19 @@ fn encode_cache_key(cache_key: &str) -> Result<String, AnalyticsCacheStoreError>
 #[cfg(test)]
 mod tests {
     use chrono::TimeZone;
-    use icelines_core::season_stats::SeasonType;
-    use icelines_core::{
-        AnalyticsCacheBuildInput, AnalyticsCacheInvalidation, AnalyticsCacheMetric,
-        AnalyticsCacheQuality, AnalyticsCacheScope, AnalyticsCacheSourceWindow, Completeness,
-        MetricCell, MetricUnit, MetricValue, Season, SemanticToken, SourceKind, SourceProvenance,
-        SourceState, ValuePrecision, ViewWarning, ViewWindow, WarningKind,
+    use icelines_domain_kit::{season::Season, season_stats::SeasonType};
+    use icelines_query_contract::{
+        analytics_cache::{
+            build_analytics_cache_record, AnalyticsCacheBuildInput, AnalyticsCacheInvalidation,
+            AnalyticsCacheMetric, AnalyticsCacheQuality, AnalyticsCacheReadDisposition,
+            AnalyticsCacheScope, AnalyticsCacheSourceWindow, MetricCell, MetricUnit, MetricValue,
+            SemanticToken, ValuePrecision,
+        },
+        analytics_cache_consumer::AnalyticsCacheConsumerView,
+        view_context::{
+            Completeness, SourceKind, SourceProvenance, SourceState, ViewWarning, ViewWindow,
+            WarningKind,
+        },
     };
     use tempfile::TempDir;
 
@@ -234,7 +262,7 @@ mod tests {
             vec![source.clone()],
         );
 
-        icelines_core::build_analytics_cache_record(AnalyticsCacheBuildInput {
+        build_analytics_cache_record(AnalyticsCacheBuildInput {
             cache_key: cache_key.to_string(),
             scope: AnalyticsCacheScope::new(
                 "coach_dashboard",
@@ -488,8 +516,7 @@ mod tests {
                 t(),
             )
             .unwrap();
-        let view =
-            icelines_core::AnalyticsCacheConsumerView::from_envelope(&envelope, read.disposition);
+        let view = AnalyticsCacheConsumerView::from_envelope(&envelope, read.disposition);
 
         assert_eq!(view.title, "Coach Game-Day Dashboard");
         assert_eq!(view.cache_key, record.cache_key);

@@ -8,7 +8,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{Datelike, NaiveDate};
-use icelines_core::{CareerGameType, LeagueTier, Position};
+use icelines_domain_kit::teams::Position;
+use icelines_query_contract::career_history::{CareerGameType, LeagueTier};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 

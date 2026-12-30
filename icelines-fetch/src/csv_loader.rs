@@ -1,6 +1,8 @@
 use crate::error::FetchError;
-pub use icelines_sources::yahoo_eligibility::YahooEligibility;
-use icelines_sources::yahoo_eligibility::{parse_yahoo_eligibility_csv, YahooEligibilityCsvError};
+pub use icelines_source_contract::yahoo_eligibility::YahooEligibility;
+use icelines_source_contract::yahoo_eligibility::{
+    parse_yahoo_eligibility_csv, YahooEligibilityCsvError,
+};
 use std::path::Path;
 
 /// Load position eligibility from a Yahoo Fantasy Hockey CSV export.

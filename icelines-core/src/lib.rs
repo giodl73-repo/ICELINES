@@ -1,14 +1,15 @@
 #![deny(unsafe_code)]
 
-/// Current NHL season identifier — update each October.
-/// Format: YYYYZZZZ where YYYY = start year, ZZZZ = end year.
-pub const CURRENT_SEASON: u32 = 20_262_027;
-pub const CURRENT_SEASON_STR: &str = "20262027";
+pub use icelines_domain_kit::season::{CURRENT_SEASON, CURRENT_SEASON_STR};
 
 pub mod analytics_cache;
 pub mod career_history;
+pub mod center_lines;
 pub mod contract;
 pub mod cross_team;
+pub mod date_range;
+pub mod deployment_audit;
+pub mod deployment_history;
 pub mod depth_chart;
 pub mod entity;
 pub mod error;
@@ -22,21 +23,29 @@ pub mod identity;
 pub mod live_game;
 pub mod model;
 pub mod name;
+pub mod observed_units;
+pub mod player_line_history;
 pub mod playoff_run;
 pub mod position;
 pub mod position_profile;
 pub mod projection;
+pub mod query_provider;
+pub mod roster_budget;
 pub mod roster_shape;
 pub mod scheme;
 pub mod scoring;
 pub mod season_read;
 pub mod season_stats;
 pub mod series_momentum;
+pub mod shift_html;
 pub mod signal_metrics;
 pub mod source_facts;
+pub mod source_normalization;
+mod site_projection;
 pub mod sparse_season;
 pub mod stats_catalog;
 pub mod stats_repository;
+pub mod team_deployment_history;
 pub mod teams;
 pub mod timeframe;
 pub mod transactions;

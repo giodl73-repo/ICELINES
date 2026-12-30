@@ -9,18 +9,24 @@
 //! both can run from the same snapshot store. Hart.4 sub-phases migrate
 //! consumers commit-by-commit; Hart.5 deletes the legacy path.
 
-use icelines_data::{
+use icelines_domain_kit::source_normalization::{
     build_goalie_identity, build_goalie_season_stats, build_identity, build_skater_stats,
+    NormalizationError,
 };
 use std::collections::HashMap;
 
-use icelines_core::contract::PlayerContract;
-use icelines_core::identity::{PlayerBio, PlayerId, PlayerIdentity};
-use icelines_core::model::{Position, Season, TeamAbbr};
-use icelines_core::season_stats::{SeasonStatsBuildError, SeasonType};
-use icelines_core::stats_catalog::{ReportKind, Tier1ReportFile, Tier1Row, TIER1_REPORTS};
-use icelines_core::stats_repository::{RepoError, StatsRepository};
-use icelines_sources::bundled_artifact::parse_tier1_report;
+use icelines_query_contract::player_contract::PlayerContract;
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::name::normalize_name;
+use icelines_domain_kit::player_identity::{PlayerBio, PlayerIdentity};
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::{SeasonStatsBuildError, SeasonType};
+use icelines_domain_kit::teams::{Position, TeamAbbr};
+use icelines_query_contract::career_history::{CareerStatsProvider, CareerStatsSink};
+use icelines_query_contract::stats_catalog::{ReportKind, Tier1ReportFile, TIER1_REPORTS};
+use icelines_source_contract::Tier1Row;
+use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
+use icelines_source_contract::bundled_artifact::parse_tier1_report;
 use serde::de::DeserializeOwned;
 use thiserror::Error;
 
@@ -96,10 +102,10 @@ pub enum LoadError {
     // I/O-vs-Parse-vs-NotBundled error fidelity.
 }
 
-impl From<icelines_data::NormalizationError> for LoadError {
-    fn from(error: icelines_data::NormalizationError) -> Self {
+impl From<NormalizationError> for LoadError {
+    fn from(error: NormalizationError) -> Self {
         match error {
-            icelines_data::NormalizationError::SeasonStatsBuild { player_id, source } => {
+            NormalizationError::SeasonStatsBuild { player_id, source } => {
                 Self::SeasonStatsBuild { player_id, source }
             }
         }
@@ -240,13 +246,18 @@ mod missing_source_tests {
     }
 }
 
-/// Result of populating a `StatsRepository` from one (season, type)
+#[cfg(any(test, feature = "repository-compat"))]
+pub(crate) mod repository_compat;
+#[cfg(any(test, feature = "repository-compat"))]
+pub use repository_compat::{load_into_repo, LoadOutcome};
+
+/// Result of populating a statistics destination from one (season, type)
 /// load. `missing` is empty for a clean load; non-empty entries identify
 /// specific tiers that didn't materialize. `missing_files` is a
 /// finer-grained diagnostic — file names attempted but not found.
 #[derive(Debug)]
-pub struct LoadOutcome {
-    pub repo: StatsRepository,
+pub struct StatsLoadOutcome<S> {
+    pub repo: S,
     pub missing: Vec<MissingSource>,
     pub missing_files: Vec<String>,
     pub fetched_at: String,
@@ -254,7 +265,7 @@ pub struct LoadOutcome {
 
 // ── Loader ──────────────────────────────────────────────────────────────────
 
-/// Populate a fresh `StatsRepository` for the given (season, type).
+/// Populate a fresh caller-provided statistics destination for the given season and type.
 ///
 /// Source order:
 /// - bios + stats: snapshot first, bundled fallback (the existing
@@ -268,11 +279,15 @@ pub struct LoadOutcome {
 /// the parallel `load_playoff_*_with_fallback` chain (Hart.6.2).
 /// Empty playoff bios surfaces as `MissingBundle { season_type: Playoff }`
 /// per Forge F4. Cross-season rows surface as `SeasonIdMismatch`.
-pub fn load_into_repo(
+pub fn load_stats_with<S: RosterStatsSink>(
     season: Season,
     season_type: SeasonType,
     store: &SnapshotStore,
-) -> Result<LoadOutcome, LoadError> {
+    create_sink: impl FnOnce() -> S,
+) -> Result<StatsLoadOutcome<S>, LoadError>
+where
+    LoadError: From<S::Error>,
+{
     let season_str = season.as_str();
 
     // Schema-version gate (DI-28 / Lindsay L.1.3). Missing _meta.json
@@ -440,7 +455,11 @@ pub fn load_into_repo(
                 &season_str,
             )
             .or_else(|_| {
-                store.read_tier::<Vec<SkaterRealtime>>(&SnapshotTier::Realtime, "realtime.json")
+                store.read_tier_for_season::<Vec<SkaterRealtime>>(
+                    &SnapshotTier::Realtime,
+                    "realtime.json",
+                    &season_str,
+                )
             })
             .unwrap_or_default(),
         SeasonType::Playoff => Vec::new(),
@@ -537,12 +556,7 @@ pub fn load_into_repo(
 
     // ── Populate repository ─────────────────────────────────────────────────
 
-    // Gaps.2/3 — bump the LRU cap to 80 windows so a downstream lazy
-    // career fan-out doesn't evict the active season (38 historical
-    // seasons × 2 types ≈ 76 windows + active = 77; cap of 80 gives
-    // headroom). Memory cost is bounded by actual rows inserted —
-    // single-player career windows hold ~1 row each.
-    let mut repo = StatsRepository::with_lru_cap(80);
+    let mut repo = create_sink();
 
     // 1. Skater identities + stats.
     for bio in &bios_dedup {
@@ -555,7 +569,7 @@ pub fn load_into_repo(
         }
         let pid = PlayerId(bio.player_id);
         let identity = build_identity(pid, bio);
-        repo.upsert_identity(identity)?;
+        repo.write_identity(identity)?;
 
         let stats_row = stats_idx.get(&bio.player_id).copied();
         let realtime_row = realtime_idx.get(&bio.player_id).copied();
@@ -572,10 +586,10 @@ pub fn load_into_repo(
             time_on_ice_row,
             mp_row,
         )?;
-        repo.upsert_stats(stats)?;
+        repo.write_season(stats)?;
 
         if let Some(c) = contracts_idx.get(&bio.player_id) {
-            repo.upsert_contract(pid, build_contract(c));
+            repo.write_contract(pid, build_contract(c));
         }
     }
 
@@ -584,13 +598,13 @@ pub fn load_into_repo(
         let pid = PlayerId(g.player_id);
         // A goalie's identity may already exist from contracts; insert
         // bare-bones identity if not.
-        if repo.identity(pid).is_none() {
-            repo.upsert_identity(build_goalie_identity(g))?;
+        if !repo.has_identity(pid) {
+            repo.write_identity(build_goalie_identity(g))?;
         }
         let stats = build_goalie_season_stats(pid, season, season_type, g)?;
-        repo.upsert_stats(stats)?;
+        repo.write_season(stats)?;
         if let Some(c) = contracts_idx.get(&g.player_id) {
-            repo.upsert_contract(pid, build_contract(c));
+            repo.write_contract(pid, build_contract(c));
         }
     }
 
@@ -615,11 +629,11 @@ pub fn load_into_repo(
                 .chain(&roster.defensemen)
                 .chain(&roster.goalies)
                 .map(|player| PlayerId(player.id));
-            repo.set_current_roster(TeamAbbr(team.to_owned()), season, season_type, player_ids);
+            repo.write_current_roster(TeamAbbr(team.to_owned()), season, season_type, player_ids);
         }
     }
 
-    Ok(LoadOutcome {
+    Ok(StatsLoadOutcome {
         repo,
         missing,
         missing_files,
@@ -743,13 +757,13 @@ where
 /// [`find_player_candidates`] which returns all matching pids.
 pub fn resolve_player_id_by_name(name: &str) -> Option<u32> {
     use crate::bundled;
-    let needle = icelines_core::name::normalize_name(name);
+    let needle = normalize_name(name);
 
     // Skater bios first.
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(bios) = bundled::get_bios(season_id) {
             if let Some(bio) = bios.iter().find(|b| {
-                icelines_core::name::normalize_name(&b.skater_full_name).contains(&needle)
+                normalize_name(&b.skater_full_name).contains(&needle)
             }) {
                 return Some(bio.player_id);
             }
@@ -759,7 +773,7 @@ pub fn resolve_player_id_by_name(name: &str) -> Option<u32> {
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(goalies) = bundled::get_goalie_stats(season_id) {
             if let Some(g) = goalies.iter().find(|g| {
-                icelines_core::name::normalize_name(&g.goalie_full_name).contains(&needle)
+                normalize_name(&g.goalie_full_name).contains(&needle)
             }) {
                 return Some(g.player_id);
             }
@@ -768,23 +782,23 @@ pub fn resolve_player_id_by_name(name: &str) -> Option<u32> {
     None
 }
 
-/// Phase Lady Byng (LB.3) — one match candidate from a bundled-bio
-/// name search. Carries enough context for a disambiguation prompt
-/// when more than one match exists.
-#[derive(Debug, Clone)]
-pub struct PlayerCandidate {
-    pub pid: u32,
-    pub full_name: String,
-    /// Most recent team abbreviation seen for this pid in the bundle
-    /// scan. `None` if no team data was carried (rare; goalies' summary
-    /// rows always have it).
-    pub last_team: Option<String>,
-    /// Most recent season YYYYZZZZ id this pid was seen in.
-    pub last_season: Option<u32>,
-    /// True if the candidate came from goalie-summary rows (vs skater
-    /// bios). Both lookups run; this flag tells the caller whether
-    /// to dispatch GoalieDetailById vs PlayerById when resolving.
-    pub is_goalie: bool,
+pub use icelines_query_contract::player_directory::PlayerCandidate;
+
+/// Directory backed by the bundled bios and goalie summaries.
+pub struct BundledPlayerDirectory;
+
+impl icelines_query_contract::player_directory::PlayerDirectory for BundledPlayerDirectory {
+    fn candidates(&self, name: &str) -> Vec<PlayerCandidate> {
+        find_player_candidates(name)
+    }
+
+    fn candidate_by_id(&self, pid: u32) -> Option<PlayerCandidate> {
+        find_player_candidate_by_id(pid)
+    }
+
+    fn first_named_id(&self, name: &str) -> Option<u32> {
+        resolve_player_id_by_name(name)
+    }
 }
 
 /// Walk bundled bios newest-first and return EVERY pid whose normalized
@@ -799,7 +813,7 @@ pub fn find_player_candidates(name: &str) -> Vec<PlayerCandidate> {
     use crate::bundled;
     use std::collections::HashMap;
 
-    let needle = icelines_core::name::normalize_name(name);
+    let needle = normalize_name(name);
     if needle.is_empty() {
         return Vec::new();
     }
@@ -812,7 +826,7 @@ pub fn find_player_candidates(name: &str) -> Vec<PlayerCandidate> {
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(bios) = bundled::get_bios(season_id) {
             for bio in bios.iter() {
-                if !icelines_core::name::normalize_name(&bio.skater_full_name).contains(&needle) {
+                if !normalize_name(&bio.skater_full_name).contains(&needle) {
                     continue;
                 }
                 by_pid
@@ -833,7 +847,7 @@ pub fn find_player_candidates(name: &str) -> Vec<PlayerCandidate> {
     for season_id in bundled::BUNDLED_SEASONS {
         if let Some(goalies) = bundled::get_goalie_stats(season_id) {
             for g in goalies.iter() {
-                if !icelines_core::name::normalize_name(&g.goalie_full_name).contains(&needle) {
+                if !normalize_name(&g.goalie_full_name).contains(&needle) {
                     continue;
                 }
                 let primary_team = g
@@ -936,13 +950,42 @@ pub fn find_player_candidate_by_id(pid: u32) -> Option<PlayerCandidate> {
 /// Doesn't touch realtime / moneypuck — those are snapshot-only and
 /// not bundled. Career-table consumers handle missing realtime via the
 /// per-season `Option<&SkaterRealtime>` already.
-pub fn load_player_career_into_repo(
-    repo: &mut StatsRepository,
+pub fn load_player_career_into_repo<S: CareerStatsSink + ?Sized>(
+    repo: &mut S,
     pid: PlayerId,
-) -> Result<usize, LoadError> {
+) -> Result<usize, LoadError>
+where
+    LoadError: From<S::Error>,
+{
+    let store = crate::snapshot::SnapshotStore::new(crate::snapshot::SnapshotStore::default_root());
+    load_player_career_into_repo_with_store(repo, pid, &store)
+}
+
+/// Reads the bundled career and default local snapshot store.
+pub struct LocalCareerStats;
+
+impl CareerStatsProvider<RepoError> for LocalCareerStats {
+    fn hydrate(
+        &self,
+        sink: &mut dyn CareerStatsSink<Error = RepoError>,
+        id: PlayerId,
+    ) -> anyhow::Result<usize> {
+        Ok(load_player_career_into_repo(sink, id)?)
+    }
+}
+
+/// Career fan-out using an explicitly selected local store (including in tests).
+pub fn load_player_career_into_repo_with_store<S: CareerStatsSink + ?Sized>(
+    repo: &mut S,
+    pid: PlayerId,
+    store: &crate::snapshot::SnapshotStore,
+) -> Result<usize, LoadError>
+where
+    LoadError: From<S::Error>,
+{
     use crate::bundled;
-    use crate::snapshot::{SnapshotStore, SnapshotTier};
-    use icelines_core::season_stats::SeasonType;
+    use crate::snapshot::SnapshotTier;
+    use icelines_domain_kit::season_stats::SeasonType;
 
     let mut inserted = 0usize;
     // Identity merge across many seasons trips `LikelyIdReissue` when
@@ -951,7 +994,7 @@ pub fn load_player_career_into_repo(
     // season, regular bios to first regular season — they won't match
     // for any player). The fan-out only needs ONE identity row; subsequent
     // seasons write stats directly. Track first-success per pid here.
-    let mut identity_inserted = repo.identity(pid).is_some();
+    let mut identity_inserted = repo.has_identity(pid);
 
     // Realtime data lives in the snapshot store (not bundled). Cache
     // per-season reads so fanning out across 38 seasons doesn't
@@ -960,7 +1003,6 @@ pub fn load_player_career_into_repo(
     // the fan-out passed None and overwrote the active-season row
     // that DID have realtime loaded. Fix: read snapshot realtime per
     // season (where it exists) and merge it into the upsert.
-    let store = SnapshotStore::new(SnapshotStore::default_root());
     let mut realtime_cache: std::collections::HashMap<&'static str, Vec<SkaterRealtime>> =
         std::collections::HashMap::new();
 
@@ -970,6 +1012,30 @@ pub fn load_player_career_into_repo(
             Err(_) => continue,
         };
         let season = Season(season_u32);
+
+        // Goalies use their own summary species. Previously this function only
+        // loaded skaters despite being called by historical goalie consumers.
+        let mut found_goalie = false;
+        for (ty, rows) in [
+            (SeasonType::Regular, bundled::get_goalie_stats(season_id)),
+            (
+                SeasonType::Playoff,
+                bundled::get_playoff_goalie_stats(season_id),
+            ),
+        ] {
+            if let Some(g) = rows.and_then(|rows| rows.into_iter().find(|g| g.player_id == pid.0)) {
+                if !identity_inserted {
+                    repo.write_identity(build_goalie_identity(&g))?;
+                    identity_inserted = true;
+                }
+                repo.write_season(build_goalie_season_stats(pid, season, ty, &g)?)?;
+                inserted += 1;
+                found_goalie = true;
+            }
+        }
+        if found_goalie {
+            continue;
+        }
 
         // Lazy-resolve realtime for this season once.
         let realtime_for_season: &Vec<SkaterRealtime> =
@@ -993,7 +1059,7 @@ pub fn load_player_career_into_repo(
                 };
                 if !identity_inserted {
                     let identity = build_identity(pid, bio);
-                    repo.upsert_identity(identity)?;
+                    repo.write_identity(identity)?;
                     identity_inserted = true;
                 }
 
@@ -1010,7 +1076,7 @@ pub fn load_player_career_into_repo(
                     None,
                     None,
                 )?;
-                repo.upsert_stats(stats)?;
+                repo.write_season(stats)?;
                 inserted += 1;
             }
         }
@@ -1024,7 +1090,7 @@ pub fn load_player_career_into_repo(
                 };
                 if !identity_inserted {
                     let identity = build_identity(pid, bio);
-                    repo.upsert_identity(identity)?;
+                    repo.write_identity(identity)?;
                     identity_inserted = true;
                 }
 
@@ -1062,7 +1128,7 @@ pub fn load_player_career_into_repo(
                     None,
                     None,
                 )?;
-                repo.upsert_stats(stats)?;
+                repo.write_season(stats)?;
                 inserted += 1;
             }
         }
@@ -1102,7 +1168,7 @@ pub fn load_player_career_into_repo(
 /// `full_name`) are preserved from the input identity.
 pub fn merge_goalie_bios_into_identity(
     base: &PlayerIdentity,
-    bios: &icelines_core::season_stats::GoalieBios,
+    bios: &icelines_domain_kit::season_stats::GoalieBios,
 ) -> PlayerIdentity {
     PlayerIdentity {
         id: base.id,
@@ -1618,7 +1684,7 @@ mod tests {
 
     #[test]
     fn l0_lindsay_merge_goalie_bios_full_data_path() {
-        use icelines_core::season_stats::GoalieBios;
+        use icelines_domain_kit::season_stats::GoalieBios;
         let base = PlayerIdentity {
             id: PlayerId(8476434),
             full_name: "Bob Goalie".into(),
@@ -1665,7 +1731,7 @@ mod tests {
 
     #[test]
     fn l0_lindsay_merge_goalie_bios_pre_1979_undrafted_drops_non_numeric() {
-        use icelines_core::season_stats::GoalieBios;
+        use icelines_domain_kit::season_stats::GoalieBios;
         let base = PlayerIdentity {
             id: PlayerId(8400000),
             full_name: "Old Goalie".into(),
@@ -1691,7 +1757,7 @@ mod tests {
 
     #[test]
     fn l0_lindsay_merge_goalie_bios_falls_back_to_base_when_field_absent() {
-        use icelines_core::season_stats::GoalieBios;
+        use icelines_domain_kit::season_stats::GoalieBios;
         let base = PlayerIdentity {
             id: PlayerId(8400000),
             full_name: "Base Goalie".into(),

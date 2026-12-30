@@ -4,12 +4,12 @@ use askama::Template;
 use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    CompareView, MetricCell, MetricValue, PlayerCardView, PlayerCareerSummary, SimilarPlayersView,
-};
+use icelines_domain_kit::{identity::PlayerId, metrics::{MetricCell, MetricValue}};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::compare::CompareView;
+use icelines_query_contract::player_card::{PlayerCardView, PlayerCareerSummary};
+use icelines_query_contract::player_similarity::SimilarPlayersView;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]
@@ -253,14 +253,14 @@ async fn build_compare_result(state: &WebState, q: &CompareQuery) -> CompareResu
         let mut repo = state.repo.write().await;
         for id in [a_id, b_id].into_iter().flatten() {
             let _ =
-                icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, PlayerId(id));
+                state.career_stats().hydrate(&mut *repo, PlayerId(id));
         }
     }
 
     let compare_view = {
         let repo = state.repo.read().await;
         CompareView::from_repository(
-            &repo,
+            &*repo,
             a_id.map(PlayerId),
             b_id.map(PlayerId),
             season,

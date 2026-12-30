@@ -1,10 +1,11 @@
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{PlayerAwardsView, ViewContext, ViewWindow};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::player_awards::PlayerAwardsView;
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 
 pub async fn get_player_awards(
     State(state): State<crate::WebState>,
@@ -42,7 +43,7 @@ async fn build_awards_view(
     let pid = PlayerId(id);
     {
         let mut repo = state.repo.write().await;
-        if let Err(e) = icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, pid) {
+        if let Err(e) = state.career_stats().hydrate(&mut *repo, pid) {
             eprintln!("warn: awards career fan-out for pid={id} failed: {e}");
         }
     }
@@ -62,8 +63,8 @@ async fn build_awards_view(
         }
     };
 
-    let view = super::nhl_client()
-        .fetch_player_awards(id, &player_name, context)
+    let view = state.awards()
+        .player_awards(id, &player_name, context)
         .await
         .map_err(|err| {
             crate::api::json_error_meta(
@@ -71,7 +72,7 @@ async fn build_awards_view(
                 "player-awards",
                 serde_json::json!({ "player_id": id }),
                 serde_json::json!({}),
-                err.to_string(),
+                err,
             )
         })?;
     Ok((active_label, view))

@@ -6,14 +6,16 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{Datelike, NaiveDate};
-use icelines_core::{
+use icelines_domain_kit::ahl_affiliate::{
+    AhlAffiliationCatalogView, AHL_AFFILIATION_CATALOG_SCHEMA,
+};
+use icelines_query_contract::prospect_study::{
     build_prospect_development_study, build_prospect_discovery_board,
-    build_prospect_goalie_development_study, AhlAffiliationCatalogView, ProspectAvailabilityStatus,
+    build_prospect_goalie_development_study, ProspectAvailabilityStatus,
     ProspectDevelopmentSeasonInput, ProspectDevelopmentStudyConfig, ProspectDevelopmentStudyView,
     ProspectDiscoveryBoardView, ProspectGoalieDevelopmentSeasonInput,
     ProspectGoalieDevelopmentStudyConfig, ProspectGoalieDevelopmentStudyInput,
     ProspectGoalieDevelopmentStudyView, ProspectOpportunityStatus, ProspectStudyEvidenceInput,
-    AHL_AFFILIATION_CATALOG_SCHEMA,
 };
 use serde::{Deserialize, Serialize};
 
@@ -350,7 +352,7 @@ pub fn build_prospect_league_context_draft(
         let normalized_names = candidate
             .names
             .iter()
-            .map(|name| icelines_core::normalize_name(name))
+            .map(|name| icelines_domain_kit::name::normalize_name(name))
             .collect::<BTreeSet<_>>();
         if normalized_names.len() != 1 || candidate.birth_dates.len() > 1 {
             return Err(format!(
@@ -593,8 +595,8 @@ pub fn build_prospect_league_discovery(
             continue;
         };
         if player_identities.iter().any(|identity| {
-            icelines_core::normalize_name(&identity.display_name)
-                != icelines_core::normalize_name(&player.player)
+            icelines_domain_kit::name::normalize_name(&identity.display_name)
+                != icelines_domain_kit::name::normalize_name(&player.player)
         }) {
             return Err(format!(
                 "reviewed AHL identity name conflicts with context for player {}",
@@ -788,7 +790,7 @@ pub fn build_prospect_league_discovery(
             )
             .collect();
         studies.push(build_prospect_development_study(
-            icelines_core::ProspectDevelopmentStudyInput {
+            icelines_query_contract::prospect_study::ProspectDevelopmentStudyInput {
                 player_id: player.player_id,
                 player: player.player,
                 organization: player.organization,
@@ -1058,7 +1060,7 @@ mod tests {
         assert_eq!(discovery.studies.len(), 1);
         assert_eq!(
             discovery.studies[0].trajectory,
-            icelines_core::ProspectTrajectory::Insufficient
+            icelines_query_contract::prospect_study::ProspectTrajectory::Insufficient
         );
         assert!((discovery.studies[0].workload_confidence - 0.35).abs() < 1e-9);
         assert!(discovery.excluded.is_empty());
@@ -1142,7 +1144,7 @@ mod tests {
         assert_eq!(view.goalie_studies[0].player_id, 30);
         assert_eq!(
             view.goalie_studies[0].trajectory,
-            icelines_core::ProspectTrajectory::Rising
+            icelines_query_contract::prospect_study::ProspectTrajectory::Rising
         );
         assert!(view.goalie_studies[0].seasons[1].save_percentage > 0.913);
     }
@@ -1174,7 +1176,7 @@ mod tests {
         assert_eq!(view.studies[0].seasons[0].season, 20252026);
         assert_eq!(
             view.studies[0].trajectory,
-            icelines_core::ProspectTrajectory::Insufficient
+            icelines_query_contract::prospect_study::ProspectTrajectory::Insufficient
         );
         assert!((view.studies[0].workload_confidence - 0.35).abs() < 1e-9);
     }

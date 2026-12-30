@@ -3,7 +3,9 @@ use axum::http::{Request, StatusCode};
 use chrono::{TimeZone, Utc};
 use icelines_core::{parse_card_document, CardDocumentView, CANONICAL_TEAMS};
 use icelines_fetch::CardPublicationStore;
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use std::sync::Arc;
 use tower::util::ServiceExt;
 
@@ -240,14 +242,23 @@ async fn player_line_matchup_route_prefers_the_published_catalog() {
     .unwrap();
     published.title = "Published Matchup".to_owned();
     published = published.seal().unwrap();
-    CardPublicationStore::under_data_root(directory.path())
+    let store = CardPublicationStore::under_data_root(directory.path());
+    store
         .publish(
             &published,
             Utc.with_ymd_and_hms(2026, 10, 10, 18, 0, 0).unwrap(),
         )
         .unwrap();
     let state = WebState {
-        card_data_root: Arc::new(Some(directory.path().to_path_buf())),
+        leaderboard_query: None,
+        transaction_provider: None,
+        game_boxscore_provider: None,
+        streak_provider: None,
+        player_directory: None,
+        career_cohort_provider: None,
+        calendar_provider: None,
+        date_range_provider: None,
+        matchup_card_reader: Some(Arc::new(store)),
         ..WebState::new()
     };
     let response = router(state)
@@ -278,6 +289,14 @@ async fn player_line_matchup_route_fails_closed_on_a_corrupt_catalog() {
     std::fs::create_dir_all(&cards).unwrap();
     std::fs::write(cards.join("catalog.json"), b"{}").unwrap();
     let state = WebState {
+        leaderboard_query: None,
+        transaction_provider: None,
+        game_boxscore_provider: None,
+        streak_provider: None,
+        player_directory: None,
+        career_cohort_provider: None,
+        calendar_provider: None,
+        date_range_provider: None,
         card_data_root: Arc::new(Some(directory.path().to_path_buf())),
         ..WebState::new()
     };

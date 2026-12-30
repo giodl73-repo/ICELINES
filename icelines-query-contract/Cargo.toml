@@ -1,0 +1,23 @@
+[package]
+name = "icelines-query-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[package.metadata.bick]
+role = "contract"
+
+[dependencies]
+icelines-domain-kit = { path = "../icelines-domain-kit" }
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
+anyhow.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+csv.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 
-pub use icelines_sources::nhl::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
+pub use icelines_source_contract::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
 
 pub const SHIFT_OVERLAP_SCHEMA: &str = "nhl_shift_overlap.v1";
 pub const SHIFT_CHART_SOURCE: &str = "NHL stats REST /shiftcharts";

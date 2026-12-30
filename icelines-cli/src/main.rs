@@ -8,6 +8,7 @@ mod event_stream;
 pub mod fantasy_db;
 mod favorites_view;
 mod render;
+mod repository;
 mod start_slug;
 #[cfg(test)]
 mod test_utils;
@@ -142,6 +143,239 @@ fn should_auto_setup(
 
 async fn dispatch(cli: Cli, cfg: Config) -> anyhow::Result<()> {
     match cli.command {
+        Commands::AnalyzeGoal {
+            target,
+            game_id,
+            event_id,
+            output_dir,
+            offline_dir,
+            data_root,
+        } => {
+            commands::goal_analysis::run(
+                target,
+                game_id,
+                event_id,
+                output_dir,
+                offline_dir,
+                data_root,
+            )
+            .await?;
+        }
+        Commands::ProfilePuckPlay {
+            season,
+            team,
+            cache_dir,
+            output_dir,
+            offline,
+        } => {
+            let result = icelines_fetch::rinkcraft_stat_refresh::puck::refresh(
+                icelines_fetch::rinkcraft_stat_refresh::puck::Request {
+                    season,
+                    teams: team,
+                    cache_dir,
+                    output_dir,
+                    offline: offline || !config::live_feeds_enabled(),
+                },
+            )
+            .await
+            .map_err(anyhow::Error::msg)?;
+            println!("{}", serde_json::to_string_pretty(&result)?);
+        }
+        Commands::ProfileCalibrate {
+            focus,
+            season,
+            catalog,
+            season_package,
+            output_dir,
+        } => {
+            commands::profile_calibrate::run(
+                &catalog,
+                &season_package,
+                season,
+                &output_dir,
+                &focus,
+            )?;
+        }
+        Commands::ProfileDefendingRecords {
+            season,
+            catalog,
+            season_summary,
+            captured_at,
+            output_dir,
+        } => {
+            commands::profile_defending_records::run(
+                &catalog,
+                season,
+                &season_summary,
+                &captured_at,
+                &output_dir,
+            )?;
+        }
+        Commands::ProfileShotMethods {season,catalog,game_cache_dir,output_dir} => commands::profile_shot_methods::run(&catalog,season,&game_cache_dir,&output_dir)?,
+        Commands::ProfileUnitLinks {season,catalog,game_cache_dir,shift_manifest,output_dir} => commands::profile_pressure_exposure::units(&catalog,season,&game_cache_dir,&shift_manifest,&output_dir)?,
+        Commands::ProfilePressureExposure {season,catalog,game_cache_dir,shift_manifest,output_dir} => commands::profile_pressure_exposure::run(&catalog,season,&game_cache_dir,&shift_manifest,&output_dir)?,
+        Commands::ProfileRecords {
+            season,
+            catalog,
+            output_dir,
+            game_cache_dir,
+        } => commands::profile_records::run(&catalog, season, &output_dir, game_cache_dir.as_deref())?,
+        Commands::ProfileCalibrationInputs {
+            season,
+            cache_dir,
+            output_dir,
+            offline,
+        } => {
+            let result = icelines_fetch::rinkcraft_stat_refresh::calibration::capture(
+                icelines_fetch::rinkcraft_stat_refresh::calibration::Request {
+                    season,
+                    cache_dir,
+                    output_dir,
+                    offline: offline || !config::live_feeds_enabled(),
+                },
+            )
+            .await
+            .map_err(anyhow::Error::msg)?;
+            println!("{}", serde_json::to_string_pretty(&result)?);
+        }
+        Commands::ProfileCarryover {
+            reports,
+            output_dir,
+        } => {
+            commands::profile_calibrate::carryover(&reports, &output_dir)?;
+        }
+        Commands::ProfileRefresh {
+            season,
+            kind,
+            cache_dir,
+            output_dir,
+            previous_catalog,
+            edge_captures,
+            game_cache_dir,
+            offline,
+        } => {
+            let result = icelines_fetch::rinkcraft_stat_refresh::refresh(
+                icelines_fetch::rinkcraft_stat_refresh::Request {
+                    season,
+                    kind,
+                    cache_dir,
+                    output_dir,
+                    previous_catalog,
+                    edge_captures,
+                    game_cache_dir,
+                    offline: offline || !config::live_feeds_enabled(),
+                },
+            )
+            .await
+            .map_err(anyhow::Error::msg)?;
+            println!("{}", serde_json::to_string_pretty(&result)?);
+        }
+        Commands::ProfileAssess {
+            history,
+            player,
+            first_season,
+            last_season,
+        } => {
+            for season in [first_season, last_season].into_iter().flatten() {
+                let year = season / 10000;
+                anyhow::ensure!(
+                    (1900..=2200).contains(&year) && season % 10000 == year + 1,
+                    "season bounds must use YYYYZZZZ, for example 20242025"
+                );
+            }
+            let history = icelines_fetch::rinkcraft_history::load(&history)?;
+            let card = history
+                .card(player, first_season, last_season)
+                .map_err(anyhow::Error::msg)?;
+            println!("{}", serde_json::to_string_pretty(&card)?);
+        }
+        Commands::ProfileHistory { catalog } => {
+            let mut text = Vec::new();
+            let mut frames = Vec::new();
+            for path in catalog {
+                frames.push(icelines_fetch::rinkcraft_numbers::load_catalog(&path)?);
+                text.push(std::fs::read_to_string(path)?);
+            }
+            let h = icelines_core::view_model::rinkcraft_history::NumericalHistory {
+                finishing_research: None,
+                schema: icelines_core::view_model::rinkcraft_history::SCHEMA.into(),
+                catalogs: frames,
+            };
+            h.validate().map_err(anyhow::Error::msg)?;
+            let raw = text
+                .iter()
+                .map(|s| serde_json::value::RawValue::from_string(s.clone()))
+                .collect::<Result<Vec<_>, _>>()?;
+            #[derive(serde::Serialize)]
+            struct Archive<'a> {
+                schema: &'a str,
+                catalogs: Vec<Box<serde_json::value::RawValue>>,
+            }
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&Archive {
+                    schema: &h.schema,
+                    catalogs: raw
+                })?
+            );
+        }
+        Commands::ProfileStyle {
+            numbers,
+            edge_captures,
+        } => {
+            let mut catalog = icelines_fetch::rinkcraft_numbers::load_catalog(&numbers)?;
+            icelines_fetch::rinkcraft_style::enrich_from_capture_dir(&mut catalog, &edge_captures)?;
+            // Preserve original numeric tokens; only add the style projection.
+            type RawObject = std::collections::BTreeMap<String, Box<serde_json::value::RawValue>>;
+            let mut root: RawObject = serde_json::from_str(&std::fs::read_to_string(&numbers)?)?;
+            let mut profiles: Vec<RawObject> = serde_json::from_str(root["profiles"].get())?;
+            anyhow::ensure!(
+                profiles.len() == catalog.profiles.len(),
+                "profile count changed during enrichment"
+            );
+            for (raw, profile) in profiles.iter_mut().zip(&catalog.profiles) {
+                anyhow::ensure!(
+                    serde_json::from_str::<u32>(raw["player_id"].get())? == profile.player_id,
+                    "profile identity changed during enrichment"
+                );
+                raw.insert(
+                    "style_evidence".into(),
+                    serde_json::value::to_raw_value(&profile.style_evidence)?,
+                );
+            }
+            root.insert(
+                "profiles".into(),
+                serde_json::value::to_raw_value(&profiles)?,
+            );
+            println!("{}", serde_json::to_string_pretty(&root)?);
+        }
+        Commands::ProfileNumbers {
+            season,
+            skaters,
+            goalies,
+            player,
+        } => {
+            let view = icelines_fetch::rinkcraft_numbers::from_csv_files(
+                &skaters, &goalies, season, &player,
+            )?;
+            println!("{}", serde_json::to_string_pretty(&view)?);
+        }
+        Commands::Profile {
+            player,
+            first_season,
+            last_season,
+            season_type,
+            json,
+        } => {
+            commands::profile::run(
+                player,
+                first_season,
+                last_season,
+                season_type.to_core(),
+                json,
+            )
+            .await?;
+        }
         // ── Phase 1 implemented commands ──────────────────────────────────────
         Commands::Fetch(sub) => {
             commands::fetch::run(sub).await?;
@@ -925,7 +1159,59 @@ async fn dispatch(cli: Cli, cfg: Config) -> anyhow::Result<()> {
         Commands::Dashboard => tui::run_tui(tui::RunTuiOpts::home()).await?,
         Commands::Data(sub) => commands::data::run(sub).await?,
         Commands::Query(sub) => match sub {
+            QuerySubcommand::DateRange {
+                then_by,
+                team,
+                date_from,
+                date_to,
+                season_type,
+                pos,
+                roster,
+                sort,
+                order,
+                refresh,
+                json,
+                csv,
+                out,
+            } => {
+                let query = icelines_fetch::date_range::DateRangeQuery {
+                    team: team.to_ascii_uppercase(),
+                    date_from,
+                    date_to,
+                    game_type: if season_type.to_core()
+                        == icelines_core::season_stats::SeasonType::Regular
+                    {
+                        2
+                    } else {
+                        3
+                    },
+                };
+                commands::query_date_range::run(
+                    &cfg,
+                    query,
+                    &icelines_query_contract::date_range_report::ScoringFilter {
+                        then_by: then_by.join(","),
+                        position: pos.unwrap_or_default(),
+                        roster_scope: roster,
+                        sort,
+                        order,
+                    },
+                    refresh,
+                    json,
+                    json,
+                    csv,
+                    None,
+                    out.as_deref(),
+                )
+                .await?;
+            }
             QuerySubcommand::Leaders {
+                date_from,
+                date_to,
+                refresh,
+                roster,
+                order,
+                then_by,
                 pos,
                 team,
                 age_min,
@@ -965,6 +1251,53 @@ async fn dispatch(cli: Cli, cfg: Config) -> anyhow::Result<()> {
                 playoff,
                 explain,
             } => {
+                if let (Some(date_from), Some(date_to)) = (date_from, date_to) {
+                    anyhow::ensure!(!explain && !percentiles && !ufa && !rfa && !elc && expiry_year.is_none() && filters.is_empty()
+                        && age_min.is_none() && age_max.is_none() && nationality.is_none() && draft_year.is_none() && round.is_none()
+                        && draft_pick_max.is_none() && !undrafted && !rookie && handedness.is_none() && ppg_min.is_none()
+                        && gp_min.is_none() && gp_max.is_none() && toi_min.is_none() && plus_minus_min.is_none() && shots_pg_min.is_none() && birth_province.is_none(),
+                        "date windows currently support team, position, roster membership and scoring sorts; other constraints are not yet available for per-game evidence");
+                    let query = icelines_fetch::date_range::DateRangeQuery {
+                        team: team
+                            .context("--team is required with date bounds")?
+                            .to_ascii_uppercase(),
+                        date_from,
+                        date_to,
+                        game_type: if season_type.to_core()
+                            == icelines_core::season_stats::SeasonType::Regular
+                        {
+                            2
+                        } else {
+                            3
+                        },
+                    };
+                    let sort = match sort.as_str() {
+                        "pts-pace" | "pts" | "p" => "points",
+                        "gp" => "games",
+                        s => s,
+                    }
+                    .to_owned();
+                    commands::query_date_range::run(
+                        &cfg,
+                        query,
+                        &icelines_query_contract::date_range_report::ScoringFilter {
+                            position: pos.unwrap_or_default(),
+                            roster_scope: roster,
+                            sort,
+                            order,
+                            then_by: then_by.join(","),
+                        },
+                        refresh,
+                        json,
+                        json_envelope,
+                        csv,
+                        Some(top),
+                        out.as_deref(),
+                    )
+                    .await?;
+                    return Ok(());
+                }
+                anyhow::ensure!(!refresh && roster=="all" && order=="desc" && then_by.is_empty(), "--refresh, --roster, --order and --then currently require date bounds in the CLI");
                 if json_envelope && (explain || playoff || week || month) {
                     anyhow::bail!(
                         "--json-envelope is only supported for standard `query leaders` output"

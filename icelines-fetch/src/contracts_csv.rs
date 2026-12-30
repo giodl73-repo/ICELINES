@@ -1,7 +1,7 @@
 //! Validated, provenance-preserving local contract overlays.
 
 use crate::schema::{PlayerContract, SkaterBio};
-use icelines_sources::contracts_csv::{
+use icelines_source_contract::contracts_csv::{
     parse_contracts_csv, ContractCsvParseError, ContractCsvRecord,
 };
 use std::collections::HashSet;

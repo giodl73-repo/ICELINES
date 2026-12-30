@@ -12,11 +12,16 @@
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::util::ServiceExt;
 
 async fn get(uri: &str) -> axum::http::Response<Body> {
-    let app = router(WebState::new());
+    let app = router(WebState {
+        leaderboard_query: Some(icelines_query::url::prepare_leaderboard_filters),
+        ..WebState::new()
+    });
     app.oneshot(
         Request::builder()
             .uri(uri)

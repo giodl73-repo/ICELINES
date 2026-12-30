@@ -8,9 +8,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Duration, NaiveDate, Utc};
-use icelines_core::{
-    TeamGameEvidenceState, TeamGameForecastView, TeamGameForecastVintage, TeamGameOpeningPlayerRow,
-    TeamGamePredictionTeamEvidence,
+use icelines_query_contract::team_game_forecast::{TeamGameForecastView, TeamGameOpeningPlayerRow};
+use icelines_query_contract::team_game_prediction_evidence::{
+    TeamGameEvidenceState, TeamGameForecastVintage, TeamGamePredictionTeamEvidence,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -204,7 +204,7 @@ pub fn build_historical_confirmed_edge_package(
             goalie_sides += usize::from(enrichment.goalie);
             warnings.extend(enrichment.warnings);
         }
-        games.push(icelines_core::TeamGamePredictionEvidenceInput {
+        games.push(icelines_query_contract::team_game_prediction_evidence::TeamGamePredictionEvidenceInput {
             game_id,
             forecast_at,
             captured_at: forecast_at,
@@ -512,7 +512,7 @@ fn fingerprint<T: Serialize>(value: &T) -> Result<String, HistoricalOfficialEdge
 
 #[cfg(test)]
 mod tests {
-    use icelines_core::TeamGamePredictionTeamEvidence;
+    use icelines_query_contract::team_game_prediction_evidence::TeamGamePredictionTeamEvidence;
     use serde_json::json;
 
     use super::*;

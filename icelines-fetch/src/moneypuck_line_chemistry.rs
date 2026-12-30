@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::{DateTime, Utc};
-use icelines_sources::moneypuck_line_game::MoneyPuckLineGameRow;
+use icelines_source_contract::moneypuck::MoneyPuckLineGameRow;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -253,7 +253,7 @@ fn fingerprint<T: Serialize>(value: &T) -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use chrono::TimeZone;
-    use icelines_sources::moneypuck_line_game::parse_moneypuck_line_games;
+    use icelines_source_contract::moneypuck_line_game::parse_moneypuck_line_games;
 
     use super::*;
 

@@ -10,8 +10,8 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_domain_kit::season::Season;
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAuthority, FreshnessClass,
     OrganizationId, ParticipationAuthority, ParticipationKind, PlayerParticipationFact, ProposalId,
     ProviderId, ProviderIdentityProposal, ProviderPersonLocator, SourceEvidence, SourceFact,
@@ -696,7 +696,7 @@ fn stage_participation(
     authority: ParticipationAuthority,
     observed_by: DateTime<Utc>,
     evidence: &SourceEvidence,
-) -> Result<StagedPlayerAssertion, icelines_core::source_facts::SourceContractError> {
+) -> Result<StagedPlayerAssertion, icelines_source_contract::source_facts::SourceContractError> {
     StagedPlayerAssertion::new(
         StagedAssertionId::try_new(format!("staged:{proposal_id}:participation"))?,
         format!("proposal:{proposal_id}:participation"),

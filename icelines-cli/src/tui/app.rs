@@ -3112,7 +3112,8 @@ impl App {
     /// crashing.
     pub fn boot_load(&mut self) {
         use icelines_fetch::snapshot::SnapshotStore;
-        use icelines_fetch::stats_loader::{format_missing_sources, load_into_repo};
+        use crate::repository::load_into_repo;
+        use icelines_fetch::stats_loader::format_missing_sources;
 
         let (snapshot_dir, reports) = match crate::config::Config::load() {
             Ok(cfg) => {
@@ -3152,7 +3153,8 @@ impl App {
     /// by tests so they can point at a tempdir or a custom fixture
     /// without touching `~/.icelines/`.
     pub fn boot_load_with_store(&mut self, store: &icelines_fetch::snapshot::SnapshotStore) {
-        use icelines_fetch::stats_loader::{format_missing_sources, load_into_repo};
+        use crate::repository::load_into_repo;
+        use icelines_fetch::stats_loader::format_missing_sources;
         match load_into_repo(self.active_season_typed, self.active_type, store) {
             Ok(outcome) => {
                 let _old = self.repo.repo_swap(outcome.repo);
@@ -3192,7 +3194,8 @@ impl App {
         ty: icelines_core::season_stats::SeasonType,
     ) {
         use icelines_fetch::snapshot::SnapshotStore;
-        use icelines_fetch::stats_loader::{format_missing_sources, load_into_repo};
+        use crate::repository::load_into_repo;
+        use icelines_fetch::stats_loader::format_missing_sources;
 
         let season_u32: u32 = season_id.parse().unwrap_or(icelines_core::CURRENT_SEASON);
         let season = icelines_core::model::Season(season_u32);

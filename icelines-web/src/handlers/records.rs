@@ -4,12 +4,12 @@ use askama::Template;
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    PlayerRecordsView, RecordsOpponentRow, TeamRecordsView, ViewContext, ViewWindow,
-};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::records::{PlayerRecordsView, RecordsOpponentRow, TeamRecordsView};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 #[derive(Debug, Default, Deserialize)]
@@ -288,52 +288,38 @@ async fn build_player_records_view(
 ) -> Result<(String, PlayerRecordsView, Vec<String>), Response> {
     let (active_label, context) = active_context(state, "records-player").await?;
     let pid = PlayerId(id);
-    {
-        let mut repo = state.repo.write().await;
-        if let Err(e) = icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, pid) {
-            eprintln!("warn: records career fan-out for pid={id} failed: {e}");
-        }
-    }
-    let (player_name, cache_teams) = {
-        let repo = state.repo.read().await;
-        match repo.identity(pid) {
-            Some(identity) => (
-                identity.full_name.clone(),
-                player_cache_teams(
-                    &repo,
-                    pid,
-                    context.window.season,
-                    context.window.season_type,
-                ),
-            ),
-            None => {
-                return Err(crate::api::json_error_meta(
-                    StatusCode::NOT_FOUND,
-                    "records-player",
-                    serde_json::json!({ "player_id": id }),
-                    serde_json::json!({}),
-                    format!("No player with NHL id {id} in the active repository."),
-                ));
-            }
-        }
-    };
+    let (player_name, cache_teams) = state
+        .player_cache_context(pid, &context.window, "records")
+        .await
+        .ok_or_else(|| {
+            crate::api::json_error_meta(
+                StatusCode::NOT_FOUND,
+                "records-player",
+                serde_json::json!({ "player_id": id }),
+                serde_json::json!({}),
+                format!("No player with NHL id {id} in the active repository."),
+            )
+        })?;
+    let records = state.records_provider.as_deref().ok_or_else(|| {
+        server_error("records-player", anyhow::anyhow!("records provider is unavailable"))
+    })?;
     let view = match metric {
         PlayerWebRecordsMetric::TeamsScoredAgainst => {
-            let goals =
-                icelines_fetch::records_provider::load_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-player", err))?;
+            let goals = records
+                .goals()
+                .map_err(|err| server_error("records-player", err))?;
             PlayerRecordsView::teams_scored_against(context, id, player_name, &goals)
         }
         PlayerWebRecordsMetric::GoaliesScoredAgainst => {
-            let goals =
-                icelines_fetch::records_provider::load_play_by_play_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-player", err))?;
+            let goals = records
+                .play_by_play_goals()
+                .map_err(|err| server_error("records-player", err))?;
             PlayerRecordsView::goalies_scored_against(context, id, player_name, &goals)
         }
         PlayerWebRecordsMetric::FightOpponents => {
-            let fights =
-                icelines_fetch::records_provider::load_fight_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-player", err))?;
+            let fights = records
+                .fights()
+                .map_err(|err| server_error("records-player", err))?;
             PlayerRecordsView::fight_opponents(context, id, player_name, &fights)
         }
     };
@@ -355,23 +341,26 @@ async fn build_team_records_view(
             format!("'{}' is not a valid NHL team abbreviation", abbrev),
         )
     })?;
+    let records = state.records_provider.as_deref().ok_or_else(|| {
+        server_error("records-team", anyhow::anyhow!("records provider is unavailable"))
+    })?;
     let view = match metric {
         TeamWebRecordsMetric::PlayersScored => {
-            let goals =
-                icelines_fetch::records_provider::load_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-team", err))?;
+            let goals = records
+                .goals()
+                .map_err(|err| server_error("records-team", err))?;
             TeamRecordsView::players_scored_against_team(context, team.0, &goals)
         }
         TeamWebRecordsMetric::GoaliesBeaten => {
-            let goals =
-                icelines_fetch::records_provider::load_play_by_play_goal_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-team", err))?;
+            let goals = records
+                .play_by_play_goals()
+                .map_err(|err| server_error("records-team", err))?;
             TeamRecordsView::goalies_beaten_by_team(context, team.0, &goals)
         }
         TeamWebRecordsMetric::FightOpponents => {
-            let fights =
-                icelines_fetch::records_provider::load_fight_record_inputs_from_default_store()
-                    .map_err(|err| server_error("records-team", err))?;
+            let fights = records
+                .fights()
+                .map_err(|err| server_error("records-team", err))?;
             TeamRecordsView::fight_opponents_by_team(context, team.0, &fights)
         }
     };
@@ -439,35 +428,6 @@ fn records_template(input: RecordsTemplateInput<'_>) -> RecordsTemplate {
         records_count_svg,
         rows,
     }
-}
-
-fn player_cache_teams(
-    repo: &icelines_core::stats_repository::StatsRepository,
-    pid: PlayerId,
-    season: Season,
-    season_type: SeasonType,
-) -> Vec<String> {
-    let Some(stats) = repo.season(pid, season, season_type) else {
-        let Some(stats) = repo.career_all(pid).and_then(|rows| {
-            rows.filter(|row| row.season <= season && row.season_type == season_type)
-                .max_by_key(|row| row.season)
-        }) else {
-            return Vec::new();
-        };
-        return sorted_teams_from_stats(stats);
-    };
-    sorted_teams_from_stats(stats)
-}
-
-fn sorted_teams_from_stats(stats: &icelines_core::season_stats::SeasonStats) -> Vec<String> {
-    let mut teams: Vec<String> = stats
-        .team_stints
-        .iter()
-        .map(|stint| stint.team.0.clone())
-        .collect();
-    teams.sort();
-    teams.dedup();
-    teams
 }
 
 fn record_row(row: &RecordsOpponentRow) -> RecordsTemplateRow {

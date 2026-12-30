@@ -1,0 +1,19 @@
+[package]
+name = "icelines-domain-kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+once_cell.workspace = true
+regex.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[package.metadata.bick]
+role = "kit"
+
+[dev-dependencies]
+serde_json.workspace = true
+proptest.workspace = true

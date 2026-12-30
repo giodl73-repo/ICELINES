@@ -429,6 +429,8 @@ after the fix; before the fix it remained CPU-bound beyond 20 minutes and had to
 
 ### BW-01 — Equal Page Totals Can Hide Missing NHL Players
 
+**Status**: VERIFIED for the production relay and existing Pages client. Publication of the new browser guard remains pending.
+
 **Description**: Without an explicit unique ordering, NHL offset pages reported
 940 rows but contained only 924 unique players. Normalization collapsed the
 repeats and silently omitted other players. A stable total and a few correct
@@ -447,6 +449,8 @@ Pages client refreshed all 940 skaters with all eight 100-point leaders. New
 browser guard publication remains pending.
 
 ### BW-02 — Package Bytes Do Not Bound Normalized Allocation
+
+**Status**: VERIFIED for guarded WASM ingestion. Total browser peak memory, maximum staging copies, and physical-mobile acceptance remain open.
 
 **Description**: A schema-valid 63,824,258-byte package containing one synthetic
 60 MiB player name passed the browser's 100 MiB byte cap. Owned source records,

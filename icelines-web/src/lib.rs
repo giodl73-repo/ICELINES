@@ -9,7 +9,8 @@
 //! ```ignore
 //! use icelines_web::{router, WebState};
 //!
-//! let state = WebState::new(/* config, repo, ... */);
+//! // Supply the required adapters through WebState at the application entry point.
+//! # let state: WebState = todo!();
 //! let app   = router(state);
 //! axum::serve(listener, app).await?;
 //! ```
@@ -40,10 +41,19 @@ pub mod card_store;
 pub mod config;
 pub mod dashboard_command;
 pub mod error;
+pub mod goal_analysis;
+pub mod query_bio;
+pub mod query_report;
 pub mod state;
 pub mod static_assets;
 pub mod templates;
 pub mod workbench;
+
+#[cfg(test)]
+extern crate self as icelines_web;
+#[cfg(test)]
+#[path = "../../icelines-cli/src/commands/serve/local_web.rs"]
+mod test_support;
 
 use axum::{
     routing::{get, post},
@@ -55,6 +65,9 @@ pub use error::{Wants, WebError};
 pub use state::WebState;
 
 /// Build the axum router for the IceLines web dashboard.
+///
+/// The application supplies the local adapters in `state`. If a required
+/// adapter is absent, the router returns HTTP 503 with the missing providers.
 ///
 /// Routes mounted today:
 /// - `GET /` — placeholder home (King.1.1)
@@ -68,7 +81,89 @@ pub use state::WebState;
 /// mkdocs-frontend cut. If a future sub-phase wants optional disk
 /// directory mounts, reintroduce a `RouterConfig` then.
 pub fn router(state: WebState) -> Router {
+    let missing = state.missing_providers();
+    if !missing.is_empty() {
+        let message = format!("IceLines web providers are missing: {}", missing.join(", "));
+        return Router::new().fallback(move || async move {
+            (axum::http::StatusCode::SERVICE_UNAVAILABLE, message)
+        });
+    }
+
     Router::new()
+        .route("/goal-analysis", get(handlers::goal_analysis::page))
+        .route("/api/v1/goal-analysis", get(handlers::goal_analysis::json))
+        .route("/rinkcraft", get(handlers::rinkcraft::get_atlas))
+        .route("/rinkcraft/game", get(handlers::rinkcraft::get_game_page))
+        .route(
+            "/api/v1/rinkcraft/game-rules",
+            get(handlers::rinkcraft::get_game_rules),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession-rules",
+            get(handlers::rinkcraft::get_possession_rules),
+        )
+        .route(
+            "/api/v1/rinkcraft/unit-blueprint",
+            get(handlers::rinkcraft::get_unit_blueprint),
+        )
+        .route(
+            "/api/v1/rinkcraft/unit-rules",
+            get(handlers::rinkcraft::get_unit_rules),
+        )
+        .route(
+            "/api/v1/rinkcraft/unit-scene",
+            post(handlers::rinkcraft::post_unit_studio)
+                .layer(axum::extract::DefaultBodyLimit::max(768 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession/export",
+            post(handlers::rinkcraft::post_export_possession)
+                .layer(axum::extract::DefaultBodyLimit::max(128 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession/inspect",
+            post(handlers::rinkcraft::post_inspect_possession)
+                .layer(axum::extract::DefaultBodyLimit::max(300 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession/branch",
+            post(handlers::rinkcraft::post_branch_possession)
+                .layer(axum::extract::DefaultBodyLimit::max(300 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession/compare",
+            post(handlers::rinkcraft::post_compare_possession)
+                .layer(axum::extract::DefaultBodyLimit::max(300 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession/import",
+            post(handlers::rinkcraft::post_import_possession)
+                .layer(axum::extract::DefaultBodyLimit::max(300 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/possession",
+            post(handlers::rinkcraft::post_possession)
+                .layer(axum::extract::DefaultBodyLimit::max(128 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/game-character",
+            post(handlers::rinkcraft::post_game_character)
+                .layer(axum::extract::DefaultBodyLimit::max(128 * 1024)),
+        )
+        .route(
+            "/api/v1/rinkcraft/game-character/import",
+            post(handlers::rinkcraft::post_import_game_character)
+                .layer(axum::extract::DefaultBodyLimit::max(128 * 1024)),
+        )
+        .route("/rinkcraft/numbers", get(handlers::rinkcraft::get_numbers))
+        .route(
+            "/api/v1/rinkcraft/numbers/compare",
+            get(handlers::rinkcraft::get_numerical_comparison),
+        )
+        .route(
+            "/api/v1/rinkcraft/numbers",
+            get(handlers::rinkcraft::get_numbers_json),
+        )
         .route("/", get(handlers::home::get_home))
         .route("/dashboard", get(handlers::dashboard::get_dashboard))
         .route(
@@ -77,12 +172,28 @@ pub fn router(state: WebState) -> Router {
         )
         .route("/static/:asset", get(static_assets::serve_static))
         // Real handlers — replace coming-soon stubs as each lands.
-        .route("/leaders", get(handlers::leaders::get_leaders))
+        .route(
+            "/leaders",
+            get(handlers::leaders::get_leaders).post(handlers::date_range::refresh),
+        )
+        .route(
+            "/leaders/date-range",
+            get(handlers::date_range::legacy_redirect).post(handlers::date_range::refresh),
+        )
+        .route(
+            "/api/v1/leaders/date-range",
+            get(handlers::date_range::get_export),
+        )
         // JSON API — King.2.4. /api/v1/leaders is the JSON twin of
         // /leaders. Same query params; envelope shape per spec.
         .route("/api/v1/leaders", get(handlers::leaders::get_leaders_json))
         // Player card — King.3.1. Name links on /leaders point here.
         .route("/player/:id", get(handlers::player::get_player))
+        .route("/player/:id/rinkcraft", get(handlers::rinkcraft::get_html))
+        .route(
+            "/api/v1/player/:id/rinkcraft",
+            get(handlers::rinkcraft::get_json),
+        )
         .route(
             "/player/by-name/:name",
             get(handlers::player::get_player_by_name),
@@ -703,11 +814,9 @@ pub fn router(state: WebState) -> Router {
 
 mod handlers {
     pub mod behavior_rankings;
-    // QueryA — bio filter primitives moved to the icelines-query
-    // crate so the CLI can share them. The web handlers reach in via
-    // `super::extract_bio` / `super::BioConstraints`; the CLI's
-    // `query --filter` will share these in a follow-up wiring.
-    pub(crate) use icelines_query::{extract_bio, BioConstraints};
+    pub mod date_range;
+    pub mod goal_analysis;
+    pub(crate) use icelines_query_contract::bio_input::{extract_bio, BioConstraints};
     pub mod shared;
 
     /// `/leaders` — King.2.1 minimum viable real-data leaderboard.
@@ -756,6 +865,7 @@ mod handlers {
     /// `/player/:id` — King.3.1 + King.3.2. Player card + career table.
     pub mod player;
     pub mod records;
+    pub mod rinkcraft;
     pub mod scoring;
     pub mod scouting;
     pub mod signals;
@@ -775,15 +885,6 @@ mod handlers {
     pub mod transactions;
 
     // ── King.7 — live NHL data ────────────────────────────────────────
-
-    /// Build a fresh `NhlApiClient` per request. Cheap (just
-    /// constructs the reqwest client) and avoids holding a long-lived
-    /// HTTP client in `WebState` until we have a concrete reason to
-    /// (cookie pool, custom retry, etc.). Lindsay L.1.5 retry policy
-    /// fires inside the client.
-    fn nhl_client() -> icelines_fetch::nhl_api::NhlApiClient {
-        icelines_fetch::nhl_api::NhlApiClient::production()
-    }
 
     /// `/scores` — King.7.1. Live NHL schedule for one game-week.
     pub mod scores;

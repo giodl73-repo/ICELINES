@@ -2,50 +2,28 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
-    calibrate_nhl_goalie_translation, complete_lineup_goalies_from_training_camp,
-    estimate_nhl_goalie_quality, CareerGameType, EvidenceLabel, NhlGoalieTranslationCalibration,
-    NhlGoalieTranslationEstimate, NhlGoalieTranslationPair, NhlGoalieTranslationPolicy,
-    TeamLineupProjectionView, TrainingCampAuthorityStatus, TrainingCampGoalieValueInput,
-    TrainingCampLeagueForecastView,
+use icelines_query_contract::team_lineup::TeamLineupProjectionView;
+use icelines_query_contract::training_camp::{
+    complete_lineup_goalies_from_training_camp, TrainingCampAuthorityStatus,
+    TrainingCampGoalieValueInput, TrainingCampLeagueForecastView,
+    TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA,
 };
-use serde::{Deserialize, Serialize};
+use icelines_query_contract::{
+    career_history::CareerGameType,
+    nhl_goalie_translation::{
+        calibrate_nhl_goalie_translation, estimate_nhl_goalie_quality, NhlGoalieTranslationPair,
+        NhlGoalieTranslationPolicy,
+    },
+    view_context::EvidenceLabel,
+};
 use sha2::{Digest, Sha256};
 
 use crate::career_landing::CareerHistoryStore;
 
-pub const NHL_GOALIE_TRANSLATION_LEDGER_SCHEMA: &str = "nhl_goalie_translation_ledger.v1";
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct NhlGoalieTranslationLedgerRow {
-    pub player_id: u32,
-    pub estimate: NhlGoalieTranslationEstimate,
-    pub source_url: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct NhlGoalieTranslationUnavailableRow {
-    pub player_id: u32,
-    pub reason: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct NhlGoalieTranslationLedgerView {
-    pub schema: String,
-    pub target_season: u32,
-    pub stats_season: u32,
-    pub career_store_fetched_at: String,
-    pub policy: NhlGoalieTranslationPolicy,
-    pub calibration_pairs: Vec<NhlGoalieTranslationPair>,
-    pub calibration: NhlGoalieTranslationCalibration,
-    pub candidates_requested: usize,
-    pub candidates_estimated: usize,
-    pub candidates_unavailable: usize,
-    pub players: Vec<NhlGoalieTranslationLedgerRow>,
-    pub unavailable: Vec<NhlGoalieTranslationUnavailableRow>,
-    pub disclosures: Vec<String>,
-    pub source_fingerprint: String,
-}
+pub use icelines_query_contract::nhl_goalie_translation::{
+    NhlGoalieTranslationLedgerRow, NhlGoalieTranslationLedgerView,
+    NhlGoalieTranslationUnavailableRow, NHL_GOALIE_TRANSLATION_LEDGER_SCHEMA,
+};
 
 #[derive(Debug, Clone, Default)]
 struct GoalieAggregate {
@@ -209,7 +187,7 @@ pub fn complete_lineup_goalies_with_training_camp(
     stats_season: u32,
     policy: &NhlGoalieTranslationPolicy,
 ) -> Result<Vec<TeamLineupProjectionView>, String> {
-    if camp.schema != icelines_core::view_model::training_camp::TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA
+    if camp.schema != TRAINING_CAMP_LEAGUE_FORECAST_SCHEMA
         || lineups
             .iter()
             .any(|lineup| lineup.roster_season != camp.season)

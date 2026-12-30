@@ -11,7 +11,18 @@ use icelines_core::model::{Position, Season};
 use icelines_core::season_stats::SeasonType;
 use icelines_core::stats_repository::StatsRepository;
 use icelines_fetch::snapshot::SnapshotStore;
-use icelines_fetch::stats_loader::{load_into_repo, LoadOutcome, MissingSource};
+use icelines_fetch::stats_loader::{load_stats_with, MissingSource, StatsLoadOutcome};
+
+fn load_into_repo(
+    season: Season,
+    kind: SeasonType,
+    store: &SnapshotStore,
+) -> Result<LoadOutcome, icelines_fetch::stats_loader::LoadError> {
+    load_stats_with(season, kind, store, || StatsRepository::with_lru_cap(80))
+}
+
+type LoadOutcome = StatsLoadOutcome<StatsRepository>;
+
 
 // ── Hart.4.1 v0.2 — multi-load test-helper ─────────────────────────────────
 //
@@ -1675,6 +1686,48 @@ fn l1_ux1_load_player_career_populates_full_regular_history() {
     }
 }
 
+#[test]
+fn load_player_career_writes_ordered_rows_to_a_contract_sink() {
+    use icelines_domain_kit::identity::PlayerId;
+    use icelines_fetch::stats_loader::{LoadError, load_player_career_into_repo_with_store};
+    use icelines_query_contract::{
+        career_history::CareerStatsSink, identity::PlayerIdentity, season_stats::SeasonStats,
+    };
+
+    #[derive(Default)]
+    struct RecordedCareer {
+        identity: Option<PlayerId>,
+        rows: usize,
+    }
+
+    impl CareerStatsSink for RecordedCareer {
+        type Error = LoadError;
+
+        fn has_identity(&self, id: PlayerId) -> bool {
+            self.identity == Some(id)
+        }
+
+        fn write_identity(&mut self, identity: PlayerIdentity) -> Result<(), Self::Error> {
+            assert!(self.identity.replace(identity.id).is_none());
+            Ok(())
+        }
+
+        fn write_season(&mut self, stats: SeasonStats) -> Result<(), Self::Error> {
+            assert_eq!(self.identity, Some(stats.player_id));
+            self.rows += 1;
+            Ok(())
+        }
+    }
+
+    let cache = tempfile::tempdir().unwrap();
+    let store = icelines_fetch::snapshot::SnapshotStore::new(cache.path().to_path_buf());
+    let mut career = RecordedCareer::default();
+    let count = load_player_career_into_repo_with_store(&mut career, PlayerId(8478402), &store)
+        .expect("bundled career should load through the contract");
+    assert!(count >= 11);
+    assert_eq!(career.rows, count);
+}
+
 /// Loader is idempotent for unknown ids — returns Ok(0), doesn't error.
 #[test]
 fn l1_ux1_load_player_career_unknown_id_returns_zero() {
@@ -1715,4 +1768,71 @@ fn l1_ux1_load_player_career_idempotent_on_repeat_call() {
         count_after_first, count_after_second,
         "repeat call must not duplicate rows"
     );
+}
+
+#[test]
+fn l1_stats_loader_accepts_a_non_repository_sink() {
+    use std::collections::HashSet;
+
+    use icelines_query_contract::career_history::CareerStatsSink;
+    use icelines_query_contract::identity::PlayerIdentity;
+    use icelines_query_contract::player_contract::PlayerContract;
+    use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
+    use icelines_query_contract::season_stats::SeasonStats;
+
+    #[derive(Default)]
+    struct CountingSink {
+        identities: HashSet<PlayerId>,
+        season_rows: usize,
+    }
+
+    impl CareerStatsSink for CountingSink {
+        type Error = RepoError;
+
+        fn has_identity(&self, id: PlayerId) -> bool {
+            self.identities.contains(&id)
+        }
+
+        fn write_identity(&mut self, identity: PlayerIdentity) -> Result<(), Self::Error> {
+            self.identities.insert(identity.id);
+            Ok(())
+        }
+
+        fn write_season(&mut self, stats: SeasonStats) -> Result<(), Self::Error> {
+            assert!(self.has_identity(stats.player_id));
+            assert_eq!(stats.season, Season(20242025));
+            assert_eq!(stats.season_type, SeasonType::Regular);
+            self.season_rows += 1;
+            Ok(())
+        }
+    }
+
+    impl RosterStatsSink for CountingSink {
+        fn write_contract(&mut self, _: PlayerId, _: PlayerContract) {}
+
+        fn write_current_roster(
+            &mut self,
+            _: icelines_domain_kit::teams::TeamAbbr,
+            _: Season,
+            _: SeasonType,
+            _: impl IntoIterator<Item = PlayerId>,
+        ) {
+        }
+    }
+
+    let (_dir, store) = cold_store();
+    let outcome = icelines_fetch::stats_loader::load_stats_with(
+        Season(20242025),
+        SeasonType::Regular,
+        &store,
+        CountingSink::default,
+    )
+    .expect("bundled load into a non-repository sink must succeed");
+
+    assert!(outcome.repo.identities.len() > 500);
+    assert!(outcome.repo.season_rows > 500);
+    assert!(outcome
+        .missing
+        .iter()
+        .any(|source| matches!(source, MissingSource::Contracts { .. })));
 }

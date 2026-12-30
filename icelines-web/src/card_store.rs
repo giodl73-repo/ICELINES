@@ -2,22 +2,36 @@
 
 use std::{
     collections::BTreeMap,
-    path::{Path, PathBuf},
     sync::OnceLock,
 };
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    build_prospect_arrival_board, build_prospect_arrival_card,
-    load_organization_window_profile_inventory, parse_card_document,
-    project_organization_window_card, season_stats::SeasonType, validate_organization_window_board,
-    validate_prospect_authority_closure_board, CardDocumentView, OrganizationWindowBoardView,
-    OrganizationWindowCardError, ProspectArrivalBoardView, ProspectArrivalCardInput,
-    ProspectArrivalLeagueCalibrationView, ProspectAuthorityClosureBoardView,
-    ProspectAuthorityProgressView, ProspectCensusReadinessBoardView, Season, ViewContext,
-    ViewWindow, CANONICAL_TEAMS,
+use icelines_query_contract::prospect_arrival_board::{
+    build_prospect_arrival_board, ProspectArrivalBoardView,
 };
-use icelines_fetch::{CardPublicationStore, CardPublicationStoreError};
+use icelines_query_contract::prospect_arrival_calibration::ProspectArrivalLeagueCalibrationView;
+use icelines_query_contract::prospect_arrival_card::{
+    build_prospect_arrival_card, ProspectArrivalCardInput,
+};
+use icelines_domain_kit::teams::CANONICAL_TEAMS;
+use icelines_query_contract::organization_window::{
+    load_organization_window_profile_inventory, validate_organization_window_board,
+    OrganizationWindowBoardView,
+};
+use icelines_query_contract::organization_window_card::{
+    project_organization_window_card, OrganizationWindowCardError,
+};
+use icelines_query_contract::prospect_authority_closure::{
+    validate_prospect_authority_closure_board, ProspectAuthorityClosureBoardView,
+};
+use icelines_query_contract::prospect_authority_progress::ProspectAuthorityProgressView;
+use icelines_query_contract::prospect_census_readiness::ProspectCensusReadinessBoardView;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
+use icelines_query_contract::card_document::{parse_card_document, CardDocumentView};
+use icelines_query_contract::card_publication::MatchupCardReader;
+
 use thiserror::Error;
 
 const NYR: &str = include_str!("../../examples/team-prognosis-card-alp-2026-27.json");
@@ -142,35 +156,20 @@ pub fn forecast_history_card(season: u32, team: &str) -> Result<CardDocumentView
     }
 }
 
-pub fn player_line_matchup_card(
+/// Read a matchup card from an injected publication reader or the bundled example.
+pub fn player_line_matchup_card_with_reader(
     season: u32,
     game_id: u64,
     team: &str,
-) -> Result<CardDocumentView, CardStoreError> {
-    let data_root = publication_data_root();
-    player_line_matchup_card_from_data_root(season, game_id, team, data_root.as_deref())
-}
-
-pub fn player_line_matchup_card_from_data_root(
-    season: u32,
-    game_id: u64,
-    team: &str,
-    data_root: Option<&Path>,
+    reader: Option<&dyn MatchupCardReader<CardDocumentView>>,
 ) -> Result<CardDocumentView, CardStoreError> {
     let team = team.trim().to_ascii_uppercase();
-    if let Some(data_root) = data_root {
-        let store = CardPublicationStore::under_data_root(data_root);
-        match store.load_player_line_matchup(season, game_id, &team) {
-            Ok(card) => return Ok(card),
-            Err(
-                CardPublicationStoreError::MissingCatalog
-                | CardPublicationStoreError::MissingEntry { .. },
-            ) => {}
-            Err(error) => {
-                return Err(CardStoreError::InvalidPlayerLineMatchupPublication(
-                    error.to_string(),
-                ));
-            }
+    if let Some(reader) = reader {
+        if let Some(card) = reader
+            .read_matchup_card(season, game_id, &team)
+            .map_err(CardStoreError::InvalidPlayerLineMatchupPublication)?
+        {
+            return Ok(card);
         }
     }
     if season != 20262027 {
@@ -183,16 +182,6 @@ pub fn player_line_matchup_card_from_data_root(
         return Err(CardStoreError::UnsupportedPlayerLineMatchupTeam(team));
     }
     Ok(nyr_vs_sea_player_line_matchup_card().clone())
-}
-
-fn publication_data_root() -> Option<PathBuf> {
-    std::env::var_os("ICELINES_DATA_ROOT")
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("USERPROFILE")
-                .or_else(|| std::env::var_os("HOME"))
-                .map(|home| PathBuf::from(home).join(".icelines").join("data"))
-        })
 }
 
 pub fn prospect_arrival_card(season: u32, team: &str) -> Result<CardDocumentView, CardStoreError> {
@@ -546,6 +535,7 @@ fn sample_multicategory_trade_card() -> &'static CardDocumentView {
 
 #[cfg(test)]
 mod tests {
+    use icelines_fetch::CardPublicationStore;
     use super::*;
     use chrono::TimeZone;
     use tempfile::TempDir;
@@ -593,15 +583,15 @@ mod tests {
             sea_history.context.simulation.parameter_fingerprint
         );
         assert_eq!(nyr_history.provenance, sea_history.provenance);
-        let matchup = player_line_matchup_card(20262027, 2026020001, "nyr").unwrap();
+        let matchup = player_line_matchup_card_with_reader(20262027, 2026020001, "nyr", None).unwrap();
         assert_eq!(matchup.context.joins.game_ids, ["2026020001"]);
         assert_eq!(matchup.context.joins.team_ids, ["SEA", "NYR"]);
         assert!(matches!(
-            player_line_matchup_card(20262027, 2026020002, "NYR"),
+            player_line_matchup_card_with_reader(20262027, 2026020002, "NYR", None),
             Err(CardStoreError::UnsupportedPlayerLineMatchupGame(2026020002))
         ));
         assert!(matches!(
-            player_line_matchup_card(20262027, 2026020001, "SEA"),
+            player_line_matchup_card_with_reader(20262027, 2026020001, "SEA", None),
             Err(CardStoreError::UnsupportedPlayerLineMatchupTeam(_))
         ));
         let nyr_arrival = prospect_arrival_card(20262027, "NYR").unwrap();
@@ -646,7 +636,7 @@ mod tests {
             prospect_arrival_card(20262027, "XYZ"),
             Err(CardStoreError::UnsupportedProspectArrivalTeam(_))
         ));
-        for (team, _) in icelines_core::CANONICAL_TEAMS {
+        for (team, _) in CANONICAL_TEAMS {
             let card = organization_window_card(20262027, team).unwrap();
             assert_eq!(card.context.joins.team_ids, [*team]);
             assert!(card
@@ -690,11 +680,11 @@ mod tests {
             )
             .unwrap();
 
-        let loaded = player_line_matchup_card_from_data_root(
+        let loaded = player_line_matchup_card_with_reader(
             20262027,
             2026020001,
             "NYR",
-            Some(directory.path()),
+            Some(&store),
         )
         .unwrap();
 

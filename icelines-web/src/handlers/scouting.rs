@@ -4,13 +4,12 @@ use askama::Template;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    scouting_report_sections, MetricCell, MetricValue, PlayerCardView, ReportFormat, ReportKind,
-    ReportView, ViewContext, ViewWindow,
-};
+use icelines_domain_kit::{identity::PlayerId, metrics::{MetricCell, MetricValue}};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::player_card::PlayerCardView;
+use icelines_query_contract::report::{scouting_report_sections, ReportFormat, ReportView};
+use icelines_query_contract::view_context::{ReportKind, ViewContext, ViewWindow};
 
 pub async fn get_scouting(State(state): State<WebState>, Path(id): Path<u32>) -> Response {
     let report = match build_scouting_report(&state, id).await {
@@ -67,7 +66,7 @@ async fn build_scouting_report(state: &WebState, id: u32) -> Result<ReportView, 
 
     {
         let mut repo = state.repo.write().await;
-        if let Err(e) = icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, pid) {
+        if let Err(e) = state.career_stats().hydrate(&mut *repo, pid) {
             eprintln!(
                 "warn: career fan-out for pid={id} failed: {e} - scouting report will show only seasons already loaded"
             );
@@ -76,20 +75,13 @@ async fn build_scouting_report(state: &WebState, id: u32) -> Result<ReportView, 
 
     let mut card = {
         let repo = state.repo.read().await;
-        PlayerCardView::from_repository(&repo, pid, season, season_type).ok_or_else(|| {
+        PlayerCardView::from_repository(&*repo, pid, season, season_type).ok_or_else(|| {
             error_404(format!(
                 "No player with NHL id {id} in the active repository."
             ))
         })?
     };
-    let pre_nhl_stints = {
-        let store = icelines_fetch::career_landing::load_local_store();
-        store
-            .get(id)
-            .map(icelines_fetch::career_landing::extract_pre_nhl_stints)
-            .unwrap_or_default()
-    };
-    card = card.with_pre_nhl_stints(&pre_nhl_stints);
+    card = card.with_pre_nhl_stints(&state.pre_nhl_stints(id));
 
     Ok(scouting_report_from_card(card, season, season_type))
 }

@@ -18,12 +18,13 @@ use ratatui::{
 
 use crate::tui::app::App;
 use crate::tui::playoffs::{new_cache, PlayoffsCache};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    PlayoffsBracketInput, PlayoffsGameInput, PlayoffsGameRow, PlayoffsRoundInput,
-    PlayoffsSeriesInput, PlayoffsSeriesRow, PlayoffsView, ViewContext, ViewWindow,
+use icelines_query_contract::playoffs::{
+    PlayoffsBracketInput, PlayoffsGameRow, PlayoffsSeriesRow, PlayoffsView,
 };
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
+
 
 // ── Phase Norris.4 — per-screen state struct ─────────────────────────────────
 
@@ -367,50 +368,8 @@ fn playoffs_view_from_bracket(app: &App, bracket: PlayoffBracket) -> PlayoffsVie
         )),
         app.active_season.clone(),
         "tui cache".to_string(),
-        playoff_bracket_input(bracket),
+        PlayoffsBracketInput::from(bracket),
     )
-}
-
-fn playoff_bracket_input(bracket: PlayoffBracket) -> PlayoffsBracketInput {
-    PlayoffsBracketInput {
-        rounds: bracket
-            .rounds
-            .into_iter()
-            .map(|round| PlayoffsRoundInput {
-                round_number: round.round_number,
-                label: round.label,
-                series: round
-                    .series
-                    .into_iter()
-                    .map(|series| PlayoffsSeriesInput {
-                        letter: series.letter,
-                        top_abbrev: series.top_seed_abbrev,
-                        top_name: series.top_seed_name,
-                        top_wins: series.top_seed_wins,
-                        top_seed_rank: series.top_seed_rank,
-                        bottom_abbrev: series.bottom_seed_abbrev,
-                        bottom_name: series.bottom_seed_name,
-                        bottom_wins: series.bottom_seed_wins,
-                        bottom_seed_rank: series.bottom_seed_rank,
-                        winner_abbrev: series.winner_abbrev,
-                        conference: series.conference,
-                        games: series
-                            .games
-                            .into_iter()
-                            .map(|game| PlayoffsGameInput {
-                                date: game.date,
-                                home_abbrev: game.home_abbrev,
-                                away_abbrev: game.away_abbrev,
-                                home_score: game.home_score,
-                                away_score: game.away_score,
-                                series_after: game.series_after,
-                            })
-                            .collect(),
-                    })
-                    .collect(),
-            })
-            .collect(),
-    }
 }
 
 fn playoffs_series_view_from_bracket(

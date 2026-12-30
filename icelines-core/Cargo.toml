@@ -4,6 +4,11 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
+icelines-domain-kit = { path = "../icelines-domain-kit" }
+icelines-site-contract = { path = "../icelines-site-contract" }
+icelines-query-contract = { path = "../icelines-query-contract" }
+icelines-source-contract = { path = "../icelines-source-contract" }
 thiserror.workspace        = true
 serde.workspace            = true
 serde_json.workspace       = true
@@ -11,6 +16,7 @@ regex.workspace            = true
 sha2.workspace             = true
 once_cell.workspace        = true
 static_assertions.workspace = true
+statrs.workspace           = true
 chrono.workspace           = true
 chrono-tz.workspace        = true
 csv.workspace              = true
@@ -36,3 +42,6 @@ send-sync = []
 
 [dev-dependencies]
 proptest = { workspace = true }
+
+[package.metadata.bick]
+role = "implementation"

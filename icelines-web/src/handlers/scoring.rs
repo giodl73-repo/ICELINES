@@ -4,16 +4,27 @@ use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{NaiveDate, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    Completeness, GameScoringReportView, PlayerScoringPaceMetric, PlayerScoringPaceRow,
-    PlayerScoringPaceSampleStatus, PlayerScoringPaceView, PlayerScoringProfileView,
-    ScoringEventInput, ScoringEventSummary, ScoringShooterSummary, ScoringSplitSummary,
-    ShotEventKind, SourceKind, SourceState, TeamScoringOutlookMetric, TeamScoringOutlookRow,
-    TeamScoringOutlookSourceStatus, TeamScoringOutlookView, TeamScoringProfileView, ViewContext,
-    ViewWindow,
+use icelines_domain_kit::gamecenter_scoring::{ScoringEventInput, ShotEventKind, StrengthState};
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::teams::TeamAbbr;
+use icelines_query_contract::scoring::ScoringRead;
+use icelines_query_contract::scoring_outlook::{
+    TeamScoringOutlookMetric, TeamScoringOutlookRow, TeamScoringOutlookSourceStatus,
+    TeamScoringOutlookView,
+};
+use icelines_query_contract::scoring_pace::{
+    PlayerScoringPaceMetric, PlayerScoringPaceRow, PlayerScoringPaceSampleStatus,
+    PlayerScoringPaceView,
+};
+use icelines_query_contract::scoring_projection::{
+    GameScoringReportView, PlayerScoringProfileView, ScoringEventSummary, ScoringShooterSummary,
+    ScoringSplitSummary, TeamScoringProfileView, TonightFavoritePlayerScoringRow,
+    TonightFavoriteTeamScoringRow, TonightScoringIntelView,
+};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::view_context::{
+    Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
 
 #[derive(Template)]
@@ -439,10 +450,10 @@ async fn build_game_scoring_view(
 ) -> Result<(String, GameScoringReportView), Box<Response>> {
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("game-scoring")? {
-        Some(store) => {
-            icelines_fetch::scoring_provider::load_game_scoring_report(&store, context, game_id)
-        }
+    let view = match read_scoring("game-scoring", |root| {
+        state.scoring().game(root, context.clone(), game_id)
+    })? {
+        Some(view) => view,
         None => GameScoringReportView::from_source_events(context, game_id, false, Vec::new()),
     };
     Ok((active_label, view))
@@ -455,10 +466,10 @@ async fn build_team_scoring_view(
     let team = parse_team(abbrev_raw)?;
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("team-scoring")? {
-        Some(store) => {
-            icelines_fetch::scoring_provider::load_team_scoring_profile(&store, context, &team.0)
-        }
+    let view = match read_scoring("team-scoring", |root| {
+        state.scoring().team(root, context.clone(), &team.0)
+    })? {
+        Some(view) => view,
         None => TeamScoringProfileView::from_source_events(context, &team.0, false, Vec::new()),
     };
     Ok((active_label, season, season_type, view))
@@ -471,10 +482,10 @@ async fn build_team_outlook_view(
     let team = parse_team(abbrev_raw)?;
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("team-outlook")? {
-        Some(store) => icelines_fetch::scoring_outlook_provider::load_team_scoring_outlook(
-            &store, context, &team.0,
-        ),
+    let view = match read_scoring("team-outlook", |root| {
+        state.scoring().team_outlook(root, context.clone(), &team.0)
+    })? {
+        Some(view) => view,
         None => TeamScoringOutlookView::from_schedule_games(
             context,
             &team.0,
@@ -490,27 +501,20 @@ async fn build_team_outlook_view(
 async fn build_player_scoring_view(
     state: &WebState,
     player_id: u32,
-) -> Result<
-    (
-        String,
-        Season,
-        SeasonType,
-        icelines_core::PlayerScoringProfileView,
-    ),
-    Box<Response>,
-> {
+) -> Result<(String, Season, SeasonType, PlayerScoringProfileView), Box<Response>> {
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let player_name = icelines_fetch::stats_loader::find_player_candidate_by_id(player_id)
+    let player_name = state
+        .players()
+        .candidate_by_id(player_id)
         .map(|candidate| candidate.full_name)
         .unwrap_or_else(|| player_id.to_string());
-    let view = match open_existing_data_store("player-scoring")? {
-        Some(store) => icelines_fetch::scoring_provider::load_player_scoring_profile(
-            &store,
-            context,
-            player_id,
-            player_name,
-        ),
+    let view = match read_scoring("player-scoring", |root| {
+        state
+            .scoring()
+            .player(root, context.clone(), player_id, player_name.clone())
+    })? {
+        Some(view) => view,
         None => PlayerScoringProfileView::from_source_events(
             context,
             player_id,
@@ -544,12 +548,12 @@ async fn build_player_outlook_view(
                         .into_response(),
                 )
             })?;
-        let (remaining_games, schedule_status) = match open_existing_data_store("player-outlook")? {
-            Some(store) => icelines_fetch::scoring_outlook_provider::schedule_remaining_for_team(
-                &store,
-                season,
-                player.team_display(),
-            ),
+        let (remaining_games, schedule_status) = match read_scoring("player-outlook", |root| {
+            state
+                .scoring()
+                .schedule_remaining(root, season, player.team_display())
+        })? {
+            Some(schedule) => schedule,
             None => (None, TeamScoringOutlookSourceStatus::MissingSource),
         };
         let mut context = ViewContext::new(ViewWindow::new(season, season_type));
@@ -564,7 +568,7 @@ async fn build_player_outlook_view(
 async fn build_tonight_intel_view(
     state: &WebState,
     q: &TonightIntelQuery,
-) -> Result<(String, icelines_core::TonightScoringIntelView), Box<Response>> {
+) -> Result<(String, TonightScoringIntelView), Box<Response>> {
     let (active_label, season, season_type) = active_window(state).await?;
     let date = q
         .date
@@ -582,18 +586,20 @@ async fn build_tonight_intel_view(
     let favorite_players: Vec<(String, Option<u32>)> = favorites
         .iter()
         .filter(|(kind, _key)| kind == "player")
-        .map(|(_kind, key)| (key.clone(), resolve_favorite_player_id(key)))
+        .map(|(_kind, key)| (key.clone(), resolve_favorite_player_id(state, key)))
         .collect();
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let view = match open_existing_data_store("tonight-intel")? {
-        Some(store) => icelines_fetch::scoring_provider::load_tonight_scoring_intel(
-            &store,
-            context,
+    let view = match read_scoring("tonight-intel", |root| {
+        state.scoring().tonight(
+            root,
+            context.clone(),
             &date,
             &favorite_teams,
             &favorite_players,
-        ),
-        None => icelines_core::TonightScoringIntelView::from_favorites(
+        )
+    })? {
+        Some(view) => view,
+        None => TonightScoringIntelView::from_favorites(
             context,
             date.clone(),
             0,
@@ -601,7 +607,7 @@ async fn build_tonight_intel_view(
             &[],
             favorite_teams
                 .iter()
-                .map(|team| icelines_core::TonightFavoriteTeamScoringRow {
+                .map(|team| TonightFavoriteTeamScoringRow {
                     team: team.to_ascii_uppercase(),
                     events_loaded: 0,
                     summary: ScoringEventSummary::default(),
@@ -609,14 +615,12 @@ async fn build_tonight_intel_view(
                 .collect(),
             favorite_players
                 .iter()
-                .map(
-                    |(key, player_id)| icelines_core::TonightFavoritePlayerScoringRow {
-                        player_key: key.clone(),
-                        player_id: *player_id,
-                        events_loaded: 0,
-                        summary: ScoringEventSummary::default(),
-                    },
-                )
+                .map(|(key, player_id)| TonightFavoritePlayerScoringRow {
+                    player_key: key.clone(),
+                    player_id: *player_id,
+                    events_loaded: 0,
+                    summary: ScoringEventSummary::default(),
+                })
                 .collect(),
         ),
     };
@@ -641,9 +645,10 @@ async fn active_window(state: &WebState) -> Result<(String, Season, SeasonType),
     ))
 }
 
-fn open_existing_data_store(
+fn read_scoring<T>(
     surface: &'static str,
-) -> Result<Option<icelines_fetch::datastore::DataStore>, Box<Response>> {
+    read: impl FnOnce(&std::path::Path) -> ScoringRead<T>,
+) -> Result<Option<T>, Box<Response>> {
     let data_root = data_root().ok_or_else(|| {
         Box::new(crate::api::json_error_meta(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -653,20 +658,15 @@ fn open_existing_data_store(
             "cannot determine home directory".to_string(),
         ))
     })?;
-    if !data_root.join("manifest").is_dir() {
-        return Ok(None);
-    }
-    icelines_fetch::datastore::DataStore::open(&data_root)
-        .map_err(|err| {
-            Box::new(crate::api::json_error_meta(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                surface,
-                serde_json::json!({}),
-                serde_json::json!({ "data_root": data_root.display().to_string() }),
-                err.to_string(),
-            ))
-        })
-        .map(Some)
+    read(&data_root).map_err(|err| {
+        Box::new(crate::api::json_error_meta(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            surface,
+            serde_json::json!({}),
+            serde_json::json!({ "data_root": data_root.display().to_string() }),
+            err,
+        ))
+    })
 }
 
 fn game_scoring_page(view: &GameScoringReportView) -> ScoringReportPage {
@@ -743,7 +743,7 @@ fn team_scoring_page(
 }
 
 fn player_scoring_page(
-    view: &icelines_core::PlayerScoringProfileView,
+    view: &PlayerScoringProfileView,
     season: Season,
     season_type: SeasonType,
 ) -> ScoringReportPage {
@@ -834,7 +834,7 @@ fn team_outlook_page(view: &TeamScoringOutlookView) -> ScoringOutlookPage {
     }
 }
 
-fn tonight_intel_page(view: &icelines_core::TonightScoringIntelView) -> TonightIntelPage {
+fn tonight_intel_page(view: &TonightScoringIntelView) -> TonightIntelPage {
     let source_loaded = source_loaded(&view.context.source_state);
     TonightIntelPage {
         date: view.date.clone(),
@@ -1152,10 +1152,10 @@ fn split_rows(rows: &[ScoringSplitSummary]) -> Vec<ScoringSplitTemplateRow> {
             owner_strength_state: row
                 .owner_strength_state
                 .map(|state| match state {
-                    icelines_core::StrengthState::EvenStrength => "even-strength",
-                    icelines_core::StrengthState::PowerPlay => "power-play",
-                    icelines_core::StrengthState::PenaltyKill => "penalty-kill",
-                    icelines_core::StrengthState::EmptyNet => "empty-net",
+                    StrengthState::EvenStrength => "even-strength",
+                    StrengthState::PowerPlay => "power-play",
+                    StrengthState::PenaltyKill => "penalty-kill",
+                    StrengthState::EmptyNet => "empty-net",
                 })
                 .unwrap_or("")
                 .to_string(),
@@ -1199,10 +1199,10 @@ fn event_row(event: &ScoringEventInput) -> ScoringEventTemplateRow {
         owner_strength_state: event
             .owner_strength_state()
             .map(|state| match state {
-                icelines_core::StrengthState::EvenStrength => "even-strength",
-                icelines_core::StrengthState::PowerPlay => "power-play",
-                icelines_core::StrengthState::PenaltyKill => "penalty-kill",
-                icelines_core::StrengthState::EmptyNet => "empty-net",
+                StrengthState::EvenStrength => "even-strength",
+                StrengthState::PowerPlay => "power-play",
+                StrengthState::PenaltyKill => "penalty-kill",
+                StrengthState::EmptyNet => "empty-net",
             })
             .unwrap_or("")
             .to_string(),
@@ -1232,9 +1232,9 @@ fn kind_label(kind: ShotEventKind) -> &'static str {
     }
 }
 
-fn source_loaded(states: &[icelines_core::SourceState]) -> bool {
+fn source_loaded(states: &[icelines_query_contract::view_context::SourceState]) -> bool {
     states.iter().any(|state| {
-        state.source == icelines_core::SourceKind::PlayByPlay
+        state.source == icelines_query_contract::view_context::SourceKind::PlayByPlay
             && state.state == Completeness::Complete
     })
 }
@@ -1360,19 +1360,19 @@ fn data_root() -> Option<std::path::PathBuf> {
         .map(|home| home.join(".icelines").join("data"))
 }
 
-fn resolve_favorite_player_id(key: &str) -> Option<u32> {
+fn resolve_favorite_player_id(state: &WebState, key: &str) -> Option<u32> {
     let key = key.trim();
     if let Ok(pid) = key.parse::<u32>() {
         return Some(pid);
     }
-    icelines_fetch::stats_loader::resolve_player_id_by_name(key)
+    state.players().first_named_id(key)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::model::Season;
-    use icelines_core::season_stats::SeasonType;
+    use icelines_query_contract::season::Season;
+    use icelines_query_contract::season_stats::SeasonType;
 
     #[test]
     fn l0_player_outlook_page_preserves_sample_floor_and_json_source_state() {

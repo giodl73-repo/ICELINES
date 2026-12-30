@@ -356,9 +356,9 @@ where
 // variants → spec hint promise becomes "every handler remembers to
 // copy the logic." This bridge centralizes the mapping table.
 
-impl From<icelines_core::stats_catalog::FilterParseError> for WebError {
-    fn from(err: icelines_core::stats_catalog::FilterParseError) -> Self {
-        use icelines_core::stats_catalog::FilterParseError as F;
+impl From<icelines_query_contract::stats_catalog::FilterParseError> for WebError {
+    fn from(err: icelines_query_contract::stats_catalog::FilterParseError) -> Self {
+        use icelines_query_contract::stats_catalog::FilterParseError as F;
         let hint = err.hint().map(|h| h.to_owned());
         let message = err.to_string();
         match err {
@@ -383,8 +383,8 @@ impl From<icelines_core::stats_catalog::FilterParseError> for WebError {
 /// Extract the original filter input from a parse error variant if
 /// present. Used by the `From` bridge so `BadFilter.filter` carries
 /// the user's raw input for echoing in the error envelope.
-fn filter_input_of(err: &icelines_core::stats_catalog::FilterParseError) -> Option<String> {
-    use icelines_core::stats_catalog::FilterParseError as F;
+fn filter_input_of(err: &icelines_query_contract::stats_catalog::FilterParseError) -> Option<String> {
+    use icelines_query_contract::stats_catalog::FilterParseError as F;
     match err {
         F::MissingOp { input }
         | F::MultipleOps { input }
@@ -808,7 +808,7 @@ mod tests {
     ///   web error's `hint` field, not bury it in `message`.
     #[test]
     fn l0_from_filter_parse_error_preserves_hint() {
-        use icelines_core::stats_catalog::FilterParseError;
+        use icelines_query_contract::stats_catalog::FilterParseError;
         let parse_err = FilterParseError::MultipleOps {
             input: "g=>50".into(),
         };
@@ -829,7 +829,7 @@ mod tests {
     ///   filtering by `kind` cluster correctly.
     #[test]
     fn l0_from_filter_parse_error_unknown_stat_maps_to_unknown_stat() {
-        use icelines_core::stats_catalog::FilterParseError;
+        use icelines_query_contract::stats_catalog::FilterParseError;
         let parse_err = FilterParseError::UnknownStat { key: "hots".into() };
         let web_err: WebError = parse_err.into();
         match web_err {

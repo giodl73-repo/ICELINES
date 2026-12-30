@@ -29,8 +29,8 @@ const CIRCUIT_BREAK_AFTER_FAILS: usize = 3;
 const PAGE_LIMIT: usize = 200;
 
 #[cfg(test)]
-use icelines_sources::transactions::espn::season_to_date_range;
-pub(crate) use icelines_sources::transactions::espn::{
+use icelines_source_contract::espn_transactions::season_to_date_range;
+pub(crate) use icelines_source_contract::espn_transactions::{
     parse_page_with_fallback, season_month_windows,
 };
 

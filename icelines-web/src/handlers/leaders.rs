@@ -4,22 +4,42 @@ use askama::Template;
 use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::{Position, Season};
-use icelines_core::season_stats::SeasonType;
-use icelines_core::view_model::context::RecoveryActionKind;
-use icelines_core::{
-    Completeness, EmptyKind, EmptyState, LeaderKind, LeadersView, MetricCell, MetricUnit,
-    MetricValue, RecoveryAction, SemanticToken, SortDirection, SortKey as VmSortKey, SortState,
-    SourceKind, SourceState, StatKey, TeamAbbr, ValuePrecision, ViewContext, ViewWarning,
-    ViewWindow, WarningKind,
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::metrics::{
+    MetricCell, MetricUnit, MetricValue, SemanticToken, StatKey, ValuePrecision,
+};
+use icelines_domain_kit::teams::{Position, TeamAbbr};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::skater_leaderboard::{LeaderKind, LeaderRow as LeaderViewRow, LeadersView};
+use icelines_query_contract::stats_catalog::combine_filter_exprs;
+use icelines_query_contract::view_context::RecoveryActionKind;
+use icelines_query_contract::view_context::{
+    Completeness, EmptyKind, EmptyState, RecoveryAction, SortDirection, SortKey as VmSortKey,
+    SortState, SourceKind, SourceState, ViewContext, ViewWarning, ViewWindow, WarningKind,
 };
 use serde::{de::Error as _, Deserialize, Deserializer};
 use std::{fmt::Display, str::FromStr};
 
+fn prepare_filters(
+    state: &WebState,
+    raw: &[String],
+) -> icelines_query_contract::leaderboard::LeaderboardFilters {
+    use icelines_query_contract::leaderboard::LeaderboardFilters;
+
+    match state.leaderboard_query {
+        Some(prepare) => prepare(raw),
+        None => LeaderboardFilters {
+            prepared: Vec::new(),
+            legacy: raw.to_vec(),
+            errors: Vec::new(),
+        },
+    }
+}
+
 /// HTML number inputs submit an empty string when left blank. Treat that as
 /// an absent optional value instead of rejecting the entire query string.
-fn deserialize_optional_number<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+pub(super) fn deserialize_optional_number<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
     T: FromStr,
@@ -43,6 +63,31 @@ where
 /// review.
 #[derive(Debug, Deserialize, Default)]
 pub struct LeadersQuery {
+    #[serde(default, rename = "bio-column")]
+    pub bio_column: crate::query_bio::BioColumn,
+    #[serde(default)]
+    pub roster: Option<String>,
+    #[serde(default)]
+    pub team: Option<String>,
+    #[serde(default)]
+    pub order: Option<String>,
+    #[serde(default, rename = "then")]
+    pub then_by: Option<String>,
+    #[serde(default)]
+    pub format: Option<String>,
+    #[serde(
+        default,
+        rename = "date-from",
+        deserialize_with = "deserialize_optional_number"
+    )]
+    pub date_from: Option<chrono::NaiveDate>,
+    #[serde(
+        default,
+        rename = "date-to",
+        deserialize_with = "deserialize_optional_number"
+    )]
+    pub date_to: Option<chrono::NaiveDate>,
+
     /// Sort key: `points` (default), `goals`, `assists`, `gp`,
     /// `ppg`. Aliases `g`/`a`/`p` accepted.
     #[serde(default)]
@@ -55,6 +100,20 @@ pub struct LeadersQuery {
     /// Top-N rows to render. Default 20, clamped 1..=500.
     #[serde(default)]
     pub top: Option<usize>,
+    #[serde(
+        default,
+        rename = "rank-from",
+        deserialize_with = "deserialize_optional_number"
+    )]
+    pub rank_from: Option<usize>,
+    #[serde(
+        default,
+        rename = "rank-to",
+        deserialize_with = "deserialize_optional_number"
+    )]
+    pub rank_to: Option<usize>,
+    #[serde(default, rename = "points-mode")]
+    pub points_mode: icelines_query_contract::points::PointsMode,
 
     // Sasq.9 — bio filters. All optional. Empty = no constraint.
     // The dashes-vs-underscores split on `?age-min=` happens
@@ -72,6 +131,18 @@ pub struct LeadersQuery {
         deserialize_with = "deserialize_optional_number"
     )]
     pub age_max: Option<u32>,
+    #[serde(
+        default,
+        rename = "birth-year-min",
+        deserialize_with = "deserialize_optional_number"
+    )]
+    pub birth_year_min: Option<u16>,
+    #[serde(
+        default,
+        rename = "birth-year-max",
+        deserialize_with = "deserialize_optional_number"
+    )]
+    pub birth_year_max: Option<u16>,
     #[serde(
         default,
         rename = "draft-min",
@@ -116,6 +187,19 @@ pub struct LeadersQuery {
     /// bio.shoots_catches.
     #[serde(default)]
     pub shoots: Option<String>,
+}
+
+/// Inclusive ranks within the filtered, sorted cohort. The top parameter remains
+/// the default page size; explicit rank bounds take precedence over it.
+fn rank_window(q: &LeadersQuery) -> Result<(usize, usize), Response> {
+    let start = q.rank_from.unwrap_or(1);
+    let end = q
+        .rank_to
+        .unwrap_or_else(|| start.saturating_add(q.top.unwrap_or(20).clamp(1, 500) - 1));
+    if start == 0 || end < start || end - start >= 500 || end > u32::MAX as usize {
+        return Err((StatusCode::BAD_REQUEST, "Choose a start rank of at least 1 and an end rank at or above it, with at most 500 rows per range.").into_response());
+    }
+    Ok((start, end))
 }
 
 /// Sort key parsed from the `?sort=` param. Stable PascalCase
@@ -273,6 +357,8 @@ pub struct LeaderJsonRow {
     pub games: u32,
     pub goals: u32,
     pub assists: u32,
+    pub ev_goals: Option<u32>,
+    pub ev_assists: Option<u32>,
     pub points: u32,
     pub points_per_game: Option<f64>,
 }
@@ -282,6 +368,7 @@ pub struct LeadersMeta {
     pub season: String,
     pub season_type: String,
     pub sort: String,
+    pub points_mode: icelines_query_contract::points::PointsMode,
     pub position_filter: Option<String>,
     pub active_filters: Vec<String>,
     pub completeness: Completeness,
@@ -323,6 +410,7 @@ fn leaders_json_error(
         .filter(|s| !s.is_empty());
     let top = q.top.unwrap_or(20).clamp(1, 500);
     let meta = LeadersMeta {
+        points_mode: q.points_mode,
         season,
         season_type: season_type.label().to_owned(),
         sort: SortKey::from_query(q.sort.as_deref())
@@ -396,6 +484,7 @@ struct LeaderResult {
     sort_key: SortKey,
     pos_active_upper: String,
     top_n: usize,
+    rank_offset: usize,
     raw_filters: Vec<String>,
     active_label: String,
     active_season_id: Season,
@@ -421,19 +510,38 @@ fn leaders_view_from_template_rows(
     view.rows = rows
         .iter()
         .enumerate()
-        .map(|(idx, row)| icelines_core::LeaderRow {
+        .map(|(idx, row)| LeaderViewRow {
             rank: idx as u32 + 1,
             player_id: PlayerId(row.nhl_id),
             display_name: row.name.clone(),
             team: TeamAbbr(row.team.clone()),
             position: position_from_template_row(row.position.as_str()),
             primary: leader_primary_metric(row, sort_key),
-            secondary: vec![
-                web_metric_int("gp", "GP", row.gp as i64, MetricUnit::Games),
-                web_metric_int("goals", "G", row.goals as i64, MetricUnit::Goals),
-                web_metric_int("assists", "A", row.assists as i64, MetricUnit::Assists),
-                web_metric_int("points", "P", row.points as i64, MetricUnit::Points),
-            ],
+            secondary: {
+                let mut cells = vec![
+                    web_metric_int("gp", "GP", row.gp as i64, MetricUnit::Games),
+                    web_metric_int("goals", "G", row.goals as i64, MetricUnit::Goals),
+                    web_metric_int("assists", "A", row.assists as i64, MetricUnit::Assists),
+                    web_metric_int("points", "P", row.points as i64, MetricUnit::Points),
+                ];
+                if let Some(n) = row.ev_goals {
+                    cells.push(web_metric_int(
+                        "ev_goals",
+                        "EV G",
+                        n as i64,
+                        MetricUnit::Goals,
+                    ));
+                }
+                if let Some(n) = row.ev_assists {
+                    cells.push(web_metric_int(
+                        "ev_assists",
+                        "EV A",
+                        n as i64,
+                        MetricUnit::Assists,
+                    ));
+                }
+                cells
+            },
             catalog_metrics: Vec::new(),
             tokens: vec![SemanticToken::SupportingEvidence],
         })
@@ -574,7 +682,7 @@ fn leader_primary_metric(row: &LeaderRow, sort_key: SortKey) -> MetricCell {
     }
 }
 
-fn leader_secondary_i64(row: &icelines_core::LeaderRow, key: &str) -> Option<i64> {
+fn leader_secondary_i64(row: &LeaderViewRow, key: &str) -> Option<i64> {
     row.secondary
         .iter()
         .find(|metric| metric.key.0 == key)
@@ -599,6 +707,8 @@ fn leader_json_rows_from_view(view: &LeadersView) -> Vec<LeaderJsonRow> {
                 games,
                 goals: leader_secondary_i64(row, "goals").unwrap_or_default() as u32,
                 assists: leader_secondary_i64(row, "assists").unwrap_or_default() as u32,
+                ev_goals: leader_secondary_i64(row, "ev_goals").map(|n| n as u32),
+                ev_assists: leader_secondary_i64(row, "ev_assists").map(|n| n as u32),
                 points,
                 points_per_game: if games > 0 {
                     Some(points as f64 / games as f64)
@@ -835,17 +945,21 @@ async fn build_leader_result(
             q,
             season_str.clone(),
             season_type,
-            icelines_query::parse_filters_from_query(raw_query),
+            icelines_query_contract::url_input::parse_filters_from_query(raw_query),
             format!("active season '{season_str}' is not a valid YYYYZZZZ id: {e}"),
         )
     })?;
     let season = Season(season_u32);
 
-    let raw_filters = icelines_query::parse_filters_from_query(raw_query);
+    let raw_filters = icelines_query_contract::url_input::parse_filters_from_query(raw_query);
 
     // Wave 19 — partition new-grammar filters from legacy
     // residue, mirroring the /leaders HTML route fix.
-    let (new_plans, legacy_residue, helpful_errs) = partition_new_pipeline_filters(&raw_filters);
+    let icelines_query_contract::leaderboard::LeaderboardFilters {
+        prepared: new_plans,
+        legacy: legacy_residue,
+        errors: helpful_errs,
+    } = prepare_filters(&state, &raw_filters);
     if !helpful_errs.is_empty() {
         return Err(leaders_json_error(
             StatusCode::BAD_REQUEST,
@@ -857,40 +971,25 @@ async fn build_leader_result(
         ));
     }
 
-    if let Err(e) = icelines_query::combine_filter_exprs(&legacy_residue) {
-        let hint = e
-            .hint()
-            .unwrap_or("see `icelines docs` for the filter grammar");
-        return Err(leaders_json_error(
-            StatusCode::BAD_REQUEST,
-            q,
-            season_str.clone(),
-            season_type,
-            raw_filters.clone(),
-            format!("{e}. Hint: {hint}"),
-        ));
-    }
-
-    let filter_expr = icelines_query::combine_filter_exprs(&legacy_residue).map_err(|e| {
-        let hint = e
-            .hint()
-            .unwrap_or("see `icelines docs` for the filter grammar");
-        (
-            StatusCode::BAD_REQUEST,
-            Html(format!(
-                "<!doctype html><html><body>\
-                         <h1>Bad filter</h1><p>{e}</p>\
-                         <p style=\"color:#b71c1c\"><strong>Hint:</strong> {hint}</p>\
-                         <p><a href=\"/leaders\">← back to leaders</a></p>\
-                         </body></html>",
-            )),
-        )
-            .into_response()
-    })?;
+    let filter_expr = combine_filter_exprs(&legacy_residue)
+        .map_err(|e| {
+            let hint = e
+                .hint()
+                .unwrap_or("see `icelines docs` for the filter grammar");
+            leaders_json_error(
+                StatusCode::BAD_REQUEST,
+                q,
+                season_str.clone(),
+                season_type,
+                raw_filters.clone(),
+                format!("{e}. Hint: {hint}"),
+            )
+        })?;
 
     let sort_key = SortKey::from_query(q.sort.as_deref());
     let pos_filter = q.pos.as_deref().and_then(parse_position_filter);
-    let top_n = q.top.unwrap_or(20).clamp(1, 500);
+    let (rank_start, rank_end) = rank_window(q)?;
+    let top_n = rank_end - rank_start + 1;
     let pos_active_upper = q
         .pos
         .as_deref()
@@ -899,6 +998,8 @@ async fn build_leader_result(
     let bio = super::BioConstraints {
         age_min: q.age_min,
         age_max: q.age_max,
+        birth_year_min: q.birth_year_min,
+        birth_year_max: q.birth_year_max,
         draft_min: q.draft_year_min,
         draft_max: q.draft_year_max,
         height_min: q.height_min,
@@ -917,6 +1018,7 @@ async fn build_leader_result(
             .filter(|s| !s.is_empty()),
     };
 
+    let roster_capture = roster_for_query(state, q)?;
     let (rows, total) = {
         let repo = state.repo.read().await;
 
@@ -926,34 +1028,40 @@ async fn build_leader_result(
         // loaded into the repo when player cards have been
         // visited; otherwise this map is empty and breakout
         // sort silently degrades to 0-everywhere.
-        let prior_season = icelines_core::model::Season(
+        let prior_season = icelines_query_contract::season::Season(
             season.0.saturating_sub(10001), // YYYYZZZZ → (Y-1)(Z-1)
         );
         let prior_points: std::collections::HashMap<u32, u32> = repo
             .skaters(prior_season, season_type)
-            .map(|v| (v.id().0, v.points()))
+            .map(|v| (v.id().0, q.points_mode.points(&v)))
             .collect();
 
         // Wave 22 — hoist provider/clock construction out of
         // the per-player .filter() closure. Was rebuilt N
         // times (one per skater), each doing redundant Path
         // resolution + DataStore::open work.
-        let new_plans_provider = if new_plans.is_empty() {
-            None
-        } else {
-            Some(icelines_fetch::query_provider::IcelinesProvider::new(
-                std::env::var_os("HOME")
-                    .or_else(|| std::env::var_os("USERPROFILE"))
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or_default()
-                    .join(".icelines")
-                    .join("data"),
-            ))
-        };
-        let new_plans_clock = icelines_core::freshness::SystemClock;
+        let new_plans_provider = (!new_plans.is_empty()).then(|| state.leaderboard_data());
 
         let mut all: Vec<LeaderRow> = repo
             .skaters(season, season_type)
+            .filter(|v| {
+                let member = roster_capture
+                    .as_ref()
+                    .is_some_and(|r| r.player_ids.contains(&v.id().0));
+                match q.roster.as_deref().unwrap_or("all") {
+                    "current" => member,
+                    "former" => !member,
+                    _ => true,
+                }
+            })
+            .filter(|v| {
+                q.team.as_deref().is_none_or(|team| {
+                    team.is_empty()
+                        || v.team_display()
+                            .split('/')
+                            .any(|t| t.eq_ignore_ascii_case(team))
+                })
+            })
             .filter(|v| match pos_filter {
                 None => true,
                 Some(PosFilter::Exact(p)) => v.position() == p,
@@ -970,22 +1078,19 @@ async fn build_leader_result(
                 // Wave 19 — apply new-pipeline plans
                 // (Phase Art Ross grammar — `<`, `IN`,
                 // `BETWEEN`, `LIKE`, sliding/career/league).
-                if new_plans.is_empty() {
+                let Some(provider) = new_plans_provider.as_deref() else {
                     return true;
-                }
-                let ctx = icelines_query::EvalCtx::from_clock(
-                    new_plans_provider.as_ref().unwrap(),
-                    icelines_query::StrictMode::Off,
-                    false,
-                    &new_plans_clock,
-                    season.0,
-                );
-                new_plans.iter().all(|plan| plan.root.matches(v, &ctx))
+                };
+                let player = v.into();
+                let today = chrono::Utc::now().date_naive();
+                new_plans
+                    .iter()
+                    .all(|plan| plan.matches(&player, provider, season.0, today))
             })
             .filter(|v| bio.matches(v, season.0))
             .map(|v| {
                 let prev = prior_points.get(&v.id().0).copied();
-                super::shared::project_leader_row_with_prior(&v, prev)
+                super::shared::project_leader_row_with_points_mode(&v, prev, q.points_mode)
             })
             .collect();
         let total = all.len();
@@ -1068,6 +1173,16 @@ async fn build_leader_result(
                 .then(b.points.cmp(&a.points))
                 .then(a.name.cmp(&b.name))
         });
+        if q.order.is_some() || q.then_by.is_some() {
+            let chain = crate::query_report::regular_chain(
+                q.sort.as_deref().unwrap_or("points"),
+                q.order.as_deref().unwrap_or("desc"),
+                q.then_by.as_deref().unwrap_or(""),
+            )
+            .map_err(|e| (StatusCode::BAD_REQUEST, e).into_response())?;
+            crate::query_report::sort_regular(&mut all, &chain);
+        }
+        all.drain(..(rank_start - 1).min(all.len()));
         all.truncate(top_n);
         (all, total)
     };
@@ -1078,6 +1193,7 @@ async fn build_leader_result(
         sort_key,
         pos_active_upper,
         top_n,
+        rank_offset: rank_start - 1,
         raw_filters,
         active_label,
         active_season_id: season,
@@ -1087,12 +1203,83 @@ async fn build_leader_result(
 }
 
 /// `GET /api/v1/leaders` — JSON twin of `/leaders`.
+fn roster_for_query(
+    state: &WebState,
+    q: &LeadersQuery,
+) -> Result<Option<icelines_source_contract::date_range::CurrentRosterCapture>, Response> {
+    let scope = q.roster.as_deref().unwrap_or("all");
+    if scope == "all" {
+        return Ok(None);
+    }
+    if !matches!(scope, "current" | "former") {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            "roster must be all, current or former",
+        )
+            .into_response());
+    }
+    let team = q.team.as_deref().filter(|s| !s.is_empty()).ok_or_else(|| {
+        (
+            StatusCode::BAD_REQUEST,
+            "Select a franchise before filtering roster membership",
+        )
+            .into_response()
+    })?;
+    let root = state.snapshots_root.as_ref().as_deref().ok_or_else(|| {
+        (
+            StatusCode::BAD_REQUEST,
+            "Current-roster evidence is unavailable",
+        )
+            .into_response()
+    })?;
+    state.date_ranges().load_current_roster(root, &team.to_ascii_uppercase())
+        .map(Some)
+        .map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()).into_response())
+}
 pub async fn get_leaders_json(
     State(state): State<WebState>,
     Query(q): Query<LeadersQuery>,
     uri: axum::http::Uri,
 ) -> Response {
     let raw_query = uri.query().unwrap_or("");
+    if q.date_from.is_some() || q.date_to.is_some() {
+        if q.points_mode != icelines_query_contract::points::PointsMode::All
+            || q.rank_from.is_some()
+            || q.rank_to.is_some()
+        {
+            return (StatusCode::BAD_REQUEST,"Season points modes and rank ranges require season totals; clear them before applying date bounds.").into_response();
+        }
+        if q.age_min.is_some()
+            || q.age_max.is_some()
+            || q.birth_year_min.is_some()
+            || q.birth_year_max.is_some()
+            || q.draft_year_min.is_some()
+            || q.draft_year_max.is_some()
+            || q.height_min.is_some()
+            || q.height_max.is_some()
+            || q.weight_min.is_some()
+            || q.weight_max.is_some()
+            || q.country.as_deref().is_some_and(|s| !s.is_empty())
+            || q.shoots.as_deref().is_some_and(|s| !s.is_empty())
+        {
+            return (StatusCode::BAD_REQUEST,"Demographic filters require season evidence; clear them before applying date bounds.").into_response();
+        }
+
+        return super::date_range::export_from_uri(state, uri).await;
+    }
+    if q.format.as_deref() == Some("csv") {
+        return match build_leaders_template(&state, q, raw_query).await {
+            Ok(t) => {
+                let csv = t.report().csv();
+                (
+                    [(axum::http::header::CONTENT_TYPE, "text/csv; charset=utf-8")],
+                    csv,
+                )
+                    .into_response()
+            }
+            Err(e) => e,
+        };
+    }
     let result = match build_leader_result(&state, &q, raw_query).await {
         Ok(r) => r,
         Err(resp) => return resp,
@@ -1104,11 +1291,15 @@ pub async fn get_leaders_json(
         result.active_season_id,
         result.active_season_type,
     );
+    for row in &mut leaders_view.rows {
+        row.rank += result.rank_offset as u32;
+    }
     apply_leaders_warning_state(&mut leaders_view, &result.pos_active_upper);
     let returned = leaders_view.rows.len();
     let data = leader_json_rows_from_view(&leaders_view);
 
     let meta = LeadersMeta {
+        points_mode: q.points_mode,
         season: result.active_season,
         season_type: result.active_season_type.label().to_owned(),
         sort: result.sort_key.url_token().to_owned(),
@@ -1134,6 +1325,29 @@ pub async fn get_leaders_json(
     let _ = result.active_label;
     let _ = uri;
 
+    let mut meta = serde_json::to_value(meta).unwrap_or_default();
+    meta["sort"] = serde_json::json!(q.sort.as_deref().unwrap_or("points"));
+    meta["order"] = serde_json::json!(q.order.as_deref().unwrap_or("desc"));
+    meta["sort_chain"] = serde_json::json!(crate::query_report::regular_chain(
+        q.sort.as_deref().unwrap_or("points"),
+        q.order.as_deref().unwrap_or("desc"),
+        q.then_by.as_deref().unwrap_or("")
+    )
+    .unwrap_or_default());
+    meta["roster_scope"] = serde_json::json!(q.roster.as_deref().unwrap_or("all"));
+    meta["current_roster"]=serde_json::json!(roster_for_query(&state,&q).ok().flatten().map(|r|serde_json::json!({"fetched_at":r.fetched_at,"url":r.source.url,"sha256":r.source.sha256})));
+    meta["bio_display"] = serde_json::to_value(
+        crate::query_bio::BioDisplay::load(
+            &state,
+            q.bio_column,
+            result.active_season_id.0,
+            q.team.as_deref().unwrap_or(""),
+            result.rows.iter().map(|r| r.nhl_id),
+        )
+        .await,
+    )
+    .unwrap_or_default();
+    meta["franchise"] = serde_json::json!(q.team);
     crate::api::json_data_meta("leaders", data, meta)
 }
 
@@ -1142,6 +1356,31 @@ pub async fn get_leaders(
     Query(q): Query<LeadersQuery>,
     uri: axum::http::Uri,
 ) -> Response {
+    if q.date_from.is_some() || q.date_to.is_some() {
+        if q.points_mode != icelines_query_contract::points::PointsMode::All
+            || q.rank_from.is_some()
+            || q.rank_to.is_some()
+        {
+            return (StatusCode::BAD_REQUEST,"Season points modes and rank ranges require season totals; clear them before applying date bounds.").into_response();
+        }
+        if q.age_min.is_some()
+            || q.age_max.is_some()
+            || q.birth_year_min.is_some()
+            || q.birth_year_max.is_some()
+            || q.draft_year_min.is_some()
+            || q.draft_year_max.is_some()
+            || q.height_min.is_some()
+            || q.height_max.is_some()
+            || q.weight_min.is_some()
+            || q.weight_max.is_some()
+            || q.country.as_deref().is_some_and(|s| !s.is_empty())
+            || q.shoots.as_deref().is_some_and(|s| !s.is_empty())
+        {
+            return (StatusCode::BAD_REQUEST,"Demographic filters require season evidence; clear them before applying date bounds.").into_response();
+        }
+
+        return super::date_range::html_from_uri(state, uri).await;
+    }
     match build_leaders_template(&state, q, uri.query().unwrap_or("")).await {
         Ok(tmpl) => match tmpl.render() {
             Ok(html) => Html(html).into_response(),
@@ -1161,7 +1400,7 @@ pub async fn build_leaders_template(
     // typed `Query<LeadersQuery>` above only captures
     // sort/pos/top because Option<String> overwrites on
     // re-parse. For filter, we need ALL occurrences ANDed.
-    let raw_filters = icelines_query::parse_filters_from_query(raw_query);
+    let raw_filters = icelines_query_contract::url_input::parse_filters_from_query(raw_query);
 
     // QueryA — pre-extract bio atoms from each filter's
     // top-level AND chain via the shared icelines-query crate.
@@ -1178,7 +1417,11 @@ pub async fn build_leaders_template(
     // league atoms) vs legacy-residue (the leftover that
     // the legacy parser still handles). Helpful errors
     // surface as 400 BadFilter directly.
-    let (new_plans, legacy_residue, helpful_errs) = partition_new_pipeline_filters(&stat_filters);
+    let icelines_query_contract::leaderboard::LeaderboardFilters {
+        prepared: new_plans,
+        legacy: legacy_residue,
+        errors: helpful_errs,
+    } = prepare_filters(&state, &stat_filters);
     if !helpful_errs.is_empty() {
         let body = format!(
             "<!doctype html><html><body>\
@@ -1193,7 +1436,7 @@ pub async fn build_leaders_template(
         return Err((StatusCode::BAD_REQUEST, Html(body)).into_response());
     }
 
-    let filter_expr_result = icelines_query::combine_filter_exprs(&legacy_residue);
+    let filter_expr_result = combine_filter_exprs(&legacy_residue);
     // Resolve active (season, season_type) from config.
     let (season_str, season_type, active_label) = {
         let cfg = state.config.read().await;
@@ -1219,7 +1462,8 @@ pub async fn build_leaders_template(
     // falls through to the default (Points).
     let sort_key = SortKey::from_query(q.sort.as_deref());
     let pos_filter = q.pos.as_deref().and_then(parse_position_filter);
-    let top_n = q.top.unwrap_or(20).clamp(1, 500);
+    let (rank_start, rank_end) = rank_window(&q)?;
+    let top_n = rank_end - rank_start + 1;
 
     // If filter parsing failed, render a 400 page with the
     // hint surfaced from the parser. (Per spec: BadFilter is
@@ -1253,6 +1497,8 @@ pub async fn build_leaders_template(
     let mut bio = super::BioConstraints {
         age_min: q.age_min,
         age_max: q.age_max,
+        birth_year_min: q.birth_year_min,
+        birth_year_max: q.birth_year_max,
         draft_min: q.draft_year_min,
         draft_max: q.draft_year_max,
         height_min: q.height_min,
@@ -1277,6 +1523,8 @@ pub async fn build_leaders_template(
     // primitives so the form re-render below reads them back.
     let bio_age_min = bio.age_min;
     let bio_age_max = bio.age_max;
+    let bio_birth_year_min = bio.birth_year_min;
+    let bio_birth_year_max = bio.birth_year_max;
     let bio_draft_min = bio.draft_min;
     let bio_draft_max = bio.draft_max;
     let bio_height_min = bio.height_min;
@@ -1289,28 +1537,35 @@ pub async fn build_leaders_template(
     // Brief read of the repo. Project each PlayerView into a
     // LeaderRow inside the lock scope (per spec: views must
     // not escape the lock; we copy out scalar fields).
+    let roster_capture = roster_for_query(state, &q)?;
     let (rows, total) = {
         let repo = state.repo.read().await;
 
         // Wave 22 — hoist provider/clock construction out of
         // the per-player .filter() closure (same fix pattern
         // as build_leader_result).
-        let new_plans_provider = if new_plans.is_empty() {
-            None
-        } else {
-            Some(icelines_fetch::query_provider::IcelinesProvider::new(
-                std::env::var_os("HOME")
-                    .or_else(|| std::env::var_os("USERPROFILE"))
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or_default()
-                    .join(".icelines")
-                    .join("data"),
-            ))
-        };
-        let new_plans_clock = icelines_core::freshness::SystemClock;
+        let new_plans_provider = (!new_plans.is_empty()).then(|| state.leaderboard_data());
 
         let mut all: Vec<LeaderRow> = repo
             .skaters(season, season_type)
+            .filter(|v| {
+                let member = roster_capture
+                    .as_ref()
+                    .is_some_and(|r| r.player_ids.contains(&v.id().0));
+                match q.roster.as_deref().unwrap_or("all") {
+                    "current" => member,
+                    "former" => !member,
+                    _ => true,
+                }
+            })
+            .filter(|v| {
+                q.team.as_deref().is_none_or(|team| {
+                    team.is_empty()
+                        || v.team_display()
+                            .split('/')
+                            .any(|t| t.eq_ignore_ascii_case(team))
+                })
+            })
             .filter(|v| match pos_filter {
                 None => true,
                 Some(PosFilter::Exact(p)) => v.position() == p,
@@ -1331,17 +1586,14 @@ pub async fn build_leaders_template(
             // empty when boxscore/career data isn't local
             // (fail-closed default).
             .filter(|v| {
-                if new_plans.is_empty() {
+                let Some(provider) = new_plans_provider.as_deref() else {
                     return true;
-                }
-                let ctx = icelines_query::EvalCtx::from_clock(
-                    new_plans_provider.as_ref().unwrap(),
-                    icelines_query::StrictMode::Off,
-                    false,
-                    &new_plans_clock,
-                    season.0,
-                );
-                new_plans.iter().all(|plan| plan.root.matches(v, &ctx))
+                };
+                let player = v.into();
+                let today = chrono::Utc::now().date_naive();
+                new_plans
+                    .iter()
+                    .all(|plan| plan.matches(&player, provider, season.0, today))
             })
             // QueryA — bio filters via shared icelines-query
             // BioConstraints. No-op when nothing is set; when
@@ -1349,7 +1601,7 @@ pub async fn build_leaders_template(
             // field (e.g. no birth_date for an age filter) are
             // excluded.
             .filter(|v| bio.matches(v, season.0))
-            .map(|v| super::shared::project_leader_row(&v))
+            .map(|v| super::shared::project_leader_row_with_points_mode(&v, None, q.points_mode))
             .collect();
         let total = all.len();
 
@@ -1435,6 +1687,16 @@ pub async fn build_leaders_template(
                 .then(b.points.cmp(&a.points))
                 .then(a.name.cmp(&b.name))
         });
+        if q.order.is_some() || q.then_by.is_some() {
+            let chain = crate::query_report::regular_chain(
+                q.sort.as_deref().unwrap_or("points"),
+                q.order.as_deref().unwrap_or("desc"),
+                q.then_by.as_deref().unwrap_or(""),
+            )
+            .map_err(|e| (StatusCode::BAD_REQUEST, e).into_response())?;
+            crate::query_report::sort_regular(&mut all, &chain);
+        }
+        all.drain(..(rank_start - 1).min(all.len()));
         all.truncate(top_n);
         (all, total)
     };
@@ -1447,7 +1709,11 @@ pub async fn build_leaders_template(
     apply_leaders_warning_state(&mut leaders_view, &active_pos);
     let rows = leader_template_rows_from_view(&leaders_view, rows);
 
-    let active_sort_token = sort_key.url_token().to_owned();
+    let active_sort_token = if matches!(q.sort.as_deref(), Some("name" | "position" | "team")) {
+        q.sort.clone().unwrap()
+    } else {
+        sort_key.url_token().to_owned()
+    };
     let (empty_title, empty_detail, empty_recovery) =
         leaders_view.empty_state.as_ref().map_or_else(
             || (String::new(), String::new(), Vec::new()),
@@ -1491,10 +1757,32 @@ pub async fn build_leaders_template(
             url_token: k.url_token().to_owned(),
             label: match k {
                 SortKey::Games => "GP".to_owned(),
-                SortKey::Goals => "G".to_owned(),
-                SortKey::Assists => "A".to_owned(),
-                SortKey::Points => "P".to_owned(),
-                SortKey::PointsPerGame => "P/GP".to_owned(),
+                SortKey::Goals => if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
+                    "All G"
+                } else {
+                    "G"
+                }
+                .to_owned(),
+                SortKey::Assists => if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
+                    "All A"
+                } else {
+                    "A"
+                }
+                .to_owned(),
+                SortKey::Points => if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
+                    "EV P"
+                } else {
+                    "P"
+                }
+                .to_owned(),
+                SortKey::PointsPerGame => {
+                    if q.points_mode == icelines_query_contract::points::PointsMode::EvenStrength {
+                        "EV P/GP"
+                    } else {
+                        "P/G"
+                    }
+                    .to_owned()
+                }
                 _ => k.label().to_owned(),
             },
             is_active: k.url_token() == active_sort_token.as_str(),
@@ -1508,6 +1796,12 @@ pub async fn build_leaders_template(
     };
     let bio_age_min_str = bio_age_min.as_ref().map(u32::to_string).unwrap_or_default();
     let bio_age_max_str = bio_age_max.as_ref().map(u32::to_string).unwrap_or_default();
+    let bio_birth_year_min_str = bio_birth_year_min
+        .map(|v| v.to_string())
+        .unwrap_or_default();
+    let bio_birth_year_max_str = bio_birth_year_max
+        .map(|v| v.to_string())
+        .unwrap_or_default();
     let bio_draft_min_str = bio_draft_min
         .as_ref()
         .map(u16::to_string)
@@ -1536,6 +1830,8 @@ pub async fn build_leaders_template(
     let bio_shoots_str = bio_shoots.clone().unwrap_or_default();
     let bio_active = bio_age_min.is_some()
         || bio_age_max.is_some()
+        || bio_birth_year_min.is_some()
+        || bio_birth_year_max.is_some()
         || bio_draft_min.is_some()
         || bio_draft_max.is_some()
         || bio_height_min.is_some()
@@ -1549,12 +1845,19 @@ pub async fn build_leaders_template(
     // Build &-prefixed URL suffix so chip/column-header links
     // preserve bio narrowing across nav. urlencoding-light:
     // values are numeric or short ASCII so we just push raw.
-    let mut bio_query_suffix = String::new();
+    let mut bio_query_suffix = format!("&points-mode={}", q.points_mode.token());
+    bio_query_suffix.push_str(&format!("&rank-from={rank_start}&rank-to={rank_end}"));
     if let Some(v) = bio_age_min {
         bio_query_suffix.push_str(&format!("&age-min={v}"));
     }
     if let Some(v) = bio_age_max {
         bio_query_suffix.push_str(&format!("&age-max={v}"));
+    }
+    if let Some(v) = bio_birth_year_min {
+        bio_query_suffix.push_str(&format!("&birth-year-min={v}"));
+    }
+    if let Some(v) = bio_birth_year_max {
+        bio_query_suffix.push_str(&format!("&birth-year-max={v}"));
     }
     if let Some(v) = bio_draft_min {
         bio_query_suffix.push_str(&format!("&draft-min={v}"));
@@ -1585,9 +1888,77 @@ pub async fn build_leaders_template(
     } else {
         raw_filters.join(";")
     };
+    let mut context = Vec::new();
+    let mut range = |label: &str, min: &str, max: &str| {
+        let value = match (min.is_empty(), max.is_empty()) {
+            (true, true) => return,
+            (false, false) if min == max => format!("{label} = {min}"),
+            (false, false) => format!("{label} {min}–{max}"),
+            (false, true) => format!("{label} ≥ {min}"),
+            (true, false) => format!("{label} ≤ {max}"),
+        };
+        context.push(value);
+    };
+    range("Age", &bio_age_min_str, &bio_age_max_str);
+    range(
+        "Birth year",
+        &bio_birth_year_min_str,
+        &bio_birth_year_max_str,
+    );
+    range("Draft year", &bio_draft_min_str, &bio_draft_max_str);
+    range("Height (in)", &bio_height_min_str, &bio_height_max_str);
+    range("Weight (lb)", &bio_weight_min_str, &bio_weight_max_str);
+    if pos_filter.is_some() {
+        context.push(format!("Position: {active_pos}"));
+    }
+    if !bio_country_str.is_empty() {
+        context.push(format!("Country: {bio_country_str}"));
+    }
+    if !bio_shoots_str.is_empty() {
+        context.push(format!("Shoots: {bio_shoots_str}"));
+    }
+    context.extend(
+        raw_filters
+            .iter()
+            .filter(|s| !s.trim().is_empty())
+            .map(|s| format!("Filter: {s}")),
+    );
+    context.push(format!(
+        "{}–{:02} {}",
+        season.0 / 10000,
+        season.end_year() % 100,
+        season_type.label()
+    ));
+    if bio_age_min.is_some() || bio_age_max.is_some() {
+        context.push(format!("Age as of Jan 31, {}", season.end_year()));
+    }
+    context.push(format!("Points: {}", q.points_mode.label()));
+    context.push(format!(
+        "{total} matching players · sorted by {}",
+        sort_key.label()
+    ));
+    let table_context = context.join(" · ");
     let leaders_svg = render_leaders_pts82_svg(&rows);
 
+    let bio_display = crate::query_bio::BioDisplay::load(
+        state,
+        q.bio_column,
+        season.0,
+        q.team.as_deref().unwrap_or(""),
+        rows.iter().map(|r| r.nhl_id),
+    )
+    .await;
+    bio_query_suffix.push_str(&format!("&bio-column={}", q.bio_column.token()));
     Ok(LeadersTemplate {
+        bio_display,
+        roster_scope: q.roster.clone().unwrap_or_else(|| "all".into()),
+        roster_fetched_at: roster_capture
+            .as_ref()
+            .map(|r| r.fetched_at.clone())
+            .unwrap_or_default(),
+        franchise: q.team.unwrap_or_default().to_ascii_uppercase(),
+        query_order: q.order.unwrap_or_else(|| "desc".into()),
+        query_then: q.then_by.unwrap_or_default(),
         active_label,
         active_season: season.0.to_string(),
         active_season_type: season_type.label().to_owned(),
@@ -1605,15 +1976,30 @@ pub async fn build_leaders_template(
         empty_detail,
         empty_recovery,
         warnings,
-        active_sort_label: sort_key.label().to_owned(),
+        active_sort_label: match active_sort_token.as_str() {
+            "name" => "Player",
+            "position" => "Position",
+            "team" => "Team",
+            _ => sort_key.label(),
+        }
+        .to_owned(),
         active_sort: active_sort_token,
         active_pos,
         active_top: top_n,
+        rank_start,
+        rank_end,
+        rank_offset: rank_start - 1,
         pos_chips,
         col_headers,
         active_filters: raw_filters,
+        points_mode: q.points_mode.token().to_owned(),
+        points_mode_label: q.points_mode.label().to_owned(),
+        table_context,
         bio_age_min_str,
         bio_age_max_str,
+        bio_birth_year_min_str,
+        bio_birth_year_max_str,
+        bio_age_reference_date: format!("January 31, {}", season.end_year()),
         bio_draft_min_str,
         bio_draft_max_str,
         bio_height_min_str,
@@ -1625,56 +2011,6 @@ pub async fn build_leaders_template(
         bio_active,
         bio_query_suffix,
     })
-}
-
-/// Wave 17 fix — partition raw filter strings into the
-/// new-pipeline plans (handled by `parse_query`) vs
-/// legacy-residue (handled by `icelines_query::combine_filter_exprs` →
-/// `parse_filter_expr`). Mirrors the CLI's dispatch.
-///
-/// Returns `(new_plans, legacy_residue, helpful_errors)`:
-///   - `new_plans`: parsed via the new pipeline; eval via
-///     `Constraint::matches`.
-///   - `legacy_residue`: filter strings the new parser
-///     rejected for non-helpful reasons; pass to legacy.
-///   - `helpful_errors`: parse errors with helpful
-///     diagnostics (IncompatiblePredicate / EmptySet /
-///     FeatureNotYet / UnknownWindowUnit / ZeroWindowSize
-///     / WindowSizeOutOfRange) — surface these instead
-///     of falling through to the legacy parser which
-///     would give a worse "no op" error.
-pub fn partition_new_pipeline_filters(
-    raw: &[String],
-) -> (Vec<icelines_query::QueryPlan>, Vec<String>, Vec<String>) {
-    let mut plans: Vec<icelines_query::QueryPlan> = Vec::new();
-    let mut legacy: Vec<String> = Vec::new();
-    let mut helpful: Vec<String> = Vec::new();
-    for raw_str in raw {
-        match icelines_query::parse_query(icelines_query::FilterInput::Cli(raw_str.clone())) {
-            Ok(plan) => plans.push(plan),
-            Err(es) => {
-                let prefer_new = es.iter().any(|e| {
-                    matches!(
-                        e,
-                        icelines_query::ParseError::IncompatiblePredicate { .. }
-                            | icelines_query::ParseError::EmptySet { .. }
-                            | icelines_query::ParseError::FeatureNotYet { .. }
-                            | icelines_query::ParseError::UnknownWindowUnit { .. }
-                            | icelines_query::ParseError::ZeroWindowSize { .. }
-                            | icelines_query::ParseError::WindowSizeOutOfRange { .. }
-                    )
-                });
-                if prefer_new {
-                    for e in es {
-                        helpful.push(format!("--filter {raw_str:?}: {e}"));
-                    }
-                } else {
-                    legacy.push(raw_str.clone());
-                }
-            }
-        }
-    }
-    (plans, legacy, helpful)
 }
 
 /// What `?pos=X` means after parsing.
@@ -1708,9 +2044,16 @@ fn error_page(msg: String) -> Response {
 }
 
 fn count_leader_order(sort: SortKey, a: &LeaderRow, b: &LeaderRow) -> Option<std::cmp::Ordering> {
-    use icelines_core::stats_catalog::StatId;
+    use icelines_query_contract::stats_catalog::StatId;
+    if matches!(sort, SortKey::Points) {
+        return Some(
+            b.points
+                .cmp(&a.points)
+                .then_with(|| b.goals.cmp(&a.goals))
+                .then_with(|| a.nhl_id.cmp(&b.nhl_id)),
+        );
+    }
     let (metric, av, bv) = match sort {
-        SortKey::Points => (StatId::Points, a.points, b.points),
         SortKey::Goals => (StatId::Goals, a.goals, b.goals),
         SortKey::Assists => (StatId::Assists, a.assists, b.assists),
         SortKey::Games => (StatId::Games, a.gp, b.gp),
@@ -1743,8 +2086,37 @@ fn leaders_position_chips(active_pos: &str) -> Vec<crate::templates::PosChip> {
 mod tests {
     use super::*;
 
+    #[test]
+    fn points_ties_use_goals_before_identity_only_for_points_sort() {
+        let mut a = leader_fixture();
+        let mut b = leader_fixture();
+        a.nhl_id = 1;
+        b.nhl_id = 2;
+        a.goals = 20;
+        b.goals = 30;
+        assert_eq!(
+            count_leader_order(SortKey::Points, &a, &b),
+            Some(std::cmp::Ordering::Greater)
+        );
+        assert_eq!(
+            count_leader_order(SortKey::Assists, &a, &b),
+            Some(std::cmp::Ordering::Less)
+        );
+        assert_eq!(
+            count_leader_order(SortKey::Games, &a, &b),
+            Some(std::cmp::Ordering::Less)
+        );
+        a.points += 1;
+        assert_eq!(
+            count_leader_order(SortKey::Points, &a, &b),
+            Some(std::cmp::Ordering::Less)
+        );
+    }
+
     fn leader_fixture() -> LeaderRow {
         LeaderRow {
+            ev_goals: None,
+            ev_assists: None,
             nhl_id: 8478402,
             name: "Connor McDavid".to_string(),
             position: "C".to_string(),
@@ -1854,6 +2226,12 @@ mod tests {
         let leaders_svg = render_leaders_pts82_svg(&projected);
 
         let html = LeadersTemplate {
+            bio_display: Default::default(),
+            roster_scope: "all".into(),
+            roster_fetched_at: String::new(),
+            franchise: String::new(),
+            query_order: "desc".into(),
+            query_then: String::new(),
             active_label: "2024-25 regular".to_string(),
             active_season: "20242025".to_string(),
             active_season_type: "regular".to_string(),
@@ -1875,11 +2253,20 @@ mod tests {
             active_sort: "points".to_string(),
             active_pos: String::new(),
             active_top: 1,
+            rank_start: 1,
+            rank_end: 1,
+            rank_offset: 0,
             pos_chips: Vec::new(),
             col_headers: Vec::new(),
             active_filters: Vec::new(),
+            points_mode: "all".to_owned(),
+            points_mode_label: "All situations".to_owned(),
+            table_context: String::new(),
             bio_age_min_str: String::new(),
             bio_age_max_str: String::new(),
+            bio_birth_year_min_str: String::new(),
+            bio_birth_year_max_str: String::new(),
+            bio_age_reference_date: "January 31, 2027".to_owned(),
             bio_draft_min_str: String::new(),
             bio_draft_max_str: String::new(),
             bio_height_min_str: String::new(),
@@ -1926,6 +2313,12 @@ mod tests {
         let empty = view.empty_state.as_ref().expect("empty state");
 
         let html = LeadersTemplate {
+            bio_display: Default::default(),
+            roster_scope: "all".into(),
+            roster_fetched_at: String::new(),
+            franchise: String::new(),
+            query_order: "desc".into(),
+            query_then: String::new(),
             active_label: "2024-25 regular".to_string(),
             active_season: "20242025".to_string(),
             active_season_type: "regular".to_string(),
@@ -1952,11 +2345,20 @@ mod tests {
             active_sort: "points".to_string(),
             active_pos: "G".to_string(),
             active_top: 5,
+            rank_start: 1,
+            rank_end: 5,
+            rank_offset: 0,
             pos_chips: Vec::new(),
             col_headers: Vec::new(),
             active_filters: Vec::new(),
+            points_mode: "all".to_owned(),
+            points_mode_label: "All situations".to_owned(),
+            table_context: String::new(),
             bio_age_min_str: String::new(),
             bio_age_max_str: String::new(),
+            bio_birth_year_min_str: String::new(),
+            bio_birth_year_max_str: String::new(),
+            bio_age_reference_date: "January 31, 2027".to_owned(),
             bio_draft_min_str: String::new(),
             bio_draft_max_str: String::new(),
             bio_height_min_str: String::new(),
@@ -2026,8 +2428,14 @@ mod tests {
     }
 
     #[test]
-    fn l0_web_leaders_active_position_chip_exposes_current_route_state() {
+    fn l0_web_leaders_active_position_control_exposes_current_route_state() {
         let html = LeadersTemplate {
+            bio_display: Default::default(),
+            roster_scope: "all".into(),
+            roster_fetched_at: String::new(),
+            franchise: String::new(),
+            query_order: "desc".into(),
+            query_then: String::new(),
             active_label: "2024-25 regular".to_string(),
             active_season: "20242025".to_string(),
             active_season_type: "regular".to_string(),
@@ -2049,11 +2457,20 @@ mod tests {
             active_sort: "points".to_string(),
             active_pos: "G".to_string(),
             active_top: 5,
+            rank_start: 1,
+            rank_end: 5,
+            rank_offset: 0,
             pos_chips: leaders_position_chips("G"),
             col_headers: Vec::new(),
             active_filters: Vec::new(),
+            points_mode: "all".to_owned(),
+            points_mode_label: "All situations".to_owned(),
+            table_context: String::new(),
             bio_age_min_str: String::new(),
             bio_age_max_str: String::new(),
+            bio_birth_year_min_str: String::new(),
+            bio_birth_year_max_str: String::new(),
+            bio_age_reference_date: "January 31, 2027".to_owned(),
             bio_draft_min_str: String::new(),
             bio_draft_max_str: String::new(),
             bio_height_min_str: String::new(),
@@ -2068,8 +2485,8 @@ mod tests {
         .render()
         .expect("leaders template renders active position chip state");
 
-        assert_eq!(html.matches(r#"aria-current="true""#).count(), 1);
-        assert!(html.contains(r#"href="?sort=points&pos=G&top=5""#));
-        assert!(html.contains(r#"class="filter-chip fit-solid""#));
+        assert!(html.contains(r#"value="G" selected"#));
+        assert!(html.contains("Applied query filters"));
+        assert!(html.contains("Goalies (The Crease)"));
     }
 }

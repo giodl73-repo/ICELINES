@@ -1,11 +1,12 @@
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    Completeness, PlayerStreaksView, SourceKind, SourceState, ViewContext, ViewWindow,
+use icelines_domain_kit::identity::PlayerId;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::streaks::{PlayerStreaksView, StreakInputs, StreakSelection};
+use icelines_query_contract::view_context::{
+    Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
 };
 
 #[derive(Debug, Clone, serde::Serialize)]
@@ -56,35 +57,18 @@ async fn build_streaks_view(
 ) -> Result<(String, PlayerStreaksView, Vec<String>), Response> {
     let (active_label, context) = active_context(state).await?;
     let pid = PlayerId(id);
-    {
-        let mut repo = state.repo.write().await;
-        if let Err(e) = icelines_fetch::stats_loader::load_player_career_into_repo(&mut repo, pid) {
-            eprintln!("warn: streaks career fan-out for pid={id} failed: {e}");
-        }
-    }
-    let (player_name, cache_teams) = {
-        let repo = state.repo.read().await;
-        match repo.identity(pid) {
-            Some(identity) => (
-                identity.full_name.clone(),
-                player_cache_teams(
-                    &repo,
-                    pid,
-                    context.window.season,
-                    context.window.season_type,
-                ),
-            ),
-            None => {
-                return Err(crate::api::json_error_meta(
-                    StatusCode::NOT_FOUND,
-                    "player-streaks",
-                    serde_json::json!({ "player_id": id }),
-                    serde_json::json!({}),
-                    format!("No player with NHL id {id} in the active repository."),
-                ));
-            }
-        }
-    };
+    let (player_name, cache_teams) = state
+        .player_cache_context(pid, &context.window, "streaks")
+        .await
+        .ok_or_else(|| {
+            crate::api::json_error_meta(
+                StatusCode::NOT_FOUND,
+                "player-streaks",
+                serde_json::json!({ "player_id": id }),
+                serde_json::json!({}),
+                format!("No player with NHL id {id} in the active repository."),
+            )
+        })?;
 
     let home = std::env::var_os("HOME")
         .or_else(|| std::env::var_os("USERPROFILE"))
@@ -99,23 +83,22 @@ async fn build_streaks_view(
             )
         })?;
     let data_root = home.join(".icelines").join("data");
-    let (lines, shot_lines, play_by_play_source_loaded) = if data_root.join("manifest").is_dir() {
-        let store = icelines_fetch::datastore::DataStore::open(&data_root).map_err(|err| {
+    let StreakInputs {
+        lines,
+        shot_lines,
+        play_by_play_source_loaded,
+    } = state
+        .streaks()
+        .load(&data_root, StreakSelection::Player(id))
+        .map_err(|err| {
             crate::api::json_error_meta(
                 StatusCode::INTERNAL_SERVER_ERROR,
                 "player-streaks",
                 serde_json::json!({ "player_id": id }),
                 serde_json::json!({ "data_root": data_root.display().to_string() }),
-                err.to_string(),
+                err,
             )
         })?;
-        let lines = icelines_fetch::streaks_provider::load_player_game_lines(&store, id);
-        let (shot_lines, source_loaded) =
-            icelines_fetch::streaks_provider::load_player_shot_lines(&store, id);
-        (lines, shot_lines, source_loaded)
-    } else {
-        (Vec::new(), Vec::new(), false)
-    };
     let player_name = lines
         .first()
         .map(|line| line.player_name.clone())
@@ -262,35 +245,6 @@ fn player_streak_authority_label(states: &[SourceState]) -> String {
         .map(|authority| authority.label)
         .collect::<Vec<_>>()
         .join("; ")
-}
-
-fn player_cache_teams(
-    repo: &icelines_core::stats_repository::StatsRepository,
-    pid: PlayerId,
-    season: Season,
-    season_type: SeasonType,
-) -> Vec<String> {
-    let Some(stats) = repo.season(pid, season, season_type) else {
-        let Some(stats) = repo.career_all(pid).and_then(|rows| {
-            rows.filter(|row| row.season <= season && row.season_type == season_type)
-                .max_by_key(|row| row.season)
-        }) else {
-            return Vec::new();
-        };
-        return sorted_teams_from_stats(stats);
-    };
-    sorted_teams_from_stats(stats)
-}
-
-fn sorted_teams_from_stats(stats: &icelines_core::season_stats::SeasonStats) -> Vec<String> {
-    let mut teams: Vec<String> = stats
-        .team_stints
-        .iter()
-        .map(|stint| stint.team.0.clone())
-        .collect();
-    teams.sort();
-    teams.dedup();
-    teams
 }
 
 fn opt_str(value: Option<&str>) -> String {

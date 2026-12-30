@@ -5,10 +5,10 @@ use crate::schema::{
 };
 use crate::shift_chart::{OfficialShiftChartResponse, OfficialShiftChartRow};
 use crate::teams::nhl_teams_for_season;
-use icelines_core::season_stats::SeasonType;
-pub use icelines_sources::nhl::player_landing::parse_player_landing_contract;
-pub use icelines_sources::nhl::schedule::ScheduledGame;
-pub use icelines_sources::nhl::standings::{parse_standings, NhlStandingsRow};
+use icelines_domain_kit::season_stats::SeasonType;
+pub use icelines_source_contract::player_landing::parse_player_landing_contract;
+pub use icelines_source_contract::schedule::ScheduledGame;
+pub use icelines_source_contract::standings::{parse_standings, NhlStandingsRow};
 use std::time::Duration;
 
 /// Map `SeasonType` to the NHL API's `gameTypeId` query parameter.
@@ -222,7 +222,7 @@ impl NhlApiClient {
         team: &str,
         season: &str,
     ) -> Result<RosterResponse, FetchError> {
-        let window = if season == icelines_core::CURRENT_SEASON_STR {
+        let window = if season == icelines_domain_kit::season::CURRENT_SEASON_STR {
             "current"
         } else {
             season
@@ -258,7 +258,7 @@ impl NhlApiClient {
     /// 2.5 minutes on a known-dead URL.
     pub async fn fetch_report_paged(
         &self,
-        kind: icelines_core::stats_catalog::ReportKind,
+        kind: icelines_query_contract::stats_catalog::ReportKind,
         season: &str,
         season_type: SeasonType,
     ) -> Result<Vec<serde_json::Value>, FetchError> {
@@ -343,7 +343,7 @@ impl NhlApiClient {
     pub async fn fetch_player_career_history(
         &self,
         player_id: u32,
-    ) -> Result<icelines_core::career_history::CareerHistory, FetchError> {
+    ) -> Result<icelines_query_contract::career_history::CareerHistory, FetchError> {
         let url = format!("{}/player/{player_id}/landing", self.base_web);
         let raw: serde_json::Value = self.get_json(&url).await?;
         crate::career_landing::parse_career_history(player_id, &raw).map_err(|e| {
@@ -357,8 +357,8 @@ impl NhlApiClient {
         &self,
         player_id: u32,
         player_name: &str,
-        context: icelines_core::ViewContext,
-    ) -> Result<icelines_core::PlayerAwardsView, FetchError> {
+        context: icelines_query_contract::view_context::ViewContext,
+    ) -> Result<icelines_query_contract::player_awards::PlayerAwardsView, FetchError> {
         let url = format!("{}/player/{player_id}/landing", self.base_web);
         let raw: serde_json::Value = self.get_json(&url).await?;
         Ok(crate::career_landing::parse_player_awards(
@@ -384,7 +384,7 @@ impl NhlApiClient {
         &self,
         player_ids: &[u32],
     ) -> (
-        Vec<icelines_core::career_history::CareerHistory>,
+        Vec<icelines_query_contract::career_history::CareerHistory>,
         Vec<(u32, String)>,
     ) {
         let mut histories = Vec::with_capacity(player_ids.len());
@@ -503,7 +503,7 @@ impl NhlApiClient {
     /// Internal helper: parse the gameWeek-shaped response at `url`.
     async fn fetch_schedule_url(&self, url: &str) -> Result<Vec<ScheduledGame>, FetchError> {
         let raw: serde_json::Value = self.get_json(url).await?;
-        icelines_sources::nhl::schedule::parse_game_week(&raw)
+        icelines_source_contract::schedule::parse_game_week(&raw)
             .map_err(|detail| FetchError::SchemaChanged { detail })
     }
 }
@@ -513,10 +513,10 @@ pub(crate) fn parse_game(
     game: &serde_json::Value,
     fallback_date: Option<&str>,
 ) -> Option<ScheduledGame> {
-    icelines_sources::nhl::schedule::parse_game(game, fallback_date)
+    icelines_source_contract::schedule::parse_game(game, fallback_date)
 }
 
-pub use icelines_sources::nhl::gamecenter::{
+pub use icelines_source_contract::gamecenter::{
     parse_boxscore, parse_play_by_play, Boxscore, Goal, GoalieLine, PlayByPlay, PlayByPlayGoal,
     PlayByPlayPenalty, SkaterLine,
 };
@@ -576,9 +576,9 @@ impl NhlApiClient {
     }
 }
 
-pub use icelines_sources::nhl::playoff_bracket::{
-    parse_playoff_bracket, PlayoffBracket, PlayoffGameResult, PlayoffGoal, PlayoffRound,
-    PlayoffSeries,
+pub use icelines_source_contract::playoff_bracket::parse_playoff_bracket;
+pub use icelines_source_contract::playoff_bracket::{
+    PlayoffBracket, PlayoffGameResult, PlayoffGoal, PlayoffRound, PlayoffSeries,
 };
 
 impl NhlApiClient {

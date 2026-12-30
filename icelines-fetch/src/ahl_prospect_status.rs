@@ -2,8 +2,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use icelines_core::{
-    evaluate_organizational_prospect, CareerGameType, OrganizationalProspectPolicy,
+use icelines_query_contract::career_history::{CareerGameType, CareerHistory};
+use icelines_query_contract::organizational_prospect::{
+    evaluate_organizational_prospect, OrganizationalProspectPolicy,
     OrganizationalProspectStatusView,
 };
 use serde::{Deserialize, Serialize};
@@ -285,7 +286,7 @@ pub fn apply_ahl_prospect_status_ledger(
     })
 }
 
-fn regular_season_nhl_games(history: &icelines_core::CareerHistory) -> Result<u32, AhlFeedError> {
+fn regular_season_nhl_games(history: &CareerHistory) -> Result<u32, AhlFeedError> {
     history
         .stints
         .iter()
@@ -320,7 +321,10 @@ fn fingerprint_ledger(view: &AhlProspectStatusLedgerView) -> Result<String, AhlF
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::{CareerHistory, OrganizationalProspectPolicy, Position};
+    use icelines_domain_kit::teams::Position;
+    use icelines_query_contract::organizational_prospect::{
+        ORGANIZATIONAL_PROSPECT_METHOD, ORGANIZATIONAL_PROSPECT_POLICY_SCHEMA,
+    };
 
     use crate::{
         ahl_preseason_facts::{
@@ -332,8 +336,8 @@ mod tests {
 
     fn policy() -> OrganizationalProspectPolicy {
         OrganizationalProspectPolicy {
-            schema: icelines_core::ORGANIZATIONAL_PROSPECT_POLICY_SCHEMA.to_owned(),
-            method_version: icelines_core::ORGANIZATIONAL_PROSPECT_METHOD.to_owned(),
+            schema: ORGANIZATIONAL_PROSPECT_POLICY_SCHEMA.to_owned(),
+            method_version: ORGANIZATIONAL_PROSPECT_METHOD.to_owned(),
             as_of_date: "2026-09-15".to_owned(),
             maximum_age: 24,
             maximum_nhl_regular_season_games: 50,

@@ -4,7 +4,7 @@
 //! into the versioned core input. Every interactive surface invokes this
 //! boundary so the optimizer is never reimplemented by a renderer.
 
-use icelines_core::{
+use icelines_query_contract::fantasy_pickup_sequence::{
     build_fantasy_pickup_sequence, FantasyPickupSequenceError, FantasyPickupSequenceInput,
     FantasyPickupSequenceView,
 };
@@ -19,10 +19,17 @@ pub enum FantasyWeekPlanAssemblyError {
     MissingWeekPlan,
 }
 
-pub fn assemble_fantasy_week_plan_from_sources(
+#[cfg(any(test, feature = "repository-compat"))]
+pub use crate::stats_loader::repository_compat::assemble_fantasy_week_plan_from_sources;
+
+pub fn assemble_fantasy_week_plan_using(
     request: crate::fantasy_today_service::FantasyTodayAssemblyRequest,
+    assemble_today: impl FnOnce(crate::fantasy_today_service::FantasyTodayAssemblyRequest) -> Result<
+        icelines_query_contract::fantasy_today::FantasyTodayV2View,
+        crate::fantasy_today_service::FantasyTodayAssemblyError,
+    >,
 ) -> Result<FantasyPickupSequenceView, FantasyWeekPlanAssemblyError> {
-    crate::fantasy_today_service::assemble_fantasy_today(request)?
+    assemble_today(request)?
         .week_plan
         .ok_or(FantasyWeekPlanAssemblyError::MissingWeekPlan)
 }
@@ -46,7 +53,7 @@ mod tests {
                 fantasy_team_id: "team".to_owned(),
                 fantasy_team_name: "Team".to_owned(),
                 stats_season: "20252026".to_owned(),
-                season_type: icelines_core::season_stats::SeasonType::Regular,
+                season_type: icelines_domain_kit::season_stats::SeasonType::Regular,
                 competition_mode: "points".to_owned(),
                 week_start: chrono::NaiveDate::from_ymd_opt(2026, 11, 10).unwrap(),
                 week_end: chrono::NaiveDate::from_ymd_opt(2026, 11, 16).unwrap(),

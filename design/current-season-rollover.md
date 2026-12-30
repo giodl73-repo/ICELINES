@@ -11,7 +11,7 @@ release checks as one coordinated rollover.
 
 ## Invariants
 
-- `icelines-core/src/lib.rs` `CURRENT_SEASON_STR` matches or immediately follows
+- `icelines-domain-kit/src/season.rs` `CURRENT_SEASON_STR` matches or immediately follows
   `icelines_fetch::bundled::BUNDLED_SEASONS[0]`. The active schedule/roster
   season can be one year ahead of the newest completed stats bundle.
 - `BUNDLED_SEASONS` contains completed stat seasons, newest first.
@@ -25,7 +25,7 @@ release checks as one coordinated rollover.
 
 ## Rollover Procedure
 
-1. Update `icelines-core/src/lib.rs`:
+1. Update `icelines-domain-kit/src/season.rs`:
    - `CURRENT_SEASON`
    - `CURRENT_SEASON_STR`
 2. Add the newly completed stats season under `data/seasons/YYYYZZZZ/` with at least:

@@ -4,10 +4,13 @@ use askama::Template;
 use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::model::{Season, TeamAbbr};
-use icelines_core::season_stats::SeasonType;
-use icelines_core::transactions::{TransactionKind, TRANSACTIONS_EARLIEST_SEASON};
-use icelines_core::{TransactionViewRow, TransactionsView, ViewContext, ViewWindow};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::transactions::TeamAbbr;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::transactions::{
+    TransactionKind, TransactionViewRow, TransactionsView, TRANSACTIONS_EARLIEST_SEASON,
+};
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 /// Query params accepted by `/transactions`.
@@ -214,19 +217,13 @@ pub(super) async fn build_transactions_result(
     let active_kind = q.kind.clone().unwrap_or_default();
     let out_of_coverage = season_str.as_str() < TRANSACTIONS_EARLIEST_SEASON;
 
-    let snapshots_root = match state.snapshots_root.as_ref() {
-        Some(p) => p.clone(),
-        None => icelines_fetch::snapshot::SnapshotStore::default_root(),
-    };
-    let store = icelines_fetch::snapshot::SnapshotStore::new(snapshots_root);
-
     let mut source_warning = String::new();
     let rows = if out_of_coverage {
         Vec::new()
     } else {
-        match icelines_fetch::bundled::load_transactions_with_fallback(&season_str, &store) {
-            Ok(data) => data.rows,
-            Err(err) if season_str == icelines_core::CURRENT_SEASON_STR => {
+        match state.load_transactions(&season_str) {
+            Ok(rows) => rows,
+            Err(err) if season_str == icelines_query_contract::season::CURRENT_SEASON_STR => {
                 source_warning = format!(
                     "Current-season transactions are not loaded yet: {err}. Run `icelines fetch transactions`."
                 );

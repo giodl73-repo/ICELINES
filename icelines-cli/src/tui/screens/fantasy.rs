@@ -12,8 +12,8 @@ use icelines_core::{
 };
 use icelines_fetch::{
     fantasy_decision_review_service::assemble_fantasy_decision_review,
-    fantasy_readiness_service::{assemble_fantasy_readiness, FantasyReadinessAssemblyRequest},
-    fantasy_today_service::{assemble_fantasy_today, FantasyTodayAssemblyRequest},
+    fantasy_readiness_service::FantasyReadinessAssemblyRequest,
+    fantasy_today_service::FantasyTodayAssemblyRequest,
     schedule_remaining::remaining_games_by_team_from_cache,
 };
 use ratatui::{
@@ -23,6 +23,7 @@ use ratatui::{
     Frame,
 };
 
+use crate::repository::{assemble_fantasy_readiness, assemble_fantasy_today};
 use crate::tui::app::App;
 use crate::visual::{
     tui_error_style, tui_header_style, tui_meta_style, tui_panel_block, tui_selected_style,

@@ -3,11 +3,17 @@ name    = "icelines-fetch"
 version.workspace = true
 edition.workspace = true
 
+[features]
+default = ["canonical-source-compat", "repository-compat"]
+canonical-source-compat = ["dep:icelines-sources"]
+repository-compat = ["dep:icelines-core"]
+
 [dependencies]
-icelines-data = { path = "../icelines-data" }
-icelines-core = { path = "../icelines-core" }
-icelines-query = { path = "../icelines-query" }
-icelines-sources = { path = "../icelines-sources" }
+icelines-domain-kit = { path = "../icelines-domain-kit" }
+icelines-query-contract = { path = "../icelines-query-contract" }
+icelines-source-contract = { path = "../icelines-source-contract" }
+icelines-core = { path = "../icelines-core", optional = true }
+icelines-sources = { path = "../icelines-sources", optional = true }
 thiserror.workspace   = true
 anyhow.workspace      = true
 serde.workspace       = true
@@ -24,9 +30,16 @@ uuid.workspace       = true
 fletch-core.workspace = true
 toml.workspace       = true
 
+zip = { version = "=9.8.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
 [dev-dependencies]
+icelines-core = { path = "../icelines-core" }
+icelines-sources = { path = "../icelines-sources" }
 icelines-wasm = { path = "../icelines-wasm" }
 httpmock.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["rt", "macros"] }
 toml.workspace     = true
+
+[package.metadata.bick]
+role = "implementation"

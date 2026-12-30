@@ -1,25 +1,25 @@
 use std::{
-    collections::BTreeMap,
     path::{Path, PathBuf},
 };
 
 use axum::extract::{Form, Json, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::{
-    ConfigEntryInput, ConfigMutationIntent, ConfigView, DataMutationIntent, DataMutationOperation,
-    DataStatusEntryInput, DataStatusView, Season, SnapshotEntryInput, SnapshotMutationIntent,
-    SnapshotMutationOperation, SnapshotView, ViewContext, ViewWarning, ViewWindow, WarningKind,
-    CURRENT_SEASON,
+use icelines_query_contract::season::CURRENT_SEASON;
+use icelines_query_contract::{
+    config::{ConfigEntryInput, ConfigMutationIntent, ConfigView},
+    data_status::{DataMutationIntent, DataMutationOperation, DataStatusView},
+    season::Season,
+    season_stats::SeasonType,
+    snapshot::{SnapshotMutationIntent, SnapshotMutationOperation, SnapshotView},
 };
-use icelines_fetch::datastore::DataStore;
-use icelines_fetch::game_cache::{
-    FavoriteGameCacheLoadRequest, GameCacheArtifact, GameCacheLoadRequest,
+use icelines_query_contract::admin_data::SnapshotActivationError;
+use icelines_query_contract::view_context::{ViewContext, ViewWarning, ViewWindow, WarningKind};
+use icelines_query_contract::game_cache::{
+    FavoriteGameCacheLoadRequest, FavoriteGameCacheLoadSummary, GameCacheArtifact,
+    GameCacheLoadRequest, GameCacheLoadSummary,
 };
-use icelines_fetch::manifest::{DataKey, DataKind};
-use icelines_fetch::snapshot::SnapshotStore;
 use serde::Deserialize;
-use sha2::{Digest, Sha256};
 
 use super::favorites_data::read_group_members;
 use crate::state::WebState;
@@ -103,15 +103,21 @@ struct AdminErrorResponse {
     error: String,
 }
 
-pub async fn get_data_status_json(Query(q): Query<AdminDataStatusQuery>) -> Response {
-    match build_data_status_view(q) {
+pub async fn get_data_status_json(
+    State(state): State<WebState>,
+    Query(q): Query<AdminDataStatusQuery>,
+) -> Response {
+    match build_data_status_view(&state, q) {
         Ok(view) => axum::Json(view).into_response(),
         Err(message) => admin_error(message),
     }
 }
 
-pub async fn get_snapshots_json(Query(q): Query<AdminSnapshotQuery>) -> Response {
-    match build_snapshot_view(q) {
+pub async fn get_snapshots_json(
+    State(state): State<WebState>,
+    Query(q): Query<AdminSnapshotQuery>,
+) -> Response {
+    match state.admin_data().snapshots(default_context(), q.selected.as_deref()) {
         Ok(view) => axum::Json(view).into_response(),
         Err(message) => admin_error(message),
     }
@@ -127,11 +133,11 @@ pub async fn get_config_json(
 
 pub async fn get_admin(State(state): State<WebState>) -> Response {
     let config = state.config.read().await.clone();
-    let data_view = match build_data_status_view(AdminDataStatusQuery::default()) {
+    let data_view = match build_data_status_view(&state, AdminDataStatusQuery::default()) {
         Ok(view) => view,
         Err(message) => return admin_error_html(message),
     };
-    let snapshot_view = match build_snapshot_view(AdminSnapshotQuery::default()) {
+    let snapshot_view = match state.admin_data().snapshots(default_context(), None) {
         Ok(view) => view,
         Err(message) => return admin_error_html(message),
     };
@@ -221,6 +227,7 @@ pub async fn post_config_reset_form(
 }
 
 pub async fn post_snapshot_activate_json(
+    State(state): State<WebState>,
     Json(req): Json<AdminSnapshotMutationRequest>,
 ) -> Response {
     let intent =
@@ -228,21 +235,17 @@ pub async fn post_snapshot_activate_json(
             Ok(intent) => intent,
             Err(message) => return admin_bad_request(message),
         };
-    let store = SnapshotStore::new(SnapshotStore::default_root());
-    let before = match store.load_manifest() {
-        Ok(manifest) => manifest.active,
-        Err(err) => return admin_error(format!("loading snapshot manifest: {err}")),
-    };
-    match store.set_active(&intent.name) {
-        Ok(()) => {
-            let changed = before.as_deref() != Some(intent.name.as_str());
+    match state.admin_data().activate_snapshot(&intent.name) {
+        Ok(changed) => {
             axum::Json(intent.result_view(default_context(), changed)).into_response()
         }
-        Err(err) => admin_bad_request(format!("activating snapshot '{}': {err}", intent.name)),
+        Err(SnapshotActivationError::Read(message)) => admin_error(message),
+        Err(SnapshotActivationError::Activate(message)) => admin_bad_request(message),
     }
 }
 
 pub async fn post_snapshot_activate_form(
+    State(state): State<WebState>,
     Form(req): Form<AdminSnapshotMutationRequest>,
 ) -> Response {
     let intent =
@@ -250,42 +253,41 @@ pub async fn post_snapshot_activate_form(
             Ok(intent) => intent,
             Err(message) => return admin_bad_request_html(message),
         };
-    let store = SnapshotStore::new(SnapshotStore::default_root());
-    let before = match store.load_manifest() {
-        Ok(manifest) => manifest.active,
-        Err(err) => return admin_error_html(format!("loading snapshot manifest: {err}")),
-    };
-    match store.set_active(&intent.name) {
-        Ok(()) => {
-            let changed = before.as_deref() != Some(intent.name.as_str());
+    match state.admin_data().activate_snapshot(&intent.name) {
+        Ok(changed) => {
             let _result = intent.result_view(default_context(), changed);
             Redirect::to("/admin").into_response()
         }
-        Err(err) => admin_bad_request_html(format!("activating snapshot '{}': {err}", intent.name)),
+        Err(SnapshotActivationError::Read(message)) => admin_error_html(message),
+        Err(SnapshotActivationError::Activate(message)) => admin_bad_request_html(message),
     }
 }
 
-pub async fn post_snapshot_delete_json(Json(req): Json<AdminSnapshotMutationRequest>) -> Response {
+pub async fn post_snapshot_delete_json(
+    State(state): State<WebState>,
+    Json(req): Json<AdminSnapshotMutationRequest>,
+) -> Response {
     let intent = match SnapshotMutationIntent::resolve(SnapshotMutationOperation::Remove, req.name)
     {
         Ok(intent) => intent,
         Err(message) => return admin_bad_request(message),
     };
-    let store = SnapshotStore::new(SnapshotStore::default_root());
-    match store.delete(&intent.name) {
+    match state.admin_data().delete_snapshot(&intent.name) {
         Ok(()) => axum::Json(intent.result_view(default_context(), true)).into_response(),
         Err(err) => admin_bad_request(format!("deleting snapshot '{}': {err}", intent.name)),
     }
 }
 
-pub async fn post_snapshot_delete_form(Form(req): Form<AdminSnapshotMutationRequest>) -> Response {
+pub async fn post_snapshot_delete_form(
+    State(state): State<WebState>,
+    Form(req): Form<AdminSnapshotMutationRequest>,
+) -> Response {
     let intent = match SnapshotMutationIntent::resolve(SnapshotMutationOperation::Remove, req.name)
     {
         Ok(intent) => intent,
         Err(message) => return admin_bad_request_html(message),
     };
-    let store = SnapshotStore::new(SnapshotStore::default_root());
-    match store.delete(&intent.name) {
+    match state.admin_data().delete_snapshot(&intent.name) {
         Ok(()) => {
             let _result = intent.result_view(default_context(), true);
             Redirect::to("/admin").into_response()
@@ -294,13 +296,16 @@ pub async fn post_snapshot_delete_form(Form(req): Form<AdminSnapshotMutationRequ
     }
 }
 
-pub async fn post_data_verify_json(Json(req): Json<AdminDataVerifyRequest>) -> Response {
+pub async fn post_data_verify_json(
+    State(state): State<WebState>,
+    Json(req): Json<AdminDataVerifyRequest>,
+) -> Response {
     let intent = match DataMutationIntent::resolve(DataMutationOperation::Verify, req.target, false)
     {
         Ok(intent) => intent,
         Err(message) => return admin_bad_request(message),
     };
-    match data_target_exists(&intent.target) {
+    match data_store_root().and_then(|root| state.admin_data().data_target_exists(&root, &intent.target)) {
         Ok(true) => {}
         Ok(false) => {
             return admin_bad_request(format!("data target '{}' was not found", intent.target))
@@ -310,13 +315,16 @@ pub async fn post_data_verify_json(Json(req): Json<AdminDataVerifyRequest>) -> R
     axum::Json(intent.result_view(default_context(), false)).into_response()
 }
 
-pub async fn post_data_verify_form(Form(req): Form<AdminDataVerifyRequest>) -> Response {
+pub async fn post_data_verify_form(
+    State(state): State<WebState>,
+    Form(req): Form<AdminDataVerifyRequest>,
+) -> Response {
     let intent = match DataMutationIntent::resolve(DataMutationOperation::Verify, req.target, false)
     {
         Ok(intent) => intent,
         Err(message) => return admin_bad_request_html(message),
     };
-    match data_target_exists(&intent.target) {
+    match data_store_root().and_then(|root| state.admin_data().data_target_exists(&root, &intent.target)) {
         Ok(true) => {
             let _result = intent.result_view(default_context(), false);
             Redirect::to("/admin").into_response()
@@ -328,8 +336,11 @@ pub async fn post_data_verify_form(Form(req): Form<AdminDataVerifyRequest>) -> R
     }
 }
 
-pub async fn post_data_install_json(Json(req): Json<AdminDataInstallRequest>) -> Response {
-    match install_bundled_season(req) {
+pub async fn post_data_install_json(
+    State(state): State<WebState>,
+    Json(req): Json<AdminDataInstallRequest>,
+) -> Response {
+    match install_bundled_season(&state, req) {
         Ok((intent, changed)) => {
             axum::Json(intent.result_view(default_context(), changed)).into_response()
         }
@@ -338,11 +349,14 @@ pub async fn post_data_install_json(Json(req): Json<AdminDataInstallRequest>) ->
     }
 }
 
-pub async fn post_data_install_form(Form(req): Form<AdminDataInstallRequest>) -> Response {
+pub async fn post_data_install_form(
+    State(state): State<WebState>,
+    Form(req): Form<AdminDataInstallRequest>,
+) -> Response {
     let return_to = safe_return_to(req.return_to.as_deref())
         .unwrap_or("/admin")
         .to_string();
-    match install_bundled_season(req) {
+    match install_bundled_season(&state, req) {
         Ok((intent, changed)) => {
             let _result = intent.result_view(default_context(), changed);
             Redirect::to(&return_to).into_response()
@@ -376,47 +390,56 @@ pub async fn post_data_remove_form(Form(req): Form<AdminDataRemoveRequest>) -> R
     }
 }
 
-pub async fn post_game_cache_load_json(Json(req): Json<AdminGameCacheLoadRequest>) -> Response {
-    match load_game_cache(req).await {
+pub async fn post_game_cache_load_json(
+    State(state): State<WebState>,
+    Json(req): Json<AdminGameCacheLoadRequest>,
+) -> Response {
+    match load_game_cache(&state, req).await {
         Ok(summary) => axum::Json(summary).into_response(),
         Err(message) => admin_bad_request(message),
     }
 }
 
-pub async fn post_game_cache_load_form(Form(req): Form<AdminGameCacheLoadRequest>) -> Response {
+pub async fn post_game_cache_load_form(
+    State(state): State<WebState>,
+    Form(req): Form<AdminGameCacheLoadRequest>,
+) -> Response {
     let return_to = safe_return_to(req.return_to.as_deref())
         .unwrap_or("/admin")
         .to_string();
-    match load_game_cache(req).await {
+    match load_game_cache(&state, req).await {
         Ok(_summary) => Redirect::to(&return_to).into_response(),
         Err(message) => admin_bad_request_html(message),
     }
 }
 
 pub async fn post_favorites_game_cache_load_json(
+    State(state): State<WebState>,
     Json(req): Json<AdminFavoritesGameCacheLoadRequest>,
 ) -> Response {
-    match load_favorites_game_cache(req).await {
+    match load_favorites_game_cache(&state, req).await {
         Ok(summary) => axum::Json(summary).into_response(),
         Err(message) => admin_bad_request(message),
     }
 }
 
 pub async fn post_favorites_game_cache_load_form(
+    State(state): State<WebState>,
     Form(req): Form<AdminFavoritesGameCacheLoadRequest>,
 ) -> Response {
     let return_to = safe_return_to(req.return_to.as_deref())
         .unwrap_or("/admin")
         .to_string();
-    match load_favorites_game_cache(req).await {
+    match load_favorites_game_cache(&state, req).await {
         Ok(_summary) => Redirect::to(&return_to).into_response(),
         Err(message) => admin_bad_request_html(message),
     }
 }
 
 async fn load_game_cache(
+    state: &WebState,
     req: AdminGameCacheLoadRequest,
-) -> Result<icelines_fetch::game_cache::GameCacheLoadSummary, String> {
+) -> Result<GameCacheLoadSummary, String> {
     let season_value = req
         .season
         .parse::<u32>()
@@ -438,17 +461,16 @@ async fn load_game_cache(
         .ok_or_else(|| "cannot determine home directory".to_string())?
         .join(".icelines")
         .join("data");
-    let summary = icelines_fetch::game_cache::ensure_team_game_cache(
+    let summary = state.game_cache_loader().load_team(
         &data_root,
         GameCacheLoadRequest {
             season,
-            season_type: icelines_core::season_stats::SeasonType::parse_lossy(&season_type),
+            season_type: SeasonType::parse_lossy(&season_type),
             teams,
             artifacts,
         },
     )
-    .await
-    .map_err(|err| err.to_string())?;
+    .await?;
     if summary.scheduled_games == 0 && !summary.errors.is_empty() {
         return Err(summary.errors.join("; "));
     }
@@ -478,18 +500,11 @@ impl AdminDataMutationError {
     }
 }
 
-#[derive(Debug, serde::Serialize)]
-struct WebBundleManifest {
-    season: String,
-    sha256: BTreeMap<String, String>,
-    version: u32,
-    written_at: String,
-}
-
 fn install_bundled_season(
+    state: &WebState,
     req: AdminDataInstallRequest,
 ) -> Result<(DataMutationIntent, bool), AdminDataMutationError> {
-    let season = validate_bundled_data_season(&req.season).map_err(AdminDataMutationError::bad)?;
+    let season = validate_bundled_data_season(state, &req.season).map_err(AdminDataMutationError::bad)?;
     require_data_confirmation("INSTALL", &season, &req.confirm)
         .map_err(AdminDataMutationError::bad)?;
     let intent = DataMutationIntent::resolve(DataMutationOperation::Install, &season, req.force)
@@ -509,7 +524,8 @@ fn install_bundled_season(
     std::fs::create_dir_all(&bundle_dir).map_err(|err| {
         AdminDataMutationError::internal(format!("create {}: {err}", bundle_dir.display()))
     })?;
-    write_bundled_season_files(&bundle_dir, &season).map_err(AdminDataMutationError::internal)?;
+    state.admin_data().write_bundle(&bundle_dir, &season)
+        .map_err(AdminDataMutationError::internal)?;
     Ok((intent, true))
 }
 
@@ -532,101 +548,9 @@ fn remove_installed_season(
     Ok((intent, true))
 }
 
-fn write_bundled_season_files(bundle_dir: &Path, season: &str) -> Result<(), String> {
-    let mut sha256 = BTreeMap::new();
-    write_json_bundle_file(
-        bundle_dir,
-        "bios.json",
-        &icelines_fetch::bundled::get_bios(season)
-            .ok_or_else(|| format!("bundled bios missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "stats.json",
-        &icelines_fetch::bundled::get_stats(season)
-            .ok_or_else(|| format!("bundled stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "goalie-stats.json",
-        &icelines_fetch::bundled::get_goalie_stats(season)
-            .ok_or_else(|| format!("bundled goalie stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "playoff-bios.json",
-        &icelines_fetch::bundled::get_playoff_bios(season)
-            .ok_or_else(|| format!("bundled playoff bios missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "playoff-stats.json",
-        &icelines_fetch::bundled::get_playoff_stats(season)
-            .ok_or_else(|| format!("bundled playoff stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    write_json_bundle_file(
-        bundle_dir,
-        "playoff-goalie-stats.json",
-        &icelines_fetch::bundled::get_playoff_goalie_stats(season)
-            .ok_or_else(|| format!("bundled playoff goalie stats missing for {season}"))?,
-        &mut sha256,
-    )?;
-    if let Some(transactions) = icelines_fetch::bundled::get_transactions(season) {
-        write_json_bundle_file(bundle_dir, "transactions.json", &transactions, &mut sha256)?;
-    }
-    if let Some(playoffs) = icelines_fetch::bundled::get_playoffs(season) {
-        write_json_bundle_file(bundle_dir, "playoffs.json", &playoffs, &mut sha256)?;
-    }
-    let manifest = WebBundleManifest {
-        season: season.to_string(),
-        sha256,
-        version: 1,
-        written_at: chrono::Utc::now().to_rfc3339(),
-    };
-    let bytes = serde_json::to_vec_pretty(&manifest).map_err(|err| err.to_string())?;
-    std::fs::write(bundle_dir.join("manifest.json"), bytes).map_err(|err| {
-        format!(
-            "write {}: {err}",
-            bundle_dir.join("manifest.json").display()
-        )
-    })?;
-    Ok(())
-}
-
-fn write_json_bundle_file<T: serde::Serialize>(
-    bundle_dir: &Path,
-    filename: &str,
-    value: &T,
-    sha256: &mut BTreeMap<String, String>,
-) -> Result<(), String> {
-    let bytes = serde_json::to_vec_pretty(value).map_err(|err| err.to_string())?;
-    std::fs::write(bundle_dir.join(filename), &bytes)
-        .map_err(|err| format!("write {}: {err}", bundle_dir.join(filename).display()))?;
-    sha256.insert(filename.to_string(), sha256_hex(&bytes));
-    Ok(())
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    const HEX: &[u8; 16] = b"0123456789abcdef";
-    let mut hasher = Sha256::new();
-    hasher.update(bytes);
-    let digest = hasher.finalize();
-    let mut out = String::with_capacity(digest.len() * 2);
-    for byte in digest {
-        out.push(HEX[(byte >> 4) as usize] as char);
-        out.push(HEX[(byte & 0x0f) as usize] as char);
-    }
-    out
-}
-
-fn validate_bundled_data_season(value: &str) -> Result<String, String> {
+fn validate_bundled_data_season(state: &WebState, value: &str) -> Result<String, String> {
     let season = validate_data_season_id(value)?;
-    if !icelines_fetch::bundled::BUNDLED_SEASONS.contains(&season.as_str()) {
+    if !state.admin_data().has_bundle(&season) {
         return Err(format!(
             "season {season} is not bundled; web admin install only writes embedded bundled seasons"
         ));
@@ -684,8 +608,9 @@ fn assert_scoped_season_target(base: &Path, target: &Path, season: &str) -> Resu
 }
 
 async fn load_favorites_game_cache(
+    state: &WebState,
     req: AdminFavoritesGameCacheLoadRequest,
-) -> Result<icelines_fetch::game_cache::FavoriteGameCacheLoadSummary, String> {
+) -> Result<FavoriteGameCacheLoadSummary, String> {
     let season_value = req
         .season
         .parse::<u32>()
@@ -699,7 +624,7 @@ async fn load_favorites_game_cache(
     for (kind, key) in read_group_members("Favorites") {
         match kind.as_str() {
             "team" => teams.push(key),
-            "player" => match resolve_favorite_player_id(&key) {
+            "player" => match resolve_favorite_player_id(state, &key) {
                 Some(pid) => player_ids.push(pid),
                 None => unresolved_players.push(key),
             },
@@ -711,18 +636,17 @@ async fn load_favorites_game_cache(
         .ok_or_else(|| "cannot determine home directory".to_string())?
         .join(".icelines")
         .join("data");
-    let mut summary = icelines_fetch::game_cache::ensure_favorites_game_cache(
+    let mut summary = state.game_cache_loader().load_favorites(
         &data_root,
         FavoriteGameCacheLoadRequest {
             season,
-            season_type: icelines_core::season_stats::SeasonType::parse_lossy(&season_type),
+            season_type: SeasonType::parse_lossy(&season_type),
             player_ids,
             teams,
             artifacts,
         },
     )
-    .await
-    .map_err(|err| err.to_string())?;
+    .await?;
     for player in unresolved_players {
         summary
             .errors
@@ -731,72 +655,14 @@ async fn load_favorites_game_cache(
     Ok(summary)
 }
 
-fn build_data_status_view(q: AdminDataStatusQuery) -> Result<DataStatusView, String> {
-    let home = match home_dir() {
-        Some(path) => path,
-        None => return Err("cannot determine home directory".to_string()),
-    };
-    let data_root = home.join(".icelines").join("data");
-    let kind_filter = q.shard.as_deref().map(parse_kind).transpose()?;
-    let rows = if data_root.join("manifest").is_dir() {
-        let store = match DataStore::open(&data_root) {
-            Ok(store) => store,
-            Err(err) => return Err(format!("open DataStore: {err}")),
-        };
-        collect_data_status_rows(&store, kind_filter, q.stale_only)
-    } else {
-        Vec::new()
-    };
-    Ok(DataStatusView::from_entries(
-        default_context(),
-        data_root.display().to_string(),
-        q.shard,
-        q.stale_only,
-        rows,
-    ))
+fn build_data_status_view(state: &WebState, q: AdminDataStatusQuery) -> Result<DataStatusView, String> {
+    state.admin_data().data_status(&data_store_root()?, default_context(), q.shard, q.stale_only)
 }
 
-fn data_target_exists(target: &str) -> Result<bool, String> {
-    let home = match home_dir() {
-        Some(path) => path,
-        None => return Err("cannot determine home directory".to_string()),
-    };
-    let store = DataStore::open(home.join(".icelines").join("data"))
-        .map_err(|err| format!("open DataStore: {err}"))?;
-    Ok(DataKind::all().iter().any(|kind| {
-        store
-            .manifest()
-            .list(*kind)
-            .iter()
-            .any(|entry| short_key(&entry.key) == target)
-    }))
-}
-
-fn build_snapshot_view(q: AdminSnapshotQuery) -> Result<SnapshotView, String> {
-    let store = SnapshotStore::new(SnapshotStore::default_root());
-    let manifest = match store.load_manifest() {
-        Ok(manifest) => manifest,
-        Err(err) => return Err(format!("loading snapshot manifest: {err}")),
-    };
-    Ok(SnapshotView::from_entries(
-        default_context(),
-        manifest.active,
-        manifest
-            .snapshots
-            .into_iter()
-            .map(|entry| SnapshotEntryInput {
-                name: entry.name,
-                season: entry.season,
-                tier: format!("{:?}", entry.tier),
-                date: entry.date,
-                created_at: entry.created_at,
-                parent_key: entry.parent_key,
-                file_count: entry.file_count,
-                sealed: entry.sealed,
-            })
-            .collect(),
-        q.selected.as_deref(),
-    ))
+fn data_store_root() -> Result<PathBuf, String> {
+    home_dir()
+        .map(|home| home.join(".icelines").join("data"))
+        .ok_or_else(|| "cannot determine home directory".to_string())
 }
 
 fn build_config_view(config: &crate::WebConfig, q: AdminConfigQuery) -> ConfigView {
@@ -902,82 +768,23 @@ fn safe_return_to(value: Option<&str>) -> Option<&str> {
     }
 }
 
-fn resolve_favorite_player_id(key: &str) -> Option<u32> {
+fn resolve_favorite_player_id(state: &WebState, key: &str) -> Option<u32> {
     let key = key.trim();
     if let Ok(pid) = key.parse::<u32>() {
-        return icelines_fetch::stats_loader::find_player_candidate_by_id(pid)
+        return state.players().candidate_by_id(pid)
             .map(|candidate| candidate.pid);
     }
-    icelines_fetch::stats_loader::resolve_player_id_by_name(key)
+    state.players().first_named_id(key)
 }
 
 fn expected_label(season: &str, season_type: &str) -> String {
     crate::WebConfig::new(season, season_type).active_label
 }
 
-fn collect_data_status_rows(
-    store: &DataStore,
-    kind_filter: Option<DataKind>,
-    stale_only: bool,
-) -> Vec<DataStatusEntryInput> {
-    let clock = icelines_core::freshness::SystemClock;
-    let kinds: Vec<DataKind> = match kind_filter {
-        Some(kind) => vec![kind],
-        None => DataKind::all().to_vec(),
-    };
-    let mut rows = Vec::new();
-    for kind in kinds {
-        for entry in store.manifest().list(kind) {
-            if stale_only && !entry.freshness.is_stale(&clock) {
-                continue;
-            }
-            rows.push(DataStatusEntryInput {
-                source: entry.freshness.source,
-                kind: format!("{kind:?}"),
-                key: short_key(&entry.key),
-                freshness: entry.freshness,
-            });
-        }
-    }
-    rows
-}
-
-fn parse_kind(value: &str) -> Result<DataKind, String> {
-    Ok(match value.to_ascii_lowercase().as_str() {
-        "bios" => DataKind::Bios,
-        "stats" => DataKind::Stats,
-        "goalie_stats" | "goalies" => DataKind::GoalieStats,
-        "transactions" => DataKind::Transactions,
-        "boxscore" | "boxscores" => DataKind::Boxscore,
-        "career_history" | "career" => DataKind::CareerHistory,
-        "schedule" => DataKind::Schedule,
-        "score" | "scores" => DataKind::Score,
-        "playoff_bracket" | "playoffs" => DataKind::PlayoffBracket,
-        other => {
-            return Err(format!(
-                "unknown shard '{other}' - valid: bios, stats, goalie_stats, transactions, boxscore, career_history, schedule, score, playoff_bracket"
-            ));
-        }
-    })
-}
-
-fn short_key(key: &DataKey) -> String {
-    match key {
-        DataKey::Season(season) => season.as_str(),
-        DataKey::SeasonType(season, season_type) => {
-            format!("{}/{}", season.as_str(), season_type.label())
-        }
-        DataKey::Game(game) => format!("game:{}", game.0),
-        DataKey::Date(date) => date.clone(),
-        DataKey::Player(player) => format!("player:{}", player.0),
-        DataKey::Global => "<global>".to_string(),
-    }
-}
-
 fn default_context() -> ViewContext {
     ViewContext::new(ViewWindow::new(
         Season(CURRENT_SEASON),
-        icelines_core::season_stats::SeasonType::Regular,
+        SeasonType::Regular,
     ))
 }
 

@@ -19,7 +19,7 @@
 //! `>`, `!=`, with typo hints for `=>` (suggests `>=`) and `=<`
 //! (suggests `<=`).
 
-use icelines_core::stats_catalog::StatId;
+use icelines_query_contract::stats_catalog::StatId;
 
 use crate::errors::ParseError;
 use crate::input::FilterInput;

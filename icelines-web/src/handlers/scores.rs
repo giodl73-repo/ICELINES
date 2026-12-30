@@ -5,9 +5,12 @@ use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{Duration, NaiveDate, Utc};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{ScheduledGameInput, ScoresDayView, ScoresView, ViewContext, ViewWindow};
+use icelines_query_contract::{
+    scores::{ScheduledGameInput, ScoresDayView, ScoresView},
+    season::Season,
+    season_stats::SeasonType,
+};
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]
@@ -53,8 +56,8 @@ fn parse_date(s: &str) -> Option<NaiveDate> {
 /// Phase Foster +9 — parse `?range=` into a Timeframe.
 /// Defaults to Day (matches the spec convention "range=day
 /// is implicit"). Unknown values fall back to Day for safety.
-pub(crate) fn parse_range_to_timeframe(s: Option<&str>) -> icelines_core::timeframe::Timeframe {
-    use icelines_core::timeframe::Timeframe;
+pub(crate) fn parse_range_to_timeframe(s: Option<&str>) -> icelines_query_contract::timeframe::Timeframe {
+    use icelines_query_contract::timeframe::Timeframe;
     match s.map(str::trim).filter(|s| !s.is_empty()) {
         None | Some("day") => Timeframe::Day,
         Some("week") => Timeframe::Week,
@@ -87,13 +90,13 @@ pub(super) async fn build_scores_result(state: &WebState, q: &ScoresQuery) -> Sc
     let prev_date = active_date - Duration::days(7);
     let next_date = active_date + Duration::days(7);
 
-    let client = super::nhl_client();
+    let client = state.calendar();
     let fetch_result = if q.date.is_some() {
         client
-            .fetch_schedule_for_date(&active_date.format("%Y-%m-%d").to_string())
+            .date_schedule(&active_date.format("%Y-%m-%d").to_string())
             .await
     } else {
-        client.fetch_today_schedule().await
+        client.today_schedule().await
     };
 
     let context = ViewContext::new(ViewWindow::new(active_season, active_season_type));
@@ -127,7 +130,7 @@ pub(super) async fn build_scores_result(state: &WebState, q: &ScoresQuery) -> Sc
     }
 }
 
-fn scheduled_game_input(game: icelines_fetch::nhl_api::ScheduledGame) -> ScheduledGameInput {
+fn scheduled_game_input(game: icelines_source_contract::schedule::ScheduledGame) -> ScheduledGameInput {
     ScheduledGameInput {
         game_id: game.game_id,
         date: game.date,

@@ -2,15 +2,16 @@ use std::collections::HashMap;
 
 use anyhow::{Context, Result};
 use chrono::NaiveDate;
-use icelines_core::identity::GameId;
-use icelines_core::model::Season;
-use icelines_core::name::normalize_name;
-use icelines_core::scheme::Scheme;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::view_model::{
+use icelines_domain_kit::identity::GameId;
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::name::normalize_name;
+use icelines_domain_kit::scheme::Scheme;
+use icelines_domain_kit::season_stats::SeasonType;
+use icelines_query_contract::fantasy_daily::{
     FantasyDailyDeltaInput, FantasyDailyDeltaView, FantasyDailyLineInput, FantasyDailyPlayerInput,
-    FantasyDailyTeamInput, SourceKind, SourceState,
+    FantasyDailyTeamInput,
 };
+use icelines_query_contract::view_context::{SourceKind, SourceState};
 
 use crate::boxscore_to_night_line::{extract_goalie_line, extract_skater_line};
 use crate::datastore::DataStore;

@@ -9,23 +9,40 @@ use askama::Template;
 use axum::extract::{Form, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::view_model::{
-    poach_report_from_board, weekly_poach_report_from_board_with_watched, AvailabilityState,
-    FantasyRosterGapView, FantasySimulationView, PoachBoardView, PoachReportView, WatchNoteInput,
+use icelines_domain_kit::{
+    identity::PlayerId,
+    metrics::{MetricCell, MetricValue},
+    teams::TeamAbbr,
 };
-use icelines_core::{
-    workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model, CareerView,
-    DepthLeagueView, DepthTeamStrengthRow, FavoriteMemberInput, FavoritesView, HomeView,
-    MetricCell, MetricValue, PlayerCardView, PlayerSeasonSummary, ScheduleRecord, TeamAbbr,
-    TeamDepthView, TeamSeasonView, ViewContext, ViewWindow, WatchlistView, WorkbenchEntry,
-    WorkbenchExperience, WorkbenchFieldId, WorkbenchFieldSource, WorkbenchFieldSummary,
-    WorkbenchGroup, WorkbenchId, WorkbenchLayoutRecord, WorkbenchLayoutStore, WorkbenchPaneBinding,
-    WorkbenchPaneBindingId, WorkbenchPaneInteraction, WorkbenchPaneKind, WorkbenchPaneModelId,
-    WorkbenchValueKind, WorkbenchZone, WORKBENCH_EXPERIENCES,
+use icelines_query_contract::favorites::{
+    FavoriteMemberInput, FavoritesView, WatchNoteInput, WatchlistView,
 };
+use icelines_query_contract::poach::AvailabilityState;
+use icelines_query_contract::poach_view::{
+    poach_report_from_board, weekly_poach_report_from_board_with_watched, PoachBoardView,
+    PoachReportView,
+};
+use icelines_query_contract::team_depth::TeamDepthView;
+use icelines_query_contract::workbench::{
+    workbench_entry, workbench_field, workbench_pane_binding, workbench_pane_model,
+    WorkbenchDocumentKind, WorkbenchEntry, WorkbenchExperience, WorkbenchFieldId,
+    WorkbenchFieldSource, WorkbenchFieldSummary, WorkbenchGroup, WorkbenchId,
+    WorkbenchPaneBinding, WorkbenchPaneBindingId, WorkbenchPaneInteraction, WorkbenchPaneKind,
+    WorkbenchPaneModelId, WorkbenchSurface, WorkbenchValueKind, WorkbenchZone, WORKBENCH_EXPERIENCES,
+};
+use icelines_query_contract::workbench_layout::{
+    WorkbenchLayoutError, WorkbenchLayoutRecord, WorkbenchLayoutStore,
+};
+use icelines_query_contract::career::CareerView;
+use icelines_query_contract::depth::DepthTeamStrengthRow;
+use icelines_query_contract::fantasy_gap::{FantasyRosterGapAction, FantasyRosterGapView};
+use icelines_query_contract::fantasy_sim::FantasySimulationView;
+use icelines_query_contract::home::HomeLeaders;
+use icelines_query_contract::player_card::{PlayerCardView, PlayerSeasonSummary};
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::team_schedule::{ScheduleRecord, TeamSeasonView};
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 const DASHBOARD_PREVIEW_N: usize = 10;
@@ -453,8 +470,8 @@ pub async fn get_dashboard(
 fn apply_query_layout(
     q: &mut DashboardQuery,
     layout: &WorkbenchLayoutRecord,
-) -> Result<(), icelines_core::WorkbenchLayoutError> {
-    layout.validate_for_surface(icelines_core::WorkbenchSurface::Web)?;
+) -> Result<(), WorkbenchLayoutError> {
+    layout.validate_for_surface(WorkbenchSurface::Web)?;
     q.workspace = crate::workbench::route_for_workbench(layout.center_id()?).map(ToOwned::to_owned);
     q.left = Some(layout.left.clone());
     q.right = Some(layout.right.clone());
@@ -481,6 +498,7 @@ pub async fn post_dashboard_command(
             crate::dashboard_command::DashboardMutationIntent::FavoriteAdd { player, .. },
         )) => {
             super::favorites::post_add(
+                State(state),
                 headers,
                 Form(super::favorites::FavoritesMutation {
                     key: player,
@@ -508,11 +526,14 @@ pub async fn post_dashboard_command(
                 player, trigger, ..
             },
         )) => {
-            super::poach::post_watch_rule_create_form(Form(super::poach::WatchRuleCreateForm {
-                player,
-                trigger,
-                return_to: Some(dashboard_workspace_href(&current_workspace)),
-            }))
+            super::poach::post_watch_rule_create_form(
+                State(state),
+                Form(super::poach::WatchRuleCreateForm {
+                    player,
+                    trigger,
+                    return_to: Some(dashboard_workspace_href(&current_workspace)),
+                }),
+            )
             .await
         }
         Ok(crate::dashboard_command::DashboardCommand::Mutation(
@@ -1066,7 +1087,7 @@ async fn player_workspace_team(state: &WebState, workspace_url: &str) -> Option<
         )
     };
     let repo = state.repo.read().await;
-    let view = PlayerCardView::from_repository(&repo, player_id, season, season_type)?;
+    let view = PlayerCardView::from_repository(&*repo, player_id, season, season_type)?;
     let team = view
         .active
         .as_ref()
@@ -1158,11 +1179,22 @@ fn leaders_query_from_workspace(path: &str) -> (super::leaders::LeadersQuery, St
         let (key, value) = pair.split_once('=').unwrap_or((pair, ""));
         let value = decode_query_component(value);
         match key {
+            "points-mode" => {
+                q.points_mode = if value == "even-strength" {
+                    icelines_query_contract::points::PointsMode::EvenStrength
+                } else {
+                    icelines_query_contract::points::PointsMode::All
+                }
+            }
             "sort" => q.sort = Some(value),
             "pos" => q.pos = Some(value),
             "top" => q.top = value.parse().ok(),
+            "rank-from" => q.rank_from = value.parse().ok(),
+            "rank-to" => q.rank_to = value.parse().ok(),
             "age-min" => q.age_min = value.parse().ok(),
             "age-max" => q.age_max = value.parse().ok(),
+            "birth-year-min" => q.birth_year_min = value.parse().ok(),
+            "birth-year-max" => q.birth_year_max = value.parse().ok(),
             "draft-min" => q.draft_year_min = value.parse().ok(),
             "draft-max" => q.draft_year_max = value.parse().ok(),
             "height-min" => q.height_min = value.parse().ok(),
@@ -1291,7 +1323,7 @@ async fn workspace_summary(state: &WebState, path: &str) -> Vec<DashboardSummary
         return watchlist_workspace_summary(state).await;
     }
     if route == "/career" {
-        return career_workspace_summary(path).await;
+        return career_workspace_summary(state, path).await;
     }
     if let Some(team) = route
         .strip_prefix("/team/")
@@ -1305,7 +1337,7 @@ async fn workspace_summary(state: &WebState, path: &str) -> Vec<DashboardSummary
     Vec::new()
 }
 
-async fn home_view_for_dashboard(state: &WebState) -> Option<HomeView> {
+async fn home_leaders_for_dashboard(state: &WebState) -> Option<HomeLeaders> {
     let (season_str, season_type) = {
         let cfg = state.config.read().await;
         (
@@ -1318,18 +1350,15 @@ async fn home_view_for_dashboard(state: &WebState) -> Option<HomeView> {
         SeasonType::Regular => DASHBOARD_GOALIE_GP_REGULAR,
         SeasonType::Playoff => DASHBOARD_GOALIE_GP_PLAYOFF,
     };
-    let repo = state.repo.read().await;
-    Some(HomeView::from_repository(
-        &repo,
-        season,
-        season_type,
-        goalie_floor,
-        DASHBOARD_PREVIEW_N,
-    ))
+    Some(
+        state
+            .home_leaders(season, season_type, goalie_floor, DASHBOARD_PREVIEW_N)
+            .await,
+    )
 }
 
 async fn leaders_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
-    let Some(view) = home_view_for_dashboard(state).await else {
+    let Some(view) = home_leaders_for_dashboard(state).await else {
         return Vec::new();
     };
     if view.top_skaters.is_empty() {
@@ -1354,7 +1383,7 @@ async fn leaders_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow>
 }
 
 async fn goalies_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
-    let Some(view) = home_view_for_dashboard(state).await else {
+    let Some(view) = home_leaders_for_dashboard(state).await else {
         return Vec::new();
     };
     if view.top_goalies.is_empty() {
@@ -1391,17 +1420,16 @@ async fn depth_workspace_summary(state: &WebState) -> Vec<DashboardSummaryRow> {
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
-    let repo = state.repo.read().await;
-    let view = DepthLeagueView::pace_from_repository(&repo, season, season_type);
-    depth_summary_rows(&view)
+    let rows = state.depth_rows(season, season_type).await;
+    depth_summary_rows(&rows)
 }
 
-fn depth_summary_rows(view: &DepthLeagueView) -> Vec<DashboardSummaryRow> {
-    if view.rows.is_empty() {
+fn depth_summary_rows(rows: &[DepthTeamStrengthRow]) -> Vec<DashboardSummaryRow> {
+    if rows.is_empty() {
         return vec![summary_row(
             "Depth",
             "No rows",
@@ -1409,8 +1437,7 @@ fn depth_summary_rows(view: &DepthLeagueView) -> Vec<DashboardSummaryRow> {
         )];
     }
 
-    view.rows
-        .iter()
+    rows.iter()
         .take(DASHBOARD_PREVIEW_N)
         .enumerate()
         .map(|(idx, row)| depth_summary_row(idx, row))
@@ -1509,7 +1536,7 @@ async fn poach_report_workspace_summary(
     let report = if weekly {
         let league = q.league.as_deref().unwrap_or("default");
         let top = q.top.unwrap_or(DASHBOARD_PREVIEW_N as u16).clamp(1, 100);
-        let watched = super::poach::read_watchlist_player_keys();
+        let watched = state.poach_store().watchlist_player_keys();
         weekly_poach_report_from_board_with_watched(result.view, league, top, &watched)
     } else {
         poach_report_from_board(result.view)
@@ -1619,7 +1646,7 @@ fn fantasy_summary_rows(
         .filter(|row| {
             matches!(
                 row.action,
-                icelines_core::view_model::FantasyRosterGapAction::AddNow
+                FantasyRosterGapAction::AddNow
             )
         })
         .count();
@@ -1629,7 +1656,7 @@ fn fantasy_summary_rows(
         .filter(|row| {
             matches!(
                 row.action,
-                icelines_core::view_model::FantasyRosterGapAction::Watch
+                FantasyRosterGapAction::Watch
             )
         })
         .count();
@@ -1852,12 +1879,12 @@ async fn player_workspace_summary(
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
     let repo = state.repo.read().await;
-    let Some(view) = PlayerCardView::from_repository(&repo, player_id, season, season_type) else {
+    let Some(view) = PlayerCardView::from_repository(&*repo, player_id, season, season_type) else {
         return vec![summary_row(
             "Player",
             "Not found",
@@ -2117,7 +2144,7 @@ async fn dashboard_view_context(state: &WebState) -> ViewContext {
         .active_season
         .parse::<u32>()
         .map(Season)
-        .unwrap_or(Season(icelines_core::CURRENT_SEASON));
+        .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON));
     let season_type = SeasonType::parse_lossy(&cfg.active_season_type);
     ViewContext::new(ViewWindow::new(season, season_type))
 }
@@ -2189,9 +2216,9 @@ fn watchlist_summary_rows(view: &WatchlistView, alert_count: usize) -> Vec<Dashb
     rows
 }
 
-async fn career_workspace_summary(path: &str) -> Vec<DashboardSummaryRow> {
+async fn career_workspace_summary(state: &WebState, path: &str) -> Vec<DashboardSummaryRow> {
     let q = career_query_from_workspace(path);
-    match super::career::build_view(&q) {
+    match super::career::build_view(state, &q) {
         Ok(view) => career_summary_rows(&view),
         Err(error) => vec![summary_row("Career", "Unavailable", error)],
     }
@@ -2273,20 +2300,14 @@ async fn team_season_workspace_summary(
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
-    let client = super::nhl_client();
-    let standings = client
-        .fetch_standings_now()
-        .await
-        .unwrap_or_default()
-        .into_iter()
-        .map(|row| row.to_team_standing_input())
-        .collect();
-    let games = client
-        .fetch_team_season_schedule(&team.0, &season_str)
+    let calendar = state.calendar();
+    let standings = calendar.standings().await.unwrap_or_default();
+    let games = calendar
+        .team_schedule(&team.0, &season_str)
         .await
         .unwrap_or_default()
         .into_iter()
@@ -2315,12 +2336,12 @@ async fn team_depth_workspace_summary(
             cfg.active_season
                 .parse::<u32>()
                 .map(Season)
-                .unwrap_or(Season(icelines_core::CURRENT_SEASON)),
+                .unwrap_or(Season(icelines_query_contract::season::CURRENT_SEASON)),
             SeasonType::parse_lossy(&cfg.active_season_type),
         )
     };
     let repo = state.repo.read().await;
-    let view = TeamDepthView::from_repository(&repo, team, season, season_type);
+    let view = TeamDepthView::from_repository(&*repo, team, season, season_type);
     team_depth_summary_rows(&view)
 }
 
@@ -2578,7 +2599,7 @@ fn metric_f64(metrics: &[MetricCell], key: &str) -> Option<f64> {
 async fn dashboard_favorites_entities(state: &WebState) -> Vec<DashboardEntityRow> {
     let context = dashboard_view_context(state).await;
     let members = super::favorites_data::read_group_members("Favorites");
-    let stat_lines = super::favorites::compute_player_stat_lines(&members).await;
+    let stat_lines = super::favorites::compute_player_stat_lines(&state, &members).await;
     let view = FavoritesView::from_members(
         context,
         "Favorites".to_string(),
@@ -3030,25 +3051,25 @@ fn workbench_group_label(group: WorkbenchGroup) -> &'static str {
     }
 }
 
-fn workbench_zone_label(zone: icelines_core::WorkbenchZone) -> &'static str {
+fn workbench_zone_label(zone: WorkbenchZone) -> &'static str {
     match zone {
-        icelines_core::WorkbenchZone::ActivityRail => "Activity rail",
-        icelines_core::WorkbenchZone::Center => "Center workspace",
-        icelines_core::WorkbenchZone::LeftPane => "Left pane",
-        icelines_core::WorkbenchZone::RightPane => "Right pane",
-        icelines_core::WorkbenchZone::TopRibbon => "Top ribbon",
-        icelines_core::WorkbenchZone::BottomStatus => "Command/status",
-        icelines_core::WorkbenchZone::Overlay => "Overlay",
+        WorkbenchZone::ActivityRail => "Activity rail",
+        WorkbenchZone::Center => "Center workspace",
+        WorkbenchZone::LeftPane => "Left pane",
+        WorkbenchZone::RightPane => "Right pane",
+        WorkbenchZone::TopRibbon => "Top ribbon",
+        WorkbenchZone::BottomStatus => "Command/status",
+        WorkbenchZone::Overlay => "Overlay",
     }
 }
 
-fn document_kind_label(kind: icelines_core::WorkbenchDocumentKind) -> &'static str {
+fn document_kind_label(kind: WorkbenchDocumentKind) -> &'static str {
     match kind {
-        icelines_core::WorkbenchDocumentKind::Main => "main",
-        icelines_core::WorkbenchDocumentKind::Drilldown => "drilldown",
-        icelines_core::WorkbenchDocumentKind::Context => "context",
-        icelines_core::WorkbenchDocumentKind::Admin => "admin",
-        icelines_core::WorkbenchDocumentKind::Docs => "docs",
+        WorkbenchDocumentKind::Main => "main",
+        WorkbenchDocumentKind::Drilldown => "drilldown",
+        WorkbenchDocumentKind::Context => "context",
+        WorkbenchDocumentKind::Admin => "admin",
+        WorkbenchDocumentKind::Docs => "docs",
     }
 }
 
@@ -3482,7 +3503,7 @@ mod tests {
             WorkbenchId::Scores,
             WorkbenchPaneBindingId::FavoritesLeft,
             WorkbenchPaneBindingId::ScheduleRight,
-            Some(icelines_core::WorkbenchExperienceId::TonightBench),
+            Some(icelines_query_contract::workbench::WorkbenchExperienceId::TonightBench),
         )
         .expect("valid layout");
 
@@ -3629,8 +3650,8 @@ mod tests {
             context: ViewContext::new(ViewWindow::new(Season(20252026), SeasonType::Regular)),
             league: "OHL".to_owned(),
             season: 20142015,
-            sort: icelines_core::CareerSortKey::Points,
-            rows: vec![icelines_core::CareerRow {
+            sort: icelines_query_contract::career::CareerSortKey::Points,
+            rows: vec![icelines_query_contract::career::CareerRow {
                 rank: 1,
                 player_id: 8478402,
                 name: "Connor McDavid".to_owned(),
@@ -3675,25 +3696,20 @@ mod tests {
 
     #[test]
     fn l0_dashboard_depth_summary_projects_league_viewmodel() {
-        let view = DepthLeagueView {
-            context: ViewContext::new(ViewWindow::new(Season(20252026), SeasonType::Regular)),
-            scoring_mode: "Pts/82".to_string(),
-            rows: vec![DepthTeamStrengthRow {
-                team: TeamAbbr("EDM".to_string()),
-                c_score: 88.0,
-                lw_score: 74.0,
-                rw_score: 72.0,
-                d_score: 80.0,
-                total: 314.0,
-                c_top: "Connor McDavid".to_string(),
-                lw_top: "Ryan Nugent-Hopkins".to_string(),
-                rw_top: "Zach Hyman".to_string(),
-                d_top: "Evan Bouchard".to_string(),
-            }],
-            warnings: Vec::new(),
-        };
+        let standings = [DepthTeamStrengthRow {
+            team: TeamAbbr("EDM".to_string()),
+            c_score: 88.0,
+            lw_score: 74.0,
+            rw_score: 72.0,
+            d_score: 80.0,
+            total: 314.0,
+            c_top: "Connor McDavid".to_string(),
+            lw_top: "Ryan Nugent-Hopkins".to_string(),
+            rw_top: "Zach Hyman".to_string(),
+            d_top: "Evan Bouchard".to_string(),
+        }];
 
-        let rows = depth_summary_rows(&view);
+        let rows = depth_summary_rows(&standings);
 
         assert_eq!(rows[0].label, "#1");
         assert_eq!(rows[0].value, "EDM");
@@ -3703,7 +3719,7 @@ mod tests {
 
     #[test]
     fn l0_dashboard_poach_summary_projects_empty_viewmodel() {
-        let query = icelines_core::view_model::PoachQuery::new(
+        let query = icelines_query_contract::poach_view::PoachQuery::new(
             Season(20252026),
             SeasonType::Regular,
             "yahoo-standard",
@@ -3998,26 +4014,26 @@ mod tests {
     #[test]
     fn l0_dashboard_poach_report_summary_projects_viewmodel() {
         let report = PoachReportView {
-            context: icelines_core::ReportContext {
-                kind: icelines_core::ReportKind::Weekly,
+            context: icelines_query_contract::view_context::ReportContext {
+                kind: icelines_query_contract::view_context::ReportKind::Weekly,
                 view_context: ViewContext::new(ViewWindow::new(
                     Season(20252026),
                     SeasonType::Regular,
                 )),
                 report_id: "weekly-main".to_string(),
                 title: "Weekly fantasy prep".to_string(),
-                sections: vec![icelines_core::ReportSectionRef {
+                sections: vec![icelines_query_contract::view_context::ReportSectionRef {
                     id: "streamers".to_string(),
                     title: "Streamers".to_string(),
                 }],
             },
             scoring_scheme: "yahoo-standard".to_string(),
             scoring_categories: vec!["shots".to_string(), "hits".to_string()],
-            window: icelines_core::view_model::PoachWindow::Days14,
+            window: icelines_query_contract::poach_view::PoachWindow::Days14,
             source_state: Vec::new(),
             warnings: Vec::new(),
             omissions: Vec::new(),
-            sections: vec![icelines_core::view_model::PoachReportSection {
+            sections: vec![icelines_query_contract::poach_view::PoachReportSection {
                 id: "streamers".to_string(),
                 title: "Streamers".to_string(),
                 rows: Vec::new(),

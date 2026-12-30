@@ -1,6 +1,6 @@
 //! Compatibility facade for team catalogs and provider normalization.
 
-pub use icelines_sources::teams::{espn_to_nhl_abbrev, nhl_teams_for_season, ALL_NHL_TEAMS};
+pub use icelines_source_contract::teams::{espn_to_nhl_abbrev, nhl_teams_for_season, ALL_NHL_TEAMS};
 
 #[cfg(test)]
 mod tests {

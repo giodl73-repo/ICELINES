@@ -1,21 +1,15 @@
 use chrono::{DateTime, Utc};
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, PlayerOrganizationEvent, ProviderId, SourceEvidence, SourceFact,
     SourceId, SourceUrl,
 };
-use icelines_core::OfficialIdentityDraftCoordinates;
+use icelines_source_contract::official_identity_candidates::OfficialIdentityDraftCoordinates;
 use sha2::{Digest, Sha256};
 
 use crate::adapter::{SourceAdapter, SourceInput};
 use crate::nhl::player_landing::OfficialNhlDraftAdapter;
 
-#[derive(Debug, Clone)]
-pub struct OfficialIdentityLandingRecord {
-    pub display_name: String,
-    pub birth_date: Option<String>,
-    pub draft: Option<OfficialIdentityDraftCoordinates>,
-    pub evidence: SourceEvidence,
-}
+pub use icelines_source_contract::official_identity_candidates::OfficialIdentityLandingRecord;
 
 pub fn parse_official_identity_landing(
     player_id: u32,

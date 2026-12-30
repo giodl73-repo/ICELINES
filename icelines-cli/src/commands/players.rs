@@ -1,10 +1,10 @@
+use crate::repository::{load_into_repo, LoadOutcome};
 use crate::config::Config;
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_core::{filter::PlayerFilter, position::PositionResolver};
 use icelines_fetch::{
     snapshot::SnapshotStore,
-    stats_loader::{load_into_repo, LoadOutcome},
     BUNDLED_SEASONS,
 };
 

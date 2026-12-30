@@ -1,0 +1,8 @@
+{% match stat_attributes %}{% when Some with (stats) %}
+<section aria-label="Stat attribute formulas">
+<h2>Attribute estimates</h2><p>{{ stats.scope }} · {{ stats.games }} GP · {{ "{:.1}"|format(stats.minutes) }} minutes</p>
+<p>Compare available stats with same-season {{ stats.group }}. Average the favorable percentiles with the recipe weights, then divide by 5. Lower-is-better stats reverse the percentile.</p>
+{% for score in stats.scores %}<details><summary>{{ score.label }}: {% match score.score %}{% when Some with (value) %}{{ value }}/20{% when None %}Unrated{% endmatch %}</summary>
+{% include "rinkcraft_stat_score_formula.html" %}
+</details>{% endfor %}
+</section>{% when None %}{% endmatch %}

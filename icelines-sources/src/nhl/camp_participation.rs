@@ -9,9 +9,9 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, Utc};
-use icelines_core::identity::PlayerId;
-use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_domain_kit::identity::PlayerId;
+use icelines_domain_kit::season::Season;
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAssertion, FactAuthority,
     FactId, FactSubject, FreshnessClass, OrganizationId, ParticipationAuthority, ParticipationKind,
     PlayerParticipationFact, ProviderId, SourceEvidence, SourceFact, SourceId, SourceUrl,
@@ -21,15 +21,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const CAMP_PARTICIPATION_LEDGER_V1: &str = "camp_participation_ledger.v1";
 
-#[derive(Debug, Clone, PartialEq)]
-pub struct CampParticipationLedgerOutput {
-    pub season: Season,
-    pub captured_at: DateTime<Utc>,
-    pub coverage_source_url: SourceUrl,
-    pub provider: ProviderId,
-    pub records_by_organization: BTreeMap<OrganizationId, usize>,
-    pub facts: Vec<FactAssertion<SourceFact>>,
-}
+pub use icelines_source_contract::prospect_review::CampParticipationLedgerOutput;
 
 #[derive(Debug, Clone, Default)]
 pub struct CampParticipationLedgerV1Adapter;
@@ -327,7 +319,7 @@ fn adapter_error(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use icelines_core::source_facts::ContentHash;
+    use icelines_source_contract::source_facts::ContentHash;
 
     #[test]
     fn terminal_counts_emit_attendance_without_control() {

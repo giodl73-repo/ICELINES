@@ -4,11 +4,13 @@ use askama::Template;
 use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
-use icelines_core::model::Season;
-use icelines_core::season_stats::SeasonType;
-use icelines_core::{
-    ScheduleGameRow, ScheduleView, ScheduledGameInput, TeamChipView, ViewContext, ViewWindow,
+use icelines_query_contract::{
+    schedule::{ScheduleGameRow, ScheduleView, TeamChipView},
+    scores::ScheduledGameInput,
+    season::Season,
+    season_stats::SeasonType,
 };
+use icelines_query_contract::view_context::{ViewContext, ViewWindow};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Default)]
@@ -128,15 +130,15 @@ pub(super) async fn build_schedule_result(state: &WebState, q: &ScheduleQuery) -
 
     let (games, fetch_error) = if team_upper.is_empty() {
         match active_date.as_deref() {
-            Some(date) => match super::nhl_client().fetch_schedule_for_date(date).await {
+            Some(date) => match state.calendar().date_schedule(date).await {
                 Ok(games) => (games.into_iter().map(scheduled_game_input).collect(), None),
                 Err(e) => (Vec::new(), Some(e.to_string())),
             },
             None => (Vec::new(), None),
         }
     } else {
-        match super::nhl_client()
-            .fetch_team_season_schedule(&team_upper, &season_str)
+        match state.calendar()
+            .team_schedule(&team_upper, &season_str)
             .await
         {
             Ok(games) => (games.into_iter().map(scheduled_game_input).collect(), None),
@@ -166,7 +168,7 @@ pub(super) async fn build_schedule_result(state: &WebState, q: &ScheduleQuery) -
 }
 
 pub(crate) fn scheduled_game_input(
-    game: icelines_fetch::nhl_api::ScheduledGame,
+    game: icelines_source_contract::schedule::ScheduledGame,
 ) -> ScheduledGameInput {
     ScheduledGameInput {
         game_id: game.game_id,

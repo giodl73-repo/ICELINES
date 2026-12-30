@@ -4,11 +4,11 @@
 //! API key; ICELINES never persists the key in snapshots or configuration.
 
 use crate::schema::{PlayerContract, SkaterBio};
-use icelines_sources::capwages::{
+use icelines_source_contract::capwages::{
     contract_for_season, normalize_name, season_label, ApiResponse, PlayerDetail, PlayerIndex,
 };
 #[cfg(test)]
-use icelines_sources::capwages::{ContractDetail, ContractSeason};
+use icelines_source_contract::capwages::{ContractDetail, ContractSeason};
 use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION};
 use serde::Serialize;
 use std::collections::HashMap;

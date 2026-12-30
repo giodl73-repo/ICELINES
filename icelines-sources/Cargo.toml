@@ -4,10 +4,13 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-icelines-core = { path = "../icelines-core" }
+icelines-query-contract = { path = "../icelines-query-contract" }
+icelines-rinkcraft-kit = { path = "../icelines-rinkcraft-kit" }
+icelines-domain-kit = { path = "../icelines-domain-kit" }
+icelines-source-contract = { path = "../icelines-source-contract" }
 chrono.workspace = true
 serde.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
 thiserror.workspace = true
 html-escape.workspace = true
 csv.workspace = true
@@ -15,3 +18,8 @@ url.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
+toml.workspace = true
+icelines-core = { path = "../icelines-core" }
+
+[package.metadata.bick]
+role = "implementation"

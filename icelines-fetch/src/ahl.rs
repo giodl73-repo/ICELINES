@@ -13,20 +13,20 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use thiserror::Error;
 
-use icelines_sources::ahl::hockeytech::{
+use icelines_source_contract::ahl_hockeytech::{
     build_team_roster_stats as build_team_roster_stats_source, parse_team_catalog,
     resolve_regular_season, ProviderSeason, ProviderTeam,
 };
 #[cfg(test)]
-use icelines_sources::ahl::hockeytech::{
+use icelines_source_contract::ahl_hockeytech::{
     deduplicate_roster_players, parse_skater, report_rows, string_field, team_report_rows,
 };
-pub use icelines_sources::ahl::hockeytech::{
+pub use icelines_source_contract::ahl_hockeytech::{
     AhlGoalieSeasonRow, AhlRosterPlayer, AhlRosterStatsSnapshot, AhlSkaterSeasonRow,
     AhlTeamRosterStats, AHL_PROVIDER, AHL_ROSTER_SOURCE_URL, AHL_ROSTER_STATS_SCHEMA,
     AHL_STATS_SOURCE_URL,
 };
-pub use icelines_sources::ahl::identity::{
+pub use icelines_source_contract::ahl_identity::{
     ahl_identity_search_name_variants, normalize_ahl_identity_name,
     normalized_ahl_identity_surname as normalized_surname, AhlCanonicalIdentityCandidate,
     AhlCanonicalIdentityCatalog, AHL_CANONICAL_IDENTITY_CATALOG_SCHEMA,
@@ -64,16 +64,16 @@ pub enum AhlFeedError {
     Validation(String),
 }
 
-impl From<icelines_sources::ahl::hockeytech::AhlHockeytechError> for AhlFeedError {
-    fn from(error: icelines_sources::ahl::hockeytech::AhlHockeytechError) -> Self {
+impl From<icelines_source_contract::ahl_hockeytech::AhlHockeytechError> for AhlFeedError {
+    fn from(error: icelines_source_contract::ahl_hockeytech::AhlHockeytechError) -> Self {
         match error {
-            icelines_sources::ahl::hockeytech::AhlHockeytechError::Schema(message) => {
+            icelines_source_contract::ahl_hockeytech::AhlHockeytechError::Schema(message) => {
                 Self::Schema(message)
             }
-            icelines_sources::ahl::hockeytech::AhlHockeytechError::SeasonNotFound(message) => {
+            icelines_source_contract::ahl_hockeytech::AhlHockeytechError::SeasonNotFound(message) => {
                 Self::SeasonNotFound(message)
             }
-            icelines_sources::ahl::hockeytech::AhlHockeytechError::Validation(message) => {
+            icelines_source_contract::ahl_hockeytech::AhlHockeytechError::Validation(message) => {
                 Self::Validation(message)
             }
         }
@@ -87,8 +87,8 @@ impl From<icelines_sources::ahl::hockeytech::AhlHockeytechError> for AhlFeedErro
 pub struct AhlProjectionPlayerEnrichment {
     pub provider_player_id: String,
     pub nhl_player_id: u32,
-    pub primary_position: icelines_core::model::Position,
-    pub eligible_positions: Vec<icelines_core::model::Position>,
+    pub primary_position: icelines_domain_kit::teams::Position,
+    pub eligible_positions: Vec<icelines_domain_kit::teams::Position>,
     pub projected_score: f64,
     #[serde(default)]
     pub prospect: bool,
@@ -112,7 +112,7 @@ pub fn parse_official_nhl_search_candidates(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<Vec<AhlCanonicalIdentityCandidate>, AhlFeedError> {
-    icelines_sources::ahl::identity::parse_official_nhl_search_candidates(
+    icelines_source_contract::ahl_identity::parse_official_nhl_search_candidates(
         expected_name,
         source_url,
         bytes,
@@ -125,7 +125,7 @@ pub fn parse_official_nhl_search_candidates_by_surname(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<Vec<AhlCanonicalIdentityCandidate>, AhlFeedError> {
-    icelines_sources::ahl::identity::parse_official_nhl_search_candidates_by_surname(
+    icelines_source_contract::ahl_identity::parse_official_nhl_search_candidates_by_surname(
         expected_name,
         source_url,
         bytes,
@@ -138,7 +138,7 @@ pub fn parse_official_nhl_draft_search_candidates(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<Vec<AhlCanonicalIdentityCandidate>, AhlFeedError> {
-    icelines_sources::ahl::identity::parse_official_nhl_draft_search_candidates(
+    icelines_source_contract::ahl_identity::parse_official_nhl_draft_search_candidates(
         expected_name,
         source_url,
         bytes,
@@ -151,7 +151,7 @@ pub fn enrich_official_nhl_landing_candidate(
     source_url: &str,
     bytes: &[u8],
 ) -> Result<AhlCanonicalIdentityCandidate, AhlFeedError> {
-    icelines_sources::ahl::identity::enrich_official_nhl_landing_candidate(
+    icelines_source_contract::ahl_identity::enrich_official_nhl_landing_candidate(
         candidate, source_url, bytes,
     )
     .map_err(map_ahl_identity_error)
@@ -161,18 +161,18 @@ pub fn merge_ahl_canonical_identity_catalogs(
     checked_at: impl Into<String>,
     catalogs: &[AhlCanonicalIdentityCatalog],
 ) -> Result<AhlCanonicalIdentityCatalog, AhlFeedError> {
-    icelines_sources::ahl::identity::merge_ahl_canonical_identity_catalogs(checked_at, catalogs)
+    icelines_source_contract::ahl_identity::merge_ahl_canonical_identity_catalogs(checked_at, catalogs)
         .map_err(map_ahl_identity_error)
 }
 
 fn map_ahl_identity_error(
-    error: icelines_sources::ahl::identity::AhlIdentityError,
+    error: icelines_source_contract::ahl_identity::AhlIdentityError,
 ) -> AhlFeedError {
     match error {
-        icelines_sources::ahl::identity::AhlIdentityError::Schema(message) => {
+        icelines_source_contract::ahl_identity::AhlIdentityError::Schema(message) => {
             AhlFeedError::Schema(message)
         }
-        icelines_sources::ahl::identity::AhlIdentityError::Validation(message) => {
+        icelines_source_contract::ahl_identity::AhlIdentityError::Validation(message) => {
             AhlFeedError::Validation(message)
         }
     }
@@ -2309,8 +2309,8 @@ fn reviewed_match_basis(
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AhlProjectionPlayerFacts {
     pub provider_player_id: String,
-    pub primary_position: icelines_core::model::Position,
-    pub eligible_positions: Vec<icelines_core::model::Position>,
+    pub primary_position: icelines_domain_kit::teams::Position,
+    pub eligible_positions: Vec<icelines_domain_kit::teams::Position>,
     pub projected_score: f64,
     #[serde(default)]
     pub prospect: bool,
@@ -2864,10 +2864,10 @@ pub fn affiliate_projection_input_from_snapshot(
     snapshot: &AhlRosterStatsSnapshot,
     nhl_team: &str,
     ahl_team: &str,
-    rule: icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput,
+    rule: icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput,
     enrichments: &[AhlProjectionPlayerEnrichment],
-) -> Result<icelines_core::view_model::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
-    use icelines_core::view_model::ahl_affiliate::{
+) -> Result<icelines_domain_kit::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
+    use icelines_domain_kit::ahl_affiliate::{
         AhlAffiliatePlayerInput, AhlAffiliateProjectionInput,
     };
 
@@ -2904,7 +2904,7 @@ pub fn affiliate_projection_input_from_snapshot(
                 .eligible_positions
                 .contains(&enrichment.primary_position)
             || (enrichment.assigned_to_affiliate
-                && enrichment.primary_position != icelines_core::model::Position::Goalie
+                && enrichment.primary_position != icelines_domain_kit::teams::Position::Goalie
                 && enrichment.professional_games_at_season_start.is_none())
             || by_provider_id
                 .insert(enrichment.provider_player_id.as_str(), enrichment)
@@ -2967,8 +2967,8 @@ pub fn affiliate_projection_input_from_snapshot(
         ahl_team: team.team_name.clone(),
         season: snapshot.season,
         rule,
-        pool_authority: icelines_core::AhlRosterPoolAuthority {
-            kind: icelines_core::AhlRosterPoolAuthorityKind::OfficialSnapshot,
+        pool_authority: icelines_domain_kit::ahl_affiliate::AhlRosterPoolAuthority {
+            kind: icelines_domain_kit::ahl_affiliate::AhlRosterPoolAuthorityKind::OfficialSnapshot,
             as_of: Some(snapshot.fetched_at.clone()),
             source_urls: vec![snapshot.roster_source_url.clone()],
             note: Some(format!(
@@ -3060,10 +3060,10 @@ pub fn affiliate_projection_input_from_reviewed_crosswalk(
     snapshot: &AhlRosterStatsSnapshot,
     nhl_team: &str,
     ahl_team: &str,
-    rule: icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput,
+    rule: icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput,
     crosswalk: &AhlIdentityCrosswalkView,
     facts: &[AhlProjectionPlayerFacts],
-) -> Result<icelines_core::view_model::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
+) -> Result<icelines_domain_kit::ahl_affiliate::AhlAffiliateProjectionInput, AhlFeedError> {
     validate_reviewed_ahl_identity_crosswalk(snapshot, ahl_team, crosswalk)?;
     let identities = crosswalk
         .rows
@@ -3427,14 +3427,14 @@ fn filter_teams(
 }
 
 fn season_label(season: u32) -> Result<String, AhlFeedError> {
-    icelines_sources::ahl::hockeytech::season_label(season).map_err(Into::into)
+    icelines_source_contract::ahl_hockeytech::season_label(season).map_err(Into::into)
 }
 
 fn current_affiliates_for(season: u32) -> BTreeMap<String, String> {
-    if season != icelines_core::view_model::ahl_affiliate::CURRENT_AHL_AFFILIATION_SEASON {
+    if season != icelines_domain_kit::ahl_affiliate::CURRENT_AHL_AFFILIATION_SEASON {
         return BTreeMap::new();
     }
-    icelines_core::view_model::ahl_affiliate::current_ahl_affiliation_catalog()
+    icelines_domain_kit::ahl_affiliate::current_ahl_affiliation_catalog()
         .affiliations
         .into_iter()
         .map(|row| (row.ahl_team, row.nhl_team))
@@ -3443,7 +3443,7 @@ fn current_affiliates_for(season: u32) -> BTreeMap<String, String> {
 
 /// Parse the JSONP wrappers used by Statview (`({...})` and `([...])`).
 pub fn parse_jsonp(body: &str) -> Result<Value, AhlFeedError> {
-    icelines_sources::ahl::hockeytech::parse_jsonp(body).map_err(Into::into)
+    icelines_source_contract::ahl_hockeytech::parse_jsonp(body).map_err(Into::into)
 }
 
 #[cfg(test)]
@@ -3654,8 +3654,8 @@ mod tests {
         let enrichment = AhlProjectionPlayerEnrichment {
             provider_player_id: "10618".to_owned(),
             nhl_player_id: 8_480_001,
-            primary_position: icelines_core::model::Position::Center,
-            eligible_positions: vec![icelines_core::model::Position::Center],
+            primary_position: icelines_domain_kit::teams::Position::Center,
+            eligible_positions: vec![icelines_domain_kit::teams::Position::Center],
             projected_score: 42.0,
             prospect: true,
             recall_readiness: Some(0.65),
@@ -3668,7 +3668,7 @@ mod tests {
             &snapshot,
             "NYR",
             "Hartford Wolf Pack",
-            icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput::default(),
+            icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput::default(),
             &[enrichment],
         )
         .unwrap();
@@ -3676,13 +3676,13 @@ mod tests {
         assert_eq!(input.players[0].display_name, "Aidan Thompson");
         assert_eq!(
             input.pool_authority.kind,
-            icelines_core::AhlRosterPoolAuthorityKind::OfficialSnapshot
+            icelines_domain_kit::ahl_affiliate::AhlRosterPoolAuthorityKind::OfficialSnapshot
         );
         assert!(affiliate_projection_input_from_snapshot(
             &snapshot,
             "NYR",
             "Hartford Wolf Pack",
-            icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput::default(),
+            icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput::default(),
             &[],
         )
         .unwrap_err()
@@ -4281,8 +4281,8 @@ mod tests {
         crosswalk.counts = identity_crosswalk_counts(&crosswalk.rows);
         let facts = AhlProjectionPlayerFacts {
             provider_player_id: "10618".to_owned(),
-            primary_position: icelines_core::model::Position::Center,
-            eligible_positions: vec![icelines_core::model::Position::Center],
+            primary_position: icelines_domain_kit::teams::Position::Center,
+            eligible_positions: vec![icelines_domain_kit::teams::Position::Center],
             projected_score: 42.0,
             prospect: true,
             recall_readiness: Some(0.65),
@@ -4295,7 +4295,7 @@ mod tests {
             &snapshot,
             "NYR",
             "Hartford Wolf Pack",
-            icelines_core::view_model::ahl_affiliate::AhlDevelopmentRuleInput::default(),
+            icelines_domain_kit::ahl_affiliate::AhlDevelopmentRuleInput::default(),
             &crosswalk,
             &[facts],
         )

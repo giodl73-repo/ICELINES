@@ -26,8 +26,11 @@ use icelines_fetch::datastore::DataStore;
 use icelines_fetch::fantasy_db::FantasyDb;
 use icelines_fetch::manifest::{DataKey, DataKind, ManifestEntry};
 use icelines_fetch::snapshot::{SnapshotStore, SnapshotTier};
-use icelines_fetch::stats_loader::{load_into_repo, load_player_career_into_repo};
-use icelines_web::{router, WebConfig, WebState};
+use icelines_fetch::stats_loader::{load_stats_with, load_player_career_into_repo};
+
+mod support;
+use support::router;
+use icelines_web::{WebConfig, WebState};
 use serde_json::{Map, Value};
 use std::collections::BTreeSet;
 use std::collections::HashMap;
@@ -137,6 +140,19 @@ fn seed_fantasy_league(name: &str, user_roster: &[&str], rival_roster: &[&str]) 
             db.add_player(&rival, player).expect("add rival player");
         }
     }
+}
+
+fn load_into_repo(
+    season: Season,
+    kind: SeasonType,
+    store: &icelines_fetch::snapshot::SnapshotStore,
+) -> Result<
+    icelines_fetch::stats_loader::StatsLoadOutcome<icelines_core::stats_repository::StatsRepository>,
+    icelines_fetch::stats_loader::LoadError,
+> {
+    load_stats_with(season, kind, store, || {
+        icelines_core::stats_repository::StatsRepository::with_lru_cap(80)
+    })
 }
 
 fn repo_with_mcdavid() -> icelines_core::stats_repository::StatsRepository {
@@ -2712,6 +2728,53 @@ async fn l1_player_by_name_redirects_to_canonical_card() {
 }
 
 #[tokio::test]
+async fn l1_player_by_name_uses_injected_directory() {
+    use icelines_query_contract::player_directory::{PlayerCandidate, PlayerDirectory};
+
+    struct FixtureDirectory;
+
+    impl PlayerDirectory for FixtureDirectory {
+        fn candidates(&self, name: &str) -> Vec<PlayerCandidate> {
+            assert_eq!(name, "Fixture Skater");
+            vec![PlayerCandidate {
+                pid: 990001,
+                full_name: name.to_owned(),
+                last_team: None,
+                last_season: None,
+                is_goalie: false,
+            }]
+        }
+
+        fn candidate_by_id(&self, _pid: u32) -> Option<PlayerCandidate> {
+            None
+        }
+
+        fn first_named_id(&self, _name: &str) -> Option<u32> {
+            None
+        }
+    }
+
+    let response = router(WebState {
+        player_directory: Some(std::sync::Arc::new(FixtureDirectory)),
+        ..WebState::new()
+    })
+    .oneshot(
+        Request::builder()
+            .uri("/player/by-name/Fixture%20Skater")
+            .body(Body::empty())
+            .expect("request builder ok"),
+    )
+    .await
+    .expect("oneshot dispatch ok");
+
+    assert_eq!(response.status(), StatusCode::TEMPORARY_REDIRECT);
+    assert_eq!(
+        response.headers()[axum::http::header::LOCATION],
+        "/player/990001"
+    );
+}
+
+#[tokio::test]
 async fn l1_player_by_name_normalizes_missing_diacritics() {
     let app = router(WebState::new());
 
@@ -3325,6 +3388,68 @@ async fn l1_player_html_includes_career_trend_svg() {
 }
 
 #[tokio::test]
+async fn l1_player_and_scouting_use_injected_career_history() {
+    use icelines_query_contract::career_history::{CareerCohort, CareerCohortProvider};
+
+    struct FixtureCohort;
+
+    impl CareerCohortProvider for FixtureCohort {
+        fn career_cohort(&self) -> Option<CareerCohort> {
+            Some(CareerCohort {
+                histories: vec![(
+                    8478402,
+                    career_history(
+                        8478402,
+                        vec![
+                            career_stint(20142015, "OHL", "Fixture Otters", 60, 40, 50),
+                            career_stint(20152016, "NHL", "Fixture NHL", 40, 20, 30),
+                        ],
+                    ),
+                )],
+                names: HashMap::new(),
+            })
+        }
+    }
+
+    let app = router(WebState {
+        career_cohort_provider: Some(std::sync::Arc::new(FixtureCohort)),
+        ..WebState::with_repo(repo_with_mcdavid())
+    });
+
+    for (path, expected) in [
+        ("/player/8478402", "Fixture Otters"),
+        ("/scouting/8478402", "OHL: 90 points in 60 GP"),
+    ] {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body = axum::body::to_bytes(response.into_body(), 512 * 1024)
+            .await
+            .unwrap();
+        let body = std::str::from_utf8(&body).unwrap();
+        assert!(body.contains(expected), "{path}");
+        assert!(!body.contains("Fixture NHL"), "{path}");
+    }
+
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/player/8478402")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 512 * 1024).await;
+    assert_eq!(json["meta"]["pre_nhl_career_rows"], 1);
+    assert_eq!(json["data"]["pre_nhl_career"][0]["team"], "Fixture Otters");
+}
+
+#[tokio::test]
 async fn l1_player_json_bad_active_season_uses_shared_envelope_shape() {
     let state = WebState::new();
     {
@@ -3374,10 +3499,85 @@ async fn l1_player_json_missing_player_uses_shared_envelope_shape() {
 }
 
 #[tokio::test]
-async fn l1_records_player_json_envelope_shape() {
+async fn l1_player_awards_json_uses_injected_provider() {
+    use icelines_query_contract::{
+        player_awards::{PlayerAwardsProvider, PlayerAwardsResponse, PlayerAwardsView},
+        view_context::ViewContext,
+    };
+
+    struct FixtureAwards;
+
+    impl PlayerAwardsProvider for FixtureAwards {
+        fn player_awards<'a>(
+            &'a self,
+            player_id: u32,
+            player_name: &'a str,
+            context: ViewContext,
+        ) -> PlayerAwardsResponse<'a> {
+            assert_eq!(player_id, 8478402);
+            assert_eq!(player_name, "Connor McDavid");
+            Box::pin(async move {
+                Ok(PlayerAwardsView::new(context, player_id, player_name, vec![]))
+            })
+        }
+    }
+
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
-    let app = router(WebState::new());
+    let app = router(WebState {
+        player_awards_provider: Some(std::sync::Arc::new(FixtureAwards)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/player/8478402/awards")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 64 * 1024).await;
+    assert_data_meta_envelope(&json, "player-awards");
+    assert_eq!(json["data"]["player_name"], "Connor McDavid");
+    assert_eq!(json["meta"]["trophies"], 0);
+}
+
+#[tokio::test]
+async fn l1_records_player_json_envelope_shape() {
+    use icelines_core::{identity::PlayerId, stats_repository::RepoError};
+    use icelines_fetch::stats_loader::LocalCareerStats;
+    use icelines_query_contract::career_history::{CareerStatsProvider, CareerStatsSink};
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
+
+    #[derive(Default)]
+    struct CountingCareerStats(AtomicUsize);
+
+    impl CareerStatsProvider<RepoError> for CountingCareerStats {
+        fn hydrate(
+            &self,
+            sink: &mut dyn CareerStatsSink<Error = RepoError>,
+            id: PlayerId,
+        ) -> anyhow::Result<usize> {
+            self.0.fetch_add(1, Ordering::Relaxed);
+            LocalCareerStats.hydrate(sink, id)
+        }
+    }
+
+    let _guard = home_env_lock().await;
+    let _home = HomeEnvFixture::new();
+    let career_stats = Arc::new(CountingCareerStats::default());
+    let app = router(WebState {
+        career_stats_provider: Some(career_stats.clone()),
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
+        ..WebState::new()
+    });
 
     let response = app
         .oneshot(
@@ -3396,13 +3596,19 @@ async fn l1_records_player_json_envelope_shape() {
     assert_eq!(json["data"]["metric"], "teams-scored-against");
     assert!(json["data"]["rows"].is_array());
     assert_eq!(json["meta"]["rows"], serde_json::json!(0));
+    assert_eq!(career_stats.0.load(Ordering::Relaxed), 1);
 }
 
 #[tokio::test]
 async fn l1_records_player_metric_query_selects_fight_opponents() {
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
-    let app = router(WebState::new());
+    let app = router(WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
+        ..WebState::new()
+    });
 
     let response = app
         .oneshot(
@@ -3424,7 +3630,12 @@ async fn l1_records_player_metric_query_selects_fight_opponents() {
 async fn l1_records_team_html_empty_state_links_json() {
     let _guard = home_env_lock().await;
     let _home = HomeEnvFixture::new();
-    let app = router(WebState::new());
+    let app = router(WebState {
+        records_provider: Some(std::sync::Arc::new(
+            icelines_fetch::records_provider::LocalRecords,
+        )),
+        ..WebState::new()
+    });
 
     let response = app
         .oneshot(
@@ -3572,6 +3783,63 @@ async fn l1_team_streaks_json_empty_state_uses_shared_envelope() {
         !home.path().join(".icelines").join("data").exists(),
         "GET /api/v1/team/:abbrev/streaks must not create local data cache state"
     );
+}
+
+#[tokio::test]
+async fn l1_team_streaks_uses_injected_inputs() {
+    use icelines_query_contract::streaks::{
+        PlayerGameLineInput, StreakInputs, StreakProvider, StreakSelection,
+    };
+
+    struct FixtureStreaks;
+
+    impl StreakProvider for FixtureStreaks {
+        fn load(
+            &self,
+            data_root: &std::path::Path,
+            selection: StreakSelection<'_>,
+        ) -> Result<StreakInputs, String> {
+            assert!(!data_root.exists());
+            assert!(matches!(selection, StreakSelection::Team { team: "EDM", .. }));
+            Ok(StreakInputs {
+                lines: vec![PlayerGameLineInput {
+                    game_id: 2025020001,
+                    date: Some("2025-10-08".to_owned()),
+                    player_id: 990001,
+                    player_name: "Fixture Skater".to_owned(),
+                    team: "EDM".to_owned(),
+                    opponent: "CGY".to_owned(),
+                    goals: 1,
+                    assists: 0,
+                }],
+                ..StreakInputs::default()
+            })
+        }
+    }
+
+    let _guard = home_env_lock().await;
+    let _home = HomeEnvFixture::new();
+    let app = router(WebState {
+        streak_provider: Some(std::sync::Arc::new(FixtureStreaks)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/team/EDM/streaks")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 512 * 1024).await;
+    assert_eq!(json["data"]["games_loaded"], 1);
+    assert!(json["data"]["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|row| row["player_name"] == "Fixture Skater"));
 }
 
 #[tokio::test]
@@ -5010,6 +5278,67 @@ async fn l1_admin_html_renders_data_verify_form_for_manifest_rows() {
 }
 
 #[tokio::test]
+async fn l1_admin_game_cache_uses_injected_loader() {
+    use icelines_query_contract::game_cache::{
+        FavoriteGameCacheLoadRequest, FavoriteGameCacheLoadSummary, GameCacheArtifact,
+        GameCacheLoadRequest, GameCacheLoadSummary, GameCacheLoader, GameCacheResponse,
+    };
+
+    struct FixtureLoader;
+
+    impl GameCacheLoader for FixtureLoader {
+        fn load_team<'a>(
+            &'a self,
+            root: &'a std::path::Path,
+            request: GameCacheLoadRequest,
+        ) -> GameCacheResponse<'a, GameCacheLoadSummary> {
+            assert!(root.ends_with(".icelines/data"));
+            assert_eq!(request.season.0, 20252026);
+            assert_eq!(request.artifacts, [GameCacheArtifact::PlayByPlay]);
+            assert_eq!(request.teams, ["EDM"]);
+            Box::pin(async move {
+                Ok(GameCacheLoadSummary {
+                    scheduled_games: 1,
+                    fetched_artifacts: 1,
+                    ..Default::default()
+                })
+            })
+        }
+
+        fn load_favorites<'a>(
+            &'a self,
+            _: &'a std::path::Path,
+            _: FavoriteGameCacheLoadRequest,
+        ) -> GameCacheResponse<'a, FavoriteGameCacheLoadSummary> {
+            unreachable!("team route should load the requested team cache")
+        }
+    }
+
+    let _guard = home_env_lock().await;
+    let _home = HomeEnvFixture::new();
+    let app = router(WebState {
+        game_cache_loader: Some(std::sync::Arc::new(FixtureLoader)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/v1/admin/game-cache/load")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    r#"{"season":"20252026","season_type":"regular","teams":"EDM","artifacts":"scoring"}"#,
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 64 * 1024).await;
+    assert_eq!(json["fetched_artifacts"], 1);
+}
+
+#[tokio::test]
 async fn l1_admin_data_install_rejects_bad_confirmation_before_mutation() {
     let _guard = home_env_lock().await;
     let home = HomeEnvFixture::new();
@@ -6119,6 +6448,48 @@ async fn l1_api_career_rows_match_career_view() {
     assert_eq!(json_career_row_snapshots(&json), expected_rows);
 }
 
+#[tokio::test]
+async fn l1_career_uses_injected_cohort() {
+    use icelines_query_contract::career_history::{CareerCohort, CareerCohortProvider};
+
+    struct FixtureCohort;
+
+    impl CareerCohortProvider for FixtureCohort {
+        fn career_cohort(&self) -> Option<CareerCohort> {
+            Some(CareerCohort {
+                histories: vec![(
+                    990001,
+                    career_history(
+                        990001,
+                        vec![career_stint(20142015, "OHL", "ER", 60, 40, 50)],
+                    ),
+                )],
+                names: HashMap::from([(990001, "Fixture Skater".to_owned())]),
+            })
+        }
+    }
+
+    let app = router(WebState {
+        career_cohort_provider: Some(std::sync::Arc::new(FixtureCohort)),
+        ..WebState::default()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/career?league=OHL&season=20142015")
+                .body(Body::empty())
+                .expect("request builder ok"),
+        )
+        .await
+        .expect("oneshot dispatch ok");
+
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 1024 * 1024).await;
+    assert_eq!(json["meta"]["total"], 1);
+    assert_eq!(json["data"][0]["player_id"], 990001);
+    assert_eq!(json["data"][0]["name"], "Fixture Skater");
+}
+
 /// l1_depth_json_envelope_shape (T3)
 /// — `/api/v1/depth` is the JSON twin of `/depth`. Every list page on
 ///   the web surface gets one (King.2.4 convention) so external scripts
@@ -6946,9 +7317,59 @@ async fn l1_transactions_json_envelope_shape() {
 }
 
 #[tokio::test]
+async fn l1_transactions_use_injected_provider() {
+    use icelines_source_contract::transactions::{Transaction, TransactionKind, TransactionProvider};
+
+    struct FixtureTransactions;
+
+    impl TransactionProvider for FixtureTransactions {
+        fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
+            assert_eq!(season, "20252026");
+            Ok(vec![Transaction {
+                date: "2026-03-01".to_owned(),
+                team: None,
+                kind: TransactionKind::Trade,
+                description: "Fixture trade".to_owned(),
+                id: "fixture-trade".to_owned(),
+                trade_group_id: None,
+                classifier_version: 1,
+            }])
+        }
+    }
+
+    let state = WebState {
+        transaction_provider: Some(std::sync::Arc::new(FixtureTransactions)),
+        ..WebState::new()
+    };
+    *state.config.write().await = icelines_web::WebConfig::new("20252026", "regular");
+    let response = router(state)
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/transactions?kind=trade")
+                .body(Body::empty())
+                .expect("request builder ok"),
+        )
+        .await
+        .expect("oneshot dispatch ok");
+
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 256 * 1024).await;
+    assert_eq!(json["meta"]["total"], 1);
+    assert_eq!(json["data"][0]["description"], "Fixture trade");
+}
+
+#[tokio::test]
 async fn l1_transactions_json_missing_source_returns_typed_error() {
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
+        leaderboard_query: None,
+        transaction_provider: None,
+        game_boxscore_provider: None,
+        streak_provider: None,
+        player_directory: None,
+        career_cohort_provider: None,
+        calendar_provider: None,
+        date_range_provider: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
         ..WebState::new()
     };
@@ -6982,6 +7403,14 @@ async fn l1_transactions_json_missing_source_returns_typed_error() {
 async fn l1_transactions_html_current_season_cold_start_is_transparent_and_usable() {
     let dir = tempfile::TempDir::new().expect("temp snapshots root");
     let state = WebState {
+        leaderboard_query: None,
+        transaction_provider: None,
+        game_boxscore_provider: None,
+        streak_provider: None,
+        player_directory: None,
+        career_cohort_provider: None,
+        calendar_provider: None,
+        date_range_provider: None,
         snapshots_root: std::sync::Arc::new(Some(dir.path().join("snapshots"))),
         ..WebState::new()
     };
@@ -7511,6 +7940,56 @@ async fn l1_conn_smythe_c3_game_json_envelope_shape() {
         .as_object()
         .is_some_and(|meta| meta.contains_key("source_error")));
     assert!(json["data"].is_object() || json["data"].is_null());
+}
+
+#[tokio::test]
+async fn l1_conn_smythe_c3_game_uses_injected_boxscore() {
+    use icelines_source_contract::game_boxscore::{
+        BoxscoreResponse, GameBoxscoreInput, GameBoxscoreProvider,
+    };
+
+    struct FixtureBoxscores;
+
+    impl GameBoxscoreProvider for FixtureBoxscores {
+        fn fetch_boxscore(&self, game_id: u64) -> BoxscoreResponse<'_> {
+            assert_eq!(game_id, 2025020342);
+            Box::pin(async move {
+                Ok(GameBoxscoreInput {
+                    game_id,
+                    away_abbrev: "SEA".to_owned(),
+                    home_abbrev: "NYR".to_owned(),
+                    away_score: 2,
+                    home_score: 3,
+                    game_state: Some("FINAL".to_owned()),
+                    last_period: None,
+                    goals: Vec::new(),
+                    goalies: Vec::new(),
+                    away_skaters: Vec::new(),
+                    home_skaters: Vec::new(),
+                })
+            })
+        }
+    }
+
+    let app = router(WebState {
+        game_boxscore_provider: Some(std::sync::Arc::new(FixtureBoxscores)),
+        ..WebState::new()
+    });
+    let response = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/game/2025020342")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let json = response_json(response, 256 * 1024).await;
+    assert_eq!(json["meta"]["source_error"], serde_json::Value::Null);
+    assert_eq!(json["data"]["home_score"], 3);
+    assert_eq!(json["data"]["away_abbrev"], "SEA");
+    assert_eq!(json["data"]["is_live"], false);
 }
 
 #[tokio::test]

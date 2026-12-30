@@ -2,7 +2,8 @@
 use icelines_core::model::Season;
 use icelines_core::season_stats::SeasonType;
 use icelines_fetch::snapshot::SnapshotStore;
-use icelines_fetch::stats_loader::load_into_repo;
+use icelines_core::stats_repository::StatsRepository;
+use icelines_fetch::stats_loader::load_stats_with;
 use icelines_wasm::{BrowserEngine, QueryRequest, SeasonPackage};
 
 fn compare(kind: SeasonType, bios: &str, stats: &str, goalies: &str) {
@@ -24,7 +25,9 @@ fn compare(kind: SeasonType, bios: &str, stats: &str, goalies: &str) {
         .load_bytes(&serde_json::to_vec(&package).unwrap())
         .unwrap();
     let directory = tempfile::tempdir().unwrap();
-    let native = load_into_repo(season, kind, &SnapshotStore::new(directory.path())).unwrap();
+    let native = load_stats_with(season, kind, &SnapshotStore::new(directory.path()), || {
+        StatsRepository::with_lru_cap(80)
+    }).unwrap();
     for goalie in [false, true] {
         let result = browser
             .execute(&QueryRequest {

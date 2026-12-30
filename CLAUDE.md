@@ -47,7 +47,7 @@ This applies to **every commit, every session**. Do not assume the config persis
 ```
 icelines-core
 icelines-query  (depends on icelines-core)
-icelines-fetch  (depends on icelines-core, icelines-query)
+icelines-fetch  (shares the query provider interface through icelines-core)
 icelines-web    (depends on core/query/fetch)
 icelines-site   (deferred static-site generator)
 icelines-cli    (thin command/TUI/server launcher)

@@ -6,8 +6,23 @@
 
 use axum::body::Body;
 use axum::http::{header, Request, StatusCode};
-use icelines_web::{router, WebState};
+mod support;
+use icelines_web::WebState;
+use support::router;
 use tower::util::ServiceExt;
+
+#[tokio::test]
+async fn unconfigured_router_reports_missing_providers() {
+    let response = icelines_web::router(WebState::new())
+        .oneshot(Request::new(Body::empty()))
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+    let body = axum::body::to_bytes(response.into_body(), 8192).await.unwrap();
+    let message = std::str::from_utf8(&body).unwrap();
+    assert!(message.contains("IceLines web providers are missing"));
+    assert!(message.contains("game_boxscore_provider"));
+}
 
 async fn fire(path: &str) -> axum::http::Response<Body> {
     let app = router(WebState::new());
@@ -313,4 +328,21 @@ async fn l1_static_etag_consistent_across_assets_within_release() {
         svg_etag, dashboard_js_etag,
         "dashboard.js must share release ETag"
     );
+}
+
+#[tokio::test]
+async fn l1_display_style_script_is_served() {
+    let response = fire("/static/appearance.js?v=3").await;
+    assert_eq!(response.status(), StatusCode::OK);
+    assert!(response
+        .headers()
+        .get(header::CONTENT_TYPE)
+        .unwrap()
+        .to_str()
+        .unwrap()
+        .starts_with("application/javascript"));
+    let html = body_text("/leaders").await;
+    assert!(html.contains("aria-label=\"Display style\""));
+    assert!(html.contains("NHL-style (clean)"));
+    assert!(html.contains("/static/appearance.js?v=3"));
 }

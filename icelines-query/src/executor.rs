@@ -11,9 +11,8 @@
 //! wasn't tracked).
 
 use crate::PlayerRead;
-use icelines_core::stats_catalog::StatUnit;
-use icelines_core::stats_repository::PlayerView;
-use icelines_core::SeasonStatsRead;
+use icelines_query_contract::stats_catalog::StatUnit;
+use icelines_query_contract::season_read::SeasonStatsRead;
 
 use crate::compute_age;
 use crate::data_provider::EvalCtx;
@@ -42,15 +41,8 @@ impl Constraint {
     /// parser today rejects the atom shapes that would construct
     /// them — so these branches are unreachable from user input.
     /// The match arms return false (silent over-match was the bug).
-    pub fn matches(&self, v: &PlayerView<'_>, ctx: &EvalCtx<'_>) -> bool {
-        self.matches_read(
-            &PlayerRead {
-                identity: v.identity,
-                stats: v.stats,
-                contract: v.contract,
-            },
-            ctx,
-        )
+    pub fn matches<'a>(&self, view: impl Into<PlayerRead<'a>>, ctx: &EvalCtx<'_>) -> bool {
+        self.matches_read(&view.into(), ctx)
     }
 
     /// Evaluate all constraint variants against independently borrowed season data.
@@ -97,7 +89,7 @@ fn career_league_matches<R: SeasonStatsRead + ?Sized>(
     };
 
     // Collect stints matching the league axis.
-    let matching_stints: Vec<&icelines_core::career_history::CareerStint> = history
+    let matching_stints: Vec<&icelines_query_contract::career_history::CareerStint> = history
         .stints
         .iter()
         .filter(|s| league_atom_matches(&c.league, s))
@@ -133,7 +125,7 @@ fn career_league_matches<R: SeasonStatsRead + ?Sized>(
 
 fn league_atom_matches(
     atom: &LeagueAtom,
-    stint: &icelines_core::career_history::CareerStint,
+    stint: &icelines_query_contract::career_history::CareerStint,
 ) -> bool {
     match atom {
         LeagueAtom::Code(code) => stint.league.0.eq_ignore_ascii_case(code),
@@ -146,8 +138,8 @@ fn league_atom_matches(
 /// None when the stat doesn't have a representation on
 /// CareerStint (e.g. on-ice xG — boxscore-only).
 fn sum_stat_across_stints(
-    stat: icelines_core::stats_catalog::StatId,
-    stints: &[&icelines_core::career_history::CareerStint],
+    stat: icelines_query_contract::stats_catalog::StatId,
+    stints: &[&icelines_query_contract::career_history::CareerStint],
 ) -> Option<f64> {
     // CareerStint fields are Option<u32>/Option<f32>; sum what's
     // available + return as f64. Junior leagues may not have
@@ -354,7 +346,7 @@ fn sum_skater_lines(lines: &mut [GameStatLine]) -> crate::sliding_window::Window
 /// Extract one stat value from a single game line. Returns None
 /// for stats that don't have a per-game representation.
 fn single_game_extract_stat(
-    stat: icelines_core::stats_catalog::StatId,
+    stat: icelines_query_contract::stats_catalog::StatId,
     line: &GameStatLine,
 ) -> Option<f64> {
     match stat.cli_key() {
@@ -420,7 +412,7 @@ fn at_age_matches<R: SeasonStatsRead + ?Sized>(
 fn predicate_matches_number_unit_aware(
     p: &Predicate,
     actual: f64,
-    unit: icelines_core::stats_catalog::StatUnit,
+    unit: icelines_query_contract::stats_catalog::StatUnit,
 ) -> bool {
     match p {
         Predicate::Scalar(op, ScalarValue::Number(target)) => {

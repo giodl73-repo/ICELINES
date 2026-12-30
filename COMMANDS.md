@@ -1,5 +1,23 @@
 # IceLines — Command Reference
 
+## Statistical evidence profile
+
+`icelines profile-numbers --season 20242025 --skaters skaters.csv --goalies
+goalies.csv --player 8478402,8477492` computes a numerical evidence catalog from
+local MoneyPuck season summaries. Selection limits output after full-league peer
+ranking. Skaters use five-on-five, goalies all strengths. JSON includes raw
+values, components, percentiles, peer counts and source/reference hashes.
+See `design/specs/rinkcraft-numerical-evidence.md` for source/interpretation limits.
+Native `/rinkcraft/numbers` consumes this JSON through the explicit
+`ICELINES_RINKCRAFT_NUMBERS` path; no live fetch occurs in the command.
+
+`icelines profile "Full Player Name" --json` computes career, latest-available
+and per-season catalog evidence. Use numeric NHL player id for ambiguous names,
+`--first-season YYYYZZZZ --last-season YYYYZZZZ` for inclusive whole seasons,
+and `--type playoff` for separate postseason evidence. Without `--json`, print a
+readable report. Coverage, aggregation components and arithmetic differences are
+retained; family headings do not constitute validated role scores.
+
 Visible report headings use The Rink product language—such as **The Insider —
 Morning Skate** and **The Crease — Who Gets the Net?**—without renaming the
 stable commands documented below. Branded commands such as `icecast` are
@@ -909,6 +927,76 @@ take autonomous coaching actions.
 The route-inventory gate keeps every evidence-map handoff backed by a mounted
 route entry and by `design/specs/surface-parity.md` before the links become
 operator-facing shortcuts.
+
+### Local dashboard display styles
+
+The navigation bar's **Style** selector offers **IceLines** (the default) and
+**NHL-style (clean)**, a neutral black/white/gray table treatment. The latter
+is an IceLines presentation option, not an official NHL interface. The selected
+style is saved in this browser when local storage is available and can be
+changed without changing the query or statistics.
+
+Clean mode adds **Copy clean table** above each table. It copies the current
+rendered rows/order as neutral HTML and tab-separated plain text, without team
+or performance colors. Supported rich-text destinations receive the neutral
+table; spreadsheets/plain-text destinations can use the tab-separated version.
+HTML includes season/points-mode context. Copy occurs only when clicked and
+clipboard failures are reported without changing the table.
+
+### Leaderboard bio filters (local web dashboard)
+
+Use **Show ranks** above the leaders table to display any inclusive rank range,
+such as 1–10, then 11–20. Both bounds are editable; Previous/Next moves by the
+current range size. Ranks are assigned after filtering and sorting, and retain
+their original numbers. The applied-filter caption and column headings stay
+the same across ranges for copying or screenshots. Range controls sit outside
+the copied table. Each range may contain up to 500 rows, with no 500-rank offset
+limit. URLs preserve the range, for example
+`/leaders?age-min=25&age-max=25&rank-from=11&rank-to=20`.
+The JSON leaders endpoint accepts the same rank bounds; `top` supplies the
+default range size when explicit bounds are absent.
+
+Expand **Bio filters** on `/leaders` to filter season age or calendar birth year.
+The table caption repeats the submitted filters, season, points mode and result
+limit above the column headings so screenshots and clean HTML copies retain context.
+Min/max bounds are inclusive; blank bounds impose no constraint. Use the same
+birth year in both boxes for one calendar-year cohort. Age and birth-year bounds
+combine with each other and with the statistical filters.
+
+Season age uses the Hockey-Reference convention: age on January 31 of the
+season's ending year (January 31, 2027 for 2026–27), fixed throughout that
+season. It is separate from NHL draft, contract and rookie eligibility rules.
+Source convention: https://www.sports-reference.com/stathead/tiny/DVJsd
+
+When sorting leaderboard points, ties use goals descending, then player ID
+for stable ordering. Other sorts retain their existing tiebreakers.
+
+The **Points counted** selector switches between all-situation and even-strength
+points. It changes the points column, points per game, points per 82 games and
+points-based rankings. In even-strength mode, additional EV G and EV A columns
+show even-strength goals/assists alongside the All G and All A totals. Named
+advanced filters keep their own definitions. Use `ev-points>=5` for an even-strength points threshold.
+Even strength includes other even-strength situations in addition to 5-on-5.
+EV P/60 stays unavailable without a matching even-strength TOI denominator.
+The mode is preserved through bio/stat forms, sorting and position changes;
+JSON metadata records `points_mode`. Example:
+`/leaders?points-mode=even-strength&birth-year-min=2001&birth-year-max=2001`.
+
+For NHL comparisons, the official Bios report labels `birthDate` as **DOB**
+(Player Birth Date). Its report configuration does not expose a separate age
+or birth-year result filter. A calendar-2001 cohort is `birthDate >=
+"2001-01-01" and birthDate <= "2001-12-31"` in the official Bios API.
+For season age 25 on January 31, 2027, use February 1, 2001 through January 31,
+2002 instead. Match season, game type, skaters/goalies, situation and GP limits;
+age today and January-31 season age can differ. In the NHL Summary report,
+`points` is all-situation points and `evPoints` is even-strength points
+(`ppPoints` and `shPoints` cover power play and short-handed). Verify against:
+https://www.nhl.com/stats/skaters?report=bios&seasonFrom=20262027&seasonTo=20262027&gameType=2
+and https://api.nhle.com/stats/rest/en/config .
+
+Examples: `/leaders?age-min=25&age-max=25` and
+`/leaders?birth-year-min=2001&birth-year-max=2001`. The JSON twin accepts the
+same bounds at `/api/v1/leaders`.
 
 ## `x` — quick CSV/JSON export
 
@@ -3430,6 +3518,40 @@ This is the source for event-backed records such as goalies a player has scored
 against and fight opponents, and for Rocket Richard scoring reports built from
 goal, shot-on-goal, missed-shot, and blocked-shot events. Empty-net goals remain
 no-goalie rows; the records layer must not infer a goalie from the boxscore.
+
+### `icelines analyze-goal` — one-goal Rinkcraft evidence report
+
+```bash
+icelines analyze-goal https://www.nhl.com/ppt-replay/goal/2025021167/996 --output-dir ./goal-report
+icelines analyze-goal --game-id 2025021167 --event-id 996 --output-dir ./goal-report
+icelines --no-live analyze-goal 2025021167/996 --offline-dir ./captured-sources --output-dir ./goal-report
+```
+
+The same Rust service powers `/goal-analysis` and `/api/v1/goal-analysis?target=GAME/EVENT`.
+Game pages link to a goal picker; the global navigation accepts a Goal Visualizer
+URL or game/event pair. Video and game-page URLs do not unambiguously identify a
+goal and are rejected. The source's published replay URL is discovered, not guessed.
+Goals without published tracking are explicitly unavailable for positional analysis.
+
+Outputs: `analysis.json` and a portable `analysis.html` report. The report contains
+all frames, official scorer/assist context, native-coordinate separation, grouped
+nearest-observation runs, goal-context questions and unresolved assignments.
+Nearest is not possession; a point is not a stick, vision or a called role. No
+player grades, automatic defensive culprit or causal success probabilities are generated.
+
+Stored source captures are reused. `--no-live` permits only existing captures or
+explicit offline input. `--data-root` overrides the analysis cache root; by default
+it is the existing IceLines data directory under `goal_analysis/GAME/EVENT/`.
+Default-cache imports are available in the native web page without another fetch.
+Offline source directories contain `GAME.bundle.json` (the existing typed Goal
+Visualizer bundle), `GAME.landing.json`, `GAME.boxscore.json`, and
+`GAME.play-by-play.json`. Source identities and per-input hashes are checked/
+recorded; incompatible game, goal, scorer or tracking URLs are rejected.
+
+The feature preserves feed-native coordinate/time scale and unknown exact goal
+alignment/active personnel. Capture refresh/history, physical calibration, video/
+shift alignment, observed possession/contact and source-defined duty assessment
+remain separate work. A goals-only report cannot estimate tactic success rates.
 
 ### `icelines fetch goal-visualizer` — goal-level player and puck tracking
 

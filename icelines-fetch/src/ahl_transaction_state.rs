@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use chrono::NaiveDate;
-use icelines_core::{AhlAffiliationCatalogView, AHL_AFFILIATION_CATALOG_SCHEMA};
+use icelines_domain_kit::ahl_affiliate::{AhlAffiliationCatalogView, AHL_AFFILIATION_CATALOG_SCHEMA};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -667,7 +667,7 @@ mod tests {
             AhlTransactionPageEvidence, AhlTransactionTeamIdentity, AHL_TRANSACTION_SOURCE_URL,
         },
     };
-    use icelines_core::{AhlAffiliationView, Position};
+    use icelines_domain_kit::{ahl_affiliate::AhlAffiliationView, teams::Position};
 
     fn event(team: &str, kind: AhlTransactionKind, date: &str) -> AhlTransactionRow {
         AhlTransactionRow {

@@ -1,6 +1,6 @@
 use crate::error::FetchError;
 use crate::schema::SkaterBio;
-use icelines_core::name::normalize_name;
+use icelines_domain_kit::name::normalize_name;
 use std::collections::HashMap;
 
 /// Candidate player for disambiguation output.

@@ -36,9 +36,65 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use icelines_core::stats_repository::StatsRepository;
+use icelines_domain_kit::identity::PlayerId;
+use icelines_query_contract::player_card::PlayerCardView;
+use icelines_query_contract::season::Season;
+use icelines_query_contract::season_stats::SeasonType;
+use icelines_query_contract::signals::PlayerSignalsView;
+use icelines_query_contract::roster_stats::RepoError;
+use icelines_query_contract::admin_data::AdminData;
+use icelines_query_contract::analytics_cache::AnalyticsCacheReader;
+use icelines_query_contract::card_document::CardDocumentView;
+use icelines_query_contract::card_publication::MatchupCardReader;
+use icelines_query_contract::fantasy::FantasyReader;
+use icelines_query_contract::favorites_evidence::{FavoritesEvidence, SkaterNightLine};
+use icelines_query_contract::game_cache::GameCacheLoader;
+use icelines_query_contract::career_history::{
+    extract_pre_nhl_stints, CareerCohortProvider, CareerStatsProvider, CareerStint,
+};
+use icelines_query_contract::poach::PoachStore;
+use icelines_query_contract::player_awards::PlayerAwardsProvider;
+use icelines_query_contract::player_directory::PlayerDirectory;
+use icelines_query_contract::query_provider::{DataProvider, DataProviderFactory};
+use icelines_query_contract::rinkcraft::{RinkcraftProfileSeed, RinkcraftReader};
+use icelines_query_contract::scoring::ScoringReader;
+use icelines_query_contract::streaks::StreakProvider;
+use icelines_source_contract::calendar::CalendarProvider;
+use icelines_source_contract::game_boxscore::GameBoxscoreProvider;
+use icelines_source_contract::goal_analysis::GoalAnalysisProvider;
+use icelines_source_contract::transactions::{Transaction, TransactionProvider};
 use tokio::sync::RwLock;
 
 use crate::config::WebConfig;
+
+pub type WebFantasyReader = dyn FantasyReader<
+    Daily = icelines_query_contract::fantasy_daily::FantasyDailyDeltaView,
+    Matchup = icelines_query_contract::fantasy_matchup::FantasyMatchupWeekView,
+    RosterShape = icelines_query_contract::roster_shape::RosterShapeValidationView,
+    Today = icelines_query_contract::fantasy_today::FantasyTodayV2View,
+    Readiness = icelines_query_contract::fantasy_readiness::FantasyReadinessView,
+    Workflow = icelines_query_contract::fantasy_readiness::FantasyReadinessWorkflow,
+    DecisionReview = icelines_query_contract::fantasy_decision_review::FantasyDecisionReviewView,
+>;
+
+pub type WebAdminData = dyn AdminData;
+
+pub type WebRinkcraftReader = dyn RinkcraftReader<
+    Repository = RinkcraftProfileSeed,
+    Request = icelines_query_contract::rinkcraft_profile::RinkcraftProfileRequest,
+    Profile = icelines_query_contract::rinkcraft_profile::RinkcraftStatProfile,
+    Characters = icelines_query_contract::rinkcraft_character::CharacterCatalog,
+    History = icelines_query_contract::rinkcraft_history::NumericalHistory,
+>;
+
+pub type WebScoringReader = dyn ScoringReader<
+    Game = icelines_query_contract::scoring_projection::GameScoringReportView,
+    Team = icelines_query_contract::scoring_projection::TeamScoringProfileView,
+    Player = icelines_query_contract::scoring_projection::PlayerScoringProfileView,
+    TeamOutlook = icelines_query_contract::scoring_outlook::TeamScoringOutlookView,
+    ScheduleStatus = icelines_query_contract::scoring_outlook::TeamScoringOutlookSourceStatus,
+    Tonight = icelines_query_contract::scoring_projection::TonightScoringIntelView,
+>;
 
 /// Shared state handed to every handler via axum's
 /// `State<WebState>` extractor.
@@ -51,6 +107,50 @@ use crate::config::WebConfig;
 /// 50ms fan-out NEVER blocks readers.
 #[derive(Clone, Default)]
 pub struct WebState {
+    /// Live game detail inputs.
+    pub game_boxscore_provider: Option<Arc<dyn GameBoxscoreProvider>>,
+    /// Boxscore and play-by-play reads for streak views.
+    pub streak_provider: Option<Arc<dyn StreakProvider>>,
+    /// Player awards from official NHL landing evidence.
+    pub player_awards_provider: Option<Arc<dyn PlayerAwardsProvider>>,
+    /// Player identities supplied by the server.
+    pub player_directory: Option<Arc<dyn PlayerDirectory>>,
+    /// Local fantasy projections.
+    pub fantasy_reader: Option<Arc<WebFantasyReader>>,
+    /// Data and snapshot administrative storage.
+    pub admin_data: Option<Arc<WebAdminData>>,
+    /// Explicit game-cache load operations.
+    pub game_cache_loader: Option<Arc<dyn GameCacheLoader>>,
+    /// Cached game lines and career enrichment for favorites.
+    pub favorites_evidence_provider: Option<Arc<dyn FavoritesEvidence<SkaterNightLine>>>,
+    /// Poach watch rules and imported roster availability.
+    pub poach_store: Option<Arc<dyn PoachStore>>,
+    /// Rinkcraft snapshots and evidence profiles.
+    pub rinkcraft_reader: Option<Arc<WebRinkcraftReader>>,
+    /// Read-only scoring and schedule projections.
+    pub scoring_reader: Option<Arc<WebScoringReader>>,
+    /// Cached match evidence supplied by the server for records routes.
+    pub records_provider: Option<Arc<dyn icelines_query_contract::records::RecordsProvider>>,
+    /// Prepared analytics records supplied by the server.
+    pub analytics_cache_reader: Option<Arc<dyn AnalyticsCacheReader>>,
+    /// Transaction rows supplied by the server.
+    pub transaction_provider: Option<Arc<dyn TransactionProvider>>,
+    /// Local history inputs for the career leaderboard.
+    pub career_cohort_provider: Option<Arc<dyn CareerCohortProvider>>,
+    /// Normalized NHL career records supplied by the server.
+    pub career_stats_provider: Option<Arc<dyn CareerStatsProvider<RepoError>>>,
+    /// Historical date-window and roster capture operations.
+    pub date_range_provider: Option<Arc<dyn icelines_source_contract::date_range::DateRangeProvider>>,
+    /// Calendar data adapter supplied by the server.
+    pub calendar_provider: Option<Arc<dyn CalendarProvider>>,
+    /// Optional full query parser supplied by the server composition root.
+    pub leaderboard_query: Option<icelines_query_contract::leaderboard::PrepareLeaderboardFilters>,
+    /// Request-scoped data access for advanced leaderboard filters.
+    pub leaderboard_data_factory: Option<DataProviderFactory>,
+    /// Goal evidence cache and live-source policy supplied by the boot layer.
+    pub goal_analysis_root: Arc<Option<PathBuf>>,
+    pub goal_analysis_live: bool,
+    pub goal_analysis_provider: Option<Arc<dyn GoalAnalysisProvider>>,
     /// `StatsRepository` behind a tokio RwLock so multi-threaded axum
     /// handlers can read concurrently. Phase Hart's `!Send + !Sync`
     /// soft-lint is bypassed via `icelines-core`'s `send-sync` feature
@@ -68,13 +168,15 @@ pub struct WebState {
 
     /// `~/.icelines/snapshots/` — passed to handlers that need to
     /// reconstruct a `SnapshotStore` for non-stats payloads
-    /// (transactions, etc.). Wrapped in `Arc<PathBuf>` so the per-
+    /// (such as cached games). Wrapped in `Arc<PathBuf>` so the per-
     /// request clone is one pointer bump. `None` in unit-test
     /// constructors that don't touch disk.
     pub snapshots_root: Arc<Option<PathBuf>>,
     /// Local sealed-card publication data root. Matchup handlers resolve the
     /// fingerprinted catalog here without rebuilding card values.
     pub card_data_root: Arc<Option<PathBuf>>,
+    /// Reader for the published local matchup catalog.
+    pub matchup_card_reader: Option<Arc<dyn MatchupCardReader<CardDocumentView>>>,
     // Future fields land alongside the routes that need them:
     //   pub fantasy_db: Arc<FantasyDb>,                 // King.9
     //   pub group_db: Arc<GroupDb>,                     // King.8
@@ -82,6 +184,271 @@ pub struct WebState {
 }
 
 impl WebState {
+    async fn hydrated_player(&self, id: PlayerId, surface: &str) -> StatsRepository {
+        let mut local = self.repo.read().await.snapshot_player(id);
+        if let Err(error) = self.career_stats().hydrate(&mut local, id) {
+            eprintln!(
+                "warn: {surface} career fan-out for pid={} failed: {error}; using loaded seasons",
+                id.0
+            );
+        }
+        local
+    }
+
+    pub(crate) async fn player_card(
+        &self,
+        id: PlayerId,
+        season: Season,
+        season_type: SeasonType,
+        surface: &str,
+    ) -> Option<PlayerCardView> {
+        let local = self.hydrated_player(id, surface).await;
+        PlayerCardView::from_repository(&local, id, season, season_type)
+    }
+
+    pub(crate) async fn player_signals(
+        &self,
+        id: PlayerId,
+        season: Season,
+        season_type: SeasonType,
+    ) -> Option<PlayerSignalsView> {
+        let local = self.hydrated_player(id, "signals").await;
+        let player = local.view(id, season, season_type).or_else(|| {
+            let latest = local.career_all(id)?.last()?;
+            local.view(id, latest.season, latest.season_type)
+        })?;
+        Some(PlayerSignalsView::from_player(
+            PlayerSignalsView::context_for_player(&player),
+            &player,
+        ))
+    }
+
+    pub(crate) async fn home_leaders(
+        &self,
+        season: icelines_query_contract::season::Season,
+        season_type: icelines_query_contract::season_stats::SeasonType,
+        goalie_gp_floor: u32,
+        limit: usize,
+    ) -> icelines_query_contract::home::HomeLeaders {
+        let repo = self.repo.read().await;
+        let view = icelines_query_contract::home::HomeView::from_repository(
+            &*repo,
+            season,
+            season_type,
+            goalie_gp_floor,
+            limit,
+        );
+        icelines_query_contract::home::HomeLeaders {
+            top_skaters: view.top_skaters,
+            top_goalies: view.top_goalies,
+        }
+    }
+
+    pub(crate) async fn depth_rows(
+        &self,
+        season: icelines_query_contract::season::Season,
+        season_type: icelines_query_contract::season_stats::SeasonType,
+    ) -> Vec<icelines_query_contract::depth::DepthTeamStrengthRow> {
+        let repo = self.repo.read().await;
+        icelines_query_contract::team_depth::DepthLeagueView::pace_from_repository(
+            &*repo,
+            season,
+            season_type,
+        )
+        .rows
+    }
+
+    pub(crate) async fn player_cache_context(
+        &self,
+        pid: icelines_domain_kit::identity::PlayerId,
+        window: &icelines_query_contract::view_context::ViewWindow,
+        surface: &str,
+    ) -> Option<(String, Vec<String>)> {
+        {
+            let mut repo = self.repo.write().await;
+            if let Err(e) = self.career_stats().hydrate(&mut *repo, pid) {
+                eprintln!(
+                    "warn: {surface} career fan-out for pid={} failed: {e}",
+                    pid.0
+                );
+            }
+        }
+
+        let repo = self.repo.read().await;
+        let identity = repo.identity(pid)?;
+        let stats = repo
+            .season(pid, window.season, window.season_type)
+            .or_else(|| {
+                repo.career_all(pid).and_then(|rows| {
+                    rows.filter(|row| {
+                        row.season <= window.season && row.season_type == window.season_type
+                    })
+                    .max_by_key(|row| row.season)
+                })
+            });
+        let mut teams: Vec<_> = stats
+            .into_iter()
+            .flat_map(|stats| &stats.team_stints)
+            .map(|stint| stint.team.0.clone())
+            .collect();
+        teams.sort();
+        teams.dedup();
+        Some((identity.full_name.clone(), teams))
+    }
+
+    pub(crate) fn missing_providers(&self) -> Vec<&'static str> {
+        [
+            ("admin_data", self.admin_data.is_some()),
+            ("analytics_cache_reader", self.analytics_cache_reader.is_some()),
+            ("calendar_provider", self.calendar_provider.is_some()),
+            ("career_cohort_provider", self.career_cohort_provider.is_some()),
+            ("career_stats_provider", self.career_stats_provider.is_some()),
+            ("date_range_provider", self.date_range_provider.is_some()),
+            ("fantasy_reader", self.fantasy_reader.is_some()),
+            ("favorites_evidence_provider", self.favorites_evidence_provider.is_some()),
+            ("game_boxscore_provider", self.game_boxscore_provider.is_some()),
+            ("game_cache_loader", self.game_cache_loader.is_some()),
+            ("goal_analysis_provider", self.goal_analysis_provider.is_some()),
+            ("leaderboard_data_factory", self.leaderboard_data_factory.is_some()),
+            ("player_awards_provider", self.player_awards_provider.is_some()),
+            ("player_directory", self.player_directory.is_some()),
+            ("poach_store", self.poach_store.is_some()),
+            ("rinkcraft_reader", self.rinkcraft_reader.is_some()),
+            ("scoring_reader", self.scoring_reader.is_some()),
+            ("streak_provider", self.streak_provider.is_some()),
+            ("transaction_provider", self.transaction_provider.is_some()),
+        ]
+        .into_iter()
+        .filter_map(|(name, provided)| (!provided).then_some(name))
+        .collect()
+    }
+
+    pub(crate) fn fantasy_reader(&self) -> Arc<WebFantasyReader> {
+        self.fantasy_reader
+            .clone()
+            .expect("router requires fantasy_reader")
+    }
+
+    pub(crate) fn admin_data(&self) -> &WebAdminData {
+        self.admin_data
+            .as_deref()
+            .expect("router requires admin_data")
+    }
+
+    pub(crate) fn game_cache_loader(&self) -> &dyn GameCacheLoader {
+        self.game_cache_loader
+            .as_deref()
+            .expect("router requires game_cache_loader")
+    }
+
+    pub(crate) fn awards(&self) -> &dyn PlayerAwardsProvider {
+        self.player_awards_provider
+            .as_deref()
+            .expect("router requires player_awards_provider")
+    }
+
+    pub(crate) fn rinkcraft_reader(&self) -> Arc<WebRinkcraftReader> {
+        self.rinkcraft_reader
+            .clone()
+            .expect("router requires rinkcraft_reader")
+    }
+
+    pub(crate) fn poach_store(&self) -> &dyn PoachStore {
+        self.poach_store
+            .as_deref()
+            .expect("router requires poach_store")
+    }
+
+    pub(crate) fn scoring(&self) -> &WebScoringReader {
+        self.scoring_reader
+            .as_deref()
+            .expect("router requires scoring_reader")
+    }
+
+    pub(crate) fn favorites_evidence(&self) -> Arc<dyn FavoritesEvidence<SkaterNightLine>> {
+        self.favorites_evidence_provider
+            .clone()
+            .expect("router requires favorites_evidence_provider")
+    }
+
+    pub(crate) fn goal_analysis(&self) -> Arc<dyn GoalAnalysisProvider> {
+        self.goal_analysis_provider
+            .clone()
+            .expect("router requires goal_analysis_provider")
+    }
+
+    pub(crate) fn matchup_card_reader(&self) -> Option<Arc<dyn MatchupCardReader<CardDocumentView>>> {
+        self.matchup_card_reader.clone()
+    }
+
+    pub(crate) fn leaderboard_data(&self) -> Box<dyn DataProvider + Send> {
+        self.leaderboard_data_factory
+            .expect("router requires leaderboard_data_factory")()
+    }
+
+    pub(crate) fn analytics_cache(&self) -> &dyn AnalyticsCacheReader {
+        self.analytics_cache_reader
+            .as_deref()
+            .expect("router requires analytics_cache_reader")
+    }
+
+    pub(crate) fn career_stats(&self) -> &dyn CareerStatsProvider<RepoError> {
+        self.career_stats_provider
+            .as_deref()
+            .expect("router requires career_stats_provider")
+    }
+
+    pub(crate) fn game_boxscores(&self) -> &dyn GameBoxscoreProvider {
+        self.game_boxscore_provider
+            .as_deref()
+            .expect("router requires game_boxscore_provider")
+    }
+
+    pub(crate) fn streaks(&self) -> &dyn StreakProvider {
+        self.streak_provider
+            .as_deref()
+            .expect("router requires streak_provider")
+    }
+
+    pub(crate) fn players(&self) -> &dyn PlayerDirectory {
+        self.player_directory
+            .as_deref()
+            .expect("router requires player_directory")
+    }
+
+    pub(crate) fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
+        self.transaction_provider
+            .as_deref()
+            .expect("router requires transaction_provider")
+            .load_transactions(season)
+    }
+
+    pub(crate) fn pre_nhl_stints(&self, id: u32) -> Vec<CareerStint> {
+        self.career_cohorts()
+            .player_history(id)
+            .as_ref()
+            .map(extract_pre_nhl_stints)
+            .unwrap_or_default()
+    }
+
+    pub(crate) fn career_cohorts(&self) -> &dyn CareerCohortProvider {
+        self.career_cohort_provider
+            .as_deref()
+            .expect("router requires career_cohort_provider")
+    }
+
+    pub(crate) fn date_ranges(&self) -> &dyn icelines_source_contract::date_range::DateRangeProvider {
+        self.date_range_provider
+            .as_deref()
+            .expect("router requires date_range_provider")
+    }
+
+    pub(crate) fn calendar(&self) -> &dyn CalendarProvider {
+        self.calendar_provider
+            .as_deref()
+            .expect("router requires calendar_provider")
+    }
+
     /// Construct a WebState with an empty repository and default
     /// (current-season, regular) config. King.1.5 wires this from
     /// `commands::serve::run`, populating the repo via the existing
@@ -97,8 +464,32 @@ impl WebState {
         Self {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(WebConfig::default())),
+            leaderboard_query: None,
+            leaderboard_data_factory: None,
+            transaction_provider: None,
+            game_boxscore_provider: None,
+            streak_provider: None,
+            player_awards_provider: None,
+            player_directory: None,
+            fantasy_reader: None,
+            admin_data: None,
+            game_cache_loader: None,
+            favorites_evidence_provider: None,
+            poach_store: None,
+            rinkcraft_reader: None,
+            scoring_reader: None,
+            records_provider: None,
+            analytics_cache_reader: None,
+            career_cohort_provider: None,
+            career_stats_provider: None,
+            calendar_provider: None,
+            date_range_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
+            matchup_card_reader: None,
+            goal_analysis_root: Arc::new(None),
+            goal_analysis_live: false,
+            goal_analysis_provider: None,
         }
     }
 
@@ -108,8 +499,32 @@ impl WebState {
         Self {
             repo: Arc::new(RwLock::new(repo)),
             config: Arc::new(RwLock::new(config)),
+            leaderboard_query: None,
+            leaderboard_data_factory: None,
+            transaction_provider: None,
+            game_boxscore_provider: None,
+            streak_provider: None,
+            player_awards_provider: None,
+            player_directory: None,
+            fantasy_reader: None,
+            admin_data: None,
+            game_cache_loader: None,
+            favorites_evidence_provider: None,
+            poach_store: None,
+            rinkcraft_reader: None,
+            scoring_reader: None,
+            records_provider: None,
+            analytics_cache_reader: None,
+            career_cohort_provider: None,
+            career_stats_provider: None,
+            calendar_provider: None,
+            date_range_provider: None,
             snapshots_root: Arc::new(None),
             card_data_root: Arc::new(None),
+            matchup_card_reader: None,
+            goal_analysis_root: Arc::new(None),
+            goal_analysis_live: false,
+            goal_analysis_provider: None,
         }
     }
 }
@@ -160,6 +575,37 @@ mod tests {
             strong_before + 1,
             "WebState::clone must bump the repo Arc by exactly one (cheap clone, no deep copy)"
         );
+    }
+
+    #[tokio::test]
+    async fn player_hydration_releases_the_shared_repo_before_calling_the_provider() {
+        use icelines_query_contract::career_history::CareerStatsSink;
+
+        struct LockCheckingProvider(Arc<RwLock<StatsRepository>>);
+
+        impl CareerStatsProvider<RepoError> for LockCheckingProvider {
+            fn hydrate(
+                &self,
+                _sink: &mut dyn CareerStatsSink<Error = RepoError>,
+                _id: PlayerId,
+            ) -> anyhow::Result<usize> {
+                assert!(self.0.try_write().is_ok());
+                Ok(0)
+            }
+        }
+
+        let mut state = WebState::new();
+        state.career_stats_provider = Some(Arc::new(LockCheckingProvider(state.repo.clone())));
+        let id = PlayerId(8478402);
+        let season = Season(20242025);
+        assert!(state
+            .player_card(id, season, SeasonType::Regular, "player test")
+            .await
+            .is_none());
+        assert!(state
+            .player_signals(id, season, SeasonType::Regular)
+            .await
+            .is_none());
     }
 
     /// l0_repo_concurrent_reads_dont_block_each_other

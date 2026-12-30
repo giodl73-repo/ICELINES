@@ -318,6 +318,12 @@ pub struct ComingSoonTemplate {
 #[derive(Template)]
 #[template(path = "leaders.html")]
 pub struct LeadersTemplate {
+    pub bio_display: crate::query_bio::BioDisplay,
+    pub roster_scope: String,
+    pub roster_fetched_at: String,
+    pub franchise: String,
+    pub query_order: String,
+    pub query_then: String,
     pub active_label: String,
     pub active_season: String,
     pub active_season_type: String,
@@ -343,6 +349,9 @@ pub struct LeadersTemplate {
     pub active_pos: String,
     /// Top-N rows requested (default 20).
     pub active_top: usize,
+    pub rank_start: usize,
+    pub rank_end: usize,
+    pub rank_offset: usize,
     /// Position-filter strip — pre-computed (label, url-value, is_active)
     /// triples so the template doesn't need to compare String against
     /// &str (askama doesn't auto-coerce).
@@ -357,8 +366,15 @@ pub struct LeadersTemplate {
     /// can put them in `value="…"` attributes without conditionals.
     /// `_str` because integers may be 0 legitimately so we can't
     /// use 0-as-sentinel.
+    pub points_mode: String,
+    pub points_mode_label: String,
+    /// Applied query context, kept inside the table frame for screenshots/copy.
+    pub table_context: String,
     pub bio_age_min_str: String,
     pub bio_age_max_str: String,
+    pub bio_birth_year_min_str: String,
+    pub bio_birth_year_max_str: String,
+    pub bio_age_reference_date: String,
     pub bio_draft_min_str: String,
     pub bio_draft_max_str: String,
     pub bio_height_min_str: String,
@@ -433,6 +449,8 @@ pub struct LeaderRow {
     pub gp: u32,
     pub goals: u32,
     pub assists: u32,
+    pub ev_goals: Option<u32>,
+    pub ev_assists: Option<u32>,
     pub points: u32,
     /// Points per game, formatted to 2 decimals. Empty string if gp=0.
     pub ppg_str: String,
@@ -670,7 +688,7 @@ pub struct CompareTemplate {
     pub active_label: String,
     pub a: Option<ComparePlayerCard>,
     pub b: Option<ComparePlayerCard>,
-    pub similar: Option<icelines_core::SimilarPlayersView>,
+    pub similar: Option<icelines_query_contract::player_similarity::SimilarPlayersView>,
     /// Set when `?a=` or `?b=` is missing or malformed. Renders an
     /// error block + a hint to use the player-card "Compare" form.
     pub error: Option<String>,
@@ -1394,9 +1412,9 @@ pub struct PreNhlRow {
 /// slice with formatted strings (askama can't cast floats inline).
 /// Sorts newest-first to match the existing NHL career-table convention.
 pub fn project_pre_nhl_html_rows(
-    stints: &[icelines_core::career_history::CareerStint],
+    stints: &[icelines_query_contract::career_history::CareerStint],
 ) -> Vec<PreNhlRow> {
-    use icelines_core::career_history::LeagueTier;
+    use icelines_query_contract::career_history::LeagueTier;
     let mut rows: Vec<PreNhlRow> = stints
         .iter()
         .map(|s| PreNhlRow {
@@ -1469,10 +1487,10 @@ mod tests {
         team: &str,
         gp: u32,
         p: u32,
-    ) -> icelines_core::career_history::CareerStint {
-        use icelines_core::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
+    ) -> icelines_query_contract::career_history::CareerStint {
+        use icelines_query_contract::career_history::{CareerGameType, CareerStint, LeagueAbbrev};
         CareerStint {
-            season: icelines_core::Season(season),
+            season: icelines_query_contract::season::Season(season),
             league: LeagueAbbrev::new(league),
             team: team.into(),
             game_type: CareerGameType::Regular,
@@ -1595,6 +1613,8 @@ mod tests {
         let tmpl = HomeTemplate {
             active_label: "25-26 · Regular".to_owned(),
             top_skaters: vec![LeaderRow {
+                ev_goals: None,
+                ev_assists: None,
                 nhl_id: 8478402,
                 name: "Connor McDavid".to_owned(),
                 position: "C".to_owned(),

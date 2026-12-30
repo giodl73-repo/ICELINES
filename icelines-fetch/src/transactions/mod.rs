@@ -18,6 +18,26 @@
 pub mod convert;
 pub mod espn;
 
+use icelines_source_contract::transactions::{Transaction, TransactionProvider};
+
+/// Reads transactions from the existing snapshot and bundle sources.
+pub struct LocalTransactions(crate::snapshot::SnapshotStore);
+
+impl LocalTransactions {
+    pub fn new(root: Option<&std::path::Path>) -> Self {
+        let root = root
+            .map(std::path::Path::to_path_buf)
+            .unwrap_or_else(crate::snapshot::SnapshotStore::default_root);
+        Self(crate::snapshot::SnapshotStore::new(root))
+    }
+}
+
+impl TransactionProvider for LocalTransactions {
+    fn load_transactions(&self, season: &str) -> anyhow::Result<Vec<Transaction>> {
+        Ok(crate::bundled::load_transactions_with_fallback(season, &self.0)?.rows)
+    }
+}
+
 pub use convert::{raw_to_transaction, raw_to_transactions};
 pub use espn::EspnSource;
 

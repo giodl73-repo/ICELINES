@@ -4,9 +4,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use chrono::{DateTime, Utc};
-use icelines_core::{
-    TeamGameEvidenceState, TeamGameForecastView, TeamGameForecastVintage,
-    TeamGameOpeningStrengthRow, TeamGamePredictionEvidenceInput,
+use icelines_query_contract::team_game_forecast::{
+    TeamGameForecastView, TeamGameOpeningStrengthRow,
+};
+use icelines_query_contract::team_game_prediction_evidence::{
+    TeamGameEvidenceState, TeamGameForecastVintage, TeamGamePredictionEvidenceInput,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -392,7 +394,9 @@ fn normalize_game_floats(games: &mut [TeamGamePredictionEvidenceInput]) {
     }
 }
 
-fn normalize_team_floats(team: &mut icelines_core::TeamGamePredictionTeamEvidence) {
+fn normalize_team_floats(
+    team: &mut icelines_query_contract::team_game_prediction_evidence::TeamGamePredictionTeamEvidence,
+) {
     for value in [
         &mut team.roster_strength,
         &mut team.availability_strength,
@@ -448,10 +452,12 @@ fn valid_sha256(value: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use chrono::TimeZone;
-    use icelines_core::{
+    use icelines_query_contract::team_game_forecast::{
         build_team_game_forecast, TeamForecastGameInput, TeamForecastParameters,
-        TeamForecastStrengthInput, TeamGameEvidenceState, TeamGameOpeningRosterAuthorityRow,
-        TeamGameOpeningStrengthRow, TeamGamePredictionTeamEvidence,
+        TeamForecastStrengthInput, TeamGameOpeningRosterAuthorityRow, TeamGameOpeningStrengthRow,
+    };
+    use icelines_query_contract::team_game_prediction_evidence::{
+        TeamGameEvidenceState, TeamGamePredictionTeamEvidence,
     };
 
     use super::*;

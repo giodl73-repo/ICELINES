@@ -1,13 +1,13 @@
 //! Fetch-owned assembly of pure normalized source fragments.
 
 use chrono::{DateTime, Utc};
-use icelines_core::model::Season;
-use icelines_core::source_facts::{
+use icelines_domain_kit::season::Season;
+use icelines_source_contract::source_facts::{
     AdapterVersion, ContentHash, IdentityReviewDecision, PackageId, PolicyVersion, SourceConflict,
     SourceContractError, SourceCoverageBucket, SourceDisclosure, SourceInputRecord, SourcePackage,
     SourceRunManifest,
 };
-use icelines_sources::fragment::SourcePackageFragment;
+use icelines_source_contract::fragment::SourcePackageFragment;
 
 #[derive(Debug, Clone)]
 pub struct SourcePackageBuildInput {
@@ -60,7 +60,7 @@ pub fn build_source_package(
 mod tests {
     use super::*;
     use chrono::TimeZone;
-    use icelines_core::source_facts::{
+    use icelines_source_contract::source_facts::{
         EffectivePrecision, EffectiveTime, FactAuthority, OrganizationId, ParticipationAuthority,
         ParticipationKind, PlayerParticipationFact, ProposalId, ProviderId,
         ProviderIdentityProposal, ProviderPersonLocator, SourceEvidence, SourceFact, SourceId,

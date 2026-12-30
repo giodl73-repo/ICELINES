@@ -6,25 +6,49 @@ use std::time::Instant;
 
 use anyhow::Context as _;
 use chrono::{DateTime, Datelike, Duration, NaiveDate, TimeZone, Utc};
-use icelines_core::{
-    apply_fantasy_pickup_reserve, build_fantasy_bench_coverage, build_fantasy_daily_lineup,
-    build_fantasy_goalie_plan, build_fantasy_matchup_strategy, build_fantasy_morning_briefing,
-    build_fantasy_today, build_fantasy_today_v2, build_fantasy_week_budget,
-    build_fantasy_weekly_pickups_with_reserve_override, compute_fantasy_score,
-    fantasy_acquisition_availability, goalie_scheme_stats_from_view, model::Season,
-    name::normalize_name, resolve_fantasy_player_status, scheme::compute_goalie_fantasy_score,
-    season_stats::SeasonType, skater_scheme_stats_from_view, FantasyAcquisitionInput,
-    FantasyActiveSlotKind, FantasyAssistantRules, FantasyBenchCoverageInput,
-    FantasyBenchCoveragePlayerInput, FantasyCompetitionMode, FantasyDailyTransactionCandidate,
-    FantasyGoalieGameInput, FantasyGoaliePlanInput, FantasyGoaliePlanPlayerInput,
-    FantasyInjuryPlanView, FantasyLineupPlayerInput, FantasyMatchupPointsSnapshotInput,
-    FantasyMatchupStrategy, FantasyMatchupStrategyInput, FantasyMatchupStrategyPlayerInput,
-    FantasyMatchupStrategyTeamInput, FantasyPickupSequenceContext, FantasyPickupSequenceInput,
-    FantasyPickupSequencePlayerInput, FantasyPickupSequenceView, FantasyPickupTransitionInput,
-    FantasyPlatformSnapshot, FantasyPlayerAvailabilityStatus, FantasyTodayContext,
-    FantasyTodayEvidenceRow, FantasyTodayInput, FantasyTodayMatchupInput, FantasyTodayReadinessRow,
-    FantasyTodayState, FantasyTodayV2View, FantasyWeeklyMoveInput, Scheme,
+use icelines_domain_kit::name::normalize_name;
+use icelines_domain_kit::scheme::{compute_fantasy_score, compute_goalie_fantasy_score, Scheme};
+use icelines_domain_kit::season::Season;
+use icelines_domain_kit::season_stats::SeasonType;
+use icelines_query_contract::fantasy_assistant::{
+    apply_fantasy_pickup_reserve, build_fantasy_daily_lineup, build_fantasy_morning_briefing,
+    build_fantasy_week_budget, build_fantasy_weekly_pickups_with_reserve_override,
+    fantasy_acquisition_availability, resolve_fantasy_player_status, FantasyAcquisitionInput,
+    FantasyActiveSlotKind, FantasyAssistantRules, FantasyInjuryPlanView, FantasyLineupPlayerInput,
+    FantasyPlayerAvailabilityStatus, FantasyWeeklyMoveInput,
 };
+use icelines_query_contract::fantasy_bench_coverage::{
+    build_fantasy_bench_coverage, FantasyBenchCoverageInput, FantasyBenchCoveragePlayerInput,
+};
+use icelines_query_contract::fantasy_competition::FantasyCompetitionMode;
+use icelines_query_contract::fantasy_daily_decisions::FantasyDailyTransactionCandidate;
+use icelines_query_contract::fantasy_goalie_plan::{
+    build_fantasy_goalie_plan, FantasyGoalieGameInput, FantasyGoaliePlanInput,
+    FantasyGoaliePlanPlayerInput,
+};
+use icelines_query_contract::fantasy_matchup_strategy::{
+    build_fantasy_matchup_strategy, FantasyMatchupPointsSnapshotInput, FantasyMatchupStrategy,
+    FantasyMatchupStrategyInput, FantasyMatchupStrategyPlayerInput,
+    FantasyMatchupStrategyTeamInput,
+};
+use icelines_query_contract::fantasy_pickup_sequence::{
+    FantasyPickupSequenceContext, FantasyPickupSequenceInput, FantasyPickupSequencePlayerInput,
+    FantasyPickupSequenceView, FantasyPickupTransitionInput,
+};
+use icelines_query_contract::fantasy_platform_snapshot::FantasyPlatformSnapshot;
+use icelines_query_contract::fantasy_sim::{
+    goalie_scheme_stats_from_view, skater_scheme_stats_from_view,
+};
+use icelines_query_contract::fantasy_today::{
+    build_fantasy_today, build_fantasy_today_v2, FantasyTodayContext, FantasyTodayEvidenceRow,
+    FantasyTodayInput, FantasyTodayMatchupInput, FantasyTodayReadinessRow, FantasyTodayState,
+    FantasyTodayV2View,
+};
+use icelines_query_contract::player_view::{LeaguePlayerRepository, PlayerView};
+use icelines_query_contract::roster_stats::{RepoError, RosterStatsSink};
+
+#[cfg(any(test, feature = "repository-compat"))]
+pub use crate::stats_loader::repository_compat::assemble_fantasy_today;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -314,9 +338,13 @@ pub fn select_saved_points_matchup(
 ///
 /// The implementation is introduced in the next build-green slice; keeping
 /// the public boundary here lets snapshot-selection tests land independently.
-pub fn assemble_fantasy_today(
+pub fn assemble_fantasy_today_with<R>(
     request: FantasyTodayAssemblyRequest,
-) -> Result<FantasyTodayV2View, FantasyTodayAssemblyError> {
+    create_repository: impl FnOnce() -> R,
+) -> Result<FantasyTodayV2View, FantasyTodayAssemblyError>
+where
+    R: LeaguePlayerRepository + RosterStatsSink<Error = RepoError>,
+{
     if request.status_max_age_minutes < 0 {
         return Err(FantasyTodayAssemblyError::InvalidRequest(
             "status_max_age_minutes cannot be negative".to_owned(),
@@ -334,7 +362,7 @@ pub fn assemble_fantasy_today(
     }
     let league = request.league.clone();
     let team = request.team.clone();
-    assemble_fantasy_today_inner(request).map_err(|error| {
+    assemble_fantasy_today_inner(request, create_repository).map_err(|error| {
         let message = error.to_string();
         if message.starts_with("no active fantasy league") {
             FantasyTodayAssemblyError::ActiveLeagueMissing
@@ -362,9 +390,13 @@ pub fn competition_mode_supports_saved_matchup(mode: FantasyCompetitionMode) -> 
     mode == FantasyCompetitionMode::Points
 }
 
-fn assemble_fantasy_today_inner(
+fn assemble_fantasy_today_inner<R>(
     request: FantasyTodayAssemblyRequest,
-) -> anyhow::Result<FantasyTodayV2View> {
+    create_repository: impl FnOnce() -> R,
+) -> anyhow::Result<FantasyTodayV2View>
+where
+    R: LeaguePlayerRepository + RosterStatsSink<Error = RepoError>,
+{
     if request.status_max_age_minutes < 0 {
         anyhow::bail!("status_max_age_minutes cannot be negative");
     }
@@ -447,16 +479,16 @@ fn assemble_fantasy_today_inner(
     }
 
     let snapshot_store = crate::snapshot::SnapshotStore::new(&request.snapshots_root);
-    let outcome =
-        crate::stats_loader::load_into_repo(stats_season, request.season_type, &snapshot_store)?;
-    let skaters = outcome
+    let outcome = crate::stats_loader::load_stats_with(
+        stats_season,
+        request.season_type,
+        &snapshot_store,
+        create_repository,
+    )?;
+    let (goalies, skaters): (Vec<_>, Vec<_>) = outcome
         .repo
-        .skaters(stats_season, request.season_type)
-        .collect::<Vec<_>>();
-    let goalies = outcome
-        .repo
-        .goalies(stats_season, request.season_type)
-        .collect::<Vec<_>>();
+        .league_views(stats_season, request.season_type)
+        .partition(PlayerView::is_goalie);
     let scheme = load_scheme(&league.scheme, &request.schemes_root)?;
     let (current_teams, current_rosters_ready, current_rosters_detail) =
         match load_current_player_team_map(&snapshot_store, Season(request.schedule_season)) {
@@ -575,7 +607,7 @@ fn assemble_fantasy_today_inner(
         ));
     }
     let injury_plan = FantasyInjuryPlanView {
-        schema: icelines_core::view_model::FANTASY_INJURY_PLAN_SCHEMA.to_owned(),
+        schema: icelines_query_contract::fantasy_assistant::FANTASY_INJURY_PLAN_SCHEMA.to_owned(),
         date: local_date,
         lineup,
         statuses,
@@ -967,16 +999,16 @@ fn build_week_plan(
     league: &crate::fantasy_db::LeagueRow,
     team: &crate::fantasy_db::TeamRow,
     rules: &FantasyAssistantRules,
-    budget: &icelines_core::FantasyWeekBudgetView,
-    skaters: &[icelines_core::stats_repository::PlayerView<'_>],
-    goalies: &[icelines_core::stats_repository::PlayerView<'_>],
+    budget: &icelines_query_contract::fantasy_assistant::FantasyWeekBudgetView,
+    skaters: &[PlayerView<'_>],
+    goalies: &[PlayerView<'_>],
     scores: &HashMap<String, f64>,
-    eligibility: &HashMap<String, Vec<icelines_core::model::Position>>,
+    eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
     schedule: &[crate::nhl_api::ScheduledGame],
-    observations: &[icelines_core::FantasyStatusObservation],
+    observations: &[icelines_query_contract::fantasy_assistant::FantasyStatusObservation],
     roster: &[String],
-    competition: &icelines_core::FantasyCompetitionRules,
+    competition: &icelines_query_contract::fantasy_competition::FantasyCompetitionRules,
     week_start: NaiveDate,
     week_end: NaiveDate,
     local_date: NaiveDate,
@@ -1226,7 +1258,7 @@ fn load_current_player_team_map(
     season: Season,
 ) -> anyhow::Result<HashMap<String, String>> {
     let mut player_team = HashMap::new();
-    for (team, _) in icelines_core::CANONICAL_TEAMS {
+    for (team, _) in icelines_domain_kit::teams::CANONICAL_TEAMS {
         let roster = store.read_tier_file_any_for_season::<crate::schema::RosterResponse>(
             &crate::snapshot::SnapshotTier::Rosters,
             &format!("{team}.json"),
@@ -1303,7 +1335,7 @@ struct DailyCandidatePlayer {
     key: String,
     player: String,
     team: String,
-    positions: Vec<icelines_core::model::Position>,
+    positions: Vec<icelines_domain_kit::teams::Position>,
     quality: f64,
     games_played: u32,
 }
@@ -1320,11 +1352,11 @@ fn build_bounded_transaction_candidate(
     league_id: &str,
     roster: &[String],
     rules: &FantasyAssistantRules,
-    budget: &icelines_core::FantasyWeekBudgetView,
-    skaters: &[icelines_core::stats_repository::PlayerView<'_>],
-    goalies: &[icelines_core::stats_repository::PlayerView<'_>],
+    budget: &icelines_query_contract::fantasy_assistant::FantasyWeekBudgetView,
+    skaters: &[PlayerView<'_>],
+    goalies: &[PlayerView<'_>],
     scores: &HashMap<String, f64>,
-    eligibility: &HashMap<String, Vec<icelines_core::model::Position>>,
+    eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
     schedule: &[crate::nhl_api::ScheduledGame],
     local_date: NaiveDate,
@@ -1521,7 +1553,7 @@ fn build_bounded_transaction_candidate(
                 incremental_usable_starts: row.incremental_usable_starts,
                 legal_at_evaluation: availability.is_some_and(|value| value.usable_now),
                 waiver_clears_at: availability
-                    .filter(|value| value.status == icelines_core::FantasyMarketStatus::Waivers)
+                    .filter(|value| value.status == icelines_query_contract::fantasy_assistant::FantasyMarketStatus::Waivers)
                     .map(|value| value.usable_at),
                 acquisition_cost: 1,
                 acquisitions_remaining_before: budget.acquisitions_remaining,
@@ -1636,7 +1668,7 @@ fn assign_candidate_slot(
 }
 
 fn value_per_game(
-    view: icelines_core::stats_repository::PlayerView<'_>,
+    view: PlayerView<'_>,
     scores: &HashMap<String, f64>,
 ) -> f64 {
     if view.gp() == 0 {
@@ -1655,7 +1687,7 @@ fn load_week_budget(
     league_id: &str,
     rules: &FantasyAssistantRules,
     now: DateTime<Utc>,
-) -> anyhow::Result<icelines_core::FantasyWeekBudgetView> {
+) -> anyhow::Result<icelines_query_contract::fantasy_assistant::FantasyWeekBudgetView> {
     let acquisitions = db
         .list_acquisitions(league_id, now - Duration::days(8), now + Duration::days(8))?
         .into_iter()
@@ -1687,9 +1719,10 @@ fn load_week_budget(
 
 fn build_bench_coverage(
     fantasy_team: &str,
-    morning: &icelines_core::FantasyMorningBriefingView,
+    morning: &icelines_query_contract::fantasy_assistant::FantasyMorningBriefingView,
     schedule: &[crate::nhl_api::ScheduledGame],
-) -> anyhow::Result<Option<icelines_core::FantasyBenchCoverageView>> {
+) -> anyhow::Result<Option<icelines_query_contract::fantasy_bench_coverage::FantasyBenchCoverageView>>
+{
     let lineup = &morning.injury_plan.lineup;
     let players = lineup
         .active
@@ -1721,12 +1754,14 @@ fn build_bench_coverage(
         .iter()
         .filter(|game| game.game_type == 2)
         .map(|game| {
-            Ok(icelines_core::FantasyScheduleGameInput {
-                game_id: game.game_id,
-                date: NaiveDate::parse_from_str(&game.date, "%Y-%m-%d")?,
-                away_team: game.away_abbrev.clone(),
-                home_team: game.home_abbrev.clone(),
-            })
+            Ok(
+                icelines_query_contract::fantasy_schedule::FantasyScheduleGameInput {
+                    game_id: game.game_id,
+                    date: NaiveDate::parse_from_str(&game.date, "%Y-%m-%d")?,
+                    away_team: game.away_abbrev.clone(),
+                    home_team: game.home_abbrev.clone(),
+                },
+            )
         })
         .collect::<Result<Vec<_>, chrono::ParseError>>()?;
     build_fantasy_bench_coverage(FantasyBenchCoverageInput {
@@ -1750,18 +1785,18 @@ fn build_points_matchup(
     user: &crate::fantasy_db::TeamRow,
     opponent: &crate::fantasy_db::TeamRow,
     rules: &FantasyAssistantRules,
-    views: &HashMap<String, &icelines_core::stats_repository::PlayerView<'_>>,
+    views: &HashMap<String, &PlayerView<'_>>,
     scores: &HashMap<String, f64>,
-    eligibility: &HashMap<String, Vec<icelines_core::model::Position>>,
+    eligibility: &HashMap<String, Vec<icelines_domain_kit::teams::Position>>,
     current_teams: &HashMap<String, String>,
     team_dates: &HashMap<String, BTreeSet<NaiveDate>>,
-    observations: &[icelines_core::FantasyStatusObservation],
+    observations: &[icelines_query_contract::fantasy_assistant::FantasyStatusObservation],
     week_start: NaiveDate,
     week_end: NaiveDate,
     evaluated_at: DateTime<Utc>,
     max_age_minutes: i64,
     current_points: Option<FantasyMatchupPointsSnapshotInput>,
-) -> anyhow::Result<icelines_core::FantasyMatchupStrategyView> {
+) -> anyhow::Result<icelines_query_contract::fantasy_matchup_strategy::FantasyMatchupStrategyView> {
     let team_input = |team: &crate::fantasy_db::TeamRow| -> anyhow::Result<_> {
         let players = db
             .list_roster(&team.id)?
@@ -1820,8 +1855,8 @@ fn build_goalie_plan(
     team: &crate::fantasy_db::TeamRow,
     rules: &FantasyAssistantRules,
     scheme: &Scheme,
-    skaters: &[icelines_core::stats_repository::PlayerView<'_>],
-    goalies: &[icelines_core::stats_repository::PlayerView<'_>],
+    skaters: &[PlayerView<'_>],
+    goalies: &[PlayerView<'_>],
     current_teams: &HashMap<String, String>,
     schedule: &[crate::nhl_api::ScheduledGame],
     week_start: NaiveDate,
@@ -1831,7 +1866,7 @@ fn build_goalie_plan(
     max_age_minutes: i64,
     evaluated_at: DateTime<Utc>,
     acquisitions_remaining: u8,
-) -> anyhow::Result<icelines_core::FantasyGoaliePlanView> {
+) -> anyhow::Result<icelines_query_contract::fantasy_goalie_plan::FantasyGoaliePlanView> {
     let roster = db
         .list_roster(&team.id)?
         .into_iter()
@@ -2229,7 +2264,7 @@ mod tests {
 
     #[test]
     fn usable_start_matching_distinguishes_collision_from_quiet_night() {
-        use icelines_core::model::Position;
+        use icelines_domain_kit::teams::Position;
 
         let date = NaiveDate::from_ymd_opt(2026, 10, 5).unwrap();
         let incumbent = DailyCandidatePlayer {

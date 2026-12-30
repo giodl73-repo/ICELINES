@@ -723,7 +723,10 @@ pub async fn run_leaders(args: LeadersArgs) -> anyhow::Result<()> {
     // Both paths produce a `(StatsRepository, Season)` pair so the iterator code
     // below is uniform.
     let (repo, season_key, season_type) = if args.seasons > 1 {
-        let (r, s) = aggregate::load_aggregate_into_repo(args.seasons as usize);
+        let (r, s) = aggregate::load_aggregate_with(
+            args.seasons as usize,
+            icelines_core::stats_repository::StatsRepository::new(),
+        );
         (r, s, SeasonType::Regular)
     } else {
         let (outcome, season, ty) = crate::commands::players::load_repo_for_season(

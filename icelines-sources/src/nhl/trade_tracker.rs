@@ -10,7 +10,7 @@ use crate::adapter::{
     HistoricalAvailability, SourceAdapter, SourceDescriptor, SourceInput,
 };
 use chrono::{DateTime, NaiveDate, TimeZone, Utc};
-use icelines_core::source_facts::{
+use icelines_source_contract::source_facts::{
     AdapterId, AdapterVersion, EffectivePrecision, EffectiveTime, FactAuthority, FreshnessClass,
     OrganizationId, PlayerOrganizationEvent, ProposalId, ProviderId, ProviderIdentityProposal,
     ProviderPersonLocator, SourceEvidence, SourceFact, SourceId, SourceUrl, StagedAssertionId,
@@ -18,30 +18,9 @@ use icelines_core::source_facts::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct StagedRightsTransfer {
-    pub proposal_id: ProposalId,
-    pub from: OrganizationId,
-    pub to: OrganizationId,
-    pub occurred_at: EffectiveTime,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct IgnoredTradeAsset {
-    pub transaction_row: usize,
-    pub from: OrganizationId,
-    pub to: OrganizationId,
-    pub description: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct TradeTrackerOutput {
-    pub evidence: SourceEvidence,
-    pub identity_proposals: Vec<ProviderIdentityProposal>,
-    pub transfers: Vec<StagedRightsTransfer>,
-    pub staged_assertions: Vec<StagedPlayerAssertion>,
-    pub ignored_assets: Vec<IgnoredTradeAsset>,
-}
+pub use icelines_source_contract::prospect_live::{
+    IgnoredTradeAsset, StagedRightsTransfer, TradeTrackerOutput,
+};
 
 #[derive(Debug, Clone)]
 pub struct NhlTradeTrackerAdapter {

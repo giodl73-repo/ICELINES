@@ -107,6 +107,12 @@ use icelines_core::{
     WindowCalibrationOriginRole,
 };
 use icelines_fetch::CardPublicationStore;
+use icelines_fetch::prospect_census::{
+    build_prospect_census_from_source_package_with_replay,
+    select_controlled_prospect_studies_with_replay,
+};
+use icelines_sources::current_state::CanonicalPlayerStateReplay;
+use crate::repository::load_into_repo;
 use icelines_fetch::{
     ahl::{
         affiliate_projection_input_from_reviewed_crosswalk, ahl_identity_search_name_variants,
@@ -205,13 +211,12 @@ use icelines_fetch::{
     nhl_api::ScheduledGame,
     parse_moneypuck_line_games,
     schema::{GoalieStats, LocalizedString, RosterPlayer, RosterResponse, SkaterBio, SkaterStats},
-    score_organization_window_future_holdout, select_controlled_prospect_studies,
+    score_organization_window_future_holdout,
     snapshot::{
         OfficialNhlRosterCaptureManifest, SnapshotEntry, SnapshotStore, SnapshotTier,
         OFFICIAL_NHL_LIVE_ROSTER_MANIFEST_FILE, OFFICIAL_NHL_LIVE_ROSTER_SCHEMA,
         OFFICIAL_NHL_LIVE_ROSTER_SOURCE,
     },
-    stats_loader::load_into_repo,
     ControlledProspectStudySelection, GamePredictionEvidencePackageBuildInput,
     GamePredictionEvidenceSource, GamePredictionEvidenceSourceAuthority,
     HistoricalMoneyPuckGoalieInput, HistoricalMoneyPuckTeamInput, HistoricalOfficialBoxscoreInput,
@@ -276,7 +281,8 @@ pub async fn run_draft_pick_curve(
         })
         .transpose()?
         .unwrap_or_else(Utc::now);
-    let view = icelines_fetch::acquire_draft_pick_value_curve(
+    let view = icelines_fetch::draft_pick_history::acquire_draft_pick_value_curve_with_decoder(
+        icelines_sources::nhl::draft_picks::decode_official_draft_class,
         &NhlApiClient::production(),
         icelines_fetch::DraftPickOutcomeBuildConfig {
             training_start_year: start_year,
@@ -9428,8 +9434,13 @@ pub fn run_prospect_arrival_league(
             .map(|study| study.player_id)
             .collect::<BTreeSet<_>>();
         let supplied_skaters = studies.len();
-        let selection = select_controlled_prospect_studies(&package, studies, goalie_studies)
-            .map_err(anyhow::Error::msg)?;
+        let selection = select_controlled_prospect_studies_with_replay(
+            &CanonicalPlayerStateReplay,
+            &package,
+            studies,
+            goalie_studies,
+        )
+        .map_err(anyhow::Error::msg)?;
         (studies, source_exclusions, population_authority) =
             apply_prospect_arrival_population_selection(
                 selection,
@@ -9884,7 +9895,12 @@ pub async fn run_official_identity_candidates(
             })
             .transpose()?,
     };
-    let view = icelines_fetch::acquire_official_identity_candidates(&workboard, options).await?;
+    let view = icelines_fetch::official_identity_acquisition::acquire_official_identity_candidates_with_decoder(
+        icelines_sources::nhl::official_identity_landing::parse_official_identity_landing,
+        &workboard,
+        options,
+    )
+    .await?;
     let output = if json {
         format!("{}\n", serde_json::to_string_pretty(&view)?)
     } else {
@@ -10037,7 +10053,8 @@ pub fn run_prospect_census(
     let players = pipeline
         .map(|pipeline| pipeline.players.as_slice())
         .unwrap_or_default();
-    let view = icelines_fetch::build_prospect_census_from_source_package(
+    let view = build_prospect_census_from_source_package_with_replay(
+        &CanonicalPlayerStateReplay,
         &package,
         players,
         requested_ranking_depth,
@@ -10670,8 +10687,13 @@ pub fn run_prospect_program(
     if let Some(path) = source_package_path.as_deref() {
         let package: icelines_core::source_facts::SourcePackage =
             read_icecast_json(path, "prospect source package")?;
-        let selection = select_controlled_prospect_studies(&package, studies, goalie_studies)
-            .map_err(anyhow::Error::msg)?;
+        let selection = select_controlled_prospect_studies_with_replay(
+            &CanonicalPlayerStateReplay,
+            &package,
+            studies,
+            goalie_studies,
+        )
+        .map_err(anyhow::Error::msg)?;
         if publication.require_complete_population && !selection.population_complete {
             bail!(
                 "prospect population source package is incomplete; authority-backed publication was refused"

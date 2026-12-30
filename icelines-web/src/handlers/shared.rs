@@ -1,4 +1,9 @@
 use crate::templates::LeaderRow;
+use icelines_query_contract::{
+    player_read::PlayerReadSource,
+    points::{PlayerPoints, PointsMode},
+    season_read::{SeasonStatsRead, SeasonStatsReadExt},
+};
 
 /// Build the NHL CDN headshot URL for a player.
 pub(crate) fn build_headshot_url(season: u32, team: &str, nhl_id: u32) -> String {
@@ -21,27 +26,32 @@ pub(crate) fn build_headshot_url_for_display(
     build_headshot_url(season, primary, nhl_id)
 }
 
-/// Project a `PlayerView` into the `LeaderRow` shape shared by multiple routes.
-pub(crate) fn project_leader_row(v: &icelines_core::stats_repository::PlayerView) -> LeaderRow {
-    project_leader_row_with_prior(v, None)
-}
-
-/// Like `project_leader_row`, but carries an optional prior-season points total.
-pub(crate) fn project_leader_row_with_prior(
-    v: &icelines_core::stats_repository::PlayerView,
+/// Project counted points without changing the canonical all-situation statistics.
+pub(crate) fn project_leader_row_with_points_mode(
+    source: &(impl PlayerReadSource + PlayerPoints),
     prior_points: Option<u32>,
+    mode: PointsMode,
 ) -> LeaderRow {
-    let gp = v.gp();
-    let points = v.points();
+    let player = source.player_read();
+    let stats = player.stats;
+    let totals = stats.totals();
+    let gp = stats.gp();
+    let points = mode.points(source);
+    let ev_goals = stats
+        .goals()
+        .saturating_sub(totals.pp_goals)
+        .saturating_sub(totals.sh_goals);
+    let ev_assists = PointsMode::EvenStrength
+        .points(source)
+        .saturating_sub(ev_goals);
     let ppg_str = if gp > 0 {
         format!("{:.2}", points as f64 / gp as f64)
     } else {
         String::new()
     };
-    let totals = &v.stats.totals;
-    let plus_minus = v.plus_minus();
-    let hits = v.hits();
-    let blocks = v.blocked_shots();
+    let plus_minus = totals.plus_minus;
+    let hits = stats.hits();
+    let blocks = stats.blocked_shots();
     let shooting_pct = totals.shooting_pct;
     let faceoff_pct = totals.faceoff_win_pct;
     let opt_u = |o: Option<u32>| -> String {
@@ -62,16 +72,18 @@ pub(crate) fn project_leader_row_with_prior(
             None => "—".to_owned(),
         }
     };
-    let team_display = v.team_display().to_owned();
+    let team_display = player.team().map_or("—", |team| team.0.as_str()).to_owned();
     let primary_team = team_display
         .split('/')
         .next()
         .unwrap_or("")
         .trim()
         .to_owned();
-    let headshot_url = build_headshot_url(v.season().0, &primary_team, v.id().0);
-    let headshot_fallback_url =
-        format!("https://assets.nhle.com/mugs/nhl/default/{}.png", v.id().0);
+    let headshot_url = build_headshot_url(stats.season().0, &primary_team, player.identity.id.0);
+    let headshot_fallback_url = format!(
+        "https://assets.nhle.com/mugs/nhl/default/{}.png",
+        player.identity.id.0
+    );
 
     let total_toi_secs: Option<u64> = totals
         .toi_per_game_sec
@@ -85,13 +97,17 @@ pub(crate) fn project_leader_row_with_prior(
             None => "—".to_owned(),
         }
     };
-    let goals_per_60 = per_60(v.goals() as f64);
-    let assists_per_60 = per_60(v.assists() as f64);
-    let points_per_60 = per_60(v.points() as f64);
+    let goals_per_60 = per_60(stats.goals() as f64);
+    let assists_per_60 = per_60(stats.assists() as f64);
+    let points_per_60 = if mode == PointsMode::All {
+        per_60(points as f64)
+    } else {
+        None
+    };
     let hits_per_60 = hits.and_then(|h| per_60(h as f64));
     let blocks_per_60 = blocks.and_then(|b| per_60(b as f64));
 
-    let points_delta = prior_points.map(|prev| v.points() as i32 - prev as i32);
+    let points_delta = prior_points.map(|prev| points as i32 - prev as i32);
     let (points_delta_str, points_delta_class) = match points_delta {
         Some(d) if d > 0 => (format!("{:+}", d), "delta-up".to_owned()),
         Some(d) if d < 0 => (format!("{:+}", d), "delta-down".to_owned()),
@@ -100,13 +116,15 @@ pub(crate) fn project_leader_row_with_prior(
     };
 
     LeaderRow {
-        nhl_id: v.id().0,
-        name: v.full_name().to_owned(),
-        position: v.position().abbreviation().to_owned(),
+        ev_goals: Some(ev_goals),
+        ev_assists: Some(ev_assists),
+        nhl_id: player.identity.id.0,
+        name: player.identity.full_name.clone(),
+        position: player.position().abbreviation().to_owned(),
         team: team_display,
         gp,
-        goals: v.goals(),
-        assists: v.assists(),
+        goals: stats.goals(),
+        assists: stats.assists(),
         points,
         ppg_str,
         plus_minus_str: format!("{:+}", plus_minus),
