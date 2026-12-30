@@ -1,0 +1,338 @@
+{
+  "report": {
+    "baseline": {
+      "by_cohort": {
+        "desktop": {
+          "blocked": 0,
+          "detractors": 5,
+          "failed": 5,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -66.66666666666667,
+          "synthetic_nps_minus_one": -83.33333333333333,
+          "synthetic_nps_plus_one": -66.66666666666667,
+          "unrated": 0
+        },
+        "phone": {
+          "blocked": 0,
+          "detractors": 5,
+          "failed": 5,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -66.66666666666667,
+          "synthetic_nps_minus_one": -83.33333333333333,
+          "synthetic_nps_plus_one": -66.66666666666667,
+          "unrated": 0
+        }
+      },
+      "by_task": {
+        "fantasy-categories": {
+          "blocked": 0,
+          "detractors": 2,
+          "failed": 2,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "goalie-accounting": {
+          "blocked": 0,
+          "detractors": 2,
+          "failed": 2,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "pdo": {
+          "blocked": 0,
+          "detractors": 2,
+          "failed": 2,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "peak-coverage": {
+          "blocked": 0,
+          "detractors": 2,
+          "failed": 2,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "plus-minus": {
+          "blocked": 0,
+          "detractors": 2,
+          "failed": 2,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "source-trace": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 2,
+          "passives": 0,
+          "promoters": 2,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        }
+      },
+      "modeled_rating_feedback": [
+        {
+          "assignment": "desktop-fantasy-categories",
+          "cohort": "desktop",
+          "comment": {
+            "drivers": [
+              "fantasy-categories",
+              "fail"
+            ],
+            "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist."
+          },
+          "profile": "desktop",
+          "rating": 5,
+          "task": "fantasy-categories"
+        },
+        {
+          "assignment": "desktop-goalie-accounting",
+          "cohort": "desktop",
+          "comment": {
+            "drivers": [
+              "goalie-accounting",
+              "fail"
+            ],
+            "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+          },
+          "profile": "desktop",
+          "rating": 5,
+          "task": "goalie-accounting"
+        },
+        {
+          "assignment": "desktop-pdo",
+          "cohort": "desktop",
+          "comment": {
+            "drivers": [
+              "pdo",
+              "fail"
+            ],
+            "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+          },
+          "profile": "desktop",
+          "rating": 5,
+          "task": "pdo"
+        },
+        {
+          "assignment": "desktop-peak-coverage",
+          "cohort": "desktop",
+          "comment": {
+            "drivers": [
+              "peak-coverage",
+              "fail"
+            ],
+            "reason": "The catalog omits a required season."
+          },
+          "profile": "desktop",
+          "rating": 5,
+          "task": "peak-coverage"
+        },
+        {
+          "assignment": "desktop-plus-minus",
+          "cohort": "desktop",
+          "comment": {
+            "drivers": [
+              "plus-minus",
+              "fail"
+            ],
+            "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+          },
+          "profile": "desktop",
+          "rating": 5,
+          "task": "plus-minus"
+        },
+        {
+          "assignment": "desktop-source-trace",
+          "cohort": "desktop",
+          "comment": {
+            "drivers": [
+              "source-trace",
+              "pass"
+            ],
+            "reason": "Source footprint is visible."
+          },
+          "profile": "desktop",
+          "rating": 9,
+          "task": "source-trace"
+        },
+        {
+          "assignment": "phone-fantasy-categories",
+          "cohort": "phone",
+          "comment": {
+            "drivers": [
+              "fantasy-categories",
+              "fail"
+            ],
+            "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist."
+          },
+          "profile": "phone",
+          "rating": 5,
+          "task": "fantasy-categories"
+        },
+        {
+          "assignment": "phone-goalie-accounting",
+          "cohort": "phone",
+          "comment": {
+            "drivers": [
+              "goalie-accounting",
+              "fail"
+            ],
+            "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+          },
+          "profile": "phone",
+          "rating": 5,
+          "task": "goalie-accounting"
+        },
+        {
+          "assignment": "phone-pdo",
+          "cohort": "phone",
+          "comment": {
+            "drivers": [
+              "pdo",
+              "fail"
+            ],
+            "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+          },
+          "profile": "phone",
+          "rating": 5,
+          "task": "pdo"
+        },
+        {
+          "assignment": "phone-peak-coverage",
+          "cohort": "phone",
+          "comment": {
+            "drivers": [
+              "peak-coverage",
+              "fail"
+            ],
+            "reason": "The catalog omits a required season."
+          },
+          "profile": "phone",
+          "rating": 5,
+          "task": "peak-coverage"
+        },
+        {
+          "assignment": "phone-plus-minus",
+          "cohort": "phone",
+          "comment": {
+            "drivers": [
+              "plus-minus",
+              "fail"
+            ],
+            "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+          },
+          "profile": "phone",
+          "rating": 5,
+          "task": "plus-minus"
+        },
+        {
+          "assignment": "phone-source-trace",
+          "cohort": "phone",
+          "comment": {
+            "drivers": [
+              "source-trace",
+              "pass"
+            ],
+            "reason": "Source footprint is visible."
+          },
+          "profile": "phone",
+          "rating": 9,
+          "task": "source-trace"
+        }
+      ],
+      "overall": {
+        "blocked": 0,
+        "detractors": 10,
+        "failed": 10,
+        "model_only": 0,
+        "passed": 2,
+        "passives": 0,
+        "promoters": 2,
+        "ratings_without_comment": 0,
+        "synthetic_nps": -66.66666666666667,
+        "synthetic_nps_minus_one": -83.33333333333333,
+        "synthetic_nps_plus_one": -66.66666666666667,
+        "unrated": 0
+      }
+    },
+    "profiles_by_cohort": {
+      "desktop": 1,
+      "phone": 1
+    },
+    "rating_model": "Fixed diagnostic rubric: 9 for a passed criterion, 5 for a failed criterion, missing for a blocked run.",
+    "recommendation": {
+      "question": "Would you recommend this workflow to a reader with the same question?",
+      "target": "the sampled IceLines question workflow"
+    },
+    "recovered": [],
+    "regressed": [],
+    "retest": null,
+    "seed": 43,
+    "unresolved": [
+      "desktop-fantasy-categories",
+      "desktop-goalie-accounting",
+      "desktop-pdo",
+      "desktop-peak-coverage",
+      "desktop-plus-minus",
+      "phone-fantasy-categories",
+      "phone-goalie-accounting",
+      "phone-pdo",
+      "phone-peak-coverage",
+      "phone-plus-minus"
+    ]
+  },
+  "verification": {
+    "baseline_artifacts_verified": 2,
+    "execution": "runner_attested",
+    "plan_matched": true,
+    "retest_artifacts_verified": 0,
+    "study_and_plan_checksums_matched": true
+  }
+}

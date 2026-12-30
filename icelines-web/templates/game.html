@@ -12,7 +12,15 @@
 <p style="margin-bottom: 0.5rem;">
     <a href="/scores">Back to Scores</a>
     <span class="inline-separator">·</span>
-    <a href="/game/{{ view.game_id }}/scoring">scoring report</a>
+    <a href="/game/{{ view.game_id }}/scoring#by-period">Goals by period</a>
+    <span class="inline-separator">·</span>
+    <a href="/game/{{ view.game_id }}/scoring#by-strength">Scoring by strength</a>
+    <span class="inline-separator">·</span>
+    <a href="/game/{{ view.game_id }}/scoring#by-team">Shots on goal by team</a>
+    <span class="inline-separator">·</span>
+    <a href="/game/{{ view.game_id }}/scoring#shot-gaps">Gaps between shots on goal</a>
+    <span class="inline-separator">·</span>
+    <a href="/game/{{ view.game_id }}/scoring#event-detail">Score after each goal</a>
 </p>
 
 <h1>{{ view.away_abbrev }} @ {{ view.home_abbrev }}</h1>

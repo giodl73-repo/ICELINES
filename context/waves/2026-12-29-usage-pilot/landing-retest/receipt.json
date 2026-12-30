@@ -1,0 +1,17 @@
+{
+  "baseline": [
+    {
+      "path": "baseline-observations.json",
+      "sha256": "9f7d993c120b08952526e134461897393f3390ec012fa0767b5ace4ecbf4a223"
+    }
+  ],
+  "plan_sha256": "a1d2f8b5ba46947678b8aadeb3136a211106e353ef3f14e9e7aa5be82a44f9d3",
+  "retest": [
+    {
+      "path": "observations.json",
+      "sha256": "f03310be60abf0e47c32b7fd3579aa2fcc67823a622787d894c83ee2b548a5c4"
+    }
+  ],
+  "schema": "charter.usage.receipt.v1",
+  "study_sha256": "348006be47b749b998d90ff2b41a06ffc4e27e545593233c9ebdb14f16bb3f2a"
+}

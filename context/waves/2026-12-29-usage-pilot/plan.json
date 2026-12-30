@@ -1,0 +1,119 @@
+{
+  "assignments": [
+    {
+      "cohort": "fantasy-manager",
+      "id": "fantasy-phone-discover",
+      "profile": "fantasy-phone",
+      "task": "discover",
+      "variant": "430px; public landing"
+    },
+    {
+      "cohort": "fantasy-manager",
+      "id": "fantasy-phone-verify",
+      "profile": "fantasy-phone",
+      "task": "verify",
+      "variant": "430px; guided workbench"
+    },
+    {
+      "cohort": "historical-reader",
+      "id": "historian-desktop-discover",
+      "profile": "historian-desktop",
+      "task": "discover",
+      "variant": "1440px; public landing"
+    },
+    {
+      "cohort": "historical-reader",
+      "id": "historian-desktop-verify",
+      "profile": "historian-desktop",
+      "task": "verify",
+      "variant": "1440px; guided workbench"
+    },
+    {
+      "cohort": "keyboard-reader",
+      "id": "keyboard-desktop-discover",
+      "profile": "keyboard-desktop",
+      "task": "discover",
+      "variant": "1280px; public landing"
+    },
+    {
+      "cohort": "keyboard-reader",
+      "id": "keyboard-desktop-verify",
+      "profile": "keyboard-desktop",
+      "task": "verify",
+      "variant": "1280px; guided workbench"
+    },
+    {
+      "cohort": "newcomer",
+      "id": "newcomer-phone-discover",
+      "profile": "newcomer-phone",
+      "task": "discover",
+      "variant": "390px; public landing"
+    },
+    {
+      "cohort": "newcomer",
+      "id": "newcomer-phone-verify",
+      "profile": "newcomer-phone",
+      "task": "verify",
+      "variant": "390px; guided workbench"
+    }
+  ],
+  "baseline_revision": "75e6ba9709e31e2cdeed633958f923f0ae36c01d / shell e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36 / landing 83e77bbb606d5375e57dd1eeb893b6db7e2245e21e83e2293148440ad0334c23 / season a8d9a7eb4c717d93d05b7a3dc0a667c5642f64d0328d57bc21d1f99266ae84d3",
+  "profiles": {
+    "fantasy-phone": {
+      "cohort": "fantasy-manager",
+      "context": "430px wide Chromium",
+      "familiarity": "familiar with current rankings",
+      "goal": "compare production rates",
+      "vocabulary": [
+        "points pace"
+      ]
+    },
+    "historian-desktop": {
+      "cohort": "historical-reader",
+      "context": "1440px wide Chromium",
+      "familiarity": "comfortable with stats",
+      "goal": "verify a season comparison",
+      "vocabulary": [
+        "regular-season P/GP"
+      ]
+    },
+    "keyboard-desktop": {
+      "cohort": "keyboard-reader",
+      "context": "1280px wide Chromium",
+      "familiarity": "new to the workbench",
+      "goal": "find a historic scoring result",
+      "vocabulary": [
+        "points per game"
+      ]
+    },
+    "newcomer-phone": {
+      "cohort": "newcomer",
+      "context": "390px wide Chromium",
+      "familiarity": "first visit",
+      "goal": "settle a scoring debate",
+      "vocabulary": [
+        "who scored faster"
+      ]
+    }
+  },
+  "rating_model": "Fixed task rubric: 9 for observed pass, 5 for observed failure, no rating for blocked. Ratings and comments are synthetic.",
+  "recommendation": {
+    "question": "How likely are you to recommend this workflow to a fan with the same question?",
+    "target": "sampled ICELINES task"
+  },
+  "retest_revision": null,
+  "schema": "charter.usage.plan.v1",
+  "seed": 42,
+  "tasks": {
+    "discover": {
+      "question": "Where can I open the tool to compare two hockey players?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "The initially visible landing-page links include a direct workbench entry point."
+    },
+    "verify": {
+      "question": "How did Gretzky and Lemieux score in the 1988–89 regular season?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "The selected 1988–89 season shows correct points and games for both players, sufficient to calculate raw points per game."
+    }
+  }
+}

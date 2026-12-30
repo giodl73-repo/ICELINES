@@ -1,0 +1,158 @@
+{
+  "schema": "charter.usage.v1",
+  "seed": 43,
+  "profiles": {
+    "phone": {
+      "cohort": "phone",
+      "goal": "Use the public workbench to answer hockey questions",
+      "familiarity": "Guided workbench visit",
+      "context": "390px Chromium",
+      "vocabulary": [
+        "rates",
+        "season",
+        "where did this number come from"
+      ]
+    },
+    "desktop": {
+      "cohort": "desktop",
+      "goal": "Use the public workbench to answer hockey questions",
+      "familiarity": "Guided workbench visit",
+      "context": "1440px Chromium",
+      "vocabulary": [
+        "rates",
+        "season",
+        "where did this number come from"
+      ]
+    }
+  },
+  "tasks": {
+    "peak-coverage": {
+      "question": "How did Gretzky and Lemieux compare at their scoring peaks?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "Find both regular-season packages needed for the peak comparison (1983–84 and 1992–93)."
+    },
+    "fantasy-categories": {
+      "question": "Which less widely rostered players are reliable sources of hits, blocks, or shots?",
+      "source_url": "https://www.reddit.com/r/fantasyhockey/comments/zz0i7y/",
+      "success": "Return a public shortlist using hits, blocks and shots, with those values available for checking."
+    },
+    "plus-minus": {
+      "question": "In ice hockey, how is plus/minus calculated?",
+      "source_url": "https://sports.stackexchange.com/questions/2215/in-ice-hockey-how-is-plus-minus-calculated",
+      "success": "Find an explanation of plus/minus that covers goals for and against while on the ice and excludes ordinary power-play goals."
+    },
+    "goalie-accounting": {
+      "question": "Are penalty shots counted in goalie's saves percentage and goal against average?",
+      "source_url": "https://sports.stackexchange.com/questions/3758/are-penalty-shots-counted-in-goalies-saves-percentage-and-goal-against-average",
+      "success": "Find a statement of how penalty shots affect save percentage and goals-against average."
+    },
+    "source-trace": {
+      "question": "Does the NHL provide guidelines for collecting stats?",
+      "source_url": "https://sports.stackexchange.com/questions/12450/does-the-nhl-provide-guidelines-for-collecting-stats",
+      "success": "Find the loaded season, upstream source, and a visible methodology or evidence section."
+    },
+    "pdo": {
+      "question": "Why is the PDO hockey statistic said to measure luck?",
+      "source_url": "https://sports.stackexchange.com/questions/29410/why-is-the-pdo-hockey-statistic-said-to-measure-luck",
+      "success": "Find the shooting-plus-save-percentage definition of PDO and a caveat about treating it as pure luck."
+    }
+  },
+  "plan": [
+    {
+      "id": "phone-peak-coverage",
+      "profile": "phone",
+      "cohort": "phone",
+      "task": "peak-coverage",
+      "variant": "390px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "phone-fantasy-categories",
+      "profile": "phone",
+      "cohort": "phone",
+      "task": "fantasy-categories",
+      "variant": "390px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "phone-plus-minus",
+      "profile": "phone",
+      "cohort": "phone",
+      "task": "plus-minus",
+      "variant": "390px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "phone-goalie-accounting",
+      "profile": "phone",
+      "cohort": "phone",
+      "task": "goalie-accounting",
+      "variant": "390px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "phone-source-trace",
+      "profile": "phone",
+      "cohort": "phone",
+      "task": "source-trace",
+      "variant": "390px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "phone-pdo",
+      "profile": "phone",
+      "cohort": "phone",
+      "task": "pdo",
+      "variant": "390px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "desktop-peak-coverage",
+      "profile": "desktop",
+      "cohort": "desktop",
+      "task": "peak-coverage",
+      "variant": "1440px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "desktop-fantasy-categories",
+      "profile": "desktop",
+      "cohort": "desktop",
+      "task": "fantasy-categories",
+      "variant": "1440px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "desktop-plus-minus",
+      "profile": "desktop",
+      "cohort": "desktop",
+      "task": "plus-minus",
+      "variant": "1440px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "desktop-goalie-accounting",
+      "profile": "desktop",
+      "cohort": "desktop",
+      "task": "goalie-accounting",
+      "variant": "1440px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "desktop-source-trace",
+      "profile": "desktop",
+      "cohort": "desktop",
+      "task": "source-trace",
+      "variant": "1440px, guided, 2025–26 regular season for current queries"
+    },
+    {
+      "id": "desktop-pdo",
+      "profile": "desktop",
+      "cohort": "desktop",
+      "task": "pdo",
+      "variant": "1440px, guided, 2025–26 regular season for current queries"
+    }
+  ],
+  "retest": null,
+  "rating_model": "Fixed diagnostic rubric: 9 for a passed criterion, 5 for a failed criterion, missing for a blocked run.",
+  "recommendation": {
+    "target": "the sampled IceLines question workflow",
+    "question": "Would you recommend this workflow to a reader with the same question?"
+  },
+  "baseline": {
+    "revision": "75e6ba9709e31e2cdeed633958f923f0ae36c01d / shell e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36 / current 93b93aac7960ff911766214a88c13eb657bb2bddfa6f0521a83559a05048fd44",
+    "command": "python -B coverage.py run",
+    "environment": "Playwright Chromium, one fresh context per viewport",
+    "rows": []
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "chromium": "145.0.7632.6",
+  "viewports": {
+    "phone": {
+      "peak-coverage": {
+        "outcome": "fail",
+        "reason": "The catalog omits a required season.",
+        "missing": [
+          "19831984-regular"
+        ]
+      },
+      "source-trace": {
+        "outcome": "pass",
+        "reason": "Source footprint is visible.",
+        "evidence": "Source: repository:20252026. Observed: unknown. Fetched: unknown. Minimum GP: 0. Pace requires 10 GP; values below that are unavailable. Missing: realtime, MoneyPuck, contracts, time on ice reports. Pace is descriptive; historical comparisons are not era adjusted.",
+        "data_state": "In memory · repository:20252026"
+      },
+      "plus-minus": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+      },
+      "goalie-accounting": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+      },
+      "pdo": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+      },
+      "fantasy-categories": {
+        "outcome": "fail",
+        "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist.",
+        "filter": "hits>=100 AND blocks>=100 AND shots>=100",
+        "status": "Season loaded in memory. Save locally to keep it.",
+        "summary": "0 skaters · Minimum GP 0 · Observed unknown · 4 source families unavailable",
+        "headers": [
+          "#",
+          "player",
+          "team",
+          "gp",
+          "g",
+          "a",
+          "pts",
+          "pace / 82"
+        ],
+        "sample_rows": []
+      }
+    },
+    "desktop": {
+      "peak-coverage": {
+        "outcome": "fail",
+        "reason": "The catalog omits a required season.",
+        "missing": [
+          "19831984-regular"
+        ]
+      },
+      "source-trace": {
+        "outcome": "pass",
+        "reason": "Source footprint is visible.",
+        "evidence": "Source: repository:20252026. Observed: unknown. Fetched: unknown. Minimum GP: 0. Pace requires 10 GP; values below that are unavailable. Missing: realtime, MoneyPuck, contracts, time on ice reports. Pace is descriptive; historical comparisons are not era adjusted.",
+        "data_state": "In memory · repository:20252026"
+      },
+      "plus-minus": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+      },
+      "goalie-accounting": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+      },
+      "pdo": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+      },
+      "fantasy-categories": {
+        "outcome": "fail",
+        "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist.",
+        "filter": "hits>=100 AND blocks>=100 AND shots>=100",
+        "status": "Season loaded in memory. Save locally to keep it.",
+        "summary": "0 skaters · Minimum GP 0 · Observed unknown · 4 source families unavailable",
+        "headers": [
+          "#",
+          "player",
+          "team",
+          "gp",
+          "g",
+          "a",
+          "pts",
+          "pace / 82"
+        ],
+        "sample_rows": []
+      }
+    }
+  }
+}

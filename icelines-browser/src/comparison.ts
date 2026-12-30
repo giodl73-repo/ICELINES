@@ -1,3 +1,4 @@
+import { seasonLabel } from './season-label.js';
 import type { PlayerRow } from './types.js';
 
 export interface ComparisonContext {
@@ -55,7 +56,7 @@ export function renderComparison(
   const heading = document.createElement('h2');
   heading.id = 'comparison-title'; heading.tabIndex = -1; heading.textContent = 'Head to head';
   const note = document.createElement('p'); note.id = 'comparison-context';
-  note.textContent = `${context.season} · ${context.season_type} · ${context.goalies ? 'Goalies' : 'Skaters'} · ${provenance}`;
+  note.textContent = `${seasonLabel(context.season, context.season_type)} · ${context.goalies ? 'Goalies' : 'Skaters'} · ${provenance}`;
   const help = document.createElement('p'); help.id = 'comparison-help';
   help.textContent = selection.players.length === 1
     ? 'Open another player and choose Compare this player. Your selection stays while you filter this season.'

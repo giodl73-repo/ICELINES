@@ -1,0 +1,402 @@
+{
+  "HK-001": {
+    "verdict": "partial",
+    "reason": "A related result was verified but did not answer the full source question."
+  },
+  "HK-002": {
+    "verdict": "partial",
+    "reason": "A related result was verified but did not answer the full source question."
+  },
+  "HK-003": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Comparable goal conversion denominators for penalty shots and power plays"
+  },
+  "HK-004": {
+    "verdict": "not_demonstrated",
+    "reason": "The two viewport probes found no complete plus/minus definition in the workbench guidance."
+  },
+  "HK-005": {
+    "verdict": "not_demonstrated",
+    "reason": "The two viewport probes found no explanation covering penalty shots for both goalie rate stats."
+  },
+  "HK-006": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player"
+  },
+  "HK-007": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: NHL accounting for the two parts of a double-minor penalty kill"
+  },
+  "HK-008": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06"
+  },
+  "HK-009": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Goals grouped by period or minute across the requested games"
+  },
+  "HK-010": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Player game logs joining goals and shot attempts for every hat trick"
+  },
+  "HK-011": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal"
+  },
+  "HK-012": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: The referenced Ovechkin game identified and its single-game plus/minus verified"
+  },
+  "HK-013": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Comparable association-football penalty and NHL penalty-shot statistics on a common definition"
+  },
+  "HK-014": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage"
+  },
+  "HK-015": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Regulation game-winning goals joined to period and eligible games"
+  },
+  "HK-016": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Scoring exposure and rates at even strength and with a power-play advantage"
+  },
+  "HK-017": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator"
+  },
+  "HK-018": {
+    "verdict": "partial",
+    "reason": "A related result was verified but did not answer the full source question."
+  },
+  "HK-019": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: NHL scoring rule for primary and secondary assists and its rationale"
+  },
+  "HK-020": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Complete Stanley Cup playoff shot timestamps and the longest shot-free interval"
+  },
+  "HK-021": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: High-sticking penalty counts over a specified game or season sample"
+  },
+  "HK-022": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Complete within-period scoring sequences, including intervening opponents and teammates"
+  },
+  "HK-023": {
+    "verdict": "not_demonstrated",
+    "reason": "The two viewport probes found no PDO definition together with an interpretation caveat."
+  },
+  "HK-024": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Skating technique explanation for chattering blades"
+  },
+  "HK-025": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Published possession proxy definition and denominator"
+  },
+  "HK-026": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: NHL methodology for partial power-play opportunities"
+  },
+  "HK-027": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Plus/minus attribution for players entering or leaving the ice during a goal"
+  },
+  "HK-028": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria"
+  },
+  "HK-029": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: League and club history of retired-number policy and conflicts"
+  },
+  "HK-030": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Stanley Cup eligibility and engraved-name rules after a trade"
+  },
+  "HK-031": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Historical sources on integration and league-specific milestones"
+  },
+  "HK-032": {
+    "verdict": "not_demonstrated",
+    "reason": "Published rankings are fantasy rankings. An NHL wild-card explanation was not established on the sampled surfaces."
+  },
+  "HK-033": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Stanley Cup replica policy"
+  },
+  "HK-034": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Historical equipment rules and adoption dates"
+  },
+  "HK-035": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Sourced origin of the 1-3-1 forecheck"
+  },
+  "HK-036": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Historical records of college versus professional exhibitions"
+  },
+  "HK-037": {
+    "verdict": "not_demonstrated",
+    "reason": "No ordered regular-season NHL tiebreaker explanation was established on the sampled surfaces."
+  },
+  "HK-038": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Historical introduction of cross-checking penalties"
+  },
+  "HK-039": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: The referenced Vegas roster transaction or expansion trade and its terms"
+  },
+  "HK-040": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count"
+  },
+  "HK-041": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked"
+  },
+  "HK-042": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Complete chronological game scoring and a comeback from 0–5"
+  },
+  "HK-043": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps"
+  },
+  "HK-044": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join"
+  },
+  "HK-045": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Sourced Vegas expansion-draft exemption rule"
+  },
+  "HK-046": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances"
+  },
+  "HK-047": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Cross-sport MLB and NHL draft history"
+  },
+  "HK-048": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit"
+  },
+  "HK-049": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons"
+  },
+  "HK-050": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists"
+  },
+  "HK-051": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series"
+  },
+  "HK-052": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series"
+  },
+  "HK-053": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Stanley Cup name-engraving eligibility criteria"
+  },
+  "HK-054": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Complete playoff game team shot totals and winners"
+  },
+  "HK-055": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Captain privileges and on-ice duties"
+  },
+  "HK-056": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Historical explanation for the adoption of three periods"
+  },
+  "HK-057": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Arena tradition for a visiting hat trick"
+  },
+  "HK-058": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Faceoff violation rules and removal procedure"
+  },
+  "HK-059": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Rule on the number and position of goaltenders on ice"
+  },
+  "HK-060": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Slashing rule and enforcement criteria"
+  },
+  "HK-061": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Definition of a natural hat trick including consecutive scoring"
+  },
+  "HK-062": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Rule and rationale for banning the spin-o-rama on penalty shots"
+  },
+  "HK-063": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Hand-pass zones and exceptions"
+  },
+  "HK-064": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Line-change rules, including on-the-fly substitution"
+  },
+  "HK-065": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Stick dimensions and illegal equipment enforcement"
+  },
+  "HK-066": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Delayed penalty-shot own-goal adjudication"
+  },
+  "HK-067": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Delayed offside when a defender plays the puck toward an attacker"
+  },
+  "HK-068": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Distinguish cross-checking from legal contact under the rulebook"
+  },
+  "HK-069": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Official’s signal and the triggering faceoff violation"
+  },
+  "HK-070": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Rule for possible interference by an official"
+  },
+  "HK-071": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Rule for kicking a loose stick and possible penalties"
+  },
+  "HK-072": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Crease and interference rule applied to the specific empty-net play"
+  },
+  "HK-073": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Uniform allocation rules for home and away teams"
+  },
+  "HK-074": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Broken-stick and loose-equipment handling"
+  },
+  "HK-075": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Goaltender puck-freezing rules by rink location"
+  },
+  "HK-076": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Penalty termination when the opposing team scores"
+  },
+  "HK-077": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Shift attribution applied to the specific lineup changes"
+  },
+  "HK-078": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Coach’s challenge limits and penalties"
+  },
+  "HK-079": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Serving a bench minor for too many players"
+  },
+  "HK-080": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Minor-league payroll by league and level"
+  },
+  "HK-081": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Icing rule applied to the described play"
+  },
+  "HK-082": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Interference and crease contact criteria for the described play"
+  },
+  "HK-083": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Delayed offside and tag-up definition"
+  },
+  "HK-084": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Whether a team can decline a penalty"
+  },
+  "HK-085": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Compare illegal substitution with too many players on ice"
+  },
+  "HK-086": {
+    "verdict": "not_demonstrated",
+    "reason": "A complete explanation was not established in the sampled product guidance: Faceoff restart rule when the puck goes directly out"
+  },
+  "HK-087": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Hockey stopping technique"
+  },
+  "HK-088": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Skate fitting for flat feet"
+  },
+  "HK-089": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Sharpening diagnosis and symptoms"
+  },
+  "HK-090": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Player mechanics of kneeling during a shot"
+  },
+  "HK-091": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Goalie opening nomenclature and convention"
+  },
+  "HK-092": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Goalie stick sizing guidance"
+  },
+  "HK-093": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Solo goalie practice drills"
+  },
+  "HK-094": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Manufacturer’s directions for heat-molding specific skates"
+  },
+  "HK-095": {
+    "verdict": "not_demonstrated",
+    "reason": "Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades"
+  },
+  "HK-096": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Equipment handling substances and grip"
+  },
+  "HK-097": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Mechanics and history of stick curvature"
+  },
+  "HK-098": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Puck spin and shooting mechanics"
+  },
+  "HK-099": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Tactical comparison of 3-on-3 and 5-on-5 play"
+  },
+  "HK-100": {
+    "verdict": "outside_scope",
+    "reason": "Outside the current analytics pilot scope: Equipment practices and reasons for taping sticks"
+  }
+}

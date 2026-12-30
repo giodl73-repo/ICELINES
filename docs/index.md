@@ -1,5 +1,9 @@
 # NHL Fantasy Tracker — 2025–26
 
+[Open the hockey workbench](workbench/) to search season stats and explore league leaders.
+Read the [comparison and history guide](guides/05-comps-history.md) for player comparisons.
+Look up calls and scenarios in the [NHL rules guide](guides/08-nhl-rules.md).
+
 Real lineup depth charts for all 32 teams. **Ranking:** pts/gp pace (G+A÷GP×82), goals/gp tiebreaker. Team score = top-4 F × 3 positions + top-6 D.
 
 **Fit:** ★ elite fit · ~ solid · ↑ buried · ↓ overextended

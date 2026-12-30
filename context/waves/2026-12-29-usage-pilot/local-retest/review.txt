@@ -1,0 +1,54 @@
+# Question number | verdict | local site search heading or NHL rule number | reason
+001|partial|Historical comps (with data install)|Historical comparison is explained. Both requested peak seasons and the games cutoff were not verified.
+002|partial|Finding waiver wire pickups|The guide explains category filters and importing a league roster. The replay has no viewer-specific availability data.
+003|not_demonstrated|Compare scoring by strength|The report lacks the two matched opportunity denominators.
+004|answered|How plus/minus is calculated|The guide explains even-strength and shorthanded goal attribution and the power-play exception.
+005|not_demonstrated||No complete goalie accounting answer was verified for both save percentage and goals-against average.
+007|partial|Who comes out of the penalty box after a goal?|The guide explains segment expiration. It does not explain statistical accounting for both segments.
+009|partial|Find goals by period|The local fixture groups all three opening-night games by period. The broader comparison remains unmeasured.
+010|partial|Find three goals on three shots|The date fixture found Raddysh in 12 box scores. The historical count remains open.
+012|partial|Find a skater's plus/minus for one game|The Raddysh example verifies single-game plus/minus. The referenced Ovechkin game remains unverified.
+015|partial|Which period has the most game-winning goals?|The local October 7 sample ties across all three periods. A wider comparison needs eligible game coverage.
+016|partial|Compare scoring by strength|The report shows scoring counts and shot percentage. Goals per minute still require time at strength.
+018|partial|NHL scoring rules and data sources|Official glossary and rulebook links are present. A direct link to statistical recording instructions remains unverified.
+019|answered|Why a goal can have two assists|The guide explains primary and secondary credit and when the scoring sequence is broken.
+020|partial|Find the longest gap between shots on goal|The playoff fixture verifies regulation gaps between recorded shots. The historical maximum remains open.
+021|answered|How frequent is high-sticking?|The report defines the count and denominator and gives a sourced sample, as required by the frozen rubric.
+022|partial|Find natural hat tricks in one period|The date fixture identifies a verified single-period natural hat trick. The historical total remains open.
+023|answered|What PDO says about puck luck|The guide gives the calculation and cautions against interpreting every deviation as luck.
+025|answered|Possession by shot attempts|The guide defines the proxy and denominator.
+026|partial|Compare scoring by strength|The guide distinguishes opportunities from elapsed time but gives no official partial-opportunity accounting.
+027|partial|74|Official on-ice records are linked. A general scoring convention for legal overlap remains unverified.
+032|answered|NHL wild cards and standings tiebreakers|The guide explains the berths and how to identify them in NHL standings.
+037|answered|NHL wild cards and standings tiebreakers|The guide lists the official tiebreaker sequence and head-to-head adjustment.
+042|partial|Follow a game's score after each goal|The report verifies Vegas overcoming a 0–3 deficit. A qualifying 0–5 example remains open.
+054|partial|Compare shots on goal by team|The fixture compares all three winners on one playoff date. The historical minimum remains open.
+055|answered|6|The guide explains captain and alternate privileges and consultation with officials.
+058|answered|76|The guide connects faceoff violations to removal and subsequent penalties.
+059|partial|5|The guide gives the one-goalkeeper limit. The positioning detail requires the rule text.
+060|answered|61|The guide explains how slashing can be called, including without contact.
+061|answered|Find natural hat tricks in one period|The definition requires three consecutive goals by one player.
+062|partial|24|The guide explains the penalty-shot procedure but does not substantiate the reason for the spin-o-rama ban.
+063|answered|79|The guide describes the defensive-zone exception and its start and end conditions.
+064|answered|74|The frozen criterion covers the line-change rule. The original question's broader statistical overlap is qualified rather than inferred.
+065|partial|10|The guide links equipment measurements. It does not give numerical limits or the enforcement procedure in its own text.
+066|not_demonstrated|24|The guide does not resolve whether both the own goal and a subsequent penalty shot can stand in the specified scenario.
+067|answered|What clears a delayed offside?|The guide directly answers the inadvertent deflection while the delayed offside remains active.
+068|answered|59|The guide distinguishes a forceful check delivered with the stick shaft between both hands from ordinary contact.
+069|partial|76|The guide explains faceoff violations but cannot identify the exact signal from the described play.
+070|partial|32|Official duties are covered. The question-specific interference handling is not explained.
+071|partial|53|The guide explains thrown equipment. It does not adjudicate kicking a loose stick.
+072|partial|69|Goalkeeper interference criteria are explained. The guide does not decide the referenced empty-net play.
+073|answered|9|The guide gives the usual home and away jersey allocation and league-approved exceptions.
+074|partial|12|The guide explains equipment correction but does not resolve the broken-stick handling scenario.
+075|partial|63|The guide identifies puck-freezing as a delay-of-game question. The rink-location tests are not explained.
+076|answered|Who comes out of the penalty box after a goal?|The guide answers minor, double-minor, coincidental and queued penalty cases.
+077|partial|74|The guide links shift reports but does not adjudicate each lineup change in the question.
+078|answered|38|The guide explains challenge grounds and escalating penalties for unsuccessful challenges.
+079|answered|17|The guide explains the team bench minor and how a skater serves it.
+081|answered|Can a line change wave off icing?|The guide applies gaining the line and the playable-puck exception to the described play.
+082|partial|69|The guide gives relevant interference criteria but cannot verify the specific contact described.
+083|answered|What clears a delayed offside?|The guide distinguishes skate contact for the tag-up from the puck crossing the line.
+084|answered|Can a team decline an NHL penalty?|The guide answers directly and explains the delayed-call exception.
+085|answered|68|The guide explicitly compares the broader illegal-substitution rule with a too-many-players call.
+086|partial|85|Out-of-bounds restarts are covered in general. The direct-from-faceoff case is not resolved.

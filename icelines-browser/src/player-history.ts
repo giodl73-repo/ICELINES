@@ -1,3 +1,4 @@
+import { seasonLabel } from './season-label.js';
 import { comparisonStats } from './comparison.js';
 import type { PlayerRow } from './types.js';
 
@@ -8,11 +9,6 @@ export interface PlayerHistory {
     source: string; observed_at: string | null; fetched_at: string | null;
     goalie: boolean | null; player: PlayerRow | null;
   }[];
-}
-
-export function historySeasonLabel(season: number, type: string): string {
-  const value = String(season);
-  return `${value.slice(0, 4)}–${value.slice(-2)} · ${type === 'playoff' ? 'Playoffs' : 'Regular season'}`;
 }
 
 // One short projection per already-resident window; never load or sum seasons here.
@@ -29,7 +25,7 @@ export function renderPlayerHistory(history?: PlayerHistory): HTMLElement {
   const list = document.createElement('ol'); list.className = 'history-windows'; list.setAttribute('role', 'list');
   for (const window of history.rows) {
     const item = document.createElement('li'); item.className = 'history-window';
-    const title = document.createElement('h4'); title.textContent = historySeasonLabel(window.season, window.season_type);
+    const title = document.createElement('h4'); title.textContent = seasonLabel(window.season, window.season_type);
     item.append(title);
     if (window.player) {
       const identity = document.createElement('p'); identity.textContent = `${window.player.name} · ${window.player.team} · ${window.player.position}`;

@@ -145,6 +145,44 @@ Output: current PPG, alpha (trust weight), age factor, projected points, confide
 
 ---
 
+## NHL wild cards and standings tiebreakers
+
+The top three teams in each division qualify for the playoffs. In each
+conference, the two highest-ranked teams left after removing those
+division qualifiers take the wild-card spots, even if both are from the
+same division. Open the wild-card view of the league standings to see
+the remaining teams in conference order. The conference's better division
+winner faces the lower wild card. The other division winner faces the
+higher wild card.
+[NHL standings](https://www.nhl.com/standings/) · [NHL playoff format](https://www.nhl.com/info/standings-info/playoff-format)
+
+When teams are tied on regular-season points, the NHL checks these in order:
+
+1. Fewer games played, equivalent to the higher points percentage among tied clubs.
+2. More regulation wins (RW).
+3. More regulation and overtime wins (ROW).
+4. More wins by any method (W).
+5. Better results in games among the tied teams.
+6. Better season goal differential.
+7. More season goals scored.
+
+The head-to-head step excludes the extra home game for an unbalanced
+pair. When more than two teams are tied, compare the percentage of
+available points earned among the tied teams after those exclusions.
+Standings goal totals include the single goal awarded for a shootout win.
+[NHL tiebreaking procedure](https://www.nhl.com/info/standings-info/tie-breaking-procedure)
+
+For a bracket available from your configured data source, use the existing
+IceLines command. With live fetching disabled, the requested bracket must
+already be available locally:
+
+~~~sh
+icelines playoffs
+icelines playoffs --round 4
+~~~
+
+---
+
 ## Scouting reports
 
 Full 8-section reports suitable for trade deadline research:

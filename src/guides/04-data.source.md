@@ -3,6 +3,9 @@
 IceLines uses the NHL public API exclusively for first-party data,
 with optional MoneyPuck integration for advanced metrics.
 
+The [NHL rules guide](08-nhl-rules.md) explains all 87 numbered rules
+in the 2025–26 edition.
+
 ---
 
 ## Data architecture
@@ -54,6 +57,119 @@ Advanced shot metrics computed from play-by-play:
 - `xGF%` — Expected Goals For% at 5v5 (on-ice shot quality share)
 
 These are silo'd — stored separately, optional, gracefully absent when not fetched.
+
+---
+
+## NHL scoring rules and data sources
+
+The NHL [stat glossary](https://www.nhl.com/info/hockey-glossary)
+explains how official stats such as assists, shots on goal and game-winning
+goals are credited. For scorer responsibilities and playing rules, open
+the season-specific official rulebook from [NHL Rules and FAQs](https://www.nhl.com/info/frequently-asked-questions).
+The [NHL video rulebook](https://www.nhl.com/info/video-rulebook) illustrates
+how selected rules are applied. In the IceLines workbench, expand
+**Sources and methodology** after loading a dataset to see the season's
+source and coverage limits.
+
+### Can a team decline an NHL penalty?
+
+No. Under the 2025–26 NHL rules, the referee imposes the penalty.
+If the offending team controls the puck, the referee stops play
+immediately. Otherwise the referee signals a delayed call and stops
+play when that team gains control.
+[NHL Rule 15.1](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=38)
+
+If the non-offending team scores during the delay, the rule determines
+which penalty is served. At equal strength, a single delayed minor is
+washed out. A delayed double minor ordinarily leaves two minutes to
+serve. If the offending team was already short-handed on an eligible
+minor, the goal ends the eligible minor with the least time remaining
+and the newly signaled penalty is assessed.
+[NHL Rules 15.2–15.3](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=38)
+· [NHL Rule 15.4](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=39)
+· [NHL Rule 18.2](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=40)
+
+### Who comes out of the penalty box after a goal?
+
+Under NHL Rule 16.2, check whether the team scored against was
+short-handed and serving a minor or bench minor that was reducing
+its on-ice strength. If both conditions hold, the eligible minor
+segment with the least time remaining expires. A major keeps running,
+and a penalty-shot goal releases nobody. A team playing 4-on-4 on
+coincidental minors is at equal strength.
+[NHL Rule 16.2](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=39)
+· [NHL Rule 24.6](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=52)
+
+| Situation | Result |
+| --- | --- |
+| A 5-on-3 goal while one skater is serving the first half of a double minor and that segment has less time left than the other skater's minor | The first half ends. The second half starts immediately, both skaters stay in the box, and the 5-on-3 continues. |
+| A 5-on-3 goal while a major and an ordinary minor are running | The minor ends and the major continues. |
+| A goal at 4-on-4 before the whistle for a newly signaled single minor | The two coincidental minors continue, and the newly signaled minor is washed out. |
+
+When a third skater takes a penalty while two clocks are running,
+the third clock waits for one of the running penalties to end.
+With three successive minors and continuous play, the first clock's
+expiration starts the third clock while the team stays at three
+skaters. At the next expiration the first skater can return as the
+fourth skater, and at the last expiration the second can return as
+the fifth. The remaining skater waits for a stoppage. The same
+clock-order rule applies to a major, which runs for its full time
+through goals. If a major and minor begin at the same stoppage for
+different skaters on one team, the timekeeper records the minor first.
+[NHL Rule 26](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=53)
+· [NHL Table 12 examples](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=155)
+
+For a game example, Colorado's Brock Nelson took a minor at 19:19
+of the first period on May 24, 2026. Mark Stone scored for Vegas on
+the power play at 0:19 of the second, ending the minor with one
+minute left on the clock.
+[NHL game summary](https://www.nhl.com/scores/htmlreports/20252026/GS030323.HTM)
+
+### What clears a delayed offside?
+
+Under the 2025–26 NHL rules, the linesperson waves off a delayed
+offside when all attackers are clear of the attacking zone at the
+same time, or when the defending team moves the puck out to neutral
+ice. An attacker tagging up from inside the zone can clear by touching
+the blue line with a skate blade. The puck can stay in the attacking
+zone while the attackers tag up. Wait for the linesperson to lower
+their arm before re-entering.
+[NHL Rule 83.3](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=138)
+
+The puck's position and the skater's tag-up have separate tests.
+For entry, the whole puck must cross the attacking edge of the
+blue line. For a tag-up, the rule specifies skate contact with the
+line itself, even while the puck remains inside.
+[NHL Rules 83.1 and 83.3](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=137)
+
+If a defender's clearing pass accidentally hits an attacker still
+inside the zone while delayed offside is active, play stops for
+offside. Rule 83.3 uses contact with the puck, so intent is irrelevant.
+It also calls for a whistle if an attacker goes for a loose puck,
+forces the defending puck carrier deeper into the zone, or is about
+to make physical contact with that carrier during the delay.
+[NHL Rule 83.3](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=138)
+
+### Can a line change wave off icing?
+
+A line change by itself leaves the icing test in place. If a player
+at even strength releases the puck three feet short of the center
+red line, the team has yet to gain the line. The puck on the stick
+must reach the red line. There is no distance allowance for a
+release near the line.
+[NHL Rule 81.1](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=133)
+
+If the puck continues past the far goal line, hybrid icing depends
+on who the linesperson judges would reach it first. If a receiving
+skater could have played it before the goal line, the linesperson
+waves it off. This includes a skater who lets the puck go by during
+a change to avoid a too-many-players call. If fresh defenders can
+only retrieve it beyond the goal line, that playable-puck exception
+does not apply. The goalie's attempt to play it can independently
+wave off icing. After an icing call, the offending team generally
+cannot change before the faceoff.
+[NHL Rules 81.1, 81.3 and 81.4](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=134)
+· [NHL Rule 81.5](https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=135)
 
 ---
 

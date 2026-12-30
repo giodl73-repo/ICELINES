@@ -1,0 +1,250 @@
+{
+  "report": {
+    "baseline": {
+      "by_cohort": {
+        "fantasy-manager": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -50.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "historical-reader": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -50.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "keyboard-reader": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -50.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "newcomer": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -50.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        }
+      },
+      "by_task": {
+        "discover": {
+          "blocked": 0,
+          "detractors": 4,
+          "failed": 4,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "verify": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 4,
+          "passives": 0,
+          "promoters": 4,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        }
+      },
+      "modeled_rating_feedback": [
+        {
+          "assignment": "fantasy-phone-discover",
+          "cohort": "fantasy-manager",
+          "comment": {
+            "drivers": [
+              "discover",
+              "fail"
+            ],
+            "reason": "No initially visible direct workbench link."
+          },
+          "profile": "fantasy-phone",
+          "rating": 5,
+          "task": "discover"
+        },
+        {
+          "assignment": "fantasy-phone-verify",
+          "cohort": "fantasy-manager",
+          "comment": {
+            "drivers": [
+              "verify",
+              "pass"
+            ],
+            "reason": "Points and games match the expected 1988–89 rows."
+          },
+          "profile": "fantasy-phone",
+          "rating": 9,
+          "task": "verify"
+        },
+        {
+          "assignment": "historian-desktop-discover",
+          "cohort": "historical-reader",
+          "comment": {
+            "drivers": [
+              "discover",
+              "fail"
+            ],
+            "reason": "No initially visible direct workbench link."
+          },
+          "profile": "historian-desktop",
+          "rating": 5,
+          "task": "discover"
+        },
+        {
+          "assignment": "historian-desktop-verify",
+          "cohort": "historical-reader",
+          "comment": {
+            "drivers": [
+              "verify",
+              "pass"
+            ],
+            "reason": "Points and games match the expected 1988–89 rows."
+          },
+          "profile": "historian-desktop",
+          "rating": 9,
+          "task": "verify"
+        },
+        {
+          "assignment": "keyboard-desktop-discover",
+          "cohort": "keyboard-reader",
+          "comment": {
+            "drivers": [
+              "discover",
+              "fail"
+            ],
+            "reason": "No initially visible direct workbench link."
+          },
+          "profile": "keyboard-desktop",
+          "rating": 5,
+          "task": "discover"
+        },
+        {
+          "assignment": "keyboard-desktop-verify",
+          "cohort": "keyboard-reader",
+          "comment": {
+            "drivers": [
+              "verify",
+              "pass"
+            ],
+            "reason": "Points and games match the expected 1988–89 rows."
+          },
+          "profile": "keyboard-desktop",
+          "rating": 9,
+          "task": "verify"
+        },
+        {
+          "assignment": "newcomer-phone-discover",
+          "cohort": "newcomer",
+          "comment": {
+            "drivers": [
+              "discover",
+              "fail"
+            ],
+            "reason": "No initially visible direct workbench link."
+          },
+          "profile": "newcomer-phone",
+          "rating": 5,
+          "task": "discover"
+        },
+        {
+          "assignment": "newcomer-phone-verify",
+          "cohort": "newcomer",
+          "comment": {
+            "drivers": [
+              "verify",
+              "pass"
+            ],
+            "reason": "Points and games match the expected 1988–89 rows."
+          },
+          "profile": "newcomer-phone",
+          "rating": 9,
+          "task": "verify"
+        }
+      ],
+      "overall": {
+        "blocked": 0,
+        "detractors": 4,
+        "failed": 4,
+        "model_only": 0,
+        "passed": 4,
+        "passives": 0,
+        "promoters": 4,
+        "ratings_without_comment": 0,
+        "synthetic_nps": 0.0,
+        "synthetic_nps_minus_one": -50.0,
+        "synthetic_nps_plus_one": 0.0,
+        "unrated": 0
+      }
+    },
+    "profiles_by_cohort": {
+      "fantasy-manager": 1,
+      "historical-reader": 1,
+      "keyboard-reader": 1,
+      "newcomer": 1
+    },
+    "rating_model": "Fixed task rubric: 9 for observed pass, 5 for observed failure, no rating for blocked. Ratings and comments are synthetic.",
+    "recommendation": {
+      "question": "How likely are you to recommend this workflow to a fan with the same question?",
+      "target": "sampled ICELINES task"
+    },
+    "recovered": [],
+    "regressed": [],
+    "retest": null,
+    "seed": 42,
+    "unresolved": [
+      "fantasy-phone-discover",
+      "historian-desktop-discover",
+      "keyboard-desktop-discover",
+      "newcomer-phone-discover"
+    ]
+  },
+  "verification": {
+    "baseline_artifacts_verified": 3,
+    "execution": "runner_attested",
+    "plan_matched": true,
+    "retest_artifacts_verified": 0,
+    "study_and_plan_checksums_matched": true
+  }
+}

@@ -1,0 +1,3547 @@
+{
+  "baseline_sha256": "894c9f87a3d58bf3adbe0dd1e1f4b5e4ca52a3deeeba1cd99128ad2a4539675f",
+  "candidate_index_sha256": "d58e28dd3e071903552bc40a6527ce7aca4dfd0b1b86c88bb0244abfd86ac2a9",
+  "search_config": {
+    "lang": [
+      "en"
+    ],
+    "separator": "[\\s\\-–—,:;!?=\\[\\]()\"“”/]+|\\.(?!\\d)|&[lg]t;",
+    "pipeline": [
+      "trimmer",
+      "stopWordFilter"
+    ],
+    "fields": {
+      "title": {
+        "boost": 16
+      },
+      "text": {
+        "boost": 1
+      },
+      "tags": {
+        "boost": 128
+      }
+    }
+  },
+  "chromium": "145.0.7632.6",
+  "counts": {
+    "complete_answers": {
+      "questions": 23,
+      "before_top_five": 7,
+      "after_top_five": 21,
+      "gained": [
+        "HK-004",
+        "HK-019",
+        "HK-023",
+        "HK-037",
+        "HK-058",
+        "HK-060",
+        "HK-063",
+        "HK-064",
+        "HK-067",
+        "HK-073",
+        "HK-078",
+        "HK-079",
+        "HK-083",
+        "HK-084"
+      ],
+      "lost": []
+    },
+    "all_evidence_routes": {
+      "questions": 52,
+      "before_top_five": 10,
+      "after_top_five": 31,
+      "gained": [
+        "HK-004",
+        "HK-007",
+        "HK-009",
+        "HK-010",
+        "HK-015",
+        "HK-016",
+        "HK-019",
+        "HK-023",
+        "HK-037",
+        "HK-058",
+        "HK-060",
+        "HK-063",
+        "HK-064",
+        "HK-067",
+        "HK-069",
+        "HK-073",
+        "HK-075",
+        "HK-078",
+        "HK-079",
+        "HK-083",
+        "HK-084"
+      ],
+      "lost": []
+    }
+  },
+  "workbench_probes": {
+    "390": {
+      "peak-coverage": {
+        "outcome": "fail",
+        "reason": "The catalog omits a required season.",
+        "missing": [
+          "19831984-regular"
+        ]
+      },
+      "source-trace": {
+        "outcome": "pass",
+        "reason": "Source footprint is visible.",
+        "evidence": "Source: repository:20252026. Observed: unknown. Fetched: unknown. Minimum GP: 0. Pace requires 10 GP; values below that are unavailable. Missing: realtime, MoneyPuck, contracts, time on ice reports. Pace is descriptive; historical comparisons are not era adjusted.",
+        "data_state": "In memory · repository:20252026"
+      },
+      "plus-minus": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+      },
+      "goalie-accounting": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+      },
+      "pdo": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+      },
+      "fantasy-categories": {
+        "outcome": "fail",
+        "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist.",
+        "filter": "hits>=100 AND blocks>=100 AND shots>=100",
+        "status": "Season loaded in memory. Save locally to keep it.",
+        "summary": "0 skaters · Minimum GP 0 · Observed unknown · 4 source families unavailable",
+        "headers": [
+          "#",
+          "player",
+          "team",
+          "gp",
+          "g",
+          "a",
+          "pts",
+          "pace / 82"
+        ],
+        "sample_rows": []
+      }
+    },
+    "1440": {
+      "peak-coverage": {
+        "outcome": "fail",
+        "reason": "The catalog omits a required season.",
+        "missing": [
+          "19831984-regular"
+        ]
+      },
+      "source-trace": {
+        "outcome": "pass",
+        "reason": "Source footprint is visible.",
+        "evidence": "Source: repository:20252026. Observed: unknown. Fetched: unknown. Minimum GP: 0. Pace requires 10 GP; values below that are unavailable. Missing: realtime, MoneyPuck, contracts, time on ice reports. Pace is descriptive; historical comparisons are not era adjusted.",
+        "data_state": "In memory · repository:20252026"
+      },
+      "plus-minus": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+      },
+      "goalie-accounting": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+      },
+      "pdo": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+      },
+      "fantasy-categories": {
+        "outcome": "fail",
+        "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist.",
+        "filter": "hits>=100 AND blocks>=100 AND shots>=100",
+        "status": "Season loaded in memory. Save locally to keep it.",
+        "summary": "0 skaters · Minimum GP 0 · Observed unknown · 4 source families unavailable",
+        "headers": [
+          "#",
+          "player",
+          "team",
+          "gp",
+          "g",
+          "a",
+          "pts",
+          "pace / 82"
+        ],
+        "sample_rows": []
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "HK-001",
+      "question": "How did Gretzky and Lemieux compare at their scoring peaks?",
+      "verdict": "partial",
+      "evidence_route": "guides/05-comps-history/#historical-comps-with-data-install",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-goals-by-period",
+            "title": "Find goals by period"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-002",
+      "question": "Which less widely rostered players are reliable sources of hits, blocks, or shots?",
+      "verdict": "partial",
+      "evidence_route": "guides/03-fantasy/#finding-waiver-wire-pickups",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-003",
+      "question": "Which is more likely to result in a goal: a penalty shot or a power play?",
+      "verdict": "not_demonstrated",
+      "evidence_route": "guides/04-data/#compare-scoring-by-strength",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#query-player",
+            "title": "query player"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-004",
+      "question": "In ice hockey, how is plus/minus calculated?",
+      "verdict": "answered",
+      "evidence_route": "guides/01-query/#how-plusminus-is-calculated",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#contract-filters-requires-icelines-fetch-contracts",
+            "title": "Contract filters (requires icelines fetch contracts)"
+          },
+          {
+            "route": "guides/01-query/#sort-metrics",
+            "title": "Sort metrics"
+          },
+          {
+            "route": "guides/01-query/#breakout-leaders",
+            "title": "Breakout leaders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-005",
+      "question": "Are penalty shots counted in goalie's saves percentage and goal against average?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-5-team",
+            "title": "Rule 5 · Team"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+            "title": "Rule 63 · Delaying the game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+            "title": "Rule 69 · Interference on the goalkeeper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-006",
+      "question": "Which player was named the first star in most NHL matches?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "organization-window/",
+            "title": "The Window"
+          },
+          {
+            "route": "organization-window/#build-and-inspect",
+            "title": "Build and inspect"
+          },
+          {
+            "route": "organization-window/#performance-baseline",
+            "title": "Performance baseline"
+          },
+          {
+            "route": "organization-window/#cache-performance-and-release-policy",
+            "title": "Cache, performance, and release policy"
+          },
+          {
+            "route": "organization-window/#custom-frames",
+            "title": "Custom Frames"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-007",
+      "question": "Double Minor Penalty Kill Counts as 1 or 2 Kills?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#era-guide",
+            "title": "Era guide"
+          },
+          {
+            "route": "guides/04-data/#bundled-data",
+            "title": "Bundled data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-008",
+      "question": "Why have the number of power play opportunities steadily decreased since the 2005-2006 NHL season?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          },
+          {
+            "route": "guides/04-data/#historical-seasons",
+            "title": "Historical seasons"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-009",
+      "question": "In which part of ice hockey game most goals are scored?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#find-goals-by-period",
+      "before_rank": null,
+      "after_rank": 5,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#find-goals-by-period",
+            "title": "Find goals by period"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-010",
+      "question": "How many times has an NHL hat trick been scored with only 3 shots?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#find-three-goals-on-three-shots",
+      "before_rank": null,
+      "after_rank": 3,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-011",
+      "question": "Is an NHL defender credited with a block if the puck still enters the goal?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-012",
+      "question": "Ovechkin's +/- in his recent hat trick game",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#find-a-skaters-plusminus-for-one-game",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#follow-a-games-score-after-each-goal",
+            "title": "Follow a game's score after each goal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-013",
+      "question": "Penalty shot/kick conversion rates: Football versus Ice Hockey",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-014",
+      "question": "Fastest power play goal in the history of the NHL",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#follow-a-games-score-after-each-goal",
+            "title": "Follow a game's score after each goal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-015",
+      "question": "In NHL hockey games decided in regulation time, in which period are the most winning goals scored?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#find-goals-by-period",
+            "title": "Find goals by period"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-016",
+      "question": "How much does an NHL power play improve chances of scoring?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#compare-scoring-by-strength",
+      "before_rank": null,
+      "after_rank": 4,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#find-goals-by-period",
+            "title": "Find goals by period"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-017",
+      "question": "What percent of shots on goal hit the crossbar in hockey?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-018",
+      "question": "Does the NHL provide guidelines for collecting stats?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#method-and-authority",
+            "title": "Method and authority"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-66-forfeit-of-game",
+            "title": "Rule 66 · Forfeit of game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-59-cross-checking",
+            "title": "Rule 59 · Cross-checking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-019",
+      "question": "Why does NHL award assists to 2 players?",
+      "verdict": "answered",
+      "evidence_route": "guides/01-query/#why-a-goal-can-have-two-assists",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#examples-gallery",
+            "title": "Examples gallery"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          },
+          {
+            "route": "guides/01-query/#demographic-filters",
+            "title": "Demographic filters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-020",
+      "question": "What is the longest duration a team didn't register a shot on goal in the Stanley Cup Playoffs?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-021",
+      "question": "How frequent is high sticking in Ice Hockey?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#how-frequent-is-high-sticking",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#era-guide",
+            "title": "Era guide"
+          },
+          {
+            "route": "guides/04-data/#refresh-cadence",
+            "title": "Refresh cadence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-022",
+      "question": "How many NHL natural hat tricks in a single period have been scored?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#find-goals-by-period",
+            "title": "Find goals by period"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-023",
+      "question": "Why is the PDO hockey statistic said to measure luck?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#what-pdo-says-about-puck-luck",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-pdo-says-about-puck-luck",
+            "title": "What PDO says about puck luck"
+          },
+          {
+            "route": "guides/04-data/#how-possession-and-pdo-are-calculated",
+            "title": "How possession and PDO are calculated"
+          },
+          {
+            "route": "guides/04-data/#nhl-stats-fetch-stats",
+            "title": "NHL stats (fetch stats)"
+          },
+          {
+            "route": "guides/04-data/#data-architecture",
+            "title": "Data architecture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-024",
+      "question": "Reason for skates sputtering along ice instead of stopping?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-025",
+      "question": "How is the team possession stat calculated in ice hockey?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#possession-by-shot-attempts",
+      "before_rank": 4,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#how-possession-and-pdo-are-calculated",
+            "title": "How possession and PDO are calculated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-026",
+      "question": "How are shorter power-plays counted in power play percentage?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#compare-scoring-by-strength",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "organization-window/",
+            "title": "The Window"
+          },
+          {
+            "route": "organization-window/#build-and-inspect",
+            "title": "Build and inspect"
+          },
+          {
+            "route": "organization-window/#performance-baseline",
+            "title": "Performance baseline"
+          },
+          {
+            "route": "organization-window/#compatibility-and-migration",
+            "title": "Compatibility and migration"
+          },
+          {
+            "route": "organization-window/#cache-performance-and-release-policy",
+            "title": "Cache, performance, and release policy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-027",
+      "question": "For a goal while there's a change of players, who gets the +1/-1?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": []
+      }
+    },
+    {
+      "id": "HK-028",
+      "question": "What decides if a faceoff is Won or Lost?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-029",
+      "question": "Has the practice of retiring numbers ever become a problem?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#data-architecture",
+            "title": "Data architecture"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-030",
+      "question": "Do traded players get their names on the Stanley Cup if previous team wins?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#find-a-skaters-plusminus-for-one-game",
+            "title": "Find a skater's plus/minus for one game"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-031",
+      "question": "Which athletes were the first to break the color barriers in hockey?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-9-uniforms",
+            "title": "Rule 9 · Uniforms"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-032",
+      "question": "What are wild card standings in NHL?",
+      "verdict": "answered",
+      "evidence_route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/05-comps-history/",
+            "title": "Contract Comps and Historical Research"
+          },
+          {
+            "route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+            "title": "NHL wild cards and standings tiebreakers"
+          },
+          {
+            "route": "guides/05-comps-history/#historical-comps-with-data-install",
+            "title": "Historical comps (with data install)"
+          },
+          {
+            "route": "guides/05-comps-history/#scouting-reports",
+            "title": "Scouting reports"
+          },
+          {
+            "route": "guides/05-comps-history/#career-arc-analysis",
+            "title": "Career arc analysis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-033",
+      "question": "Do Stanley Cup Champions get a replica of the cup?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-034",
+      "question": "Did ice-hockey players actually not wear helmets until the 1970s-1980s?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#moneypuck-fetch-money-puck",
+            "title": "MoneyPuck (fetch money-puck)"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-035",
+      "question": "What was the first team to use the 1-3-1 Forecheck",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "",
+            "title": "NHL Fantasy Tracker — 2025–26"
+          },
+          {
+            "route": "organization-window/",
+            "title": "The Window"
+          },
+          {
+            "route": "organization-window/#build-and-inspect",
+            "title": "Build and inspect"
+          },
+          {
+            "route": "organization-window/#custom-frames",
+            "title": "Custom Frames"
+          },
+          {
+            "route": "organization-window/#contracts",
+            "title": "Contracts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-036",
+      "question": "Has a college team ever played against a professional team?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-037",
+      "question": "What is tie-breaking procedure in NHL (regular season)?",
+      "verdict": "answered",
+      "evidence_route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/05-comps-history/",
+            "title": "Contract Comps and Historical Research"
+          },
+          {
+            "route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+            "title": "NHL wild cards and standings tiebreakers"
+          },
+          {
+            "route": "guides/05-comps-history/#historical-comps-with-data-install",
+            "title": "Historical comps (with data install)"
+          },
+          {
+            "route": "guides/05-comps-history/#multi-season-research",
+            "title": "Multi-season research"
+          },
+          {
+            "route": "guides/05-comps-history/#career-arc-analysis",
+            "title": "Career arc analysis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-038",
+      "question": "When did cross-checking become illegal in the NHL?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-59-cross-checking",
+            "title": "Rule 59 · Cross-checking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-68-illegal-substitution",
+            "title": "Rule 68 · Illegal substitution"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-43-checking-from-behind",
+            "title": "Rule 43 · Checking from behind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-039",
+      "question": "Vegas NHL team and trades",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          },
+          {
+            "route": "guides/04-data/#nhl-bios-fetch-stats",
+            "title": "NHL bios (fetch stats)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-040",
+      "question": "How many times have the Stanley Cup Finals featured two Canadian teams?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-5-team",
+            "title": "Rule 5 · Team"
+          },
+          {
+            "route": "guides/08-nhl-rules/#teams",
+            "title": "Teams"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-041",
+      "question": "NHL Playoff Clean Sweep",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/06-tui/",
+            "title": "The Interactive TUI"
+          },
+          {
+            "route": "guides/06-tui/#playoffs-tab",
+            "title": "Playoffs tab"
+          },
+          {
+            "route": "guides/06-tui/#scores-tab",
+            "title": "Scores tab"
+          },
+          {
+            "route": "guides/06-tui/#classic-tabs",
+            "title": "Classic tabs"
+          },
+          {
+            "route": "guides/06-tui/#search-team-or-matchup",
+            "title": "Search: team or matchup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-042",
+      "question": "Has any NHL team ever won a game after being down 0-5?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#follow-a-games-score-after-each-goal",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-043",
+      "question": "How many times has a 4 game sweep occurred during the Stanley Cup finals?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": []
+      }
+    },
+    {
+      "id": "HK-044",
+      "question": "Stanley Cup Finals matchup where both finalists needed 7 games in conference finals",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "organization-window/",
+            "title": "The Window"
+          },
+          {
+            "route": "organization-window/#build-and-inspect",
+            "title": "Build and inspect"
+          },
+          {
+            "route": "organization-window/#performance-baseline",
+            "title": "Performance baseline"
+          },
+          {
+            "route": "organization-window/#compatibility-and-migration",
+            "title": "Compatibility and migration"
+          },
+          {
+            "route": "organization-window/#cache-performance-and-release-policy",
+            "title": "Cache, performance, and release policy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-045",
+      "question": "Why will the Knights not have any of their players picked by the Kraken?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-046",
+      "question": "How many times Olympics gold medal winner goalies faced in the NHL playoffs?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#nhl-stats-fetch-stats",
+            "title": "NHL stats (fetch stats)"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-047",
+      "question": "Is Tom Glavine the only hockey player who was drafted by the NHL, but went on to play another professional sport?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "teams/NYI/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/NYI/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/WSH/",
+            "title": "WSH — Washington Capitals"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-048",
+      "question": "How many times in NHL history has a team *almost* come back from a 3-0 deficit in a playoff series?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-049",
+      "question": "Who was the youngest player to play in an NHL game?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#follow-a-games-score-after-each-goal",
+            "title": "Follow a game's score after each goal"
+          },
+          {
+            "route": "guides/04-data/#data-architecture",
+            "title": "Data architecture"
+          },
+          {
+            "route": "guides/04-data/#nhl-stats-fetch-stats",
+            "title": "NHL stats (fetch stats)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-050",
+      "question": "Have the top two teams in the NHL ever met in the Stanley Cup Finals?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "organization-window/",
+            "title": "The Window"
+          },
+          {
+            "route": "organization-window/#build-and-inspect",
+            "title": "Build and inspect"
+          },
+          {
+            "route": "organization-window/#custom-frames",
+            "title": "Custom Frames"
+          },
+          {
+            "route": "organization-window/#performance-baseline",
+            "title": "Performance baseline"
+          },
+          {
+            "route": "organization-window/#compatibility-and-migration",
+            "title": "Compatibility and migration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-051",
+      "question": "Does the 2-2-1-1-1 format get used in 7-game series anymore?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#era-guide",
+            "title": "Era guide"
+          },
+          {
+            "route": "guides/04-data/#follow-a-games-score-after-each-goal",
+            "title": "Follow a game's score after each goal"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-052",
+      "question": "How many times has an NHL player scored in every game of a playoff series?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#follow-a-games-score-after-each-goal",
+            "title": "Follow a game's score after each goal"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-053",
+      "question": "Bare minimum criteria to have name engraved on the Stanley cup",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/",
+            "title": "Fantasy Today v2 consumer contract"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/#boundary",
+            "title": "Boundary"
+          },
+          {
+            "route": "show/analyst-brief/",
+            "title": "Analyst brief — IceLines"
+          },
+          {
+            "route": "show/analyst-brief/#bad-first-questions-wrong-tool",
+            "title": "Bad first questions (wrong tool)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-054",
+      "question": "What is the fewest number of shots for a winning team in a Stanley Cup Playoffs game?",
+      "verdict": "partial",
+      "evidence_route": "guides/04-data/#compare-shots-on-goal-by-team",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-055",
+      "question": "Roles of Captains in Ice-Hockey",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#moneypuck-fetch-money-puck",
+            "title": "MoneyPuck (fetch money-puck)"
+          },
+          {
+            "route": "guides/04-data/#refresh-cadence",
+            "title": "Refresh cadence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-056",
+      "question": "Why does Ice Hockey have 3 periods?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#find-a-skaters-plusminus-for-one-game",
+            "title": "Find a skater's plus/minus for one game"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-057",
+      "question": "What happens when a member of the away team scores a hat trick in NHL?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-058",
+      "question": "Why do ice hockey players get thrown out of the face off circle?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-76-faceoffs",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-76-faceoffs",
+            "title": "Rule 76 · Faceoffs"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+            "title": "Rule 85 · Puck out of bounds"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-83-offside",
+            "title": "Rule 83 · Offside"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-059",
+      "question": "Is there a rule preventing two goaltenders at once on ice for the same team during NHL game?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-5-team",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#contract-filters-requires-icelines-fetch-contracts",
+            "title": "Contract filters (requires icelines fetch contracts)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-060",
+      "question": "How is the slashing rule enforced in hockey?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-61-slashing",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-61-slashing",
+            "title": "Rule 61 · Slashing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-061",
+      "question": "What is meant by a natural hat trick in hockey?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#whats-in-each-data-source",
+            "title": "What's in each data source"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-062",
+      "question": "Why did the NHL ban the spin-o-rama?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-24-penalty-shot",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "",
+            "title": "NHL Fantasy Tracker — 2025–26"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#usage",
+            "title": "Usage"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-063",
+      "question": "What determines if a hand pass is legal in the NHL?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-79-hand-pass",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-79-hand-pass",
+            "title": "Rule 79 · Hand pass"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+            "title": "Rule 6 · Captain and alternate captains"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-40-physical-abuse-of-officials",
+            "title": "Rule 40 · Physical abuse of officials"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-33-in-arena-scorer",
+            "title": "Rule 33 · In-arena scorer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-064",
+      "question": "On-the-fly changes in ice hockey",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-065",
+      "question": "Illegal Stick Rule In NHL",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-10-sticks",
+      "before_rank": 3,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-68-illegal-substitution",
+            "title": "Rule 68 · Illegal substitution"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-60-high-sticking",
+            "title": "Rule 60 · High-sticking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-066",
+      "question": "What happens if an own-goal is scored during a delayed penalty shot (ice hockey)?",
+      "verdict": "not_demonstrated",
+      "evidence_route": "guides/08-nhl-rules/#rule-24-penalty-shot",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-5-team",
+            "title": "Rule 5 · Team"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+            "title": "Rule 63 · Delaying the game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+            "title": "Rule 6 · Captain and alternate captains"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-067",
+      "question": "Is offside called when a defender plays the puck into an attacker from a delayed offside?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#what-clears-a-delayed-offside",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#what-pdo-says-about-puck-luck",
+            "title": "What PDO says about puck luck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-068",
+      "question": "Cross-checking vs. Pushing in Ice Hockey",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-59-cross-checking",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-59-cross-checking",
+            "title": "Rule 59 · Cross-checking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-43-checking-from-behind",
+            "title": "Rule 43 · Checking from behind"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-069",
+      "question": "Linesman puts finger in the air after deking a face off",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-76-faceoffs",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-76-faceoffs",
+            "title": "Rule 76 · Faceoffs"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+            "title": "Rule 6 · Captain and alternate captains"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+            "title": "Rule 85 · Puck out of bounds"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-40-physical-abuse-of-officials",
+            "title": "Rule 40 · Physical abuse of officials"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-070",
+      "question": "Consequences if linesman interferes with play?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-32-linespersons",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-071",
+      "question": "Can you kick a stick in NHL?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-53-throwing-equipment",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#breakout-leaders",
+            "title": "Breakout leaders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-072",
+      "question": "Empty net, attacker in the crease: should a goal be allowed or disallowed?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-073",
+      "question": "How is it decided in hockey which team wears white or colored jersey?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-9-uniforms",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-9-uniforms",
+            "title": "Rule 9 · Uniforms"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-074",
+      "question": "Whats the rule with broken stick / Object in play for ice hockey?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-12-illegal-equipment",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-075",
+      "question": "How far out of the net can a goalie freeze the puck in the NHL?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+            "title": "Rule 63 · Delaying the game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+            "title": "Rule 85 · Puck out of bounds"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+            "title": "Rule 6 · Captain and alternate captains"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-76-faceoffs",
+            "title": "Rule 76 · Faceoffs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-076",
+      "question": "Who comes out of the penalty box after goal?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-077",
+      "question": "Which of these situations is a new shift?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#data-architecture",
+            "title": "Data architecture"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-078",
+      "question": "Are you allowed unlimited challenges in a hockey game?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-38-coachs-challenge",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-38-coachs-challenge",
+            "title": "Rule 38 · Coach’s challenge"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+            "title": "Rule 6 · Captain and alternate captains"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-33-in-arena-scorer",
+            "title": "Rule 33 · In-arena scorer"
+          },
+          {
+            "route": "guides/08-nhl-rules/#playing-area",
+            "title": "Playing area"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-079",
+      "question": "Why does a player have to serve a Too Many Men on the Ice penalty?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+            "title": "Rule 6 · Captain and alternate captains"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-33-in-arena-scorer",
+            "title": "Rule 33 · In-arena scorer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-080",
+      "question": "Do minor league hockey teams pay their players?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#era-guide",
+            "title": "Era guide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-081",
+      "question": "Is this a subtlety in the icing rule?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#can-a-line-change-wave-off-icing",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#breakout-leaders",
+            "title": "Breakout leaders"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-082",
+      "question": "Why might a defenceman not be penalised for interference, if they knock down or push opponents who are in or near the crease?",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-083",
+      "question": "Hockey offsides: reconciling the definition of the zone with the tagging up rule",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#what-clears-a-delayed-offside",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-084",
+      "question": "Can a penalty be declined in the NHL?",
+      "verdict": "answered",
+      "evidence_route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+      "before_rank": null,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-085",
+      "question": "What is the difference between illegal substitution and too many men on ice in the NHL?",
+      "verdict": "answered",
+      "evidence_route": "guides/08-nhl-rules/#rule-68-illegal-substitution",
+      "before_rank": 4,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-68-illegal-substitution",
+            "title": "Rule 68 · Illegal substitution"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-086",
+      "question": "Puck going out of bounds 'directly' off faceoff",
+      "verdict": "partial",
+      "evidence_route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+      "before_rank": 2,
+      "after_rank": 2,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+            "title": "Rule 85 · Puck out of bounds"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-76-faceoffs",
+            "title": "Rule 76 · Faceoffs"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+            "title": "Rule 63 · Delaying the game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-83-offside",
+            "title": "Rule 83 · Offside"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-087",
+      "question": "How do you correctly learn how to hockey stop",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#data-architecture",
+            "title": "Data architecture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-088",
+      "question": "Ice Hockey Skates for People With Flat Feet",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#moneypuck-fetch-money-puck",
+            "title": "MoneyPuck (fetch money-puck)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-089",
+      "question": "Tell-tale signs for dull skates",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-66-forfeit-of-game",
+            "title": "Rule 66 · Forfeit of game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-59-cross-checking",
+            "title": "Rule 59 · Cross-checking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-73-refusing-to-start-play",
+            "title": "Rule 73 · Refusing to start play"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-090",
+      "question": "Why do some hockey players kneel as they take a shot?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-091",
+      "question": "Consensus on the goalie 'hole' numbering in Hockey?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+            "title": "Rule 63 · Delaying the game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-5-team",
+            "title": "Rule 5 · Team"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-092",
+      "question": "Determining Goalie Stick Length",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          },
+          {
+            "route": "guides/04-data/#bundled-data",
+            "title": "Bundled data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-093",
+      "question": "Solo goalie drills",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+            "title": "Rule 63 · Delaying the game"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-5-team",
+            "title": "Rule 5 · Team"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#goalies",
+            "title": "Goalies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-094",
+      "question": "How do I bake my Bauer skates?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-095",
+      "question": "Are hockey players faster today than 30 to 50 years ago?",
+      "verdict": "not_demonstrated",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/",
+            "title": "Fantasy Today v2 consumer contract"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/#boundary",
+            "title": "Boundary"
+          },
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-096",
+      "question": "Do Hockey Players Use Pine Tar or Another Tacky Substance?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#refresh-cadence",
+            "title": "Refresh cadence"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-097",
+      "question": "Reason behind curved hockey stick?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-098",
+      "question": "Spin in Ice Hockey Shots?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+            "title": "Find the longest gap between shots on goal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-099",
+      "question": "How does a ice-hockey team's strategy differ playing 3-on-3 rather than 5-on-5?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/01-query/",
+            "title": "The Query Engine"
+          },
+          {
+            "route": "guides/01-query/#why-a-goal-can-have-two-assists",
+            "title": "Why a goal can have two assists"
+          },
+          {
+            "route": "guides/01-query/#how-plusminus-is-calculated",
+            "title": "How plus/minus is calculated"
+          },
+          {
+            "route": "guides/01-query/#multi-season-aggregation",
+            "title": "Multi-season aggregation"
+          },
+          {
+            "route": "guides/01-query/#similarity-search",
+            "title": "Similarity search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HK-100",
+      "question": "Why do ice hockey players tape their sticks?",
+      "verdict": "outside_scope",
+      "evidence_route": null,
+      "before_rank": null,
+      "after_rank": null,
+      "after_search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#era-guide",
+            "title": "Era guide"
+          }
+        ]
+      }
+    }
+  ],
+  "rendered_rule_cases": {
+    "HK-065": {
+      "route": "guides/08-nhl-rules/#rule-10-sticks",
+      "official_source": "https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=27"
+    },
+    "HK-075": {
+      "route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+      "official_source": "https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=105"
+    },
+    "HK-086": {
+      "route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+      "official_source": "https://media.nhl.com/site/asset/public/ext/2025-26/2025-26Rules.pdf#page=143"
+    }
+  },
+  "controls": {
+    "team": {
+      "query": "Boston Bruins",
+      "expected": "teams/BOS/",
+      "observed": [
+        {
+          "route": "teams/BOS/",
+          "title": "BOS — Boston Bruins"
+        },
+        {
+          "route": "",
+          "title": "NHL Fantasy Tracker — 2025–26"
+        },
+        {
+          "route": "organization-window/",
+          "title": "The Window"
+        },
+        {
+          "route": "organization-window/#build-and-inspect",
+          "title": "Build and inspect"
+        }
+      ]
+    },
+    "rules": {
+      "query": "hand passes",
+      "expected": "guides/08-nhl-rules/#rule-79-hand-pass",
+      "observed": [
+        {
+          "route": "guides/08-nhl-rules/",
+          "title": "NHL rules explained"
+        },
+        {
+          "route": "guides/08-nhl-rules/#rule-79-hand-pass",
+          "title": "Rule 79 · Hand pass"
+        },
+        {
+          "route": "guides/08-nhl-rules/#rule-67-handling-the-puck",
+          "title": "Rule 67 · Handling the puck"
+        },
+        {
+          "route": "guides/08-nhl-rules/#rule-21-match-penalties",
+          "title": "Rule 21 · Match penalties"
+        },
+        {
+          "route": "guides/08-nhl-rules/#rule-54-holding",
+          "title": "Rule 54 · Holding"
+        }
+      ]
+    },
+    "metric": {
+      "query": "hockey possession corsi",
+      "expected": "guides/04-data/#possession-by-shot-attempts",
+      "observed": [
+        {
+          "route": "guides/04-data/",
+          "title": "Data Sources and History"
+        },
+        {
+          "route": "guides/04-data/#possession-by-shot-attempts",
+          "title": "Possession by shot attempts"
+        },
+        {
+          "route": "guides/04-data/#how-possession-and-pdo-are-calculated",
+          "title": "How possession and PDO are calculated"
+        },
+        {
+          "route": "guides/04-data/#era-guide",
+          "title": "Era guide"
+        },
+        {
+          "route": "guides/04-data/#data-architecture",
+          "title": "Data architecture"
+        }
+      ]
+    },
+    "technical": {
+      "query": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001",
+      "expected": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+      "observed": [
+        {
+          "route": "vtrace/VERIFICATION/",
+          "title": "Verification Plan"
+        },
+        {
+          "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+          "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+        },
+        {
+          "route": "vtrace/VERIFICATION/#ver-browser-native-owner-components-001-destructive-requested-heap-attribution",
+          "title": "VER-BROWSER-NATIVE-OWNER-COMPONENTS-001: Destructive requested-heap attribution"
+        },
+        {
+          "route": "vtrace/VERIFICATION/#ver-browser-transient-process-metadata-001-enriched-os-diagnostic-identities",
+          "title": "VER-BROWSER-TRANSIENT-PROCESS-METADATA-001: Enriched OS diagnostic identities"
+        },
+        {
+          "route": "vtrace/VERIFICATION/#ver-browser-sparse-001-opt-in-prepared-season-ownership",
+          "title": "VER-BROWSER-SPARSE-001: Opt-in prepared-season ownership"
+        }
+      ]
+    }
+  }
+}

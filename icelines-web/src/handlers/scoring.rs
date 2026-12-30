@@ -40,7 +40,17 @@ struct ScoringReportPage {
     situation_summaries: Vec<ScoringSplitTemplateRow>,
     top_shooters: Vec<ScoringShooterTemplateRow>,
     events: Vec<ScoringEventTemplateRow>,
+    is_game_report: bool,
+    shot_gaps: Vec<ShotGapTemplateRow>,
     load_form: Option<ScoringLoadForm>,
+}
+
+#[derive(Debug, Clone)]
+struct ShotGapTemplateRow {
+    team: String,
+    start: String,
+    end: String,
+    duration: String,
 }
 
 #[derive(Debug, Clone)]
@@ -73,6 +83,10 @@ struct TonightIntelPage {
     source_authority: String,
     games_loaded: usize,
     events_loaded: usize,
+    high_sticking: Option<String>,
+    regulation_winners: Option<icelines_core::view_model::RegulationWinningGoalSummary>,
+    natural_hat_tricks: Option<icelines_core::view_model::NaturalHatTrickSummary>,
+    three_shot_hat_tricks: Option<icelines_core::view_model::ThreeShotHatTrickSummary>,
     summary: ScoringSummaryTemplateRow,
     favorite_teams: Vec<TonightTeamIntelRow>,
     favorite_players: Vec<TonightPlayerIntelRow>,
@@ -165,6 +179,7 @@ struct ScoringEventTemplateRow {
     time: String,
     kind: String,
     team: String,
+    goal_score: String,
     situation_code: String,
     skater_state: String,
     owner_strength_state: String,
@@ -672,6 +687,20 @@ fn game_scoring_page(view: &GameScoringReportView) -> ScoringReportPage {
         situation_summaries: split_rows(&view.situation_summaries),
         top_shooters: shooter_rows(&view.top_shooters),
         events: event_rows(&view.events),
+        is_game_report: true,
+        shot_gaps: view
+            .regulation_shot_gaps
+            .iter()
+            .map(|gap| {
+                let clock = |seconds| format!("{:02}:{:02}", seconds / 60, seconds % 60);
+                ShotGapTemplateRow {
+                    team: gap.team.clone(),
+                    start: clock(gap.from_elapsed_seconds),
+                    end: clock(gap.to_elapsed_seconds),
+                    duration: clock(gap.to_elapsed_seconds - gap.from_elapsed_seconds),
+                }
+            })
+            .collect(),
         load_form: None,
     }
 }
@@ -702,6 +731,8 @@ fn team_scoring_page(
         situation_summaries: split_rows(&view.situation_summaries),
         top_shooters: shooter_rows(&view.top_shooters),
         events: event_rows(&view.events),
+        is_game_report: false,
+        shot_gaps: Vec::new(),
         load_form: Some(ScoringLoadForm {
             season: season.0.to_string(),
             season_type: season_type.label().to_string(),
@@ -737,6 +768,8 @@ fn player_scoring_page(
         situation_summaries: split_rows(&view.situation_summaries),
         top_shooters: Vec::new(),
         events: event_rows(&view.events),
+        is_game_report: false,
+        shot_gaps: Vec::new(),
         load_form: None,
     }
 }
@@ -811,6 +844,27 @@ fn tonight_intel_page(view: &icelines_core::TonightScoringIntelView) -> TonightI
         source_authority: scoring_source_authority(&view.context.source_state).label,
         games_loaded: view.games_loaded,
         events_loaded: view.events_loaded,
+        high_sticking: view
+            .high_sticking
+            .as_ref()
+            .filter(|row| row.completed_games > 0)
+            .map(|row| {
+                format!(
+                    "{} {} across {} completed cached {} ({:.2} per game)",
+                    row.calls,
+                    if row.calls == 1 { "call" } else { "calls" },
+                    row.completed_games,
+                    if row.completed_games == 1 {
+                        "game"
+                    } else {
+                        "games"
+                    },
+                    row.calls as f64 / row.completed_games as f64
+                )
+            }),
+        three_shot_hat_tricks: view.three_shot_hat_tricks.clone(),
+        regulation_winners: view.regulation_winners.clone(),
+        natural_hat_tricks: view.natural_hat_tricks.clone(),
         summary: summary_row(view.summary),
         favorite_teams: view
             .favorite_teams
@@ -1101,6 +1155,7 @@ fn split_rows(rows: &[ScoringSplitSummary]) -> Vec<ScoringSplitTemplateRow> {
                     icelines_core::StrengthState::EvenStrength => "even-strength",
                     icelines_core::StrengthState::PowerPlay => "power-play",
                     icelines_core::StrengthState::PenaltyKill => "penalty-kill",
+                    icelines_core::StrengthState::EmptyNet => "empty-net",
                 })
                 .unwrap_or("")
                 .to_string(),
@@ -1131,6 +1186,10 @@ fn event_row(event: &ScoringEventInput) -> ScoringEventTemplateRow {
         },
         time: event.time_in_period.clone(),
         kind: kind_label(event.kind).to_string(),
+        goal_score: match (event.kind, event.away_score, event.home_score) {
+            (ShotEventKind::Goal, Some(away), Some(home)) => format!("{away}–{home}"),
+            _ => "—".to_string(),
+        },
         team: event
             .event_owner_team_abbrev
             .clone()
@@ -1143,6 +1202,7 @@ fn event_row(event: &ScoringEventInput) -> ScoringEventTemplateRow {
                 icelines_core::StrengthState::EvenStrength => "even-strength",
                 icelines_core::StrengthState::PowerPlay => "power-play",
                 icelines_core::StrengthState::PenaltyKill => "penalty-kill",
+                icelines_core::StrengthState::EmptyNet => "empty-net",
             })
             .unwrap_or("")
             .to_string(),
@@ -1207,6 +1267,8 @@ fn scoring_source_authority(states: &[SourceState]) -> ScoringSourceAuthority {
     ];
     let limitations = vec![
         "does_not_include_shift_time",
+        "does_not_include_strength_state_time",
+        "does_not_include_power_play_opportunities",
         "does_not_include_expected_goals",
         "does_not_include_live_fetch_status",
         "does_not_include_uncached_games",

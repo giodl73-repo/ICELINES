@@ -12,3 +12,6 @@ examples/icecast-*-season*.json text eol=lf
 # Preserve exact bytes of historical Windows verifier failures as raw artifacts.
 # Their decoded UTF-8 JSON counterparts provide the reviewable text.
 *.raw.cp1252 -text -diff
+
+# USAGE receipts authenticate the exact bytes of the pilot evidence.
+context/waves/2026-12-29-usage-pilot/** -text whitespace=cr-at-eol

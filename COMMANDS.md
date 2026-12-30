@@ -778,8 +778,10 @@ Situation splits render event-owner strength labels such as
 `even strength 5v5 (1551)`, `power play 5v4 (1541)`, and
 `penalty kill 4v5 (1451)`, preserving the raw NHL `situationCode` for
 auditability while making the first strength-state read surface human-readable.
-The same reports also include aggregate By strength rows for even-strength,
-power-play, and penalty-kill totals across raw NHL situation codes.
+The same reports also include aggregate Scoring by strength rows across raw
+NHL situation codes. A goalie absence is reported under Empty net. The code
+does not establish whether the team was also on a power play or penalty kill.
+The API retains the raw code and skater counts with the `empty-net` state.
 JSON scoring split rows also expose structured `situation_code`, `skater_state`,
 and `owner_strength_state` fields for downstream consumers.
 Scoring JSON `meta.source_authority` and the HTML report banner identify the
@@ -791,7 +793,8 @@ covered, partial, stale, or unavailable authority status.
 metric family covered by that authority: goals, shots on goal, attempts,
 unblocked attempts, missed shots, blocked shots, shot percentage, and strength
 state. `source_authority.limitations` lists major non-covered domains,
-including shift time, expected goals, live fetch status, and uncached games.
+including shift time, time at each strength, power-play opportunities, expected
+goals, live fetch status, and uncached games.
 Tonight Intel uses the same source authority contract because it is built from
 the same cached play-by-play scoring-event inputs.
 

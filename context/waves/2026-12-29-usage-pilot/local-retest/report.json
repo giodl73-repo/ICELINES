@@ -1,0 +1,4162 @@
+{
+  "report": {
+    "baseline": {
+      "by_cohort": {
+        "equipment_and_play": {
+          "blocked": 13,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 14
+        },
+        "fantasy": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "history_and_league": {
+          "blocked": 12,
+          "detractors": 0,
+          "failed": 14,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 26
+        },
+        "rules_and_officiating": {
+          "blocked": 3,
+          "detractors": 0,
+          "failed": 29,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 32
+        },
+        "stats": {
+          "blocked": 2,
+          "detractors": 0,
+          "failed": 25,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 27
+        }
+      },
+      "by_task": {
+        "HK-001": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-002": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-003": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-004": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-005": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-006": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-007": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-008": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-009": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-010": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-011": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-012": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-013": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-014": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-015": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-016": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-017": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-018": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-019": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-020": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-021": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-022": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-023": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-024": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-025": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-026": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-027": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-028": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-029": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-030": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-031": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-032": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-033": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-034": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-035": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-036": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-037": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-038": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-039": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-040": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-041": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-042": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-043": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-044": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-045": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-046": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-047": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-048": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-049": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-050": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-051": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-052": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-053": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-054": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-055": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-056": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-057": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-058": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-059": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-060": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-061": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-062": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-063": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-064": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-065": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-066": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-067": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-068": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-069": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-070": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-071": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-072": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-073": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-074": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-075": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-076": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-077": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-078": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-079": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-080": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-081": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-082": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-083": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-084": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-085": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-086": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-087": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-088": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-089": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-090": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-091": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-092": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-093": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-094": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-095": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-096": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-097": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-098": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-099": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-100": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        }
+      },
+      "modeled_rating_feedback": [],
+      "overall": {
+        "blocked": 30,
+        "detractors": 0,
+        "failed": 70,
+        "model_only": 0,
+        "passed": 0,
+        "passives": 0,
+        "promoters": 0,
+        "ratings_without_comment": 0,
+        "synthetic_nps": null,
+        "synthetic_nps_minus_one": null,
+        "synthetic_nps_plus_one": null,
+        "unrated": 100
+      }
+    },
+    "profiles_by_cohort": {
+      "equipment_and_play": 1,
+      "fantasy": 1,
+      "history_and_league": 1,
+      "rules_and_officiating": 1,
+      "stats": 1
+    },
+    "rating_model": "Synthetic diagnostic ratings: 9 for a complete answer in the top five, 8 for a complete answer reached with a known route, 7 for a partial answer, 4 for an in-scope answer not demonstrated, and unrated outside scope.",
+    "recommendation": {
+      "question": "Would you recommend this workflow to someone asking the same question?",
+      "target": "local IceLines question workflow"
+    },
+    "recovered": [
+      "HK-004",
+      "HK-019",
+      "HK-021",
+      "HK-023",
+      "HK-025",
+      "HK-032",
+      "HK-037",
+      "HK-055",
+      "HK-058",
+      "HK-060",
+      "HK-061",
+      "HK-063",
+      "HK-064",
+      "HK-067",
+      "HK-068",
+      "HK-073",
+      "HK-076",
+      "HK-078",
+      "HK-079",
+      "HK-081",
+      "HK-083",
+      "HK-084",
+      "HK-085"
+    ],
+    "regressed": [],
+    "retest": {
+      "by_cohort": {
+        "equipment_and_play": {
+          "blocked": 13,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 13
+        },
+        "fantasy": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "history_and_league": {
+          "blocked": 12,
+          "detractors": 10,
+          "failed": 12,
+          "model_only": 0,
+          "passed": 2,
+          "passives": 3,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -64.28571428571429,
+          "synthetic_nps_minus_one": -85.71428571428571,
+          "synthetic_nps_plus_one": -57.142857142857146,
+          "unrated": 12
+        },
+        "rules_and_officiating": {
+          "blocked": 3,
+          "detractors": 1,
+          "failed": 13,
+          "model_only": 0,
+          "passed": 16,
+          "passives": 24,
+          "promoters": 4,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 10.344827586206897,
+          "synthetic_nps_minus_one": -44.827586206896555,
+          "synthetic_nps_plus_one": 51.724137931034484,
+          "unrated": 3
+        },
+        "stats": {
+          "blocked": 2,
+          "detractors": 8,
+          "failed": 20,
+          "model_only": 0,
+          "passed": 5,
+          "passives": 15,
+          "promoters": 2,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -24.0,
+          "synthetic_nps_minus_one": -80.0,
+          "synthetic_nps_plus_one": -12.0,
+          "unrated": 2
+        }
+      },
+      "by_task": {
+        "HK-001": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-002": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-003": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-004": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-005": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-006": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-007": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-008": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-009": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-010": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-011": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-012": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-013": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-014": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-015": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-016": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-017": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-018": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-019": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-020": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-021": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-022": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-023": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-024": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-025": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-026": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-027": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-028": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-029": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-030": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-031": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-032": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-033": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-034": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-035": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-036": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-037": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-038": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-039": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-040": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-041": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-042": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-043": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-044": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-045": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-046": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-047": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-048": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-049": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-050": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-051": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-052": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-053": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-054": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-055": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-056": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-057": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-058": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-059": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-060": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-061": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-062": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-063": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-064": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-065": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-066": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-067": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-068": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-069": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-070": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-071": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-072": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-073": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-074": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-075": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-076": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-077": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-078": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-079": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-080": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-081": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-082": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-083": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-084": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-085": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 1,
+          "passives": 0,
+          "promoters": 1,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 100.0,
+          "synthetic_nps_minus_one": 0.0,
+          "synthetic_nps_plus_one": 100.0,
+          "unrated": 0
+        },
+        "HK-086": {
+          "blocked": 0,
+          "detractors": 0,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 1,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": 0.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": 0.0,
+          "unrated": 0
+        },
+        "HK-087": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-088": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-089": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-090": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-091": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-092": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-093": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-094": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-095": {
+          "blocked": 0,
+          "detractors": 1,
+          "failed": 1,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": -100.0,
+          "synthetic_nps_minus_one": -100.0,
+          "synthetic_nps_plus_one": -100.0,
+          "unrated": 0
+        },
+        "HK-096": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-097": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-098": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-099": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        },
+        "HK-100": {
+          "blocked": 1,
+          "detractors": 0,
+          "failed": 0,
+          "model_only": 0,
+          "passed": 0,
+          "passives": 0,
+          "promoters": 0,
+          "ratings_without_comment": 0,
+          "synthetic_nps": null,
+          "synthetic_nps_minus_one": null,
+          "synthetic_nps_plus_one": null,
+          "unrated": 1
+        }
+      },
+      "modeled_rating_feedback": [
+        {
+          "assignment": "HK-001",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Historical comparison is explained. Both requested peak seasons and the games cutoff were not verified."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-001"
+        },
+        {
+          "assignment": "HK-002",
+          "cohort": "fantasy",
+          "comment": {
+            "drivers": [
+              "fantasy",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains category filters and importing a league roster. The replay has no viewer-specific availability data."
+          },
+          "profile": "reader-fantasy",
+          "rating": 7,
+          "task": "HK-002"
+        },
+        {
+          "assignment": "HK-003",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The report lacks the two matched opportunity denominators."
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-003"
+        },
+        {
+          "assignment": "HK-004",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains even-strength and shorthanded goal attribution and the power-play exception."
+          },
+          "profile": "reader-stats",
+          "rating": 8,
+          "task": "HK-004"
+        },
+        {
+          "assignment": "HK-005",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_detail",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. No complete goalie accounting answer was verified for both save percentage and goals-against average."
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-005"
+        },
+        {
+          "assignment": "HK-006",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player"
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-006"
+        },
+        {
+          "assignment": "HK-007",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains segment expiration. It does not explain statistical accounting for both segments."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-007"
+        },
+        {
+          "assignment": "HK-008",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06"
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-008"
+        },
+        {
+          "assignment": "HK-009",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The local fixture groups all three opening-night games by period. The broader comparison remains unmeasured."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-009"
+        },
+        {
+          "assignment": "HK-010",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The date fixture found Raddysh in 12 box scores. The historical count remains open."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-010"
+        },
+        {
+          "assignment": "HK-011",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_detail",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal"
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-011"
+        },
+        {
+          "assignment": "HK-012",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The Raddysh example verifies single-game plus/minus. The referenced Ovechkin game remains unverified."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-012"
+        },
+        {
+          "assignment": "HK-014",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage"
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-014"
+        },
+        {
+          "assignment": "HK-015",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The local October 7 sample ties across all three periods. A wider comparison needs eligible game coverage."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-015"
+        },
+        {
+          "assignment": "HK-016",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The report shows scoring counts and shot percentage. Goals per minute still require time at strength."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-016"
+        },
+        {
+          "assignment": "HK-017",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator"
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-017"
+        },
+        {
+          "assignment": "HK-018",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Official glossary and rulebook links are present. A direct link to statistical recording instructions remains unverified."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-018"
+        },
+        {
+          "assignment": "HK-019",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains primary and secondary credit and when the scoring sequence is broken."
+          },
+          "profile": "reader-stats",
+          "rating": 8,
+          "task": "HK-019"
+        },
+        {
+          "assignment": "HK-020",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The playoff fixture verifies regulation gaps between recorded shots. The historical maximum remains open."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-020"
+        },
+        {
+          "assignment": "HK-021",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The report defines the count and denominator and gives a sourced sample, as required by the frozen rubric."
+          },
+          "profile": "reader-stats",
+          "rating": 9,
+          "task": "HK-021"
+        },
+        {
+          "assignment": "HK-022",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "data_or_required_scope",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. The date fixture identifies a verified single-period natural hat trick. The historical total remains open."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-022"
+        },
+        {
+          "assignment": "HK-023",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives the calculation and cautions against interpreting every deviation as luck."
+          },
+          "profile": "reader-stats",
+          "rating": 8,
+          "task": "HK-023"
+        },
+        {
+          "assignment": "HK-025",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The guide defines the proxy and denominator."
+          },
+          "profile": "reader-stats",
+          "rating": 9,
+          "task": "HK-025"
+        },
+        {
+          "assignment": "HK-026",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide distinguishes opportunities from elapsed time but gives no official partial-opportunity accounting."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-026"
+        },
+        {
+          "assignment": "HK-027",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Official on-ice records are linked. A general scoring convention for legal overlap remains unverified."
+          },
+          "profile": "reader-stats",
+          "rating": 7,
+          "task": "HK-027"
+        },
+        {
+          "assignment": "HK-028",
+          "cohort": "stats",
+          "comment": {
+            "drivers": [
+              "stats",
+              "answer_detail",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria"
+          },
+          "profile": "reader-stats",
+          "rating": 4,
+          "task": "HK-028"
+        },
+        {
+          "assignment": "HK-032",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The guide explains the berths and how to identify them in NHL standings."
+          },
+          "profile": "reader-history_and_league",
+          "rating": 9,
+          "task": "HK-032"
+        },
+        {
+          "assignment": "HK-037",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide lists the official tiebreaker sequence and head-to-head adjustment."
+          },
+          "profile": "reader-history_and_league",
+          "rating": 8,
+          "task": "HK-037"
+        },
+        {
+          "assignment": "HK-040",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-040"
+        },
+        {
+          "assignment": "HK-041",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "answer_detail",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-041"
+        },
+        {
+          "assignment": "HK-042",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The report verifies Vegas overcoming a 0–3 deficit. A qualifying 0–5 example remains open."
+          },
+          "profile": "reader-history_and_league",
+          "rating": 7,
+          "task": "HK-042"
+        },
+        {
+          "assignment": "HK-043",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-043"
+        },
+        {
+          "assignment": "HK-044",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-044"
+        },
+        {
+          "assignment": "HK-046",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-046"
+        },
+        {
+          "assignment": "HK-048",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-048"
+        },
+        {
+          "assignment": "HK-049",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-049"
+        },
+        {
+          "assignment": "HK-050",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-050"
+        },
+        {
+          "assignment": "HK-051",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "answer_detail",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-051"
+        },
+        {
+          "assignment": "HK-052",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series"
+          },
+          "profile": "reader-history_and_league",
+          "rating": 4,
+          "task": "HK-052"
+        },
+        {
+          "assignment": "HK-054",
+          "cohort": "history_and_league",
+          "comment": {
+            "drivers": [
+              "history_and_league",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The fixture compares all three winners on one playoff date. The historical minimum remains open."
+          },
+          "profile": "reader-history_and_league",
+          "rating": 7,
+          "task": "HK-054"
+        },
+        {
+          "assignment": "HK-055",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains captain and alternate privileges and consultation with officials."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-055"
+        },
+        {
+          "assignment": "HK-058",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide connects faceoff violations to removal and subsequent penalties."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-058"
+        },
+        {
+          "assignment": "HK-059",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives the one-goalkeeper limit. The positioning detail requires the rule text."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-059"
+        },
+        {
+          "assignment": "HK-060",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains how slashing can be called, including without contact."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-060"
+        },
+        {
+          "assignment": "HK-061",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The definition requires three consecutive goals by one player."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 9,
+          "task": "HK-061"
+        },
+        {
+          "assignment": "HK-062",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains the penalty-shot procedure but does not substantiate the reason for the spin-o-rama ban."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-062"
+        },
+        {
+          "assignment": "HK-063",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide describes the defensive-zone exception and its start and end conditions."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-063"
+        },
+        {
+          "assignment": "HK-064",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The frozen criterion covers the line-change rule. The original question's broader statistical overlap is qualified rather than inferred."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-064"
+        },
+        {
+          "assignment": "HK-065",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_detail",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. The guide links equipment measurements. It does not give numerical limits or the enforcement procedure in its own text."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-065"
+        },
+        {
+          "assignment": "HK-066",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide does not resolve whether both the own goal and a subsequent penalty shot can stand in the specified scenario."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 4,
+          "task": "HK-066"
+        },
+        {
+          "assignment": "HK-067",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide directly answers the inadvertent deflection while the delayed offside remains active."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-067"
+        },
+        {
+          "assignment": "HK-068",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The guide distinguishes a forceful check delivered with the stick shaft between both hands from ordinary contact."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 9,
+          "task": "HK-068"
+        },
+        {
+          "assignment": "HK-069",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains faceoff violations but cannot identify the exact signal from the described play."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-069"
+        },
+        {
+          "assignment": "HK-070",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Official duties are covered. The question-specific interference handling is not explained."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-070"
+        },
+        {
+          "assignment": "HK-071",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains thrown equipment. It does not adjudicate kicking a loose stick."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-071"
+        },
+        {
+          "assignment": "HK-072",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Goalkeeper interference criteria are explained. The guide does not decide the referenced empty-net play."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-072"
+        },
+        {
+          "assignment": "HK-073",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives the usual home and away jersey allocation and league-approved exceptions."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-073"
+        },
+        {
+          "assignment": "HK-074",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains equipment correction but does not resolve the broken-stick handling scenario."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-074"
+        },
+        {
+          "assignment": "HK-075",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide identifies puck-freezing as a delay-of-game question. The rink-location tests are not explained."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-075"
+        },
+        {
+          "assignment": "HK-076",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The guide answers minor, double-minor, coincidental and queued penalty cases."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 9,
+          "task": "HK-076"
+        },
+        {
+          "assignment": "HK-077",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide links shift reports but does not adjudicate each lineup change in the question."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-077"
+        },
+        {
+          "assignment": "HK-078",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains challenge grounds and escalating penalties for unsuccessful challenges."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-078"
+        },
+        {
+          "assignment": "HK-079",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains the team bench minor and how a skater serves it."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-079"
+        },
+        {
+          "assignment": "HK-081",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide applies gaining the line and the playable-puck exception to the described play."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-081"
+        },
+        {
+          "assignment": "HK-082",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives relevant interference criteria but cannot verify the specific contact described."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-082"
+        },
+        {
+          "assignment": "HK-083",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide distinguishes skate contact for the tag-up from the puck crossing the line."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-083"
+        },
+        {
+          "assignment": "HK-084",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_missing_from_top_five",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide answers directly and explains the delayed-call exception."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 8,
+          "task": "HK-084"
+        },
+        {
+          "assignment": "HK-085",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "none",
+              "answered"
+            ],
+            "reason": "Synthetic replay comment. The guide explicitly compares the broader illegal-substitution rule with a too-many-players call."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 9,
+          "task": "HK-085"
+        },
+        {
+          "assignment": "HK-086",
+          "cohort": "rules_and_officiating",
+          "comment": {
+            "drivers": [
+              "rules_and_officiating",
+              "answer_detail",
+              "partial"
+            ],
+            "reason": "Synthetic replay comment. Out-of-bounds restarts are covered in general. The direct-from-faceoff case is not resolved."
+          },
+          "profile": "reader-rules_and_officiating",
+          "rating": 7,
+          "task": "HK-086"
+        },
+        {
+          "assignment": "HK-095",
+          "cohort": "equipment_and_play",
+          "comment": {
+            "drivers": [
+              "equipment_and_play",
+              "data_or_required_scope",
+              "not_demonstrated"
+            ],
+            "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades"
+          },
+          "profile": "reader-equipment_and_play",
+          "rating": 4,
+          "task": "HK-095"
+        }
+      ],
+      "overall": {
+        "blocked": 30,
+        "detractors": 20,
+        "failed": 47,
+        "model_only": 0,
+        "passed": 23,
+        "passives": 43,
+        "promoters": 7,
+        "ratings_without_comment": 0,
+        "synthetic_nps": -18.571428571428573,
+        "synthetic_nps_minus_one": -67.14285714285714,
+        "synthetic_nps_plus_one": 4.285714285714286,
+        "unrated": 30
+      }
+    },
+    "seed": 44,
+    "unresolved": [
+      "HK-001",
+      "HK-002",
+      "HK-003",
+      "HK-005",
+      "HK-006",
+      "HK-007",
+      "HK-008",
+      "HK-009",
+      "HK-010",
+      "HK-011",
+      "HK-012",
+      "HK-013",
+      "HK-014",
+      "HK-015",
+      "HK-016",
+      "HK-017",
+      "HK-018",
+      "HK-020",
+      "HK-022",
+      "HK-024",
+      "HK-026",
+      "HK-027",
+      "HK-028",
+      "HK-029",
+      "HK-030",
+      "HK-031",
+      "HK-033",
+      "HK-034",
+      "HK-035",
+      "HK-036",
+      "HK-038",
+      "HK-039",
+      "HK-040",
+      "HK-041",
+      "HK-042",
+      "HK-043",
+      "HK-044",
+      "HK-045",
+      "HK-046",
+      "HK-047",
+      "HK-048",
+      "HK-049",
+      "HK-050",
+      "HK-051",
+      "HK-052",
+      "HK-053",
+      "HK-054",
+      "HK-056",
+      "HK-057",
+      "HK-059",
+      "HK-062",
+      "HK-065",
+      "HK-066",
+      "HK-069",
+      "HK-070",
+      "HK-071",
+      "HK-072",
+      "HK-074",
+      "HK-075",
+      "HK-077",
+      "HK-080",
+      "HK-082",
+      "HK-086",
+      "HK-087",
+      "HK-088",
+      "HK-089",
+      "HK-090",
+      "HK-091",
+      "HK-092",
+      "HK-093",
+      "HK-094",
+      "HK-095",
+      "HK-096",
+      "HK-097",
+      "HK-098",
+      "HK-099",
+      "HK-100"
+    ]
+  },
+  "verification": {
+    "baseline_artifacts_verified": 1,
+    "execution": "runner_attested",
+    "plan_matched": true,
+    "retest_artifacts_verified": 5,
+    "study_and_plan_checksums_matched": true
+  }
+}

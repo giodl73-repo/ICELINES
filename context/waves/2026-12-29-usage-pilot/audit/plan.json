@@ -1,0 +1,1213 @@
+{
+  "assignments": [
+    {
+      "cohort": "stats",
+      "id": "HK-001",
+      "profile": "reader-stats",
+      "task": "HK-001",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "fantasy",
+      "id": "HK-002",
+      "profile": "reader-fantasy",
+      "task": "HK-002",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-003",
+      "profile": "reader-stats",
+      "task": "HK-003",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-004",
+      "profile": "reader-stats",
+      "task": "HK-004",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-005",
+      "profile": "reader-stats",
+      "task": "HK-005",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-006",
+      "profile": "reader-stats",
+      "task": "HK-006",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-007",
+      "profile": "reader-stats",
+      "task": "HK-007",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-008",
+      "profile": "reader-stats",
+      "task": "HK-008",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-009",
+      "profile": "reader-stats",
+      "task": "HK-009",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-010",
+      "profile": "reader-stats",
+      "task": "HK-010",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-011",
+      "profile": "reader-stats",
+      "task": "HK-011",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-012",
+      "profile": "reader-stats",
+      "task": "HK-012",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-013",
+      "profile": "reader-stats",
+      "task": "HK-013",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-014",
+      "profile": "reader-stats",
+      "task": "HK-014",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-015",
+      "profile": "reader-stats",
+      "task": "HK-015",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-016",
+      "profile": "reader-stats",
+      "task": "HK-016",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-017",
+      "profile": "reader-stats",
+      "task": "HK-017",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-018",
+      "profile": "reader-stats",
+      "task": "HK-018",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-019",
+      "profile": "reader-stats",
+      "task": "HK-019",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-020",
+      "profile": "reader-stats",
+      "task": "HK-020",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-021",
+      "profile": "reader-stats",
+      "task": "HK-021",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-022",
+      "profile": "reader-stats",
+      "task": "HK-022",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-023",
+      "profile": "reader-stats",
+      "task": "HK-023",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-024",
+      "profile": "reader-stats",
+      "task": "HK-024",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-025",
+      "profile": "reader-stats",
+      "task": "HK-025",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-026",
+      "profile": "reader-stats",
+      "task": "HK-026",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-027",
+      "profile": "reader-stats",
+      "task": "HK-027",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "stats",
+      "id": "HK-028",
+      "profile": "reader-stats",
+      "task": "HK-028",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-029",
+      "profile": "reader-history_and_league",
+      "task": "HK-029",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-030",
+      "profile": "reader-history_and_league",
+      "task": "HK-030",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-031",
+      "profile": "reader-history_and_league",
+      "task": "HK-031",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-032",
+      "profile": "reader-history_and_league",
+      "task": "HK-032",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-033",
+      "profile": "reader-history_and_league",
+      "task": "HK-033",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-034",
+      "profile": "reader-history_and_league",
+      "task": "HK-034",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-035",
+      "profile": "reader-history_and_league",
+      "task": "HK-035",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-036",
+      "profile": "reader-history_and_league",
+      "task": "HK-036",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-037",
+      "profile": "reader-history_and_league",
+      "task": "HK-037",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-038",
+      "profile": "reader-history_and_league",
+      "task": "HK-038",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-039",
+      "profile": "reader-history_and_league",
+      "task": "HK-039",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-040",
+      "profile": "reader-history_and_league",
+      "task": "HK-040",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-041",
+      "profile": "reader-history_and_league",
+      "task": "HK-041",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-042",
+      "profile": "reader-history_and_league",
+      "task": "HK-042",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-043",
+      "profile": "reader-history_and_league",
+      "task": "HK-043",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-044",
+      "profile": "reader-history_and_league",
+      "task": "HK-044",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-045",
+      "profile": "reader-history_and_league",
+      "task": "HK-045",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-046",
+      "profile": "reader-history_and_league",
+      "task": "HK-046",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-047",
+      "profile": "reader-history_and_league",
+      "task": "HK-047",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-048",
+      "profile": "reader-history_and_league",
+      "task": "HK-048",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-049",
+      "profile": "reader-history_and_league",
+      "task": "HK-049",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-050",
+      "profile": "reader-history_and_league",
+      "task": "HK-050",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-051",
+      "profile": "reader-history_and_league",
+      "task": "HK-051",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-052",
+      "profile": "reader-history_and_league",
+      "task": "HK-052",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-053",
+      "profile": "reader-history_and_league",
+      "task": "HK-053",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "history_and_league",
+      "id": "HK-054",
+      "profile": "reader-history_and_league",
+      "task": "HK-054",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-055",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-055",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-056",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-056",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-057",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-057",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-058",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-058",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-059",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-059",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-060",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-060",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-061",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-061",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-062",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-062",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-063",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-063",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-064",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-064",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-065",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-065",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-066",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-066",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-067",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-067",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-068",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-068",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-069",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-069",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-070",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-070",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-071",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-071",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-072",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-072",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-073",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-073",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-074",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-074",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-075",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-075",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-076",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-076",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-077",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-077",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-078",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-078",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-079",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-079",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-080",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-080",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-081",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-081",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-082",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-082",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-083",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-083",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-084",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-084",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-085",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-085",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "rules_and_officiating",
+      "id": "HK-086",
+      "profile": "reader-rules_and_officiating",
+      "task": "HK-086",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-087",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-087",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-088",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-088",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-089",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-089",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-090",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-090",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-091",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-091",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-092",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-092",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-093",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-093",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-094",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-094",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-095",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-095",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-096",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-096",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-097",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-097",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-098",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-098",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-099",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-099",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "cohort": "equipment_and_play",
+      "id": "HK-100",
+      "profile": "reader-equipment_and_play",
+      "task": "HK-100",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    }
+  ],
+  "baseline_revision": "75e6ba9709e31e2cdeed633958f923f0ae36c01d / shell e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36 / docs b62d86dbe707a29c4837b0e19562b6d0ab6f112084dfe1844e5ceac8c572cf4f",
+  "profiles": null,
+  "rating_model": null,
+  "recommendation": null,
+  "retest_revision": null,
+  "schema": "charter.usage.plan.v1",
+  "seed": 44,
+  "tasks": {
+    "HK-001": {
+      "question": "How did Gretzky and Lemieux compare at their scoring peaks?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "Both players’ peak points per game, explicit seasons and games cutoff"
+    },
+    "HK-002": {
+      "question": "Which less widely rostered players are reliable sources of hits, blocks, or shots?",
+      "source_url": "https://www.reddit.com/r/fantasyhockey/comments/zz0i7y/",
+      "success": "A hits, blocks or shots shortlist joined to availability from the viewer’s fantasy league"
+    },
+    "HK-003": {
+      "question": "Which is more likely to result in a goal: a penalty shot or a power play?",
+      "source_url": "https://sports.stackexchange.com/questions/2635/which-is-more-likely-to-result-in-a-goal-a-penalty-shot-or-a-power-play",
+      "success": "Comparable goal conversion denominators for penalty shots and power plays"
+    },
+    "HK-004": {
+      "question": "In ice hockey, how is plus/minus calculated?",
+      "source_url": "https://sports.stackexchange.com/questions/2215/in-ice-hockey-how-is-plus-minus-calculated",
+      "success": "On-ice even-strength and shorthanded plus/minus scoring with power-play exceptions"
+    },
+    "HK-005": {
+      "question": "Are penalty shots counted in goalie's saves percentage and goal against average?",
+      "source_url": "https://sports.stackexchange.com/questions/3758/are-penalty-shots-counted-in-goalies-saves-percentage-and-goal-against-average",
+      "success": "Penalty-shot handling for both save percentage and goals-against average"
+    },
+    "HK-006": {
+      "question": "Which player was named the first star in most NHL matches?",
+      "source_url": "https://sports.stackexchange.com/questions/9097/which-player-was-named-the-first-star-in-most-nhl-matches",
+      "success": "Historical game-by-game first star selections grouped by player"
+    },
+    "HK-007": {
+      "question": "Double Minor Penalty Kill Counts as 1 or 2 Kills?",
+      "source_url": "https://sports.stackexchange.com/questions/798/double-minor-penalty-kill-counts-as-1-or-2-kills",
+      "success": "NHL accounting for the two parts of a double-minor penalty kill"
+    },
+    "HK-008": {
+      "question": "Why have the number of power play opportunities steadily decreased since the 2005-2006 NHL season?",
+      "source_url": "https://sports.stackexchange.com/questions/8605/why-have-the-number-of-power-play-opportunities-steadily-decreased-since-the-200",
+      "success": "Season-level opportunity totals and an evidenced explanation of the trend since 2005–06"
+    },
+    "HK-009": {
+      "question": "In which part of ice hockey game most goals are scored?",
+      "source_url": "https://sports.stackexchange.com/questions/13567/in-which-part-of-ice-hockey-game-most-goals-are-scored",
+      "success": "Goals grouped by period or minute across the requested games"
+    },
+    "HK-010": {
+      "question": "How many times has an NHL hat trick been scored with only 3 shots?",
+      "source_url": "https://sports.stackexchange.com/questions/8774/how-many-times-has-an-nhl-hat-trick-been-scored-with-only-3-shots",
+      "success": "Player game logs joining goals and shot attempts for every hat trick"
+    },
+    "HK-011": {
+      "question": "Is an NHL defender credited with a block if the puck still enters the goal?",
+      "source_url": "https://sports.stackexchange.com/questions/15212/is-an-nhl-defender-credited-with-a-block-if-the-puck-still-enters-the-goal",
+      "success": "Official blocked-shot credit for a shot that still becomes a goal"
+    },
+    "HK-012": {
+      "question": "Ovechkin's +/- in his recent hat trick game",
+      "source_url": "https://sports.stackexchange.com/questions/2312/ovechkins-in-his-recent-hat-trick-game",
+      "success": "The referenced Ovechkin game identified and its single-game plus/minus verified"
+    },
+    "HK-013": {
+      "question": "Penalty shot/kick conversion rates: Football versus Ice Hockey",
+      "source_url": "https://sports.stackexchange.com/questions/8602/penalty-shot-kick-conversion-rates-football-versus-ice-hockey",
+      "success": "Comparable association-football penalty and NHL penalty-shot statistics on a common definition"
+    },
+    "HK-014": {
+      "question": "Fastest power play goal in the history of the NHL",
+      "source_url": "https://sports.stackexchange.com/questions/18377/fastest-power-play-goal-in-the-history-of-the-nhl",
+      "success": "Historical power-play goals with timing relative to the start of each advantage"
+    },
+    "HK-015": {
+      "question": "In NHL hockey games decided in regulation time, in which period are the most winning goals scored?",
+      "source_url": "https://sports.stackexchange.com/questions/20610/in-nhl-hockey-games-decided-in-regulation-time-in-which-period-are-the-most-win",
+      "success": "Regulation game-winning goals joined to period and eligible games"
+    },
+    "HK-016": {
+      "question": "How much does an NHL power play improve chances of scoring?",
+      "source_url": "https://sports.stackexchange.com/questions/21300/how-much-does-an-nhl-power-play-improve-chances-of-scoring",
+      "success": "Scoring exposure and rates at even strength and with a power-play advantage"
+    },
+    "HK-017": {
+      "question": "What percent of shots on goal hit the crossbar in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/4612/what-percent-of-shots-on-goal-hit-the-crossbar-in-hockey",
+      "success": "Shot tracking that identifies crossbar contact, with a defined denominator"
+    },
+    "HK-018": {
+      "question": "Does the NHL provide guidelines for collecting stats?",
+      "source_url": "https://sports.stackexchange.com/questions/12450/does-the-nhl-provide-guidelines-for-collecting-stats",
+      "success": "NHL’s actual statistical recording instructions or a direct link to them"
+    },
+    "HK-019": {
+      "question": "Why does NHL award assists to 2 players?",
+      "source_url": "https://sports.stackexchange.com/questions/15904/why-does-nhl-award-assists-to-2-players",
+      "success": "NHL scoring rule for primary and secondary assists and its rationale"
+    },
+    "HK-020": {
+      "question": "What is the longest duration a team didn't register a shot on goal in the Stanley Cup Playoffs?",
+      "source_url": "https://sports.stackexchange.com/questions/16217/what-is-the-longest-duration-a-team-didnt-register-a-shot-on-goal-in-the-stanle",
+      "success": "Complete Stanley Cup playoff shot timestamps and the longest shot-free interval"
+    },
+    "HK-021": {
+      "question": "How frequent is high sticking in Ice Hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/16369/how-frequent-is-high-sticking-in-ice-hockey",
+      "success": "High-sticking penalty counts over a specified game or season sample"
+    },
+    "HK-022": {
+      "question": "How many NHL natural hat tricks in a single period have been scored?",
+      "source_url": "https://sports.stackexchange.com/questions/20675/how-many-nhl-natural-hat-tricks-in-a-single-period-have-been-scored",
+      "success": "Complete within-period scoring sequences, including intervening opponents and teammates"
+    },
+    "HK-023": {
+      "question": "Why is the PDO hockey statistic said to measure luck?",
+      "source_url": "https://sports.stackexchange.com/questions/29410/why-is-the-pdo-hockey-statistic-said-to-measure-luck",
+      "success": "PDO calculation and a caveat about interpreting variation as luck"
+    },
+    "HK-024": {
+      "question": "Reason for skates sputtering along ice instead of stopping?",
+      "source_url": "https://sports.stackexchange.com/questions/12827/reason-for-skates-sputtering-along-ice-instead-of-stopping",
+      "success": "Skating technique explanation for chattering blades"
+    },
+    "HK-025": {
+      "question": "How is the team possession stat calculated in ice hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/12460/how-is-the-team-possession-stat-calculated-in-ice-hockey",
+      "success": "Published possession proxy definition and denominator"
+    },
+    "HK-026": {
+      "question": "How are shorter power-plays counted in power play percentage?",
+      "source_url": "https://sports.stackexchange.com/questions/13712/how-are-shorter-power-plays-counted-in-power-play-percentage",
+      "success": "NHL methodology for partial power-play opportunities"
+    },
+    "HK-027": {
+      "question": "For a goal while there's a change of players, who gets the +1/-1?",
+      "source_url": "https://sports.stackexchange.com/questions/15814/for-a-goal-while-theres-a-change-of-players-who-gets-the-1-1",
+      "success": "Plus/minus attribution for players entering or leaving the ice during a goal"
+    },
+    "HK-028": {
+      "question": "What decides if a faceoff is Won or Lost?",
+      "source_url": "https://sports.stackexchange.com/questions/15866/what-decides-if-a-faceoff-is-won-or-lost",
+      "success": "Official faceoff-winner scoring criteria"
+    },
+    "HK-029": {
+      "question": "Has the practice of retiring numbers ever become a problem?",
+      "source_url": "https://sports.stackexchange.com/questions/1568/has-the-practice-of-retiring-numbers-ever-become-a-problem",
+      "success": "League and club history of retired-number policy and conflicts"
+    },
+    "HK-030": {
+      "question": "Do traded players get their names on the Stanley Cup if previous team wins?",
+      "source_url": "https://sports.stackexchange.com/questions/457/do-traded-players-get-their-names-on-the-stanley-cup-if-previous-team-wins",
+      "success": "Stanley Cup eligibility and engraved-name rules after a trade"
+    },
+    "HK-031": {
+      "question": "Which athletes were the first to break the color barriers in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/1490/which-athletes-were-the-first-to-break-the-color-barriers-in-hockey",
+      "success": "Historical sources on integration and league-specific milestones"
+    },
+    "HK-032": {
+      "question": "What are wild card standings in NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/3389/what-are-wild-card-standings-in-nhl",
+      "success": "Current wild-card format and how to identify its berths in actual standings"
+    },
+    "HK-033": {
+      "question": "Do Stanley Cup Champions get a replica of the cup?",
+      "source_url": "https://sports.stackexchange.com/questions/13922/do-stanley-cup-champions-get-a-replica-of-the-cup",
+      "success": "Stanley Cup replica policy"
+    },
+    "HK-034": {
+      "question": "Did ice-hockey players actually not wear helmets until the 1970s-1980s?",
+      "source_url": "https://sports.stackexchange.com/questions/26031/did-ice-hockey-players-actually-not-wear-helmets-until-the-1970s-1980s",
+      "success": "Historical equipment rules and adoption dates"
+    },
+    "HK-035": {
+      "question": "What was the first team to use the 1-3-1 Forecheck",
+      "source_url": "https://sports.stackexchange.com/questions/1484/what-was-the-first-team-to-use-the-1-3-1-forecheck",
+      "success": "Sourced origin of the 1-3-1 forecheck"
+    },
+    "HK-036": {
+      "question": "Has a college team ever played against a professional team?",
+      "source_url": "https://sports.stackexchange.com/questions/9035/has-a-college-team-ever-played-against-a-professional-team",
+      "success": "Historical records of college versus professional exhibitions"
+    },
+    "HK-037": {
+      "question": "What is tie-breaking procedure in NHL (regular season)?",
+      "source_url": "https://sports.stackexchange.com/questions/4471/what-is-tie-breaking-procedure-in-nhl-regular-season",
+      "success": "Current NHL regular-season standings tiebreaker order"
+    },
+    "HK-038": {
+      "question": "When did cross-checking become illegal in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/14641/when-did-cross-checking-become-illegal-in-the-nhl",
+      "success": "Historical introduction of cross-checking penalties"
+    },
+    "HK-039": {
+      "question": "Vegas NHL team and trades",
+      "source_url": "https://sports.stackexchange.com/questions/15077/vegas-nhl-team-and-trades",
+      "success": "The referenced Vegas roster transaction or expansion trade and its terms"
+    },
+    "HK-040": {
+      "question": "How many times have the Stanley Cup Finals featured two Canadian teams?",
+      "source_url": "https://sports.stackexchange.com/questions/10668/how-many-times-have-the-stanley-cup-finals-featured-two-canadian-teams",
+      "success": "Stanley Cup Final series records with both franchise countries and a count"
+    },
+    "HK-041": {
+      "question": "NHL Playoff Clean Sweep",
+      "source_url": "https://sports.stackexchange.com/questions/13613/nhl-playoff-clean-sweep",
+      "success": "Definition of a playoff clean sweep or the precise playoff scenario asked"
+    },
+    "HK-042": {
+      "question": "Has any NHL team ever won a game after being down 0-5?",
+      "source_url": "https://sports.stackexchange.com/questions/26518/has-any-nhl-team-ever-won-a-game-after-being-down-0-5",
+      "success": "Complete chronological game scoring and a comeback from 0–5"
+    },
+    "HK-043": {
+      "question": "How many times has a 4 game sweep occurred during the Stanley Cup finals?",
+      "source_url": "https://sports.stackexchange.com/questions/4919/how-many-times-has-a-4-game-sweep-occurred-during-the-stanley-cup-finals",
+      "success": "Historical Stanley Cup Final series scores and a count of four-game sweeps"
+    },
+    "HK-044": {
+      "question": "Stanley Cup Finals matchup where both finalists needed 7 games in conference finals",
+      "source_url": "https://sports.stackexchange.com/questions/10409/stanley-cup-finals-matchup-where-both-finalists-needed-7-games-in-conference-fin",
+      "success": "Historical conference finals and Finals bracket join"
+    },
+    "HK-045": {
+      "question": "Why will the Knights not have any of their players picked by the Kraken?",
+      "source_url": "https://sports.stackexchange.com/questions/26119/why-will-the-knights-not-have-any-of-their-players-picked-by-the-kraken",
+      "success": "Sourced Vegas expansion-draft exemption rule"
+    },
+    "HK-046": {
+      "question": "How many times Olympics gold medal winner goalies faced in the NHL playoffs?",
+      "source_url": "https://sports.stackexchange.com/questions/4721/how-many-times-olympics-gold-medal-winner-goalies-faced-in-the-nhl-playoffs",
+      "success": "International medal winners joined to opposing NHL playoff goalie appearances"
+    },
+    "HK-047": {
+      "question": "Is Tom Glavine the only hockey player who was drafted by the NHL, but went on to play another professional sport?",
+      "source_url": "https://sports.stackexchange.com/questions/5433/is-tom-glavine-the-only-hockey-player-who-was-drafted-by-the-nhl-but-went-on-to",
+      "success": "Cross-sport MLB and NHL draft history"
+    },
+    "HK-048": {
+      "question": "How many times in NHL history has a team *almost* come back from a 3-0 deficit in a playoff series?",
+      "source_url": "https://sports.stackexchange.com/questions/27985/how-many-times-in-nhl-history-has-a-team-almost-come-back-from-a-3-0-deficit-i",
+      "success": "Series game order and comeback outcomes from a 3–0 deficit"
+    },
+    "HK-049": {
+      "question": "Who was the youngest player to play in an NHL game?",
+      "source_url": "https://sports.stackexchange.com/questions/8569/who-was-the-youngest-player-to-play-in-an-nhl-game",
+      "success": "Debut dates, birth dates and NHL history outside the bundled seasons"
+    },
+    "HK-050": {
+      "question": "Have the top two teams in the NHL ever met in the Stanley Cup Finals?",
+      "source_url": "https://sports.stackexchange.com/questions/13566/have-the-top-two-teams-in-the-nhl-ever-met-in-the-stanley-cup-finals",
+      "success": "End-of-season league ranks joined to both Stanley Cup finalists"
+    },
+    "HK-051": {
+      "question": "Does the 2-2-1-1-1 format get used in 7-game series anymore?",
+      "source_url": "https://sports.stackexchange.com/questions/17203/does-the-2-2-1-1-1-format-get-used-in-7-game-series-anymore",
+      "success": "Published home-ice sequence for applicable NHL seven-game series"
+    },
+    "HK-052": {
+      "question": "How many times has an NHL player scored in every game of a playoff series?",
+      "source_url": "https://sports.stackexchange.com/questions/21315/how-many-times-has-an-nhl-player-scored-in-every-game-of-a-playoff-series",
+      "success": "Per-player goal records for each game of every qualifying playoff series"
+    },
+    "HK-053": {
+      "question": "Bare minimum criteria to have name engraved on the Stanley cup",
+      "source_url": "https://sports.stackexchange.com/questions/27981/bare-minimum-criteria-to-have-name-engraved-on-the-stanley-cup",
+      "success": "Stanley Cup name-engraving eligibility criteria"
+    },
+    "HK-054": {
+      "question": "What is the fewest number of shots for a winning team in a Stanley Cup Playoffs game?",
+      "source_url": "https://sports.stackexchange.com/questions/29619/what-is-the-fewest-number-of-shots-for-a-winning-team-in-a-stanley-cup-playoffs",
+      "success": "Complete playoff game team shot totals and winners"
+    },
+    "HK-055": {
+      "question": "Roles of Captains in Ice-Hockey",
+      "source_url": "https://sports.stackexchange.com/questions/1977/roles-of-captains-in-ice-hockey",
+      "success": "Captain privileges and on-ice duties"
+    },
+    "HK-056": {
+      "question": "Why does Ice Hockey have 3 periods?",
+      "source_url": "https://sports.stackexchange.com/questions/5225/why-does-ice-hockey-have-3-periods",
+      "success": "Historical explanation for the adoption of three periods"
+    },
+    "HK-057": {
+      "question": "What happens when a member of the away team scores a hat trick in NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/12631/what-happens-when-a-member-of-the-away-team-scores-a-hat-trick-in-nhl",
+      "success": "Arena tradition for a visiting hat trick"
+    },
+    "HK-058": {
+      "question": "Why do ice hockey players get thrown out of the face off circle?",
+      "source_url": "https://sports.stackexchange.com/questions/3831/why-do-ice-hockey-players-get-thrown-out-of-the-face-off-circle",
+      "success": "Faceoff violation rules and removal procedure"
+    },
+    "HK-059": {
+      "question": "Is there a rule preventing two goaltenders at once on ice for the same team during NHL game?",
+      "source_url": "https://sports.stackexchange.com/questions/2681/is-there-a-rule-preventing-two-goaltenders-at-once-on-ice-for-the-same-team-duri",
+      "success": "Rule on the number and position of goaltenders on ice"
+    },
+    "HK-060": {
+      "question": "How is the slashing rule enforced in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/261/how-is-the-slashing-rule-enforced-in-hockey",
+      "success": "Slashing rule and enforcement criteria"
+    },
+    "HK-061": {
+      "question": "What is meant by a natural hat trick in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/7092/what-is-meant-by-a-natural-hat-trick-in-hockey",
+      "success": "Definition of a natural hat trick including consecutive scoring"
+    },
+    "HK-062": {
+      "question": "Why did the NHL ban the spin-o-rama?",
+      "source_url": "https://sports.stackexchange.com/questions/8566/why-did-the-nhl-ban-the-spin-o-rama",
+      "success": "Rule and rationale for banning the spin-o-rama on penalty shots"
+    },
+    "HK-063": {
+      "question": "What determines if a hand pass is legal in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/10488/what-determines-if-a-hand-pass-is-legal-in-the-nhl",
+      "success": "Hand-pass zones and exceptions"
+    },
+    "HK-064": {
+      "question": "On-the-fly changes in ice hockey",
+      "source_url": "https://sports.stackexchange.com/questions/12461/on-the-fly-changes-in-ice-hockey",
+      "success": "Line-change rules, including on-the-fly substitution"
+    },
+    "HK-065": {
+      "question": "Illegal Stick Rule In NHL",
+      "source_url": "https://sports.stackexchange.com/questions/13295/illegal-stick-rule-in-nhl",
+      "success": "Stick dimensions and illegal equipment enforcement"
+    },
+    "HK-066": {
+      "question": "What happens if an own-goal is scored during a delayed penalty shot (ice hockey)?",
+      "source_url": "https://sports.stackexchange.com/questions/16358/what-happens-if-an-own-goal-is-scored-during-a-delayed-penalty-shot-ice-hockey",
+      "success": "Delayed penalty-shot own-goal adjudication"
+    },
+    "HK-067": {
+      "question": "Is offside called when a defender plays the puck into an attacker from a delayed offside?",
+      "source_url": "https://sports.stackexchange.com/questions/17666/is-offside-called-when-a-defender-plays-the-puck-into-an-attacker-from-a-delayed",
+      "success": "Delayed offside when a defender plays the puck toward an attacker"
+    },
+    "HK-068": {
+      "question": "Cross-checking vs. Pushing in Ice Hockey",
+      "source_url": "https://sports.stackexchange.com/questions/1545/cross-checking-vs-pushing-in-ice-hockey",
+      "success": "Distinguish cross-checking from legal contact under the rulebook"
+    },
+    "HK-069": {
+      "question": "Linesman puts finger in the air after deking a face off",
+      "source_url": "https://sports.stackexchange.com/questions/5881/linesman-puts-finger-in-the-air-after-deking-a-face-off",
+      "success": "Official’s signal and the triggering faceoff violation"
+    },
+    "HK-070": {
+      "question": "Consequences if linesman interferes with play?",
+      "source_url": "https://sports.stackexchange.com/questions/7241/consequences-if-linesman-interferes-with-play",
+      "success": "Rule for possible interference by an official"
+    },
+    "HK-071": {
+      "question": "Can you kick a stick in NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/13589/can-you-kick-a-stick-in-nhl",
+      "success": "Rule for kicking a loose stick and possible penalties"
+    },
+    "HK-072": {
+      "question": "Empty net, attacker in the crease: should a goal be allowed or disallowed?",
+      "source_url": "https://sports.stackexchange.com/questions/15321/empty-net-attacker-in-the-crease-should-a-goal-be-allowed-or-disallowed",
+      "success": "Crease and interference rule applied to the specific empty-net play"
+    },
+    "HK-073": {
+      "question": "How is it decided in hockey which team wears white or colored jersey?",
+      "source_url": "https://sports.stackexchange.com/questions/15610/how-is-it-decided-in-hockey-which-team-wears-white-or-colored-jersey",
+      "success": "Uniform allocation rules for home and away teams"
+    },
+    "HK-074": {
+      "question": "Whats the rule with broken stick / Object in play for ice hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/16023/whats-the-rule-with-broken-stick-object-in-play-for-ice-hockey",
+      "success": "Broken-stick and loose-equipment handling"
+    },
+    "HK-075": {
+      "question": "How far out of the net can a goalie freeze the puck in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/16063/how-far-out-of-the-net-can-a-goalie-freeze-the-puck-in-the-nhl",
+      "success": "Goaltender puck-freezing rules by rink location"
+    },
+    "HK-076": {
+      "question": "Who comes out of the penalty box after goal?",
+      "source_url": "https://sports.stackexchange.com/questions/20040/who-comes-out-of-the-penalty-box-after-goal",
+      "success": "Penalty termination when the opposing team scores"
+    },
+    "HK-077": {
+      "question": "Which of these situations is a new shift?",
+      "source_url": "https://sports.stackexchange.com/questions/24198/which-of-these-situations-is-a-new-shift",
+      "success": "Shift attribution applied to the specific lineup changes"
+    },
+    "HK-078": {
+      "question": "Are you allowed unlimited challenges in a hockey game?",
+      "source_url": "https://sports.stackexchange.com/questions/6947/are-you-allowed-unlimited-challenges-in-a-hockey-game",
+      "success": "Coach’s challenge limits and penalties"
+    },
+    "HK-079": {
+      "question": "Why does a player have to serve a Too Many Men on the Ice penalty?",
+      "source_url": "https://sports.stackexchange.com/questions/13846/why-does-a-player-have-to-serve-a-too-many-men-on-the-ice-penalty",
+      "success": "Serving a bench minor for too many players"
+    },
+    "HK-080": {
+      "question": "Do minor league hockey teams pay their players?",
+      "source_url": "https://sports.stackexchange.com/questions/5076/do-minor-league-hockey-teams-pay-their-players",
+      "success": "Minor-league payroll by league and level"
+    },
+    "HK-081": {
+      "question": "Is this a subtlety in the icing rule?",
+      "source_url": "https://sports.stackexchange.com/questions/15588/is-this-a-subtlety-in-the-icing-rule",
+      "success": "Icing rule applied to the described play"
+    },
+    "HK-082": {
+      "question": "Why might a defenceman not be penalised for interference, if they knock down or push opponents who are in or near the crease?",
+      "source_url": "https://sports.stackexchange.com/questions/17646/why-might-a-defenceman-not-be-penalised-for-interference-if-they-knock-down-or",
+      "success": "Interference and crease contact criteria for the described play"
+    },
+    "HK-083": {
+      "question": "Hockey offsides: reconciling the definition of the zone with the tagging up rule",
+      "source_url": "https://sports.stackexchange.com/questions/12883/hockey-offsides-reconciling-the-definition-of-the-zone-with-the-tagging-up-rule",
+      "success": "Delayed offside and tag-up definition"
+    },
+    "HK-084": {
+      "question": "Can a penalty be declined in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/15936/can-a-penalty-be-declined-in-the-nhl",
+      "success": "Whether a team can decline a penalty"
+    },
+    "HK-085": {
+      "question": "What is the difference between illegal substitution and too many men on ice in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/15948/what-is-the-difference-between-illegal-substitution-and-too-many-men-on-ice-in-t",
+      "success": "Compare illegal substitution with too many players on ice"
+    },
+    "HK-086": {
+      "question": "Puck going out of bounds 'directly' off faceoff",
+      "source_url": "https://sports.stackexchange.com/questions/16097/puck-going-out-of-bounds-directly-off-faceoff",
+      "success": "Faceoff restart rule when the puck goes directly out"
+    },
+    "HK-087": {
+      "question": "How do you correctly learn how to hockey stop",
+      "source_url": "https://sports.stackexchange.com/questions/27/how-do-you-correctly-learn-how-to-hockey-stop",
+      "success": "Hockey stopping technique"
+    },
+    "HK-088": {
+      "question": "Ice Hockey Skates for People With Flat Feet",
+      "source_url": "https://sports.stackexchange.com/questions/21/ice-hockey-skates-for-people-with-flat-feet",
+      "success": "Skate fitting for flat feet"
+    },
+    "HK-089": {
+      "question": "Tell-tale signs for dull skates",
+      "source_url": "https://sports.stackexchange.com/questions/405/tell-tale-signs-for-dull-skates",
+      "success": "Sharpening diagnosis and symptoms"
+    },
+    "HK-090": {
+      "question": "Why do some hockey players kneel as they take a shot?",
+      "source_url": "https://sports.stackexchange.com/questions/8746/why-do-some-hockey-players-kneel-as-they-take-a-shot",
+      "success": "Player mechanics of kneeling during a shot"
+    },
+    "HK-091": {
+      "question": "Consensus on the goalie 'hole' numbering in Hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/10428/consensus-on-the-goalie-hole-numbering-in-hockey",
+      "success": "Goalie opening nomenclature and convention"
+    },
+    "HK-092": {
+      "question": "Determining Goalie Stick Length",
+      "source_url": "https://sports.stackexchange.com/questions/19/determining-goalie-stick-length",
+      "success": "Goalie stick sizing guidance"
+    },
+    "HK-093": {
+      "question": "Solo goalie drills",
+      "source_url": "https://sports.stackexchange.com/questions/680/solo-goalie-drills",
+      "success": "Solo goalie practice drills"
+    },
+    "HK-094": {
+      "question": "How do I bake my Bauer skates?",
+      "source_url": "https://sports.stackexchange.com/questions/4629/how-do-i-bake-my-bauer-skates",
+      "success": "Manufacturer’s directions for heat-molding specific skates"
+    },
+    "HK-095": {
+      "question": "Are hockey players faster today than 30 to 50 years ago?",
+      "source_url": "https://sports.stackexchange.com/questions/7262/are-hockey-players-faster-today-than-30-to-50-years-ago",
+      "success": "Comparable player speed measurements across decades"
+    },
+    "HK-096": {
+      "question": "Do Hockey Players Use Pine Tar or Another Tacky Substance?",
+      "source_url": "https://sports.stackexchange.com/questions/8781/do-hockey-players-use-pine-tar-or-another-tacky-substance",
+      "success": "Equipment handling substances and grip"
+    },
+    "HK-097": {
+      "question": "Reason behind curved hockey stick?",
+      "source_url": "https://sports.stackexchange.com/questions/13019/reason-behind-curved-hockey-stick",
+      "success": "Mechanics and history of stick curvature"
+    },
+    "HK-098": {
+      "question": "Spin in Ice Hockey Shots?",
+      "source_url": "https://sports.stackexchange.com/questions/4670/spin-in-ice-hockey-shots",
+      "success": "Puck spin and shooting mechanics"
+    },
+    "HK-099": {
+      "question": "How does a ice-hockey team's strategy differ playing 3-on-3 rather than 5-on-5?",
+      "source_url": "https://sports.stackexchange.com/questions/12548/how-does-a-ice-hockey-teams-strategy-differ-playing-3-on-3-rather-than-5-on-5",
+      "success": "Tactical comparison of 3-on-3 and 5-on-5 play"
+    },
+    "HK-100": {
+      "question": "Why do ice hockey players tape their sticks?",
+      "source_url": "https://sports.stackexchange.com/questions/15984/why-do-ice-hockey-players-tape-their-sticks",
+      "success": "Equipment practices and reasons for taping sticks"
+    }
+  }
+}

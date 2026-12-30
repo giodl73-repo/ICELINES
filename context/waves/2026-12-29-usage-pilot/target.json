@@ -1,0 +1,20 @@
+{
+  "commit": "75e6ba9709e31e2cdeed633958f923f0ae36c01d",
+  "workbench_build": "e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36",
+  "wasm_sha256": "8482c9fd825f773eb3fc0956e42f67f0931caf871d2bab89c76b01a4738aab3a",
+  "catalog_sha256": "8d18e4e646d40197bde3048a0d1b3c8dffa7258aeb6d921ebd237088f542dab6",
+  "landing_sha256": "83e77bbb606d5375e57dd1eeb893b6db7e2245e21e83e2293148440ad0334c23",
+  "season": "19881989-regular",
+  "season_package_path": "data/a8d9a7eb4c717d93d05b7a3dc0a667c5642f64d0328d57bc21d1f99266ae84d3.json",
+  "season_package_sha256": "a8d9a7eb4c717d93d05b7a3dc0a667c5642f64d0328d57bc21d1f99266ae84d3",
+  "expected_points_and_games": {
+    "Wayne Gretzky": [
+      168,
+      78
+    ],
+    "Mario Lemieux": [
+      199,
+      76
+    ]
+  }
+}

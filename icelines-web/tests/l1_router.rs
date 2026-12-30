@@ -7571,6 +7571,8 @@ async fn l1_rocket_game_scoring_json_reads_cached_play_by_play() {
         json["meta"]["source_authority"]["limitations"],
         serde_json::json!([
             "does_not_include_shift_time",
+            "does_not_include_strength_state_time",
+            "does_not_include_power_play_opportunities",
             "does_not_include_expected_goals",
             "does_not_include_live_fetch_status",
             "does_not_include_uncached_games"

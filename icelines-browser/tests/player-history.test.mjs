@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { historySeasonLabel, renderPlayerHistory } from '../dist/src/player-history.js';
+import { renderPlayerHistory } from '../dist/src/player-history.js';
+import { seasonLabel } from '../dist/src/season-label.js';
 
 class Node {
   children = []; attributes = {}; value = '';
@@ -18,8 +19,8 @@ const window = { season: 20252026, season_type: 'regular', revision: 'one', sour
   observed_at: null, fetched_at: null, goalie: false, player };
 
 test('history identifies regular/playoff windows and distinguishes missing records from zero games', () => {
-  assert.equal(historySeasonLabel(20252026, 'regular'), '2025–26 · Regular season');
-  assert.equal(historySeasonLabel(20252026, 'playoff'), '2025–26 · Playoffs');
+  assert.equal(seasonLabel(20252026, 'regular'), '2025–26 · Regular season');
+  assert.equal(seasonLabel(20252026, 'playoff'), '2025–26 · Playoffs');
   const node = renderPlayerHistory({ schema_version: 1, player_id: 1, rows: [window,
     { ...window, season_type: 'playoff', player: null, goalie: null }] });
   const items = find(node, 'li'); assert.equal(items.length, 2);

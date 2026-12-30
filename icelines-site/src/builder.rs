@@ -251,6 +251,11 @@ impl SiteBuilder {
     ) -> String {
         let mut out = String::new();
         out.push_str("# NHL Fantasy Tracker — 2025–26\n\n");
+        out.push_str(
+            "[Open the hockey workbench](workbench/) to search season stats and explore league leaders.\n\
+             Read the [comparison and history guide](guides/05-comps-history.md) for player comparisons.\n\
+             Look up calls and scenarios in the [NHL rules guide](guides/08-nhl-rules.md).\n\n",
+        );
         out.push_str(&format!(
             "Real lineup depth charts for all 32 teams. \
              **Ranking:** pts/gp pace (G+A÷GP×{FULL_SEASON}), goals/gp tiebreaker. \

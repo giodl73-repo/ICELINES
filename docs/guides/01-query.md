@@ -26,7 +26,7 @@ icelines query leaders --team SEA                  # Kraken only
 --sort g-pace        # goals per 82
 --sort pp-pts-pace   # PP pts per 82 (power play specialists)
 --sort sh-pct        # shooting percentage
---sort plus-minus    # +/- (best defenders)
+--sort plus-minus    # on-ice goal differential (+/-)
 --sort toi           # ice time per game
 --sort hits-pace     # hits per 82 (physical players)
 --sort improvement   # Y/Y PPG delta (who's breaking out)
@@ -34,6 +34,26 @@ icelines query leaders --team SEA                  # Kraken only
 ```
 
 See `src/data/sort-metrics.md` for the complete list.
+
+### How plus/minus is calculated
+
+A skater gets +1 if their team scores and −1 if it concedes while they
+are on the ice, for even-strength or shorthanded goals. A goal scored
+by the team on the power play does not count toward plus/minus for
+either side. The season total adds those credits and debits. Teammates,
+opponents, and deployment affect the result, so use game context when
+comparing players.
+[NHL scoring explanation](https://www.nhl.com/news/stars-continue-to-have-faith-in-center-johnston)
+· [Context for interpreting plus/minus](https://www.nhl.com/hurricanes/news/inside-look-at-hockey-analytics-with-eric-tulsky-319823590)
+
+### Why a goal can have two assists
+
+The NHL can credit up to two teammates who touched the puck before the
+goal scorer, as long as a defender did not play or possess it in between.
+The last qualifying teammate gets the primary assist. The preceding
+qualifying teammate gets the secondary assist, which credits the play
+that set up the final pass. A goal may have one assist or none.
+[NHL scoring glossary](https://www.nhl.com/info/hockey-glossary)
 
 ### Demographic filters
 
