@@ -1,0 +1,28 @@
+{
+  "baseline": [
+    {
+      "path": "results.json",
+      "sha256": "8aba314332552ec005697965281b5f8c569a772326ce0608d32f066813c60d1f"
+    },
+    {
+      "path": "results.csv",
+      "sha256": "ddd62add14dc1e113b9a5fa6496cf2fd4b50c4e3a5d96f0d6940e81472c79991"
+    },
+    {
+      "path": "rubric.csv",
+      "sha256": "dd301c43fa48e92458a401f28ae9d56a0291ecba0bd5d080f5e0f8242988d573"
+    },
+    {
+      "path": "review.json",
+      "sha256": "b2c2a744772d3c670a439ea07fd91d44920885ff808352e0b9bcfd42939507cb"
+    },
+    {
+      "path": "target.json",
+      "sha256": "100bb3b1c3a8bebaaaa4f04dcb6c8f1440908c6a2dc0d81bf6490b32b04d7084"
+    }
+  ],
+  "plan_sha256": "6c459a78cc52d8554be166e3bd7b61e59802f7e06b5d60ad0e0065a74fcde58c",
+  "retest": [],
+  "schema": "charter.usage.receipt.v1",
+  "study_sha256": "f93bec915956f39fae23f688ab26902e63fe9aecabf358f901255ab3e561023c"
+}

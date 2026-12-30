@@ -1,0 +1,13 @@
+{
+  "question": "HK-004",
+  "evidence": [
+    {
+      "width": 390,
+      "observed_definition": "A skater gets +1 if their team scores and −1 if it concedes while they are on the ice, for even-strength or shorthanded goals. A goal scored by the team on the power play does not count toward plus/minus for either side. The season total adds those credits and debits. Teammates, opponents, and deployment affect the result, so use game context when comparing players. NHL scoring explanation · Context for interpreting plus/minus"
+    },
+    {
+      "width": 1440,
+      "observed_definition": "A skater gets +1 if their team scores and −1 if it concedes while they are on the ice, for even-strength or shorthanded goals. A goal scored by the team on the power play does not count toward plus/minus for either side. The season total adds those credits and debits. Teammates, opponents, and deployment affect the result, so use game context when comparing players. NHL scoring explanation · Context for interpreting plus/minus"
+    }
+  ]
+}

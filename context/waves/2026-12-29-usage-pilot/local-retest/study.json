@@ -1,0 +1,3114 @@
+{
+  "schema": "charter.usage.v1",
+  "seed": 44,
+  "tasks": {
+    "HK-001": {
+      "question": "How did Gretzky and Lemieux compare at their scoring peaks?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "Both players’ peak points per game, explicit seasons and games cutoff"
+    },
+    "HK-002": {
+      "question": "Which less widely rostered players are reliable sources of hits, blocks, or shots?",
+      "source_url": "https://www.reddit.com/r/fantasyhockey/comments/zz0i7y/",
+      "success": "A hits, blocks or shots shortlist joined to availability from the viewer’s fantasy league"
+    },
+    "HK-003": {
+      "question": "Which is more likely to result in a goal: a penalty shot or a power play?",
+      "source_url": "https://sports.stackexchange.com/questions/2635/which-is-more-likely-to-result-in-a-goal-a-penalty-shot-or-a-power-play",
+      "success": "Comparable goal conversion denominators for penalty shots and power plays"
+    },
+    "HK-004": {
+      "question": "In ice hockey, how is plus/minus calculated?",
+      "source_url": "https://sports.stackexchange.com/questions/2215/in-ice-hockey-how-is-plus-minus-calculated",
+      "success": "On-ice even-strength and shorthanded plus/minus scoring with power-play exceptions"
+    },
+    "HK-005": {
+      "question": "Are penalty shots counted in goalie's saves percentage and goal against average?",
+      "source_url": "https://sports.stackexchange.com/questions/3758/are-penalty-shots-counted-in-goalies-saves-percentage-and-goal-against-average",
+      "success": "Penalty-shot handling for both save percentage and goals-against average"
+    },
+    "HK-006": {
+      "question": "Which player was named the first star in most NHL matches?",
+      "source_url": "https://sports.stackexchange.com/questions/9097/which-player-was-named-the-first-star-in-most-nhl-matches",
+      "success": "Historical game-by-game first star selections grouped by player"
+    },
+    "HK-007": {
+      "question": "Double Minor Penalty Kill Counts as 1 or 2 Kills?",
+      "source_url": "https://sports.stackexchange.com/questions/798/double-minor-penalty-kill-counts-as-1-or-2-kills",
+      "success": "NHL accounting for the two parts of a double-minor penalty kill"
+    },
+    "HK-008": {
+      "question": "Why have the number of power play opportunities steadily decreased since the 2005-2006 NHL season?",
+      "source_url": "https://sports.stackexchange.com/questions/8605/why-have-the-number-of-power-play-opportunities-steadily-decreased-since-the-200",
+      "success": "Season-level opportunity totals and an evidenced explanation of the trend since 2005–06"
+    },
+    "HK-009": {
+      "question": "In which part of ice hockey game most goals are scored?",
+      "source_url": "https://sports.stackexchange.com/questions/13567/in-which-part-of-ice-hockey-game-most-goals-are-scored",
+      "success": "Goals grouped by period or minute across the requested games"
+    },
+    "HK-010": {
+      "question": "How many times has an NHL hat trick been scored with only 3 shots?",
+      "source_url": "https://sports.stackexchange.com/questions/8774/how-many-times-has-an-nhl-hat-trick-been-scored-with-only-3-shots",
+      "success": "Player game logs joining goals and shot attempts for every hat trick"
+    },
+    "HK-011": {
+      "question": "Is an NHL defender credited with a block if the puck still enters the goal?",
+      "source_url": "https://sports.stackexchange.com/questions/15212/is-an-nhl-defender-credited-with-a-block-if-the-puck-still-enters-the-goal",
+      "success": "Official blocked-shot credit for a shot that still becomes a goal"
+    },
+    "HK-012": {
+      "question": "Ovechkin's +/- in his recent hat trick game",
+      "source_url": "https://sports.stackexchange.com/questions/2312/ovechkins-in-his-recent-hat-trick-game",
+      "success": "The referenced Ovechkin game identified and its single-game plus/minus verified"
+    },
+    "HK-013": {
+      "question": "Penalty shot/kick conversion rates: Football versus Ice Hockey",
+      "source_url": "https://sports.stackexchange.com/questions/8602/penalty-shot-kick-conversion-rates-football-versus-ice-hockey",
+      "success": "Comparable association-football penalty and NHL penalty-shot statistics on a common definition"
+    },
+    "HK-014": {
+      "question": "Fastest power play goal in the history of the NHL",
+      "source_url": "https://sports.stackexchange.com/questions/18377/fastest-power-play-goal-in-the-history-of-the-nhl",
+      "success": "Historical power-play goals with timing relative to the start of each advantage"
+    },
+    "HK-015": {
+      "question": "In NHL hockey games decided in regulation time, in which period are the most winning goals scored?",
+      "source_url": "https://sports.stackexchange.com/questions/20610/in-nhl-hockey-games-decided-in-regulation-time-in-which-period-are-the-most-win",
+      "success": "Regulation game-winning goals joined to period and eligible games"
+    },
+    "HK-016": {
+      "question": "How much does an NHL power play improve chances of scoring?",
+      "source_url": "https://sports.stackexchange.com/questions/21300/how-much-does-an-nhl-power-play-improve-chances-of-scoring",
+      "success": "Scoring exposure and rates at even strength and with a power-play advantage"
+    },
+    "HK-017": {
+      "question": "What percent of shots on goal hit the crossbar in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/4612/what-percent-of-shots-on-goal-hit-the-crossbar-in-hockey",
+      "success": "Shot tracking that identifies crossbar contact, with a defined denominator"
+    },
+    "HK-018": {
+      "question": "Does the NHL provide guidelines for collecting stats?",
+      "source_url": "https://sports.stackexchange.com/questions/12450/does-the-nhl-provide-guidelines-for-collecting-stats",
+      "success": "NHL’s actual statistical recording instructions or a direct link to them"
+    },
+    "HK-019": {
+      "question": "Why does NHL award assists to 2 players?",
+      "source_url": "https://sports.stackexchange.com/questions/15904/why-does-nhl-award-assists-to-2-players",
+      "success": "NHL scoring rule for primary and secondary assists and its rationale"
+    },
+    "HK-020": {
+      "question": "What is the longest duration a team didn't register a shot on goal in the Stanley Cup Playoffs?",
+      "source_url": "https://sports.stackexchange.com/questions/16217/what-is-the-longest-duration-a-team-didnt-register-a-shot-on-goal-in-the-stanle",
+      "success": "Complete Stanley Cup playoff shot timestamps and the longest shot-free interval"
+    },
+    "HK-021": {
+      "question": "How frequent is high sticking in Ice Hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/16369/how-frequent-is-high-sticking-in-ice-hockey",
+      "success": "High-sticking penalty counts over a specified game or season sample"
+    },
+    "HK-022": {
+      "question": "How many NHL natural hat tricks in a single period have been scored?",
+      "source_url": "https://sports.stackexchange.com/questions/20675/how-many-nhl-natural-hat-tricks-in-a-single-period-have-been-scored",
+      "success": "Complete within-period scoring sequences, including intervening opponents and teammates"
+    },
+    "HK-023": {
+      "question": "Why is the PDO hockey statistic said to measure luck?",
+      "source_url": "https://sports.stackexchange.com/questions/29410/why-is-the-pdo-hockey-statistic-said-to-measure-luck",
+      "success": "PDO calculation and a caveat about interpreting variation as luck"
+    },
+    "HK-024": {
+      "question": "Reason for skates sputtering along ice instead of stopping?",
+      "source_url": "https://sports.stackexchange.com/questions/12827/reason-for-skates-sputtering-along-ice-instead-of-stopping",
+      "success": "Skating technique explanation for chattering blades"
+    },
+    "HK-025": {
+      "question": "How is the team possession stat calculated in ice hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/12460/how-is-the-team-possession-stat-calculated-in-ice-hockey",
+      "success": "Published possession proxy definition and denominator"
+    },
+    "HK-026": {
+      "question": "How are shorter power-plays counted in power play percentage?",
+      "source_url": "https://sports.stackexchange.com/questions/13712/how-are-shorter-power-plays-counted-in-power-play-percentage",
+      "success": "NHL methodology for partial power-play opportunities"
+    },
+    "HK-027": {
+      "question": "For a goal while there's a change of players, who gets the +1/-1?",
+      "source_url": "https://sports.stackexchange.com/questions/15814/for-a-goal-while-theres-a-change-of-players-who-gets-the-1-1",
+      "success": "Plus/minus attribution for players entering or leaving the ice during a goal"
+    },
+    "HK-028": {
+      "question": "What decides if a faceoff is Won or Lost?",
+      "source_url": "https://sports.stackexchange.com/questions/15866/what-decides-if-a-faceoff-is-won-or-lost",
+      "success": "Official faceoff-winner scoring criteria"
+    },
+    "HK-029": {
+      "question": "Has the practice of retiring numbers ever become a problem?",
+      "source_url": "https://sports.stackexchange.com/questions/1568/has-the-practice-of-retiring-numbers-ever-become-a-problem",
+      "success": "League and club history of retired-number policy and conflicts"
+    },
+    "HK-030": {
+      "question": "Do traded players get their names on the Stanley Cup if previous team wins?",
+      "source_url": "https://sports.stackexchange.com/questions/457/do-traded-players-get-their-names-on-the-stanley-cup-if-previous-team-wins",
+      "success": "Stanley Cup eligibility and engraved-name rules after a trade"
+    },
+    "HK-031": {
+      "question": "Which athletes were the first to break the color barriers in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/1490/which-athletes-were-the-first-to-break-the-color-barriers-in-hockey",
+      "success": "Historical sources on integration and league-specific milestones"
+    },
+    "HK-032": {
+      "question": "What are wild card standings in NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/3389/what-are-wild-card-standings-in-nhl",
+      "success": "Current wild-card format and how to identify its berths in actual standings"
+    },
+    "HK-033": {
+      "question": "Do Stanley Cup Champions get a replica of the cup?",
+      "source_url": "https://sports.stackexchange.com/questions/13922/do-stanley-cup-champions-get-a-replica-of-the-cup",
+      "success": "Stanley Cup replica policy"
+    },
+    "HK-034": {
+      "question": "Did ice-hockey players actually not wear helmets until the 1970s-1980s?",
+      "source_url": "https://sports.stackexchange.com/questions/26031/did-ice-hockey-players-actually-not-wear-helmets-until-the-1970s-1980s",
+      "success": "Historical equipment rules and adoption dates"
+    },
+    "HK-035": {
+      "question": "What was the first team to use the 1-3-1 Forecheck",
+      "source_url": "https://sports.stackexchange.com/questions/1484/what-was-the-first-team-to-use-the-1-3-1-forecheck",
+      "success": "Sourced origin of the 1-3-1 forecheck"
+    },
+    "HK-036": {
+      "question": "Has a college team ever played against a professional team?",
+      "source_url": "https://sports.stackexchange.com/questions/9035/has-a-college-team-ever-played-against-a-professional-team",
+      "success": "Historical records of college versus professional exhibitions"
+    },
+    "HK-037": {
+      "question": "What is tie-breaking procedure in NHL (regular season)?",
+      "source_url": "https://sports.stackexchange.com/questions/4471/what-is-tie-breaking-procedure-in-nhl-regular-season",
+      "success": "Current NHL regular-season standings tiebreaker order"
+    },
+    "HK-038": {
+      "question": "When did cross-checking become illegal in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/14641/when-did-cross-checking-become-illegal-in-the-nhl",
+      "success": "Historical introduction of cross-checking penalties"
+    },
+    "HK-039": {
+      "question": "Vegas NHL team and trades",
+      "source_url": "https://sports.stackexchange.com/questions/15077/vegas-nhl-team-and-trades",
+      "success": "The referenced Vegas roster transaction or expansion trade and its terms"
+    },
+    "HK-040": {
+      "question": "How many times have the Stanley Cup Finals featured two Canadian teams?",
+      "source_url": "https://sports.stackexchange.com/questions/10668/how-many-times-have-the-stanley-cup-finals-featured-two-canadian-teams",
+      "success": "Stanley Cup Final series records with both franchise countries and a count"
+    },
+    "HK-041": {
+      "question": "NHL Playoff Clean Sweep",
+      "source_url": "https://sports.stackexchange.com/questions/13613/nhl-playoff-clean-sweep",
+      "success": "Definition of a playoff clean sweep or the precise playoff scenario asked"
+    },
+    "HK-042": {
+      "question": "Has any NHL team ever won a game after being down 0-5?",
+      "source_url": "https://sports.stackexchange.com/questions/26518/has-any-nhl-team-ever-won-a-game-after-being-down-0-5",
+      "success": "Complete chronological game scoring and a comeback from 0–5"
+    },
+    "HK-043": {
+      "question": "How many times has a 4 game sweep occurred during the Stanley Cup finals?",
+      "source_url": "https://sports.stackexchange.com/questions/4919/how-many-times-has-a-4-game-sweep-occurred-during-the-stanley-cup-finals",
+      "success": "Historical Stanley Cup Final series scores and a count of four-game sweeps"
+    },
+    "HK-044": {
+      "question": "Stanley Cup Finals matchup where both finalists needed 7 games in conference finals",
+      "source_url": "https://sports.stackexchange.com/questions/10409/stanley-cup-finals-matchup-where-both-finalists-needed-7-games-in-conference-fin",
+      "success": "Historical conference finals and Finals bracket join"
+    },
+    "HK-045": {
+      "question": "Why will the Knights not have any of their players picked by the Kraken?",
+      "source_url": "https://sports.stackexchange.com/questions/26119/why-will-the-knights-not-have-any-of-their-players-picked-by-the-kraken",
+      "success": "Sourced Vegas expansion-draft exemption rule"
+    },
+    "HK-046": {
+      "question": "How many times Olympics gold medal winner goalies faced in the NHL playoffs?",
+      "source_url": "https://sports.stackexchange.com/questions/4721/how-many-times-olympics-gold-medal-winner-goalies-faced-in-the-nhl-playoffs",
+      "success": "International medal winners joined to opposing NHL playoff goalie appearances"
+    },
+    "HK-047": {
+      "question": "Is Tom Glavine the only hockey player who was drafted by the NHL, but went on to play another professional sport?",
+      "source_url": "https://sports.stackexchange.com/questions/5433/is-tom-glavine-the-only-hockey-player-who-was-drafted-by-the-nhl-but-went-on-to",
+      "success": "Cross-sport MLB and NHL draft history"
+    },
+    "HK-048": {
+      "question": "How many times in NHL history has a team *almost* come back from a 3-0 deficit in a playoff series?",
+      "source_url": "https://sports.stackexchange.com/questions/27985/how-many-times-in-nhl-history-has-a-team-almost-come-back-from-a-3-0-deficit-i",
+      "success": "Series game order and comeback outcomes from a 3–0 deficit"
+    },
+    "HK-049": {
+      "question": "Who was the youngest player to play in an NHL game?",
+      "source_url": "https://sports.stackexchange.com/questions/8569/who-was-the-youngest-player-to-play-in-an-nhl-game",
+      "success": "Debut dates, birth dates and NHL history outside the bundled seasons"
+    },
+    "HK-050": {
+      "question": "Have the top two teams in the NHL ever met in the Stanley Cup Finals?",
+      "source_url": "https://sports.stackexchange.com/questions/13566/have-the-top-two-teams-in-the-nhl-ever-met-in-the-stanley-cup-finals",
+      "success": "End-of-season league ranks joined to both Stanley Cup finalists"
+    },
+    "HK-051": {
+      "question": "Does the 2-2-1-1-1 format get used in 7-game series anymore?",
+      "source_url": "https://sports.stackexchange.com/questions/17203/does-the-2-2-1-1-1-format-get-used-in-7-game-series-anymore",
+      "success": "Published home-ice sequence for applicable NHL seven-game series"
+    },
+    "HK-052": {
+      "question": "How many times has an NHL player scored in every game of a playoff series?",
+      "source_url": "https://sports.stackexchange.com/questions/21315/how-many-times-has-an-nhl-player-scored-in-every-game-of-a-playoff-series",
+      "success": "Per-player goal records for each game of every qualifying playoff series"
+    },
+    "HK-053": {
+      "question": "Bare minimum criteria to have name engraved on the Stanley cup",
+      "source_url": "https://sports.stackexchange.com/questions/27981/bare-minimum-criteria-to-have-name-engraved-on-the-stanley-cup",
+      "success": "Stanley Cup name-engraving eligibility criteria"
+    },
+    "HK-054": {
+      "question": "What is the fewest number of shots for a winning team in a Stanley Cup Playoffs game?",
+      "source_url": "https://sports.stackexchange.com/questions/29619/what-is-the-fewest-number-of-shots-for-a-winning-team-in-a-stanley-cup-playoffs",
+      "success": "Complete playoff game team shot totals and winners"
+    },
+    "HK-055": {
+      "question": "Roles of Captains in Ice-Hockey",
+      "source_url": "https://sports.stackexchange.com/questions/1977/roles-of-captains-in-ice-hockey",
+      "success": "Captain privileges and on-ice duties"
+    },
+    "HK-056": {
+      "question": "Why does Ice Hockey have 3 periods?",
+      "source_url": "https://sports.stackexchange.com/questions/5225/why-does-ice-hockey-have-3-periods",
+      "success": "Historical explanation for the adoption of three periods"
+    },
+    "HK-057": {
+      "question": "What happens when a member of the away team scores a hat trick in NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/12631/what-happens-when-a-member-of-the-away-team-scores-a-hat-trick-in-nhl",
+      "success": "Arena tradition for a visiting hat trick"
+    },
+    "HK-058": {
+      "question": "Why do ice hockey players get thrown out of the face off circle?",
+      "source_url": "https://sports.stackexchange.com/questions/3831/why-do-ice-hockey-players-get-thrown-out-of-the-face-off-circle",
+      "success": "Faceoff violation rules and removal procedure"
+    },
+    "HK-059": {
+      "question": "Is there a rule preventing two goaltenders at once on ice for the same team during NHL game?",
+      "source_url": "https://sports.stackexchange.com/questions/2681/is-there-a-rule-preventing-two-goaltenders-at-once-on-ice-for-the-same-team-duri",
+      "success": "Rule on the number and position of goaltenders on ice"
+    },
+    "HK-060": {
+      "question": "How is the slashing rule enforced in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/261/how-is-the-slashing-rule-enforced-in-hockey",
+      "success": "Slashing rule and enforcement criteria"
+    },
+    "HK-061": {
+      "question": "What is meant by a natural hat trick in hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/7092/what-is-meant-by-a-natural-hat-trick-in-hockey",
+      "success": "Definition of a natural hat trick including consecutive scoring"
+    },
+    "HK-062": {
+      "question": "Why did the NHL ban the spin-o-rama?",
+      "source_url": "https://sports.stackexchange.com/questions/8566/why-did-the-nhl-ban-the-spin-o-rama",
+      "success": "Rule and rationale for banning the spin-o-rama on penalty shots"
+    },
+    "HK-063": {
+      "question": "What determines if a hand pass is legal in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/10488/what-determines-if-a-hand-pass-is-legal-in-the-nhl",
+      "success": "Hand-pass zones and exceptions"
+    },
+    "HK-064": {
+      "question": "On-the-fly changes in ice hockey",
+      "source_url": "https://sports.stackexchange.com/questions/12461/on-the-fly-changes-in-ice-hockey",
+      "success": "Line-change rules, including on-the-fly substitution"
+    },
+    "HK-065": {
+      "question": "Illegal Stick Rule In NHL",
+      "source_url": "https://sports.stackexchange.com/questions/13295/illegal-stick-rule-in-nhl",
+      "success": "Stick dimensions and illegal equipment enforcement"
+    },
+    "HK-066": {
+      "question": "What happens if an own-goal is scored during a delayed penalty shot (ice hockey)?",
+      "source_url": "https://sports.stackexchange.com/questions/16358/what-happens-if-an-own-goal-is-scored-during-a-delayed-penalty-shot-ice-hockey",
+      "success": "Delayed penalty-shot own-goal adjudication"
+    },
+    "HK-067": {
+      "question": "Is offside called when a defender plays the puck into an attacker from a delayed offside?",
+      "source_url": "https://sports.stackexchange.com/questions/17666/is-offside-called-when-a-defender-plays-the-puck-into-an-attacker-from-a-delayed",
+      "success": "Delayed offside when a defender plays the puck toward an attacker"
+    },
+    "HK-068": {
+      "question": "Cross-checking vs. Pushing in Ice Hockey",
+      "source_url": "https://sports.stackexchange.com/questions/1545/cross-checking-vs-pushing-in-ice-hockey",
+      "success": "Distinguish cross-checking from legal contact under the rulebook"
+    },
+    "HK-069": {
+      "question": "Linesman puts finger in the air after deking a face off",
+      "source_url": "https://sports.stackexchange.com/questions/5881/linesman-puts-finger-in-the-air-after-deking-a-face-off",
+      "success": "Official’s signal and the triggering faceoff violation"
+    },
+    "HK-070": {
+      "question": "Consequences if linesman interferes with play?",
+      "source_url": "https://sports.stackexchange.com/questions/7241/consequences-if-linesman-interferes-with-play",
+      "success": "Rule for possible interference by an official"
+    },
+    "HK-071": {
+      "question": "Can you kick a stick in NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/13589/can-you-kick-a-stick-in-nhl",
+      "success": "Rule for kicking a loose stick and possible penalties"
+    },
+    "HK-072": {
+      "question": "Empty net, attacker in the crease: should a goal be allowed or disallowed?",
+      "source_url": "https://sports.stackexchange.com/questions/15321/empty-net-attacker-in-the-crease-should-a-goal-be-allowed-or-disallowed",
+      "success": "Crease and interference rule applied to the specific empty-net play"
+    },
+    "HK-073": {
+      "question": "How is it decided in hockey which team wears white or colored jersey?",
+      "source_url": "https://sports.stackexchange.com/questions/15610/how-is-it-decided-in-hockey-which-team-wears-white-or-colored-jersey",
+      "success": "Uniform allocation rules for home and away teams"
+    },
+    "HK-074": {
+      "question": "Whats the rule with broken stick / Object in play for ice hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/16023/whats-the-rule-with-broken-stick-object-in-play-for-ice-hockey",
+      "success": "Broken-stick and loose-equipment handling"
+    },
+    "HK-075": {
+      "question": "How far out of the net can a goalie freeze the puck in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/16063/how-far-out-of-the-net-can-a-goalie-freeze-the-puck-in-the-nhl",
+      "success": "Goaltender puck-freezing rules by rink location"
+    },
+    "HK-076": {
+      "question": "Who comes out of the penalty box after goal?",
+      "source_url": "https://sports.stackexchange.com/questions/20040/who-comes-out-of-the-penalty-box-after-goal",
+      "success": "Penalty termination when the opposing team scores"
+    },
+    "HK-077": {
+      "question": "Which of these situations is a new shift?",
+      "source_url": "https://sports.stackexchange.com/questions/24198/which-of-these-situations-is-a-new-shift",
+      "success": "Shift attribution applied to the specific lineup changes"
+    },
+    "HK-078": {
+      "question": "Are you allowed unlimited challenges in a hockey game?",
+      "source_url": "https://sports.stackexchange.com/questions/6947/are-you-allowed-unlimited-challenges-in-a-hockey-game",
+      "success": "Coach’s challenge limits and penalties"
+    },
+    "HK-079": {
+      "question": "Why does a player have to serve a Too Many Men on the Ice penalty?",
+      "source_url": "https://sports.stackexchange.com/questions/13846/why-does-a-player-have-to-serve-a-too-many-men-on-the-ice-penalty",
+      "success": "Serving a bench minor for too many players"
+    },
+    "HK-080": {
+      "question": "Do minor league hockey teams pay their players?",
+      "source_url": "https://sports.stackexchange.com/questions/5076/do-minor-league-hockey-teams-pay-their-players",
+      "success": "Minor-league payroll by league and level"
+    },
+    "HK-081": {
+      "question": "Is this a subtlety in the icing rule?",
+      "source_url": "https://sports.stackexchange.com/questions/15588/is-this-a-subtlety-in-the-icing-rule",
+      "success": "Icing rule applied to the described play"
+    },
+    "HK-082": {
+      "question": "Why might a defenceman not be penalised for interference, if they knock down or push opponents who are in or near the crease?",
+      "source_url": "https://sports.stackexchange.com/questions/17646/why-might-a-defenceman-not-be-penalised-for-interference-if-they-knock-down-or",
+      "success": "Interference and crease contact criteria for the described play"
+    },
+    "HK-083": {
+      "question": "Hockey offsides: reconciling the definition of the zone with the tagging up rule",
+      "source_url": "https://sports.stackexchange.com/questions/12883/hockey-offsides-reconciling-the-definition-of-the-zone-with-the-tagging-up-rule",
+      "success": "Delayed offside and tag-up definition"
+    },
+    "HK-084": {
+      "question": "Can a penalty be declined in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/15936/can-a-penalty-be-declined-in-the-nhl",
+      "success": "Whether a team can decline a penalty"
+    },
+    "HK-085": {
+      "question": "What is the difference between illegal substitution and too many men on ice in the NHL?",
+      "source_url": "https://sports.stackexchange.com/questions/15948/what-is-the-difference-between-illegal-substitution-and-too-many-men-on-ice-in-t",
+      "success": "Compare illegal substitution with too many players on ice"
+    },
+    "HK-086": {
+      "question": "Puck going out of bounds 'directly' off faceoff",
+      "source_url": "https://sports.stackexchange.com/questions/16097/puck-going-out-of-bounds-directly-off-faceoff",
+      "success": "Faceoff restart rule when the puck goes directly out"
+    },
+    "HK-087": {
+      "question": "How do you correctly learn how to hockey stop",
+      "source_url": "https://sports.stackexchange.com/questions/27/how-do-you-correctly-learn-how-to-hockey-stop",
+      "success": "Hockey stopping technique"
+    },
+    "HK-088": {
+      "question": "Ice Hockey Skates for People With Flat Feet",
+      "source_url": "https://sports.stackexchange.com/questions/21/ice-hockey-skates-for-people-with-flat-feet",
+      "success": "Skate fitting for flat feet"
+    },
+    "HK-089": {
+      "question": "Tell-tale signs for dull skates",
+      "source_url": "https://sports.stackexchange.com/questions/405/tell-tale-signs-for-dull-skates",
+      "success": "Sharpening diagnosis and symptoms"
+    },
+    "HK-090": {
+      "question": "Why do some hockey players kneel as they take a shot?",
+      "source_url": "https://sports.stackexchange.com/questions/8746/why-do-some-hockey-players-kneel-as-they-take-a-shot",
+      "success": "Player mechanics of kneeling during a shot"
+    },
+    "HK-091": {
+      "question": "Consensus on the goalie 'hole' numbering in Hockey?",
+      "source_url": "https://sports.stackexchange.com/questions/10428/consensus-on-the-goalie-hole-numbering-in-hockey",
+      "success": "Goalie opening nomenclature and convention"
+    },
+    "HK-092": {
+      "question": "Determining Goalie Stick Length",
+      "source_url": "https://sports.stackexchange.com/questions/19/determining-goalie-stick-length",
+      "success": "Goalie stick sizing guidance"
+    },
+    "HK-093": {
+      "question": "Solo goalie drills",
+      "source_url": "https://sports.stackexchange.com/questions/680/solo-goalie-drills",
+      "success": "Solo goalie practice drills"
+    },
+    "HK-094": {
+      "question": "How do I bake my Bauer skates?",
+      "source_url": "https://sports.stackexchange.com/questions/4629/how-do-i-bake-my-bauer-skates",
+      "success": "Manufacturer’s directions for heat-molding specific skates"
+    },
+    "HK-095": {
+      "question": "Are hockey players faster today than 30 to 50 years ago?",
+      "source_url": "https://sports.stackexchange.com/questions/7262/are-hockey-players-faster-today-than-30-to-50-years-ago",
+      "success": "Comparable player speed measurements across decades"
+    },
+    "HK-096": {
+      "question": "Do Hockey Players Use Pine Tar or Another Tacky Substance?",
+      "source_url": "https://sports.stackexchange.com/questions/8781/do-hockey-players-use-pine-tar-or-another-tacky-substance",
+      "success": "Equipment handling substances and grip"
+    },
+    "HK-097": {
+      "question": "Reason behind curved hockey stick?",
+      "source_url": "https://sports.stackexchange.com/questions/13019/reason-behind-curved-hockey-stick",
+      "success": "Mechanics and history of stick curvature"
+    },
+    "HK-098": {
+      "question": "Spin in Ice Hockey Shots?",
+      "source_url": "https://sports.stackexchange.com/questions/4670/spin-in-ice-hockey-shots",
+      "success": "Puck spin and shooting mechanics"
+    },
+    "HK-099": {
+      "question": "How does a ice-hockey team's strategy differ playing 3-on-3 rather than 5-on-5?",
+      "source_url": "https://sports.stackexchange.com/questions/12548/how-does-a-ice-hockey-teams-strategy-differ-playing-3-on-3-rather-than-5-on-5",
+      "success": "Tactical comparison of 3-on-3 and 5-on-5 play"
+    },
+    "HK-100": {
+      "question": "Why do ice hockey players tape their sticks?",
+      "source_url": "https://sports.stackexchange.com/questions/15984/why-do-ice-hockey-players-tape-their-sticks",
+      "success": "Equipment practices and reasons for taping sticks"
+    }
+  },
+  "plan": [
+    {
+      "id": "HK-001",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-001",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-002",
+      "profile": "reader-fantasy",
+      "cohort": "fantasy",
+      "task": "HK-002",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-003",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-003",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-004",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-004",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-005",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-005",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-006",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-006",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-007",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-007",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-008",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-008",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-009",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-009",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-010",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-010",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-011",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-011",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-012",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-012",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-013",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-013",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-014",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-014",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-015",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-015",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-016",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-016",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-017",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-017",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-018",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-018",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-019",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-019",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-020",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-020",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-021",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-021",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-022",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-022",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-023",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-023",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-024",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-024",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-025",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-025",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-026",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-026",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-027",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-027",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-028",
+      "profile": "reader-stats",
+      "cohort": "stats",
+      "task": "HK-028",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-029",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-029",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-030",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-030",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-031",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-031",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-032",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-032",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-033",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-033",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-034",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-034",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-035",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-035",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-036",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-036",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-037",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-037",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-038",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-038",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-039",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-039",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-040",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-040",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-041",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-041",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-042",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-042",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-043",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-043",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-044",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-044",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-045",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-045",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-046",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-046",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-047",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-047",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-048",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-048",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-049",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-049",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-050",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-050",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-051",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-051",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-052",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-052",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-053",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-053",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-054",
+      "profile": "reader-history_and_league",
+      "cohort": "history_and_league",
+      "task": "HK-054",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-055",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-055",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-056",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-056",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-057",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-057",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-058",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-058",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-059",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-059",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-060",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-060",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-061",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-061",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-062",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-062",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-063",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-063",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-064",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-064",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-065",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-065",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-066",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-066",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-067",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-067",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-068",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-068",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-069",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-069",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-070",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-070",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-071",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-071",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-072",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-072",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-073",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-073",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-074",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-074",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-075",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-075",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-076",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-076",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-077",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-077",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-078",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-078",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-079",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-079",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-080",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-080",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-081",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-081",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-082",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-082",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-083",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-083",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-084",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-084",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-085",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-085",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-086",
+      "profile": "reader-rules_and_officiating",
+      "cohort": "rules_and_officiating",
+      "task": "HK-086",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-087",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-087",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-088",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-088",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-089",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-089",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-090",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-090",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-091",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-091",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-092",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-092",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-093",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-093",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-094",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-094",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-095",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-095",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-096",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-096",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-097",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-097",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-098",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-098",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-099",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-099",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    },
+    {
+      "id": "HK-100",
+      "profile": "reader-equipment_and_play",
+      "cohort": "equipment_and_play",
+      "task": "HK-100",
+      "variant": "Published search corpus plus matching retained workbench probes"
+    }
+  ],
+  "retest": {
+    "revision": "local search a832e3dde88040ba768284fe6fd3970ff814a56380060ebc843048266ca765eb / native fixture 0de32a73d7e467132e596f7256b11f682ccced27c41fa684c8f9609c60942252",
+    "command": "python -B replay.py run STAGED_SITE",
+    "environment": "Local MkDocs and staged workbench, Chromium site search, reviewed answers, native fixture, synthetic recommendation ratings",
+    "rows": [
+      {
+        "id": "HK-001",
+        "outcome": "fail",
+        "evidence": "results.json#HK-001",
+        "friction": "Historical comparison is explained. Both requested peak seasons and the games cutoff were not verified.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Historical comparison is explained. Both requested peak seasons and the games cutoff were not verified.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-002",
+        "outcome": "fail",
+        "evidence": "results.json#HK-002",
+        "friction": "The guide explains category filters and importing a league roster. The replay has no viewer-specific availability data.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains category filters and importing a league roster. The replay has no viewer-specific availability data.",
+          "drivers": [
+            "fantasy",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-003",
+        "outcome": "fail",
+        "evidence": "results.json#HK-003",
+        "friction": "The report lacks the two matched opportunity denominators.",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The report lacks the two matched opportunity denominators.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-004",
+        "outcome": "pass",
+        "evidence": "results.json#HK-004",
+        "friction": "The guide explains even-strength and shorthanded goal attribution and the power-play exception.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains even-strength and shorthanded goal attribution and the power-play exception.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-005",
+        "outcome": "fail",
+        "evidence": "results.json#HK-005",
+        "friction": "No complete goalie accounting answer was verified for both save percentage and goals-against average.",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. No complete goalie accounting answer was verified for both save percentage and goals-against average.",
+          "drivers": [
+            "stats",
+            "answer_detail",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-006",
+        "outcome": "fail",
+        "evidence": "results.json#HK-006",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player",
+          "drivers": [
+            "stats",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-007",
+        "outcome": "fail",
+        "evidence": "results.json#HK-007",
+        "friction": "The guide explains segment expiration. It does not explain statistical accounting for both segments.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains segment expiration. It does not explain statistical accounting for both segments.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-008",
+        "outcome": "fail",
+        "evidence": "results.json#HK-008",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06",
+          "drivers": [
+            "stats",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-009",
+        "outcome": "fail",
+        "evidence": "results.json#HK-009",
+        "friction": "The local fixture groups all three opening-night games by period. The broader comparison remains unmeasured.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The local fixture groups all three opening-night games by period. The broader comparison remains unmeasured.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-010",
+        "outcome": "fail",
+        "evidence": "results.json#HK-010",
+        "friction": "The date fixture found Raddysh in 12 box scores. The historical count remains open.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The date fixture found Raddysh in 12 box scores. The historical count remains open.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-011",
+        "outcome": "fail",
+        "evidence": "results.json#HK-011",
+        "friction": "A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal",
+          "drivers": [
+            "stats",
+            "answer_detail",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-012",
+        "outcome": "fail",
+        "evidence": "results.json#HK-012",
+        "friction": "The Raddysh example verifies single-game plus/minus. The referenced Ovechkin game remains unverified.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The Raddysh example verifies single-game plus/minus. The referenced Ovechkin game remains unverified.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-013",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-013",
+        "friction": "Outside the current analytics pilot scope: Comparable association-football penalty and NHL penalty-shot statistics on a common definition"
+      },
+      {
+        "id": "HK-014",
+        "outcome": "fail",
+        "evidence": "results.json#HK-014",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage",
+          "drivers": [
+            "stats",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-015",
+        "outcome": "fail",
+        "evidence": "results.json#HK-015",
+        "friction": "The local October 7 sample ties across all three periods. A wider comparison needs eligible game coverage.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The local October 7 sample ties across all three periods. A wider comparison needs eligible game coverage.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-016",
+        "outcome": "fail",
+        "evidence": "results.json#HK-016",
+        "friction": "The report shows scoring counts and shot percentage. Goals per minute still require time at strength.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The report shows scoring counts and shot percentage. Goals per minute still require time at strength.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-017",
+        "outcome": "fail",
+        "evidence": "results.json#HK-017",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator",
+          "drivers": [
+            "stats",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-018",
+        "outcome": "fail",
+        "evidence": "results.json#HK-018",
+        "friction": "Official glossary and rulebook links are present. A direct link to statistical recording instructions remains unverified.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Official glossary and rulebook links are present. A direct link to statistical recording instructions remains unverified.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-019",
+        "outcome": "pass",
+        "evidence": "results.json#HK-019",
+        "friction": "The guide explains primary and secondary credit and when the scoring sequence is broken.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains primary and secondary credit and when the scoring sequence is broken.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-020",
+        "outcome": "fail",
+        "evidence": "results.json#HK-020",
+        "friction": "The playoff fixture verifies regulation gaps between recorded shots. The historical maximum remains open.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The playoff fixture verifies regulation gaps between recorded shots. The historical maximum remains open.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-021",
+        "outcome": "pass",
+        "evidence": "results.json#HK-021",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The report defines the count and denominator and gives a sourced sample, as required by the frozen rubric.",
+          "drivers": [
+            "stats",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-022",
+        "outcome": "fail",
+        "evidence": "results.json#HK-022",
+        "friction": "The date fixture identifies a verified single-period natural hat trick. The historical total remains open.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The date fixture identifies a verified single-period natural hat trick. The historical total remains open.",
+          "drivers": [
+            "stats",
+            "data_or_required_scope",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-023",
+        "outcome": "pass",
+        "evidence": "results.json#HK-023",
+        "friction": "The guide gives the calculation and cautions against interpreting every deviation as luck.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives the calculation and cautions against interpreting every deviation as luck.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-024",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-024",
+        "friction": "Outside the current analytics pilot scope: Skating technique explanation for chattering blades"
+      },
+      {
+        "id": "HK-025",
+        "outcome": "pass",
+        "evidence": "results.json#HK-025",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The guide defines the proxy and denominator.",
+          "drivers": [
+            "stats",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-026",
+        "outcome": "fail",
+        "evidence": "results.json#HK-026",
+        "friction": "The guide distinguishes opportunities from elapsed time but gives no official partial-opportunity accounting.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide distinguishes opportunities from elapsed time but gives no official partial-opportunity accounting.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-027",
+        "outcome": "fail",
+        "evidence": "results.json#HK-027",
+        "friction": "Official on-ice records are linked. A general scoring convention for legal overlap remains unverified.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Official on-ice records are linked. A general scoring convention for legal overlap remains unverified.",
+          "drivers": [
+            "stats",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-028",
+        "outcome": "fail",
+        "evidence": "results.json#HK-028",
+        "friction": "A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria",
+          "drivers": [
+            "stats",
+            "answer_detail",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-029",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-029",
+        "friction": "Outside the current analytics pilot scope: League and club history of retired-number policy and conflicts"
+      },
+      {
+        "id": "HK-030",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-030",
+        "friction": "Outside the current analytics pilot scope: Stanley Cup eligibility and engraved-name rules after a trade"
+      },
+      {
+        "id": "HK-031",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-031",
+        "friction": "Outside the current analytics pilot scope: Historical sources on integration and league-specific milestones"
+      },
+      {
+        "id": "HK-032",
+        "outcome": "pass",
+        "evidence": "results.json#HK-032",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The guide explains the berths and how to identify them in NHL standings.",
+          "drivers": [
+            "history_and_league",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-033",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-033",
+        "friction": "Outside the current analytics pilot scope: Stanley Cup replica policy"
+      },
+      {
+        "id": "HK-034",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-034",
+        "friction": "Outside the current analytics pilot scope: Historical equipment rules and adoption dates"
+      },
+      {
+        "id": "HK-035",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-035",
+        "friction": "Outside the current analytics pilot scope: Sourced origin of the 1-3-1 forecheck"
+      },
+      {
+        "id": "HK-036",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-036",
+        "friction": "Outside the current analytics pilot scope: Historical records of college versus professional exhibitions"
+      },
+      {
+        "id": "HK-037",
+        "outcome": "pass",
+        "evidence": "results.json#HK-037",
+        "friction": "The guide lists the official tiebreaker sequence and head-to-head adjustment.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide lists the official tiebreaker sequence and head-to-head adjustment.",
+          "drivers": [
+            "history_and_league",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-038",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-038",
+        "friction": "Outside the current analytics pilot scope: Historical introduction of cross-checking penalties"
+      },
+      {
+        "id": "HK-039",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-039",
+        "friction": "Outside the current analytics pilot scope: The referenced Vegas roster transaction or expansion trade and its terms"
+      },
+      {
+        "id": "HK-040",
+        "outcome": "fail",
+        "evidence": "results.json#HK-040",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-041",
+        "outcome": "fail",
+        "evidence": "results.json#HK-041",
+        "friction": "A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked",
+          "drivers": [
+            "history_and_league",
+            "answer_detail",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-042",
+        "outcome": "fail",
+        "evidence": "results.json#HK-042",
+        "friction": "The report verifies Vegas overcoming a 0–3 deficit. A qualifying 0–5 example remains open.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The report verifies Vegas overcoming a 0–3 deficit. A qualifying 0–5 example remains open.",
+          "drivers": [
+            "history_and_league",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-043",
+        "outcome": "fail",
+        "evidence": "results.json#HK-043",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-044",
+        "outcome": "fail",
+        "evidence": "results.json#HK-044",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-045",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-045",
+        "friction": "Outside the current analytics pilot scope: Sourced Vegas expansion-draft exemption rule"
+      },
+      {
+        "id": "HK-046",
+        "outcome": "fail",
+        "evidence": "results.json#HK-046",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-047",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-047",
+        "friction": "Outside the current analytics pilot scope: Cross-sport MLB and NHL draft history"
+      },
+      {
+        "id": "HK-048",
+        "outcome": "fail",
+        "evidence": "results.json#HK-048",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-049",
+        "outcome": "fail",
+        "evidence": "results.json#HK-049",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-050",
+        "outcome": "fail",
+        "evidence": "results.json#HK-050",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-051",
+        "outcome": "fail",
+        "evidence": "results.json#HK-051",
+        "friction": "A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series",
+          "drivers": [
+            "history_and_league",
+            "answer_detail",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-052",
+        "outcome": "fail",
+        "evidence": "results.json#HK-052",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series",
+          "drivers": [
+            "history_and_league",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-053",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-053",
+        "friction": "Outside the current analytics pilot scope: Stanley Cup name-engraving eligibility criteria"
+      },
+      {
+        "id": "HK-054",
+        "outcome": "fail",
+        "evidence": "results.json#HK-054",
+        "friction": "The fixture compares all three winners on one playoff date. The historical minimum remains open.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The fixture compares all three winners on one playoff date. The historical minimum remains open.",
+          "drivers": [
+            "history_and_league",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-055",
+        "outcome": "pass",
+        "evidence": "results.json#HK-055",
+        "friction": "The guide explains captain and alternate privileges and consultation with officials.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains captain and alternate privileges and consultation with officials.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-056",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-056",
+        "friction": "Outside the current analytics pilot scope: Historical explanation for the adoption of three periods"
+      },
+      {
+        "id": "HK-057",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-057",
+        "friction": "Outside the current analytics pilot scope: Arena tradition for a visiting hat trick"
+      },
+      {
+        "id": "HK-058",
+        "outcome": "pass",
+        "evidence": "results.json#HK-058",
+        "friction": "The guide connects faceoff violations to removal and subsequent penalties.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide connects faceoff violations to removal and subsequent penalties.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-059",
+        "outcome": "fail",
+        "evidence": "results.json#HK-059",
+        "friction": "The guide gives the one-goalkeeper limit. The positioning detail requires the rule text.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives the one-goalkeeper limit. The positioning detail requires the rule text.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-060",
+        "outcome": "pass",
+        "evidence": "results.json#HK-060",
+        "friction": "The guide explains how slashing can be called, including without contact.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains how slashing can be called, including without contact.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-061",
+        "outcome": "pass",
+        "evidence": "results.json#HK-061",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The definition requires three consecutive goals by one player.",
+          "drivers": [
+            "rules_and_officiating",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-062",
+        "outcome": "fail",
+        "evidence": "results.json#HK-062",
+        "friction": "The guide explains the penalty-shot procedure but does not substantiate the reason for the spin-o-rama ban.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains the penalty-shot procedure but does not substantiate the reason for the spin-o-rama ban.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-063",
+        "outcome": "pass",
+        "evidence": "results.json#HK-063",
+        "friction": "The guide describes the defensive-zone exception and its start and end conditions.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide describes the defensive-zone exception and its start and end conditions.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-064",
+        "outcome": "pass",
+        "evidence": "results.json#HK-064",
+        "friction": "The frozen criterion covers the line-change rule. The original question's broader statistical overlap is qualified rather than inferred.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The frozen criterion covers the line-change rule. The original question's broader statistical overlap is qualified rather than inferred.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-065",
+        "outcome": "fail",
+        "evidence": "results.json#HK-065",
+        "friction": "The guide links equipment measurements. It does not give numerical limits or the enforcement procedure in its own text.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The guide links equipment measurements. It does not give numerical limits or the enforcement procedure in its own text.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_detail",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-066",
+        "outcome": "fail",
+        "evidence": "results.json#HK-066",
+        "friction": "The guide does not resolve whether both the own goal and a subsequent penalty shot can stand in the specified scenario.",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide does not resolve whether both the own goal and a subsequent penalty shot can stand in the specified scenario.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-067",
+        "outcome": "pass",
+        "evidence": "results.json#HK-067",
+        "friction": "The guide directly answers the inadvertent deflection while the delayed offside remains active.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide directly answers the inadvertent deflection while the delayed offside remains active.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-068",
+        "outcome": "pass",
+        "evidence": "results.json#HK-068",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The guide distinguishes a forceful check delivered with the stick shaft between both hands from ordinary contact.",
+          "drivers": [
+            "rules_and_officiating",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-069",
+        "outcome": "fail",
+        "evidence": "results.json#HK-069",
+        "friction": "The guide explains faceoff violations but cannot identify the exact signal from the described play.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains faceoff violations but cannot identify the exact signal from the described play.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-070",
+        "outcome": "fail",
+        "evidence": "results.json#HK-070",
+        "friction": "Official duties are covered. The question-specific interference handling is not explained.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Official duties are covered. The question-specific interference handling is not explained.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-071",
+        "outcome": "fail",
+        "evidence": "results.json#HK-071",
+        "friction": "The guide explains thrown equipment. It does not adjudicate kicking a loose stick.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains thrown equipment. It does not adjudicate kicking a loose stick.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-072",
+        "outcome": "fail",
+        "evidence": "results.json#HK-072",
+        "friction": "Goalkeeper interference criteria are explained. The guide does not decide the referenced empty-net play.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. Goalkeeper interference criteria are explained. The guide does not decide the referenced empty-net play.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-073",
+        "outcome": "pass",
+        "evidence": "results.json#HK-073",
+        "friction": "The guide gives the usual home and away jersey allocation and league-approved exceptions.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives the usual home and away jersey allocation and league-approved exceptions.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-074",
+        "outcome": "fail",
+        "evidence": "results.json#HK-074",
+        "friction": "The guide explains equipment correction but does not resolve the broken-stick handling scenario.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains equipment correction but does not resolve the broken-stick handling scenario.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-075",
+        "outcome": "fail",
+        "evidence": "results.json#HK-075",
+        "friction": "The guide identifies puck-freezing as a delay-of-game question. The rink-location tests are not explained.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide identifies puck-freezing as a delay-of-game question. The rink-location tests are not explained.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-076",
+        "outcome": "pass",
+        "evidence": "results.json#HK-076",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The guide answers minor, double-minor, coincidental and queued penalty cases.",
+          "drivers": [
+            "rules_and_officiating",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-077",
+        "outcome": "fail",
+        "evidence": "results.json#HK-077",
+        "friction": "The guide links shift reports but does not adjudicate each lineup change in the question.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide links shift reports but does not adjudicate each lineup change in the question.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-078",
+        "outcome": "pass",
+        "evidence": "results.json#HK-078",
+        "friction": "The guide explains challenge grounds and escalating penalties for unsuccessful challenges.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains challenge grounds and escalating penalties for unsuccessful challenges.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-079",
+        "outcome": "pass",
+        "evidence": "results.json#HK-079",
+        "friction": "The guide explains the team bench minor and how a skater serves it.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide explains the team bench minor and how a skater serves it.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-080",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-080",
+        "friction": "Outside the current analytics pilot scope: Minor-league payroll by league and level"
+      },
+      {
+        "id": "HK-081",
+        "outcome": "pass",
+        "evidence": "results.json#HK-081",
+        "friction": "The guide applies gaining the line and the playable-puck exception to the described play.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide applies gaining the line and the playable-puck exception to the described play.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-082",
+        "outcome": "fail",
+        "evidence": "results.json#HK-082",
+        "friction": "The guide gives relevant interference criteria but cannot verify the specific contact described.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide gives relevant interference criteria but cannot verify the specific contact described.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-083",
+        "outcome": "pass",
+        "evidence": "results.json#HK-083",
+        "friction": "The guide distinguishes skate contact for the tag-up from the puck crossing the line.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide distinguishes skate contact for the tag-up from the puck crossing the line.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-084",
+        "outcome": "pass",
+        "evidence": "results.json#HK-084",
+        "friction": "The guide answers directly and explains the delayed-call exception.",
+        "rating": 8,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. I needed a direct route to reach the relevant section. The guide answers directly and explains the delayed-call exception.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_missing_from_top_five",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-085",
+        "outcome": "pass",
+        "evidence": "results.json#HK-085",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. The guide explicitly compares the broader illegal-substitution rule with a too-many-players call.",
+          "drivers": [
+            "rules_and_officiating",
+            "none",
+            "answered"
+          ]
+        }
+      },
+      {
+        "id": "HK-086",
+        "outcome": "fail",
+        "evidence": "results.json#HK-086",
+        "friction": "Out-of-bounds restarts are covered in general. The direct-from-faceoff case is not resolved.",
+        "rating": 7,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Out-of-bounds restarts are covered in general. The direct-from-faceoff case is not resolved.",
+          "drivers": [
+            "rules_and_officiating",
+            "answer_detail",
+            "partial"
+          ]
+        }
+      },
+      {
+        "id": "HK-087",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-087",
+        "friction": "Outside the current analytics pilot scope: Hockey stopping technique"
+      },
+      {
+        "id": "HK-088",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-088",
+        "friction": "Outside the current analytics pilot scope: Skate fitting for flat feet"
+      },
+      {
+        "id": "HK-089",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-089",
+        "friction": "Outside the current analytics pilot scope: Sharpening diagnosis and symptoms"
+      },
+      {
+        "id": "HK-090",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-090",
+        "friction": "Outside the current analytics pilot scope: Player mechanics of kneeling during a shot"
+      },
+      {
+        "id": "HK-091",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-091",
+        "friction": "Outside the current analytics pilot scope: Goalie opening nomenclature and convention"
+      },
+      {
+        "id": "HK-092",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-092",
+        "friction": "Outside the current analytics pilot scope: Goalie stick sizing guidance"
+      },
+      {
+        "id": "HK-093",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-093",
+        "friction": "Outside the current analytics pilot scope: Solo goalie practice drills"
+      },
+      {
+        "id": "HK-094",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-094",
+        "friction": "Outside the current analytics pilot scope: Manufacturer’s directions for heat-molding specific skates"
+      },
+      {
+        "id": "HK-095",
+        "outcome": "fail",
+        "evidence": "results.json#HK-095",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades",
+        "rating": 4,
+        "rating_comment": {
+          "reason": "Synthetic replay comment. Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades",
+          "drivers": [
+            "equipment_and_play",
+            "data_or_required_scope",
+            "not_demonstrated"
+          ]
+        }
+      },
+      {
+        "id": "HK-096",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-096",
+        "friction": "Outside the current analytics pilot scope: Equipment handling substances and grip"
+      },
+      {
+        "id": "HK-097",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-097",
+        "friction": "Outside the current analytics pilot scope: Mechanics and history of stick curvature"
+      },
+      {
+        "id": "HK-098",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-098",
+        "friction": "Outside the current analytics pilot scope: Puck spin and shooting mechanics"
+      },
+      {
+        "id": "HK-099",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-099",
+        "friction": "Outside the current analytics pilot scope: Tactical comparison of 3-on-3 and 5-on-5 play"
+      },
+      {
+        "id": "HK-100",
+        "outcome": "blocked",
+        "evidence": "results.json#HK-100",
+        "friction": "Outside the current analytics pilot scope: Equipment practices and reasons for taping sticks"
+      }
+    ]
+  },
+  "baseline": {
+    "revision": "75e6ba9709e31e2cdeed633958f923f0ae36c01d / shell e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36 / docs b62d86dbe707a29c4837b0e19562b6d0ab6f112084dfe1844e5ceac8c572cf4f",
+    "command": "python -B evaluate.py run",
+    "environment": "Published ICELINES documentation search plus retained browser probes",
+    "rows": [
+      {
+        "id": "HK-001",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-001",
+        "friction": "The verified 1988–89 comparison is a usable same-season answer. The peak-season probe found the 1983–84 package absent."
+      },
+      {
+        "id": "HK-002",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-002",
+        "friction": "The landing page exposes fantasy rankings. The category probe did not return inspectable hits, blocks and shots columns, and no league-availability input was verified."
+      },
+      {
+        "id": "HK-003",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-003",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Comparable goal conversion denominators for penalty shots and power plays"
+      },
+      {
+        "id": "HK-004",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-004",
+        "friction": "The two viewport probes found no complete plus/minus definition in the workbench guidance."
+      },
+      {
+        "id": "HK-005",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-005",
+        "friction": "The two viewport probes found no explanation covering penalty shots for both goalie rate stats."
+      },
+      {
+        "id": "HK-006",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-006",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player"
+      },
+      {
+        "id": "HK-007",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-007",
+        "friction": "A complete explanation was not established in the sampled product guidance: NHL accounting for the two parts of a double-minor penalty kill"
+      },
+      {
+        "id": "HK-008",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-008",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06"
+      },
+      {
+        "id": "HK-009",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-009",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Goals grouped by period or minute across the requested games"
+      },
+      {
+        "id": "HK-010",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-010",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Player game logs joining goals and shot attempts for every hat trick"
+      },
+      {
+        "id": "HK-011",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-011",
+        "friction": "A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal"
+      },
+      {
+        "id": "HK-012",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-012",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: The referenced Ovechkin game identified and its single-game plus/minus verified"
+      },
+      {
+        "id": "HK-013",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-013",
+        "friction": "Outside the current analytics pilot scope: Comparable association-football penalty and NHL penalty-shot statistics on a common definition"
+      },
+      {
+        "id": "HK-014",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-014",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage"
+      },
+      {
+        "id": "HK-015",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-015",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Regulation game-winning goals joined to period and eligible games"
+      },
+      {
+        "id": "HK-016",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-016",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Scoring exposure and rates at even strength and with a power-play advantage"
+      },
+      {
+        "id": "HK-017",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-017",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator"
+      },
+      {
+        "id": "HK-018",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-018",
+        "friction": "The workbench shows the selected season, repository source and data caveats. The pilot did not establish a link to official NHL stat-collector instructions."
+      },
+      {
+        "id": "HK-019",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-019",
+        "friction": "A complete explanation was not established in the sampled product guidance: NHL scoring rule for primary and secondary assists and its rationale"
+      },
+      {
+        "id": "HK-020",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-020",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Complete Stanley Cup playoff shot timestamps and the longest shot-free interval"
+      },
+      {
+        "id": "HK-021",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-021",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: High-sticking penalty counts over a specified game or season sample"
+      },
+      {
+        "id": "HK-022",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-022",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Complete within-period scoring sequences, including intervening opponents and teammates"
+      },
+      {
+        "id": "HK-023",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-023",
+        "friction": "The two viewport probes found no PDO definition together with an interpretation caveat."
+      },
+      {
+        "id": "HK-024",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-024",
+        "friction": "Outside the current analytics pilot scope: Skating technique explanation for chattering blades"
+      },
+      {
+        "id": "HK-025",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-025",
+        "friction": "A complete explanation was not established in the sampled product guidance: Published possession proxy definition and denominator"
+      },
+      {
+        "id": "HK-026",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-026",
+        "friction": "A complete explanation was not established in the sampled product guidance: NHL methodology for partial power-play opportunities"
+      },
+      {
+        "id": "HK-027",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-027",
+        "friction": "A complete explanation was not established in the sampled product guidance: Plus/minus attribution for players entering or leaving the ice during a goal"
+      },
+      {
+        "id": "HK-028",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-028",
+        "friction": "A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria"
+      },
+      {
+        "id": "HK-029",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-029",
+        "friction": "Outside the current analytics pilot scope: League and club history of retired-number policy and conflicts"
+      },
+      {
+        "id": "HK-030",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-030",
+        "friction": "Outside the current analytics pilot scope: Stanley Cup eligibility and engraved-name rules after a trade"
+      },
+      {
+        "id": "HK-031",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-031",
+        "friction": "Outside the current analytics pilot scope: Historical sources on integration and league-specific milestones"
+      },
+      {
+        "id": "HK-032",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-032",
+        "friction": "Published rankings are fantasy rankings. An NHL wild-card explanation was not established on the sampled surfaces."
+      },
+      {
+        "id": "HK-033",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-033",
+        "friction": "Outside the current analytics pilot scope: Stanley Cup replica policy"
+      },
+      {
+        "id": "HK-034",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-034",
+        "friction": "Outside the current analytics pilot scope: Historical equipment rules and adoption dates"
+      },
+      {
+        "id": "HK-035",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-035",
+        "friction": "Outside the current analytics pilot scope: Sourced origin of the 1-3-1 forecheck"
+      },
+      {
+        "id": "HK-036",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-036",
+        "friction": "Outside the current analytics pilot scope: Historical records of college versus professional exhibitions"
+      },
+      {
+        "id": "HK-037",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-037",
+        "friction": "No ordered regular-season NHL tiebreaker explanation was established on the sampled surfaces."
+      },
+      {
+        "id": "HK-038",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-038",
+        "friction": "Outside the current analytics pilot scope: Historical introduction of cross-checking penalties"
+      },
+      {
+        "id": "HK-039",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-039",
+        "friction": "Outside the current analytics pilot scope: The referenced Vegas roster transaction or expansion trade and its terms"
+      },
+      {
+        "id": "HK-040",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-040",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count"
+      },
+      {
+        "id": "HK-041",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-041",
+        "friction": "A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked"
+      },
+      {
+        "id": "HK-042",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-042",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Complete chronological game scoring and a comeback from 0–5"
+      },
+      {
+        "id": "HK-043",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-043",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps"
+      },
+      {
+        "id": "HK-044",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-044",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join"
+      },
+      {
+        "id": "HK-045",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-045",
+        "friction": "Outside the current analytics pilot scope: Sourced Vegas expansion-draft exemption rule"
+      },
+      {
+        "id": "HK-046",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-046",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances"
+      },
+      {
+        "id": "HK-047",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-047",
+        "friction": "Outside the current analytics pilot scope: Cross-sport MLB and NHL draft history"
+      },
+      {
+        "id": "HK-048",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-048",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit"
+      },
+      {
+        "id": "HK-049",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-049",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons"
+      },
+      {
+        "id": "HK-050",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-050",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists"
+      },
+      {
+        "id": "HK-051",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-051",
+        "friction": "A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series"
+      },
+      {
+        "id": "HK-052",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-052",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series"
+      },
+      {
+        "id": "HK-053",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-053",
+        "friction": "Outside the current analytics pilot scope: Stanley Cup name-engraving eligibility criteria"
+      },
+      {
+        "id": "HK-054",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-054",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Complete playoff game team shot totals and winners"
+      },
+      {
+        "id": "HK-055",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-055",
+        "friction": "A complete explanation was not established in the sampled product guidance: Captain privileges and on-ice duties"
+      },
+      {
+        "id": "HK-056",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-056",
+        "friction": "Outside the current analytics pilot scope: Historical explanation for the adoption of three periods"
+      },
+      {
+        "id": "HK-057",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-057",
+        "friction": "Outside the current analytics pilot scope: Arena tradition for a visiting hat trick"
+      },
+      {
+        "id": "HK-058",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-058",
+        "friction": "A complete explanation was not established in the sampled product guidance: Faceoff violation rules and removal procedure"
+      },
+      {
+        "id": "HK-059",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-059",
+        "friction": "A complete explanation was not established in the sampled product guidance: Rule on the number and position of goaltenders on ice"
+      },
+      {
+        "id": "HK-060",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-060",
+        "friction": "A complete explanation was not established in the sampled product guidance: Slashing rule and enforcement criteria"
+      },
+      {
+        "id": "HK-061",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-061",
+        "friction": "A complete explanation was not established in the sampled product guidance: Definition of a natural hat trick including consecutive scoring"
+      },
+      {
+        "id": "HK-062",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-062",
+        "friction": "A complete explanation was not established in the sampled product guidance: Rule and rationale for banning the spin-o-rama on penalty shots"
+      },
+      {
+        "id": "HK-063",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-063",
+        "friction": "A complete explanation was not established in the sampled product guidance: Hand-pass zones and exceptions"
+      },
+      {
+        "id": "HK-064",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-064",
+        "friction": "A complete explanation was not established in the sampled product guidance: Line-change rules, including on-the-fly substitution"
+      },
+      {
+        "id": "HK-065",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-065",
+        "friction": "A complete explanation was not established in the sampled product guidance: Stick dimensions and illegal equipment enforcement"
+      },
+      {
+        "id": "HK-066",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-066",
+        "friction": "A complete explanation was not established in the sampled product guidance: Delayed penalty-shot own-goal adjudication"
+      },
+      {
+        "id": "HK-067",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-067",
+        "friction": "A complete explanation was not established in the sampled product guidance: Delayed offside when a defender plays the puck toward an attacker"
+      },
+      {
+        "id": "HK-068",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-068",
+        "friction": "A complete explanation was not established in the sampled product guidance: Distinguish cross-checking from legal contact under the rulebook"
+      },
+      {
+        "id": "HK-069",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-069",
+        "friction": "A complete explanation was not established in the sampled product guidance: Official’s signal and the triggering faceoff violation"
+      },
+      {
+        "id": "HK-070",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-070",
+        "friction": "A complete explanation was not established in the sampled product guidance: Rule for possible interference by an official"
+      },
+      {
+        "id": "HK-071",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-071",
+        "friction": "A complete explanation was not established in the sampled product guidance: Rule for kicking a loose stick and possible penalties"
+      },
+      {
+        "id": "HK-072",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-072",
+        "friction": "A complete explanation was not established in the sampled product guidance: Crease and interference rule applied to the specific empty-net play"
+      },
+      {
+        "id": "HK-073",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-073",
+        "friction": "A complete explanation was not established in the sampled product guidance: Uniform allocation rules for home and away teams"
+      },
+      {
+        "id": "HK-074",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-074",
+        "friction": "A complete explanation was not established in the sampled product guidance: Broken-stick and loose-equipment handling"
+      },
+      {
+        "id": "HK-075",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-075",
+        "friction": "A complete explanation was not established in the sampled product guidance: Goaltender puck-freezing rules by rink location"
+      },
+      {
+        "id": "HK-076",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-076",
+        "friction": "A complete explanation was not established in the sampled product guidance: Penalty termination when the opposing team scores"
+      },
+      {
+        "id": "HK-077",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-077",
+        "friction": "A complete explanation was not established in the sampled product guidance: Shift attribution applied to the specific lineup changes"
+      },
+      {
+        "id": "HK-078",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-078",
+        "friction": "A complete explanation was not established in the sampled product guidance: Coach’s challenge limits and penalties"
+      },
+      {
+        "id": "HK-079",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-079",
+        "friction": "A complete explanation was not established in the sampled product guidance: Serving a bench minor for too many players"
+      },
+      {
+        "id": "HK-080",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-080",
+        "friction": "Outside the current analytics pilot scope: Minor-league payroll by league and level"
+      },
+      {
+        "id": "HK-081",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-081",
+        "friction": "A complete explanation was not established in the sampled product guidance: Icing rule applied to the described play"
+      },
+      {
+        "id": "HK-082",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-082",
+        "friction": "A complete explanation was not established in the sampled product guidance: Interference and crease contact criteria for the described play"
+      },
+      {
+        "id": "HK-083",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-083",
+        "friction": "A complete explanation was not established in the sampled product guidance: Delayed offside and tag-up definition"
+      },
+      {
+        "id": "HK-084",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-084",
+        "friction": "A complete explanation was not established in the sampled product guidance: Whether a team can decline a penalty"
+      },
+      {
+        "id": "HK-085",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-085",
+        "friction": "A complete explanation was not established in the sampled product guidance: Compare illegal substitution with too many players on ice"
+      },
+      {
+        "id": "HK-086",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-086",
+        "friction": "A complete explanation was not established in the sampled product guidance: Faceoff restart rule when the puck goes directly out"
+      },
+      {
+        "id": "HK-087",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-087",
+        "friction": "Outside the current analytics pilot scope: Hockey stopping technique"
+      },
+      {
+        "id": "HK-088",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-088",
+        "friction": "Outside the current analytics pilot scope: Skate fitting for flat feet"
+      },
+      {
+        "id": "HK-089",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-089",
+        "friction": "Outside the current analytics pilot scope: Sharpening diagnosis and symptoms"
+      },
+      {
+        "id": "HK-090",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-090",
+        "friction": "Outside the current analytics pilot scope: Player mechanics of kneeling during a shot"
+      },
+      {
+        "id": "HK-091",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-091",
+        "friction": "Outside the current analytics pilot scope: Goalie opening nomenclature and convention"
+      },
+      {
+        "id": "HK-092",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-092",
+        "friction": "Outside the current analytics pilot scope: Goalie stick sizing guidance"
+      },
+      {
+        "id": "HK-093",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-093",
+        "friction": "Outside the current analytics pilot scope: Solo goalie practice drills"
+      },
+      {
+        "id": "HK-094",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-094",
+        "friction": "Outside the current analytics pilot scope: Manufacturer’s directions for heat-molding specific skates"
+      },
+      {
+        "id": "HK-095",
+        "outcome": "fail",
+        "evidence": "baseline-results.json#HK-095",
+        "friction": "Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades"
+      },
+      {
+        "id": "HK-096",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-096",
+        "friction": "Outside the current analytics pilot scope: Equipment handling substances and grip"
+      },
+      {
+        "id": "HK-097",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-097",
+        "friction": "Outside the current analytics pilot scope: Mechanics and history of stick curvature"
+      },
+      {
+        "id": "HK-098",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-098",
+        "friction": "Outside the current analytics pilot scope: Puck spin and shooting mechanics"
+      },
+      {
+        "id": "HK-099",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-099",
+        "friction": "Outside the current analytics pilot scope: Tactical comparison of 3-on-3 and 5-on-5 play"
+      },
+      {
+        "id": "HK-100",
+        "outcome": "blocked",
+        "evidence": "baseline-results.json#HK-100",
+        "friction": "Outside the current analytics pilot scope: Equipment practices and reasons for taping sticks"
+      }
+    ]
+  },
+  "rating_model": "Synthetic diagnostic ratings: 9 for a complete answer in the top five, 8 for a complete answer reached with a known route, 7 for a partial answer, 4 for an in-scope answer not demonstrated, and unrated outside scope.",
+  "recommendation": {
+    "target": "local IceLines question workflow",
+    "question": "Would you recommend this workflow to someone asking the same question?"
+  },
+  "profiles": {
+    "reader-stats": {
+      "cohort": "stats",
+      "goal": "Check a number and its denominator",
+      "familiarity": "Reads box scores and compares rates",
+      "context": "1440px Chromium, starting at the landing page",
+      "vocabulary": [
+        "sample",
+        "rate",
+        "shots"
+      ]
+    },
+    "reader-fantasy": {
+      "cohort": "fantasy",
+      "goal": "Find an available category pickup",
+      "familiarity": "Manages a league and tracks weekly needs",
+      "context": "1440px Chromium, starting at the landing page",
+      "vocabulary": [
+        "waivers",
+        "hits",
+        "blocks"
+      ]
+    },
+    "reader-history_and_league": {
+      "cohort": "history_and_league",
+      "goal": "Verify a record or playoff format",
+      "familiarity": "Knows league structure and wants sources",
+      "context": "1440px Chromium, starting at the landing page",
+      "vocabulary": [
+        "playoff series",
+        "era",
+        "record"
+      ]
+    },
+    "reader-rules_and_officiating": {
+      "cohort": "rules_and_officiating",
+      "goal": "Settle a call while watching a game",
+      "familiarity": "Understands play but rarely opens a rulebook",
+      "context": "390px Chromium, starting at the landing page",
+      "vocabulary": [
+        "whistle",
+        "tag up",
+        "penalty"
+      ]
+    },
+    "reader-equipment_and_play": {
+      "cohort": "equipment_and_play",
+      "goal": "Resolve a gear or playing question",
+      "familiarity": "Recreational player looking for practical help",
+      "context": "390px Chromium, starting at the landing page",
+      "vocabulary": [
+        "stick",
+        "skate",
+        "equipment"
+      ]
+    }
+  }
+}

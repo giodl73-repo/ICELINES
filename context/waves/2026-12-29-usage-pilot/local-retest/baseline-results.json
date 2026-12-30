@@ -1,0 +1,2023 @@
+{
+  "search_sections": 162,
+  "verdict_counts": {
+    "partial": 3,
+    "not_demonstrated": 67,
+    "outside_scope": 30
+  },
+  "questions": [
+    {
+      "id": "HK-001",
+      "question": "How did Gretzky and Lemieux compare at their scoring peaks?",
+      "topic": "stats",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "verdict": "partial",
+      "required_answer": "Both players’ peak points per game, explicit seasons and games cutoff",
+      "reason": "The verified 1988–89 comparison is a usable same-season answer. The peak-season probe found the 1983–84 package absent.",
+      "gap": "partial",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "per",
+            "players",
+            "points"
+          ]
+        }
+      ],
+      "browser_probe": "peak-coverage",
+      "browser_outcomes": {
+        "phone": "fail",
+        "desktop": "fail"
+      }
+    },
+    {
+      "id": "HK-002",
+      "question": "Which less widely rostered players are reliable sources of hits, blocks, or shots?",
+      "topic": "fantasy",
+      "source_url": "https://www.reddit.com/r/fantasyhockey/comments/zz0i7y/",
+      "verdict": "partial",
+      "required_answer": "A hits, blocks or shots shortlist joined to availability from the viewer’s fantasy league",
+      "reason": "The landing page exposes fantasy rankings. The category probe did not return inspectable hits, blocks and shots columns, and no league-availability input was verified.",
+      "gap": "partial",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "fantasy",
+            "players"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/ANA/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "league"
+          ]
+        }
+      ],
+      "browser_probe": "fantasy-categories",
+      "browser_outcomes": {
+        "phone": "fail",
+        "desktop": "fail"
+      }
+    },
+    {
+      "id": "HK-003",
+      "question": "Which is more likely to result in a goal: a penalty shot or a power play?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/2635/which-is-more-likely-to-result-in-a-goal-a-penalty-shot-or-a-power-play",
+      "verdict": "not_demonstrated",
+      "required_answer": "Comparable goal conversion denominators for penalty shots and power plays",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Comparable goal conversion denominators for penalty shots and power plays",
+      "gap": "event-data",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-004",
+      "question": "In ice hockey, how is plus/minus calculated?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/2215/in-ice-hockey-how-is-plus-minus-calculated",
+      "verdict": "not_demonstrated",
+      "required_answer": "On-ice even-strength and shorthanded plus/minus scoring with power-play exceptions",
+      "reason": "The two viewport probes found no complete plus/minus definition in the workbench guidance.",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "plus-minus",
+      "browser_outcomes": {
+        "phone": "fail",
+        "desktop": "fail"
+      }
+    },
+    {
+      "id": "HK-005",
+      "question": "Are penalty shots counted in goalie's saves percentage and goal against average?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/3758/are-penalty-shots-counted-in-goalies-saves-percentage-and-goal-against-average",
+      "verdict": "not_demonstrated",
+      "required_answer": "Penalty-shot handling for both save percentage and goals-against average",
+      "reason": "The two viewport probes found no explanation covering penalty shots for both goalie rate stats.",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "goals"
+          ]
+        }
+      ],
+      "browser_probe": "goalie-accounting",
+      "browser_outcomes": {
+        "phone": "fail",
+        "desktop": "fail"
+      }
+    },
+    {
+      "id": "HK-006",
+      "question": "Which player was named the first star in most NHL matches?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/9097/which-player-was-named-the-first-star-in-most-nhl-matches",
+      "verdict": "not_demonstrated",
+      "required_answer": "Historical game-by-game first star selections grouped by player",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CHI/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-007",
+      "question": "Double Minor Penalty Kill Counts as 1 or 2 Kills?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/798/double-minor-penalty-kill-counts-as-1-or-2-kills",
+      "verdict": "not_demonstrated",
+      "required_answer": "NHL accounting for the two parts of a double-minor penalty kill",
+      "reason": "A complete explanation was not established in the sampled product guidance: NHL accounting for the two parts of a double-minor penalty kill",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-008",
+      "question": "Why have the number of power play opportunities steadily decreased since the 2005-2006 NHL season?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/8605/why-have-the-number-of-power-play-opportunities-steadily-decreased-since-the-200",
+      "verdict": "not_demonstrated",
+      "required_answer": "Season-level opportunity totals and an evidenced explanation of the trend since 2005–06",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "totals"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "level"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-009",
+      "question": "In which part of ice hockey game most goals are scored?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/13567/in-which-part-of-ice-hockey-game-most-goals-are-scored",
+      "verdict": "not_demonstrated",
+      "required_answer": "Goals grouped by period or minute across the requested games",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Goals grouped by period or minute across the requested games",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "goals"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-010",
+      "question": "How many times has an NHL hat trick been scored with only 3 shots?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/8774/how-many-times-has-an-nhl-hat-trick-been-scored-with-only-3-shots",
+      "verdict": "not_demonstrated",
+      "required_answer": "Player game logs joining goals and shot attempts for every hat trick",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Player game logs joining goals and shot attempts for every hat trick",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "goals"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-011",
+      "question": "Is an NHL defender credited with a block if the puck still enters the goal?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15212/is-an-nhl-defender-credited-with-a-block-if-the-puck-still-enters-the-goal",
+      "verdict": "not_demonstrated",
+      "required_answer": "Official blocked-shot credit for a shot that still becomes a goal",
+      "reason": "A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-012",
+      "question": "Ovechkin's +/- in his recent hat trick game",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/2312/ovechkins-in-his-recent-hat-trick-game",
+      "verdict": "not_demonstrated",
+      "required_answer": "The referenced Ovechkin game identified and its single-game plus/minus verified",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: The referenced Ovechkin game identified and its single-game plus/minus verified",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/WSH/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "ovechkin"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-013",
+      "question": "Penalty shot/kick conversion rates: Football versus Ice Hockey",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/8602/penalty-shot-kick-conversion-rates-football-versus-ice-hockey",
+      "verdict": "outside_scope",
+      "required_answer": "Comparable association-football penalty and NHL penalty-shot statistics on a common definition",
+      "reason": "Outside the current analytics pilot scope: Comparable association-football penalty and NHL penalty-shot statistics on a common definition",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-014",
+      "question": "Fastest power play goal in the history of the NHL",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/18377/fastest-power-play-goal-in-the-history-of-the-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Historical power-play goals with timing relative to the start of each advantage",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "goals"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-015",
+      "question": "In NHL hockey games decided in regulation time, in which period are the most winning goals scored?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/20610/in-nhl-hockey-games-decided-in-regulation-time-in-which-period-are-the-most-win",
+      "verdict": "not_demonstrated",
+      "required_answer": "Regulation game-winning goals joined to period and eligible games",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Regulation game-winning goals joined to period and eligible games",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "goals"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-016",
+      "question": "How much does an NHL power play improve chances of scoring?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/21300/how-much-does-an-nhl-power-play-improve-chances-of-scoring",
+      "verdict": "not_demonstrated",
+      "required_answer": "Scoring exposure and rates at even strength and with a power-play advantage",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Scoring exposure and rates at even strength and with a power-play advantage",
+      "gap": "event-data",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-017",
+      "question": "What percent of shots on goal hit the crossbar in hockey?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/4612/what-percent-of-shots-on-goal-hit-the-crossbar-in-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Shot tracking that identifies crossbar contact, with a defined denominator",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator",
+      "gap": "event-data",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-018",
+      "question": "Does the NHL provide guidelines for collecting stats?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/12450/does-the-nhl-provide-guidelines-for-collecting-stats",
+      "verdict": "partial",
+      "required_answer": "NHL’s actual statistical recording instructions or a direct link to them",
+      "reason": "The workbench shows the selected season, repository source and data caveats. The pilot did not establish a link to official NHL stat-collector instructions.",
+      "gap": "partial",
+      "search_candidates": [],
+      "browser_probe": "source-trace",
+      "browser_outcomes": {
+        "phone": "pass",
+        "desktop": "pass"
+      }
+    },
+    {
+      "id": "HK-019",
+      "question": "Why does NHL award assists to 2 players?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15904/why-does-nhl-award-assists-to-2-players",
+      "verdict": "not_demonstrated",
+      "required_answer": "NHL scoring rule for primary and secondary assists and its rationale",
+      "reason": "A complete explanation was not established in the sampled product guidance: NHL scoring rule for primary and secondary assists and its rationale",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-020",
+      "question": "What is the longest duration a team didn't register a shot on goal in the Stanley Cup Playoffs?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/16217/what-is-the-longest-duration-a-team-didnt-register-a-shot-on-goal-in-the-stanle",
+      "verdict": "not_demonstrated",
+      "required_answer": "Complete Stanley Cup playoff shot timestamps and the longest shot-free interval",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Complete Stanley Cup playoff shot timestamps and the longest shot-free interval",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-021",
+      "question": "How frequent is high sticking in Ice Hockey?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/16369/how-frequent-is-high-sticking-in-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "High-sticking penalty counts over a specified game or season sample",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: High-sticking penalty counts over a specified game or season sample",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-022",
+      "question": "How many NHL natural hat tricks in a single period have been scored?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/20675/how-many-nhl-natural-hat-tricks-in-a-single-period-have-been-scored",
+      "verdict": "not_demonstrated",
+      "required_answer": "Complete within-period scoring sequences, including intervening opponents and teammates",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Complete within-period scoring sequences, including intervening opponents and teammates",
+      "gap": "event-data",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-023",
+      "question": "Why is the PDO hockey statistic said to measure luck?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/29410/why-is-the-pdo-hockey-statistic-said-to-measure-luck",
+      "verdict": "not_demonstrated",
+      "required_answer": "PDO calculation and a caveat about interpreting variation as luck",
+      "reason": "The two viewport probes found no PDO definition together with an interpretation caveat.",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "pdo",
+      "browser_outcomes": {
+        "phone": "fail",
+        "desktop": "fail"
+      }
+    },
+    {
+      "id": "HK-024",
+      "question": "Reason for skates sputtering along ice instead of stopping?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/12827/reason-for-skates-sputtering-along-ice-instead-of-stopping",
+      "verdict": "outside_scope",
+      "required_answer": "Skating technique explanation for chattering blades",
+      "reason": "Outside the current analytics pilot scope: Skating technique explanation for chattering blades",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-025",
+      "question": "How is the team possession stat calculated in ice hockey?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/12460/how-is-the-team-possession-stat-calculated-in-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Published possession proxy definition and denominator",
+      "reason": "A complete explanation was not established in the sampled product guidance: Published possession proxy definition and denominator",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-026",
+      "question": "How are shorter power-plays counted in power play percentage?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/13712/how-are-shorter-power-plays-counted-in-power-play-percentage",
+      "verdict": "not_demonstrated",
+      "required_answer": "NHL methodology for partial power-play opportunities",
+      "reason": "A complete explanation was not established in the sampled product guidance: NHL methodology for partial power-play opportunities",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-027",
+      "question": "For a goal while there's a change of players, who gets the +1/-1?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15814/for-a-goal-while-theres-a-change-of-players-who-gets-the-1-1",
+      "verdict": "not_demonstrated",
+      "required_answer": "Plus/minus attribution for players entering or leaving the ice during a goal",
+      "reason": "A complete explanation was not established in the sampled product guidance: Plus/minus attribution for players entering or leaving the ice during a goal",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-028",
+      "question": "What decides if a faceoff is Won or Lost?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15866/what-decides-if-a-faceoff-is-won-or-lost",
+      "verdict": "not_demonstrated",
+      "required_answer": "Official faceoff-winner scoring criteria",
+      "reason": "A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-029",
+      "question": "Has the practice of retiring numbers ever become a problem?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/1568/has-the-practice-of-retiring-numbers-ever-become-a-problem",
+      "verdict": "outside_scope",
+      "required_answer": "League and club history of retired-number policy and conflicts",
+      "reason": "Outside the current analytics pilot scope: League and club history of retired-number policy and conflicts",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/UTA/",
+          "title": "UTA — Utah Hockey Club",
+          "matched_terms": [
+            "club"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "club"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-030",
+      "question": "Do traded players get their names on the Stanley Cup if previous team wins?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/457/do-traded-players-get-their-names-on-the-stanley-cup-if-previous-team-wins",
+      "verdict": "outside_scope",
+      "required_answer": "Stanley Cup eligibility and engraved-name rules after a trade",
+      "reason": "Outside the current analytics pilot scope: Stanley Cup eligibility and engraved-name rules after a trade",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players",
+            "team",
+            "trade"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-031",
+      "question": "Which athletes were the first to break the color barriers in hockey?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/1490/which-athletes-were-the-first-to-break-the-color-barriers-in-hockey",
+      "verdict": "outside_scope",
+      "required_answer": "Historical sources on integration and league-specific milestones",
+      "reason": "Outside the current analytics pilot scope: Historical sources on integration and league-specific milestones",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/ANA/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "league"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/BOS/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "league"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-032",
+      "question": "What are wild card standings in NHL?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/3389/what-are-wild-card-standings-in-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Current wild-card format and how to identify its berths in actual standings",
+      "reason": "Published rankings are fantasy rankings. An NHL wild-card explanation was not established on the sampled surfaces.",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/MIN/",
+          "title": "MIN — Minnesota Wild",
+          "matched_terms": [
+            "wild"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "wild"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-033",
+      "question": "Do Stanley Cup Champions get a replica of the cup?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/13922/do-stanley-cup-champions-get-a-replica-of-the-cup",
+      "verdict": "outside_scope",
+      "required_answer": "Stanley Cup replica policy",
+      "reason": "Outside the current analytics pilot scope: Stanley Cup replica policy",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-034",
+      "question": "Did ice-hockey players actually not wear helmets until the 1970s-1980s?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/26031/did-ice-hockey-players-actually-not-wear-helmets-until-the-1970s-1980s",
+      "verdict": "outside_scope",
+      "required_answer": "Historical equipment rules and adoption dates",
+      "reason": "Outside the current analytics pilot scope: Historical equipment rules and adoption dates",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-035",
+      "question": "What was the first team to use the 1-3-1 Forecheck",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/1484/what-was-the-first-team-to-use-the-1-3-1-forecheck",
+      "verdict": "outside_scope",
+      "required_answer": "Sourced origin of the 1-3-1 forecheck",
+      "reason": "Outside the current analytics pilot scope: Sourced origin of the 1-3-1 forecheck",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team",
+            "use"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-036",
+      "question": "Has a college team ever played against a professional team?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/9035/has-a-college-team-ever-played-against-a-professional-team",
+      "verdict": "outside_scope",
+      "required_answer": "Historical records of college versus professional exhibitions",
+      "reason": "Outside the current analytics pilot scope: Historical records of college versus professional exhibitions",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-037",
+      "question": "What is tie-breaking procedure in NHL (regular season)?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/4471/what-is-tie-breaking-procedure-in-nhl-regular-season",
+      "verdict": "not_demonstrated",
+      "required_answer": "Current NHL regular-season standings tiebreaker order",
+      "reason": "No ordered regular-season NHL tiebreaker explanation was established on the sampled surfaces.",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-038",
+      "question": "When did cross-checking become illegal in the NHL?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/14641/when-did-cross-checking-become-illegal-in-the-nhl",
+      "verdict": "outside_scope",
+      "required_answer": "Historical introduction of cross-checking penalties",
+      "reason": "Outside the current analytics pilot scope: Historical introduction of cross-checking penalties",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-039",
+      "question": "Vegas NHL team and trades",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/15077/vegas-nhl-team-and-trades",
+      "verdict": "outside_scope",
+      "required_answer": "The referenced Vegas roster transaction or expansion trade and its terms",
+      "reason": "Outside the current analytics pilot scope: The referenced Vegas roster transaction or expansion trade and its terms",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/VGK/",
+          "title": "VGK — Vegas Golden Knights",
+          "matched_terms": [
+            "vegas"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team",
+            "vegas"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-040",
+      "question": "How many times have the Stanley Cup Finals featured two Canadian teams?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/10668/how-many-times-have-the-stanley-cup-finals-featured-two-canadian-teams",
+      "verdict": "not_demonstrated",
+      "required_answer": "Stanley Cup Final series records with both franchise countries and a count",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "teams"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "franchise"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-041",
+      "question": "NHL Playoff Clean Sweep",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/13613/nhl-playoff-clean-sweep",
+      "verdict": "not_demonstrated",
+      "required_answer": "Definition of a playoff clean sweep or the precise playoff scenario asked",
+      "reason": "A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-042",
+      "question": "Has any NHL team ever won a game after being down 0-5?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/26518/has-any-nhl-team-ever-won-a-game-after-being-down-0-5",
+      "verdict": "not_demonstrated",
+      "required_answer": "Complete chronological game scoring and a comeback from 0–5",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Complete chronological game scoring and a comeback from 0–5",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-043",
+      "question": "How many times has a 4 game sweep occurred during the Stanley Cup finals?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/4919/how-many-times-has-a-4-game-sweep-occurred-during-the-stanley-cup-finals",
+      "verdict": "not_demonstrated",
+      "required_answer": "Historical Stanley Cup Final series scores and a count of four-game sweeps",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-044",
+      "question": "Stanley Cup Finals matchup where both finalists needed 7 games in conference finals",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/10409/stanley-cup-finals-matchup-where-both-finalists-needed-7-games-in-conference-fin",
+      "verdict": "not_demonstrated",
+      "required_answer": "Historical conference finals and Finals bracket join",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join",
+      "gap": "event-data",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-045",
+      "question": "Why will the Knights not have any of their players picked by the Kraken?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/26119/why-will-the-knights-not-have-any-of-their-players-picked-by-the-kraken",
+      "verdict": "outside_scope",
+      "required_answer": "Sourced Vegas expansion-draft exemption rule",
+      "reason": "Outside the current analytics pilot scope: Sourced Vegas expansion-draft exemption rule",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/VGK/",
+          "title": "VGK — Vegas Golden Knights",
+          "matched_terms": [
+            "knights",
+            "vegas"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/SEA/",
+          "title": "SEA — Seattle Kraken",
+          "matched_terms": [
+            "kraken"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-046",
+      "question": "How many times Olympics gold medal winner goalies faced in the NHL playoffs?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/4721/how-many-times-olympics-gold-medal-winner-goalies-faced-in-the-nhl-playoffs",
+      "verdict": "not_demonstrated",
+      "required_answer": "International medal winners joined to opposing NHL playoff goalie appearances",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/ANA/#goalies",
+          "title": "Goalies",
+          "matched_terms": [
+            "goalies"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/BOS/#goalies",
+          "title": "Goalies",
+          "matched_terms": [
+            "goalies"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-047",
+      "question": "Is Tom Glavine the only hockey player who was drafted by the NHL, but went on to play another professional sport?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/5433/is-tom-glavine-the-only-hockey-player-who-was-drafted-by-the-nhl-but-went-on-to",
+      "verdict": "outside_scope",
+      "required_answer": "Cross-sport MLB and NHL draft history",
+      "reason": "Outside the current analytics pilot scope: Cross-sport MLB and NHL draft history",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CHI/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-048",
+      "question": "How many times in NHL history has a team *almost* come back from a 3-0 deficit in a playoff series?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/27985/how-many-times-in-nhl-history-has-a-team-almost-come-back-from-a-3-0-deficit-i",
+      "verdict": "not_demonstrated",
+      "required_answer": "Series game order and comeback outcomes from a 3–0 deficit",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-049",
+      "question": "Who was the youngest player to play in an NHL game?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/8569/who-was-the-youngest-player-to-play-in-an-nhl-game",
+      "verdict": "not_demonstrated",
+      "required_answer": "Debut dates, birth dates and NHL history outside the bundled seasons",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-050",
+      "question": "Have the top two teams in the NHL ever met in the Stanley Cup Finals?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/13566/have-the-top-two-teams-in-the-nhl-ever-met-in-the-stanley-cup-finals",
+      "verdict": "not_demonstrated",
+      "required_answer": "End-of-season league ranks joined to both Stanley Cup finalists",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "teams",
+            "top"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/ANA/",
+          "title": "ANA — Anaheim Ducks",
+          "matched_terms": [
+            "top"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-051",
+      "question": "Does the 2-2-1-1-1 format get used in 7-game series anymore?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/17203/does-the-2-2-1-1-1-format-get-used-in-7-game-series-anymore",
+      "verdict": "not_demonstrated",
+      "required_answer": "Published home-ice sequence for applicable NHL seven-game series",
+      "reason": "A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-052",
+      "question": "How many times has an NHL player scored in every game of a playoff series?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/21315/how-many-times-has-an-nhl-player-scored-in-every-game-of-a-playoff-series",
+      "verdict": "not_demonstrated",
+      "required_answer": "Per-player goal records for each game of every qualifying playoff series",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "per"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-053",
+      "question": "Bare minimum criteria to have name engraved on the Stanley cup",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/27981/bare-minimum-criteria-to-have-name-engraved-on-the-stanley-cup",
+      "verdict": "outside_scope",
+      "required_answer": "Stanley Cup name-engraving eligibility criteria",
+      "reason": "Outside the current analytics pilot scope: Stanley Cup name-engraving eligibility criteria",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-054",
+      "question": "What is the fewest number of shots for a winning team in a Stanley Cup Playoffs game?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/29619/what-is-the-fewest-number-of-shots-for-a-winning-team-in-a-stanley-cup-playoffs",
+      "verdict": "not_demonstrated",
+      "required_answer": "Complete playoff game team shot totals and winners",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Complete playoff game team shot totals and winners",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "team",
+            "totals"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-055",
+      "question": "Roles of Captains in Ice-Hockey",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/1977/roles-of-captains-in-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Captain privileges and on-ice duties",
+      "reason": "A complete explanation was not established in the sampled product guidance: Captain privileges and on-ice duties",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-056",
+      "question": "Why does Ice Hockey have 3 periods?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/5225/why-does-ice-hockey-have-3-periods",
+      "verdict": "outside_scope",
+      "required_answer": "Historical explanation for the adoption of three periods",
+      "reason": "Outside the current analytics pilot scope: Historical explanation for the adoption of three periods",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-057",
+      "question": "What happens when a member of the away team scores a hat trick in NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/12631/what-happens-when-a-member-of-the-away-team-scores-a-hat-trick-in-nhl",
+      "verdict": "outside_scope",
+      "required_answer": "Arena tradition for a visiting hat trick",
+      "reason": "Outside the current analytics pilot scope: Arena tradition for a visiting hat trick",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-058",
+      "question": "Why do ice hockey players get thrown out of the face off circle?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/3831/why-do-ice-hockey-players-get-thrown-out-of-the-face-off-circle",
+      "verdict": "not_demonstrated",
+      "required_answer": "Faceoff violation rules and removal procedure",
+      "reason": "A complete explanation was not established in the sampled product guidance: Faceoff violation rules and removal procedure",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-059",
+      "question": "Is there a rule preventing two goaltenders at once on ice for the same team during NHL game?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/2681/is-there-a-rule-preventing-two-goaltenders-at-once-on-ice-for-the-same-team-duri",
+      "verdict": "not_demonstrated",
+      "required_answer": "Rule on the number and position of goaltenders on ice",
+      "reason": "A complete explanation was not established in the sampled product guidance: Rule on the number and position of goaltenders on ice",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game",
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-060",
+      "question": "How is the slashing rule enforced in hockey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/261/how-is-the-slashing-rule-enforced-in-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Slashing rule and enforcement criteria",
+      "reason": "A complete explanation was not established in the sampled product guidance: Slashing rule and enforcement criteria",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-061",
+      "question": "What is meant by a natural hat trick in hockey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/7092/what-is-meant-by-a-natural-hat-trick-in-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Definition of a natural hat trick including consecutive scoring",
+      "reason": "A complete explanation was not established in the sampled product guidance: Definition of a natural hat trick including consecutive scoring",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-062",
+      "question": "Why did the NHL ban the spin-o-rama?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/8566/why-did-the-nhl-ban-the-spin-o-rama",
+      "verdict": "not_demonstrated",
+      "required_answer": "Rule and rationale for banning the spin-o-rama on penalty shots",
+      "reason": "A complete explanation was not established in the sampled product guidance: Rule and rationale for banning the spin-o-rama on penalty shots",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-063",
+      "question": "What determines if a hand pass is legal in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/10488/what-determines-if-a-hand-pass-is-legal-in-the-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Hand-pass zones and exceptions",
+      "reason": "A complete explanation was not established in the sampled product guidance: Hand-pass zones and exceptions",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-064",
+      "question": "On-the-fly changes in ice hockey",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/12461/on-the-fly-changes-in-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Line-change rules, including on-the-fly substitution",
+      "reason": "A complete explanation was not established in the sampled product guidance: Line-change rules, including on-the-fly substitution",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "line"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/ANA/#forward-lines",
+          "title": "Forward Lines",
+          "matched_terms": [
+            "line"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-065",
+      "question": "Illegal Stick Rule In NHL",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/13295/illegal-stick-rule-in-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Stick dimensions and illegal equipment enforcement",
+      "reason": "A complete explanation was not established in the sampled product guidance: Stick dimensions and illegal equipment enforcement",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-066",
+      "question": "What happens if an own-goal is scored during a delayed penalty shot (ice hockey)?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16358/what-happens-if-an-own-goal-is-scored-during-a-delayed-penalty-shot-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Delayed penalty-shot own-goal adjudication",
+      "reason": "A complete explanation was not established in the sampled product guidance: Delayed penalty-shot own-goal adjudication",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-067",
+      "question": "Is offside called when a defender plays the puck into an attacker from a delayed offside?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/17666/is-offside-called-when-a-defender-plays-the-puck-into-an-attacker-from-a-delayed",
+      "verdict": "not_demonstrated",
+      "required_answer": "Delayed offside when a defender plays the puck toward an attacker",
+      "reason": "A complete explanation was not established in the sampled product guidance: Delayed offside when a defender plays the puck toward an attacker",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-068",
+      "question": "Cross-checking vs. Pushing in Ice Hockey",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/1545/cross-checking-vs-pushing-in-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Distinguish cross-checking from legal contact under the rulebook",
+      "reason": "A complete explanation was not established in the sampled product guidance: Distinguish cross-checking from legal contact under the rulebook",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-069",
+      "question": "Linesman puts finger in the air after deking a face off",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/5881/linesman-puts-finger-in-the-air-after-deking-a-face-off",
+      "verdict": "not_demonstrated",
+      "required_answer": "Official’s signal and the triggering faceoff violation",
+      "reason": "A complete explanation was not established in the sampled product guidance: Official’s signal and the triggering faceoff violation",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-070",
+      "question": "Consequences if linesman interferes with play?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/7241/consequences-if-linesman-interferes-with-play",
+      "verdict": "not_demonstrated",
+      "required_answer": "Rule for possible interference by an official",
+      "reason": "A complete explanation was not established in the sampled product guidance: Rule for possible interference by an official",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-071",
+      "question": "Can you kick a stick in NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/13589/can-you-kick-a-stick-in-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Rule for kicking a loose stick and possible penalties",
+      "reason": "A complete explanation was not established in the sampled product guidance: Rule for kicking a loose stick and possible penalties",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-072",
+      "question": "Empty net, attacker in the crease: should a goal be allowed or disallowed?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15321/empty-net-attacker-in-the-crease-should-a-goal-be-allowed-or-disallowed",
+      "verdict": "not_demonstrated",
+      "required_answer": "Crease and interference rule applied to the specific empty-net play",
+      "reason": "A complete explanation was not established in the sampled product guidance: Crease and interference rule applied to the specific empty-net play",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-073",
+      "question": "How is it decided in hockey which team wears white or colored jersey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15610/how-is-it-decided-in-hockey-which-team-wears-white-or-colored-jersey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Uniform allocation rules for home and away teams",
+      "reason": "A complete explanation was not established in the sampled product guidance: Uniform allocation rules for home and away teams",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/NJ/",
+          "title": "NJ — New Jersey Devils",
+          "matched_terms": [
+            "jersey"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "jersey",
+            "team",
+            "teams"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-074",
+      "question": "Whats the rule with broken stick / Object in play for ice hockey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16023/whats-the-rule-with-broken-stick-object-in-play-for-ice-hockey",
+      "verdict": "not_demonstrated",
+      "required_answer": "Broken-stick and loose-equipment handling",
+      "reason": "A complete explanation was not established in the sampled product guidance: Broken-stick and loose-equipment handling",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-075",
+      "question": "How far out of the net can a goalie freeze the puck in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16063/how-far-out-of-the-net-can-a-goalie-freeze-the-puck-in-the-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Goaltender puck-freezing rules by rink location",
+      "reason": "A complete explanation was not established in the sampled product guidance: Goaltender puck-freezing rules by rink location",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-076",
+      "question": "Who comes out of the penalty box after goal?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/20040/who-comes-out-of-the-penalty-box-after-goal",
+      "verdict": "not_demonstrated",
+      "required_answer": "Penalty termination when the opposing team scores",
+      "reason": "A complete explanation was not established in the sampled product guidance: Penalty termination when the opposing team scores",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-077",
+      "question": "Which of these situations is a new shift?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/24198/which-of-these-situations-is-a-new-shift",
+      "verdict": "not_demonstrated",
+      "required_answer": "Shift attribution applied to the specific lineup changes",
+      "reason": "A complete explanation was not established in the sampled product guidance: Shift attribution applied to the specific lineup changes",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/NJ/",
+          "title": "NJ — New Jersey Devils",
+          "matched_terms": [
+            "new"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/NYI/",
+          "title": "NYI — New York Islanders",
+          "matched_terms": [
+            "new"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-078",
+      "question": "Are you allowed unlimited challenges in a hockey game?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/6947/are-you-allowed-unlimited-challenges-in-a-hockey-game",
+      "verdict": "not_demonstrated",
+      "required_answer": "Coach’s challenge limits and penalties",
+      "reason": "A complete explanation was not established in the sampled product guidance: Coach’s challenge limits and penalties",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "game"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-079",
+      "question": "Why does a player have to serve a Too Many Men on the Ice penalty?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/13846/why-does-a-player-have-to-serve-a-too-many-men-on-the-ice-penalty",
+      "verdict": "not_demonstrated",
+      "required_answer": "Serving a bench minor for too many players",
+      "reason": "A complete explanation was not established in the sampled product guidance: Serving a bench minor for too many players",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CHI/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-080",
+      "question": "Do minor league hockey teams pay their players?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/5076/do-minor-league-hockey-teams-pay-their-players",
+      "verdict": "outside_scope",
+      "required_answer": "Minor-league payroll by league and level",
+      "reason": "Outside the current analytics pilot scope: Minor-league payroll by league and level",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players",
+            "teams"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "league",
+            "level"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-081",
+      "question": "Is this a subtlety in the icing rule?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15588/is-this-a-subtlety-in-the-icing-rule",
+      "verdict": "not_demonstrated",
+      "required_answer": "Icing rule applied to the described play",
+      "reason": "A complete explanation was not established in the sampled product guidance: Icing rule applied to the described play",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-082",
+      "question": "Why might a defenceman not be penalised for interference, if they knock down or push opponents who are in or near the crease?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/17646/why-might-a-defenceman-not-be-penalised-for-interference-if-they-knock-down-or",
+      "verdict": "not_demonstrated",
+      "required_answer": "Interference and crease contact criteria for the described play",
+      "reason": "A complete explanation was not established in the sampled product guidance: Interference and crease contact criteria for the described play",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-083",
+      "question": "Hockey offsides: reconciling the definition of the zone with the tagging up rule",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/12883/hockey-offsides-reconciling-the-definition-of-the-zone-with-the-tagging-up-rule",
+      "verdict": "not_demonstrated",
+      "required_answer": "Delayed offside and tag-up definition",
+      "reason": "A complete explanation was not established in the sampled product guidance: Delayed offside and tag-up definition",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-084",
+      "question": "Can a penalty be declined in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15936/can-a-penalty-be-declined-in-the-nhl",
+      "verdict": "not_demonstrated",
+      "required_answer": "Whether a team can decline a penalty",
+      "reason": "A complete explanation was not established in the sampled product guidance: Whether a team can decline a penalty",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-085",
+      "question": "What is the difference between illegal substitution and too many men on ice in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15948/what-is-the-difference-between-illegal-substitution-and-too-many-men-on-ice-in-t",
+      "verdict": "not_demonstrated",
+      "required_answer": "Compare illegal substitution with too many players on ice",
+      "reason": "A complete explanation was not established in the sampled product guidance: Compare illegal substitution with too many players on ice",
+      "gap": "documentation",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-086",
+      "question": "Puck going out of bounds 'directly' off faceoff",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16097/puck-going-out-of-bounds-directly-off-faceoff",
+      "verdict": "not_demonstrated",
+      "required_answer": "Faceoff restart rule when the puck goes directly out",
+      "reason": "A complete explanation was not established in the sampled product guidance: Faceoff restart rule when the puck goes directly out",
+      "gap": "documentation",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-087",
+      "question": "How do you correctly learn how to hockey stop",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/27/how-do-you-correctly-learn-how-to-hockey-stop",
+      "verdict": "outside_scope",
+      "required_answer": "Hockey stopping technique",
+      "reason": "Outside the current analytics pilot scope: Hockey stopping technique",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-088",
+      "question": "Ice Hockey Skates for People With Flat Feet",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/21/ice-hockey-skates-for-people-with-flat-feet",
+      "verdict": "outside_scope",
+      "required_answer": "Skate fitting for flat feet",
+      "reason": "Outside the current analytics pilot scope: Skate fitting for flat feet",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-089",
+      "question": "Tell-tale signs for dull skates",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/405/tell-tale-signs-for-dull-skates",
+      "verdict": "outside_scope",
+      "required_answer": "Sharpening diagnosis and symptoms",
+      "reason": "Outside the current analytics pilot scope: Sharpening diagnosis and symptoms",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-090",
+      "question": "Why do some hockey players kneel as they take a shot?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/8746/why-do-some-hockey-players-kneel-as-they-take-a-shot",
+      "verdict": "outside_scope",
+      "required_answer": "Player mechanics of kneeling during a shot",
+      "reason": "Outside the current analytics pilot scope: Player mechanics of kneeling during a shot",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#trade-analysis",
+          "title": "Trade Analysis",
+          "matched_terms": [
+            "player"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-091",
+      "question": "Consensus on the goalie 'hole' numbering in Hockey?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/10428/consensus-on-the-goalie-hole-numbering-in-hockey",
+      "verdict": "outside_scope",
+      "required_answer": "Goalie opening nomenclature and convention",
+      "reason": "Outside the current analytics pilot scope: Goalie opening nomenclature and convention",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-092",
+      "question": "Determining Goalie Stick Length",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/19/determining-goalie-stick-length",
+      "verdict": "outside_scope",
+      "required_answer": "Goalie stick sizing guidance",
+      "reason": "Outside the current analytics pilot scope: Goalie stick sizing guidance",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-093",
+      "question": "Solo goalie drills",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/680/solo-goalie-drills",
+      "verdict": "outside_scope",
+      "required_answer": "Solo goalie practice drills",
+      "reason": "Outside the current analytics pilot scope: Solo goalie practice drills",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-094",
+      "question": "How do I bake my Bauer skates?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/4629/how-do-i-bake-my-bauer-skates",
+      "verdict": "outside_scope",
+      "required_answer": "Manufacturer’s directions for heat-molding specific skates",
+      "reason": "Outside the current analytics pilot scope: Manufacturer’s directions for heat-molding specific skates",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-095",
+      "question": "Are hockey players faster today than 30 to 50 years ago?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/7262/are-hockey-players-faster-today-than-30-to-50-years-ago",
+      "verdict": "not_demonstrated",
+      "required_answer": "Comparable player speed measurements across decades",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades",
+      "gap": "event-data",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players",
+            "than"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/teams/CGY/#forward-lines",
+          "title": "Forward Lines",
+          "matched_terms": [
+            "30",
+            "50"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-096",
+      "question": "Do Hockey Players Use Pine Tar or Another Tacky Substance?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/8781/do-hockey-players-use-pine-tar-or-another-tacky-substance",
+      "verdict": "outside_scope",
+      "required_answer": "Equipment handling substances and grip",
+      "reason": "Outside the current analytics pilot scope: Equipment handling substances and grip",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players",
+            "use"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-097",
+      "question": "Reason behind curved hockey stick?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/13019/reason-behind-curved-hockey-stick",
+      "verdict": "outside_scope",
+      "required_answer": "Mechanics and history of stick curvature",
+      "reason": "Outside the current analytics pilot scope: Mechanics and history of stick curvature",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-098",
+      "question": "Spin in Ice Hockey Shots?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/4670/spin-in-ice-hockey-shots",
+      "verdict": "outside_scope",
+      "required_answer": "Puck spin and shooting mechanics",
+      "reason": "Outside the current analytics pilot scope: Puck spin and shooting mechanics",
+      "gap": "outside",
+      "search_candidates": [],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-099",
+      "question": "How does a ice-hockey team's strategy differ playing 3-on-3 rather than 5-on-5?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/12548/how-does-a-ice-hockey-teams-strategy-differ-playing-3-on-3-rather-than-5-on-5",
+      "verdict": "outside_scope",
+      "required_answer": "Tactical comparison of 3-on-3 and 5-on-5 play",
+      "reason": "Outside the current analytics pilot scope: Tactical comparison of 3-on-3 and 5-on-5 play",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "team",
+            "than"
+          ]
+        },
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/#full-rankings",
+          "title": "Full Rankings",
+          "matched_terms": [
+            "team"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    },
+    {
+      "id": "HK-100",
+      "question": "Why do ice hockey players tape their sticks?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/15984/why-do-ice-hockey-players-tape-their-sticks",
+      "verdict": "outside_scope",
+      "required_answer": "Equipment practices and reasons for taping sticks",
+      "reason": "Outside the current analytics pilot scope: Equipment practices and reasons for taping sticks",
+      "gap": "outside",
+      "search_candidates": [
+        {
+          "url": "https://giodl73-repo.github.io/ICELINES/",
+          "title": "NHL Fantasy Tracker — 2025–26",
+          "matched_terms": [
+            "players"
+          ]
+        }
+      ],
+      "browser_probe": "",
+      "browser_outcomes": {}
+    }
+  ]
+}

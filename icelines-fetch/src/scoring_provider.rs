@@ -9,7 +9,9 @@ use icelines_query_contract::scoring_outlook::{
     TeamScoringOutlookSourceStatus, TeamScoringOutlookView,
 };
 use icelines_query_contract::scoring_projection::{
-    GameScoringReportView, PlayerScoringProfileView, ScoringEventSummary, TeamScoringProfileView,
+    GameScoringReportView, HighStickingSummary, NaturalHatTrick, NaturalHatTrickSummary,
+    PlayerScoringProfileView, RegulationGoalSequence, RegulationWinningGoalSummary,
+    ScoringEventSummary, TeamScoringProfileView, ThreeShotHatTrick, ThreeShotHatTrickSummary,
     TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow, TonightScoringIntelView,
 };
 use icelines_query_contract::view_context::ViewContext;
@@ -18,7 +20,8 @@ use icelines_query_contract::scoring::{ScoringRead, ScoringReader};
 
 use crate::datastore::DataStore;
 use crate::manifest::{DataKey, DataKind};
-use crate::nhl_api::parse_play_by_play;
+use crate::nhl_api::{parse_boxscore, parse_play_by_play};
+use icelines_source_contract::gamecenter::boxscore_has_skater_scoring;
 
 pub struct LocalScoringReader;
 
@@ -253,6 +256,18 @@ pub fn load_tonight_scoring_intel(
 ) -> TonightScoringIntelView {
     let mut source_loaded = false;
     let mut games_loaded = 0usize;
+    let mut natural_hat_tricks = NaturalHatTrickSummary {
+        completed_games: 0,
+        matches: Vec::new(),
+    };
+    let mut regulation_winners = RegulationWinningGoalSummary {
+        completed_games: 0,
+        goals_by_period: [0; 3],
+    };
+    let mut high_sticking = HighStickingSummary {
+        calls: 0,
+        completed_games: 0,
+    };
     let mut events = Vec::new();
     for entry in store.manifest().list(DataKind::PlayByPlay) {
         let entry_date = entry
@@ -272,6 +287,36 @@ pub fn load_tonight_scoring_intel(
         source_loaded = true;
         games_loaded += 1;
         let parsed = parse_play_by_play(&raw, game_id.0);
+        if parsed.game_id == game_id.0 && parsed.game_date.as_deref() == Some(date) {
+            if let Some(sequence) = parsed.regulation_final_score.and_then(|score| {
+                RegulationGoalSequence::from_events(&parsed.scoring_events, score)
+            }) {
+                if let Some(period) = sequence.winning_goal_period() {
+                    regulation_winners.completed_games += 1;
+                    regulation_winners.goals_by_period[usize::from(period) - 1] += 1;
+                }
+                if let Some(matches) = sequence.single_period_natural_hat_tricks() {
+                    natural_hat_tricks.completed_games += 1;
+                    natural_hat_tricks
+                        .matches
+                        .extend(matches.into_iter().filter_map(|goal| {
+                            let player_id = goal.scoring_player_id?;
+                            Some(NaturalHatTrick {
+                                game_id: goal.game_id,
+                                player_id,
+                                player_name: cached_roster_name(&raw, player_id)
+                                    .unwrap_or_else(|| format!("Player {player_id}")),
+                                team: goal.event_owner_team_abbrev.clone().unwrap_or_default(),
+                                period: goal.period,
+                            })
+                        }));
+                }
+            }
+            if let Some(calls) = parsed.high_sticking_calls {
+                high_sticking.calls += calls;
+                high_sticking.completed_games += 1;
+            }
+        }
         events.extend(parsed.scoring_events.into_iter().map(|mut event| {
             event.date = event.date.take().or_else(|| Some(date.to_string()));
             event
@@ -327,7 +372,7 @@ pub fn load_tonight_scoring_intel(
         })
         .collect();
 
-    TonightScoringIntelView::from_favorites(
+    let mut view = TonightScoringIntelView::from_favorites(
         context,
         date.to_string(),
         games_loaded,
@@ -335,7 +380,76 @@ pub fn load_tonight_scoring_intel(
         &events,
         team_rows,
         player_rows,
-    )
+    );
+    view.high_sticking = (high_sticking.completed_games > 0).then_some(high_sticking);
+    view.three_shot_hat_tricks = load_three_shot_hat_tricks(store, date);
+    natural_hat_tricks
+        .matches
+        .sort_by_key(|row| (row.game_id, row.period, row.player_id));
+    view.natural_hat_tricks =
+        (natural_hat_tricks.completed_games > 0).then_some(natural_hat_tricks);
+    view.regulation_winners =
+        (regulation_winners.completed_games > 0).then_some(regulation_winners);
+    view
+}
+
+fn cached_roster_name(raw: &serde_json::Value, player_id: u32) -> Option<String> {
+    let player = raw["rosterSpots"]
+        .as_array()?
+        .iter()
+        .find(|row| row["playerId"].as_u64() == Some(u64::from(player_id)))?;
+    let first = player["firstName"]["default"].as_str()?;
+    let last = player["lastName"]["default"].as_str()?;
+    Some(format!("{first} {last}"))
+}
+
+fn load_three_shot_hat_tricks(store: &DataStore, date: &str) -> Option<ThreeShotHatTrickSummary> {
+    let mut summary = ThreeShotHatTrickSummary {
+        completed_boxscores: 0,
+        matches: Vec::new(),
+    };
+    for entry in store.manifest().list(DataKind::Boxscore) {
+        if entry
+            .path
+            .parent()
+            .and_then(|path| path.file_name())
+            .and_then(|name| name.to_str())
+            != Some(date)
+        {
+            continue;
+        }
+        let DataKey::Game(game_id) = entry.key else {
+            continue;
+        };
+        let Some(raw) = store.load_boxscore_raw(DataKey::Game(game_id)) else {
+            continue;
+        };
+        if raw["id"].as_u64() != Some(game_id.0)
+            || raw["gameDate"].as_str() != Some(date)
+            || !boxscore_has_skater_scoring(&raw)
+        {
+            continue;
+        }
+        let boxscore = parse_boxscore(&raw, game_id.0);
+        summary.completed_boxscores += 1;
+        summary.matches.extend(
+            boxscore
+                .away_skaters
+                .into_iter()
+                .chain(boxscore.home_skaters)
+                .filter(|row| row.goals == 3 && row.sog == 3)
+                .map(|row| ThreeShotHatTrick {
+                    game_id: game_id.0,
+                    player_id: row.player_id,
+                    player_name: row.player_name,
+                    team: row.team_abbrev,
+                }),
+        );
+    }
+    summary
+        .matches
+        .sort_by_key(|row| (row.game_id, row.player_id));
+    (summary.completed_boxscores > 0).then_some(summary)
 }
 
 fn game_matches_window(game_id: u64, season: u32, season_type: SeasonType) -> bool {

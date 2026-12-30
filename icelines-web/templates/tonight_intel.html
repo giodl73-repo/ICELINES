@@ -41,6 +41,77 @@
 </section>
 {% endif %}
 
+<section aria-labelledby="winning-goals">
+    <h2 id="winning-goals">Game-winning goals by period</h2>
+    <p>The winner's game-winning goal takes its tally one above the losing team's final score. This sample covers cached games decided in regulation.</p>
+    {% match page.regulation_winners %}
+    {% when Some with (report) %}
+    <p>Games checked: {{ report.completed_games }}.</p>
+    <table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Game-winning goals</th></tr></thead>
+        <tbody>
+        {% for goals in report.goals_by_period %}
+        <tr><th scope="row">{{ loop.index }}</th><td>{{ goals }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% when None %}
+    <p>No completed regulation games with reconcilable scoring are cached for this date.</p>
+    {% endmatch %}
+</section>
+
+<section aria-labelledby="high-sticking">
+    <h2 id="high-sticking">High-sticking penalties</h2>
+    {% match page.high_sticking %}
+    {% when Some with (summary) %}
+    <p>{{ summary }}</p>
+    {% when None %}
+    <p>No completed play-by-play with classifiable penalties is cached for this date.</p>
+    {% endmatch %}
+    <p>A double minor counts as one call. Only completed, cached games with usable penalty records enter this sample.</p>
+</section>
+
+<section aria-labelledby="natural-hat-tricks">
+    <h2 id="natural-hat-tricks">Natural hat tricks in one period</h2>
+    <p>Three consecutive goals by one player in the same period. This sample covers cached games decided in regulation with every scorer identified.</p>
+    {% match page.natural_hat_tricks %}
+    {% when Some with (report) %}
+    <p>Games checked: {{ report.completed_games }}. Matches: {{ report.matches.len() }}.</p>
+    {% if report.matches.is_empty() %}
+    <p>No single-period natural hat tricks in those games.</p>
+    {% else %}
+    <ul>
+    {% for row in report.matches %}
+        <li><a href="/player/{{ row.player_id }}">{{ row.player_name }}</a> ({{ row.team }}), period {{ row.period }} · <a href="/game/{{ row.game_id }}/scoring">scoring report</a></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
+    {% when None %}
+    <p>No completed regulation games with reconcilable scores and identified scorers are cached for this date.</p>
+    {% endmatch %}
+</section>
+
+<section aria-labelledby="three-shot-hat-tricks">
+    <h2 id="three-shot-hat-tricks">Three goals on three shots</h2>
+    <p>Source: cached NHL box scores for this date.</p>
+    {% match page.three_shot_hat_tricks %}
+    {% when Some with (report) %}
+    <p>Games checked: {{ report.completed_boxscores }}. Matches: {{ report.matches.len() }}.</p>
+    {% if report.matches.is_empty() %}
+    <p>No skater scored exactly three goals on three shots on goal in those games.</p>
+    {% else %}
+    <ul>
+    {% for row in report.matches %}
+        <li><a href="/player/{{ row.player_id }}">{{ row.player_name }}</a> ({{ row.team }}) · <a href="/game/{{ row.game_id }}">game box score</a></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
+    {% when None %}
+    <p>No completed box scores with player goals and shots for both teams are cached for this date.</p>
+    <p>Load this date with <code>icelines fetch boxscore --date {{ page.date }}</code>, then reopen the report.</p>
+    {% endmatch %}
+</section>
+
 <section>
     <h2>Favorite teams</h2>
     {% if page.favorite_teams.is_empty() %}

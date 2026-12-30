@@ -1,11 +1,11 @@
 //! Shared game and player scoring projections over normalized shot events.
 
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use crate::view_context::{Completeness, SourceKind, SourceState, ViewContext};
 
-use icelines_domain_kit::gamecenter_scoring::{situation_counts, strength_state_name};
+use icelines_domain_kit::gamecenter_scoring::situation_counts;
 pub use icelines_domain_kit::gamecenter_scoring::{
     InsideShotBucket, InsideShotProxy, ScoringEventInput, ShotEventKind, ShotLocation,
     StrengthState, TeamSide,
@@ -177,6 +177,15 @@ pub struct GameScoringReportView {
     pub strength_summaries: Vec<ScoringSplitSummary>,
     pub situation_summaries: Vec<ScoringSplitSummary>,
     pub top_shooters: Vec<ScoringShooterSummary>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub regulation_shot_gaps: Vec<RegulationShotGap>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegulationShotGap {
+    pub team: String,
+    pub from_elapsed_seconds: u32,
+    pub to_elapsed_seconds: u32,
 }
 
 impl GameScoringReportView {
@@ -199,6 +208,11 @@ impl GameScoringReportView {
         let strength_summaries = split_summaries(&events, strength_label);
         let situation_summaries = split_summaries(&events, situation_label);
         let top_shooters = top_shooter_summaries(&events);
+        let regulation_shot_gaps = if source_loaded {
+            regulation_shot_gaps(&events).unwrap_or_default()
+        } else {
+            Vec::new()
+        };
         Self {
             context,
             game_id,
@@ -209,8 +223,48 @@ impl GameScoringReportView {
             strength_summaries,
             situation_summaries,
             top_shooters,
+            regulation_shot_gaps,
         }
     }
+}
+
+fn regulation_shot_gaps(events: &[ScoringEventInput]) -> Option<Vec<RegulationShotGap>> {
+    let mut shot_times = BTreeMap::<&str, Vec<u32>>::new();
+    for event in events
+        .iter()
+        .filter(|event| event.period_type == "REG" && event.kind.counts_as_shot_on_goal())
+    {
+        let team = event
+            .event_owner_team_abbrev
+            .as_deref()
+            .filter(|team| !team.is_empty())?;
+        let (minutes, seconds) = event.time_in_period.split_once(':')?;
+        let minutes = minutes.parse::<u32>().ok()?;
+        let seconds = seconds.parse::<u32>().ok()?;
+        if !(1..=3).contains(&event.period)
+            || seconds >= 60
+            || minutes > 20
+            || (minutes == 20 && seconds != 0)
+        {
+            return None;
+        }
+        let elapsed = (u32::from(event.period) - 1) * 1200 + minutes * 60 + seconds;
+        shot_times.entry(team).or_default().push(elapsed);
+    }
+    Some(
+        shot_times
+            .into_iter()
+            .filter_map(|(team, mut times)| {
+                times.sort_unstable();
+                let gap = times.windows(2).max_by_key(|pair| pair[1] - pair[0])?;
+                Some(RegulationShotGap {
+                    team: team.to_string(),
+                    from_elapsed_seconds: gap[0],
+                    to_elapsed_seconds: gap[1],
+                })
+            })
+            .collect(),
+    )
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -325,8 +379,147 @@ pub struct TonightScoringIntelView {
     pub games_loaded: usize,
     pub events_loaded: usize,
     pub summary: ScoringEventSummary,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub high_sticking: Option<HighStickingSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub regulation_winners: Option<RegulationWinningGoalSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub natural_hat_tricks: Option<NaturalHatTrickSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub three_shot_hat_tricks: Option<ThreeShotHatTrickSummary>,
     pub favorite_teams: Vec<TonightFavoriteTeamScoringRow>,
     pub favorite_players: Vec<TonightFavoritePlayerScoringRow>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegulationWinningGoalSummary {
+    pub completed_games: usize,
+    pub goals_by_period: [usize; 3],
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NaturalHatTrickSummary {
+    pub completed_games: usize,
+    pub matches: Vec<NaturalHatTrick>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NaturalHatTrick {
+    pub game_id: u64,
+    pub player_id: u32,
+    pub player_name: String,
+    pub team: String,
+    pub period: u8,
+}
+
+/// Chronological goal events reconciled with the final score of a regulation game.
+pub struct RegulationGoalSequence<'a> {
+    goals: Vec<&'a ScoringEventInput>,
+    final_score: (u8, u8),
+}
+
+impl<'a> RegulationGoalSequence<'a> {
+    pub fn from_events(events: &'a [ScoringEventInput], final_score: (u8, u8)) -> Option<Self> {
+        if final_score.0 == final_score.1 {
+            return None;
+        }
+
+        let mut goals = Vec::new();
+        let mut score = (0u8, 0u8);
+        let mut previous_period = 1;
+        for event in events
+            .iter()
+            .filter(|event| event.kind == ShotEventKind::Goal)
+        {
+            if event.period_type != "REG" || !(previous_period..=3).contains(&event.period) {
+                return None;
+            }
+            previous_period = event.period;
+            let owner_score = match event.event_owner_side? {
+                TeamSide::Away => &mut score.0,
+                TeamSide::Home => &mut score.1,
+            };
+            *owner_score = owner_score.checked_add(1)?;
+            if (event.away_score?, event.home_score?) != score {
+                return None;
+            }
+            goals.push(event);
+        }
+        (score == final_score).then_some(Self { goals, final_score })
+    }
+
+    /// The winning team's first goal above the losing team's final score.
+    pub fn winning_goal_period(&self) -> Option<u8> {
+        let (away, home) = self.final_score;
+        let target = away.min(home) + 1;
+        self.goals.iter().find_map(|goal| {
+            let reached_target = if away > home {
+                goal.event_owner_side == Some(TeamSide::Away) && goal.away_score == Some(target)
+            } else {
+                goal.event_owner_side == Some(TeamSide::Home) && goal.home_score == Some(target)
+            };
+            reached_target.then_some(goal.period)
+        })
+    }
+
+    /// Return the goal completing each player's first natural hat trick in one period.
+    /// Without every scorer ID, a covered zero cannot be established.
+    pub fn single_period_natural_hat_tricks(&self) -> Option<Vec<&'a ScoringEventInput>> {
+        if self
+            .goals
+            .iter()
+            .any(|goal| goal.scoring_player_id.is_none_or(|id| id == 0))
+        {
+            return None;
+        }
+        let mut players = BTreeSet::new();
+        let matches = self
+            .goals
+            .windows(3)
+            .filter_map(|window| {
+                let [first, second, third] = window else {
+                    return None;
+                };
+                let player = third.scoring_player_id?;
+                (first.period == third.period
+                    && second.period == third.period
+                    && first.scoring_player_id == Some(player)
+                    && second.scoring_player_id == Some(player)
+                    && first.event_owner_side == third.event_owner_side
+                    && second.event_owner_side == third.event_owner_side
+                    && players.insert(player))
+                .then_some(*third)
+            })
+            .collect();
+        Some(matches)
+    }
+}
+
+pub fn regulation_winning_goal_period(
+    events: &[ScoringEventInput],
+    final_score: (u8, u8),
+) -> Option<u8> {
+    RegulationGoalSequence::from_events(events, final_score)?.winning_goal_period()
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HighStickingSummary {
+    pub calls: usize,
+    pub completed_games: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ThreeShotHatTrickSummary {
+    pub completed_boxscores: usize,
+    pub matches: Vec<ThreeShotHatTrick>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ThreeShotHatTrick {
+    pub game_id: u64,
+    pub player_id: u32,
+    pub player_name: String,
+    pub team: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -390,6 +583,10 @@ impl TonightScoringIntelView {
             games_loaded,
             events_loaded: events.len(),
             summary: ScoringEventSummary::from_events(events),
+            high_sticking: None,
+            regulation_winners: None,
+            natural_hat_tricks: None,
+            three_shot_hat_tricks: None,
             favorite_teams,
             favorite_players,
         }
@@ -548,7 +745,7 @@ fn situation_label(event: &ScoringEventInput) -> ScoringSplitDescriptor {
     event
         .situation_code
         .as_deref()
-        .and_then(|code| strength_state_descriptor(code, event.event_owner_side))
+        .and_then(|code| strength_state_descriptor(code, event.owner_strength_state()))
         .unwrap_or_else(|| {
             ScoringSplitDescriptor::label(
                 event
@@ -561,15 +758,10 @@ fn situation_label(event: &ScoringEventInput) -> ScoringSplitDescriptor {
 
 fn strength_state_descriptor(
     code: &str,
-    owner_side: Option<TeamSide>,
+    state: Option<StrengthState>,
 ) -> Option<ScoringSplitDescriptor> {
     let (away_skaters, home_skaters) = situation_counts(code)?;
     let counts = format!("{away_skaters}v{home_skaters}");
-    let state = match owner_side {
-        Some(TeamSide::Away) => strength_state_name(away_skaters, home_skaters),
-        Some(TeamSide::Home) => strength_state_name(home_skaters, away_skaters),
-        None => None,
-    };
     Some(ScoringSplitDescriptor {
         label: match state {
             Some(state) => format!("{} {counts} ({code})", strength_state_label(state)),
@@ -586,6 +778,7 @@ fn strength_state_label(state: StrengthState) -> &'static str {
         StrengthState::EvenStrength => "even strength",
         StrengthState::PowerPlay => "power play",
         StrengthState::PenaltyKill => "penalty kill",
+        StrengthState::EmptyNet => "empty net",
     }
 }
 
@@ -962,41 +1155,110 @@ mod tests {
     }
 
     #[test]
-    fn l0_scoring_situation_labels_preserve_owner_strength_state_and_raw_code() {
+    fn regulation_winner_uses_losers_final_score_and_checks_event_coverage() {
+        let goals = [
+            (TeamSide::Home, 1, 0, 1),
+            (TeamSide::Home, 1, 0, 2),
+            (TeamSide::Away, 2, 1, 2),
+            (TeamSide::Home, 2, 1, 3),
+            (TeamSide::Away, 3, 2, 3),
+            (TeamSide::Home, 3, 2, 4),
+        ];
+        let mut events: Vec<_> = goals
+            .into_iter()
+            .map(|(side, period, away, home)| {
+                let mut row = event(ShotEventKind::Goal);
+                row.event_owner_side = Some(side);
+                row.period = period;
+                row.away_score = Some(away);
+                row.home_score = Some(home);
+                row
+            })
+            .collect();
+        assert_eq!(regulation_winning_goal_period(&events, (2, 4)), Some(2));
+        assert_eq!(regulation_winning_goal_period(&events[..5], (2, 4)), None);
+        events[4].away_score = None;
+        assert_eq!(regulation_winning_goal_period(&events, (2, 4)), None);
+    }
+
+    #[test]
+    fn natural_hat_trick_requires_consecutive_goals_in_one_period_and_known_scorers() {
+        let specifications = [
+            (TeamSide::Away, 1, 1, 1, 0),
+            (TeamSide::Away, 1, 1, 2, 0),
+            (TeamSide::Home, 1, 2, 2, 1),
+            (TeamSide::Away, 1, 1, 3, 1),
+            (TeamSide::Away, 2, 1, 4, 1),
+            (TeamSide::Away, 2, 1, 5, 1),
+            (TeamSide::Away, 2, 1, 6, 1),
+            (TeamSide::Away, 2, 1, 7, 1),
+        ];
+        let mut events: Vec<_> = specifications
+            .into_iter()
+            .map(|(side, period, player, away, home)| {
+                let mut row = event(ShotEventKind::Goal);
+                row.event_owner_side = Some(side);
+                row.scoring_player_id = Some(player);
+                row.period = period;
+                row.away_score = Some(away);
+                row.home_score = Some(home);
+                row
+            })
+            .collect();
+        let control = RegulationGoalSequence::from_events(&events[..6], (5, 1)).unwrap();
+        assert!(control
+            .single_period_natural_hat_tricks()
+            .unwrap()
+            .is_empty());
+        let result = RegulationGoalSequence::from_events(&events, (7, 1)).unwrap();
+        let matches = result.single_period_natural_hat_tricks().unwrap();
+        assert_eq!(matches.len(), 1);
         assert_eq!(
-            strength_state_descriptor("1551", Some(TeamSide::Away))
+            (matches[0].period, matches[0].scoring_player_id),
+            (2, Some(1))
+        );
+        events[0].scoring_player_id = None;
+        let missing = RegulationGoalSequence::from_events(&events, (7, 1)).unwrap();
+        assert!(missing.single_period_natural_hat_tricks().is_none());
+    }
+
+    #[test]
+    fn l0_scoring_situation_labels_preserve_owner_strength_state_and_raw_code() {
+        let descriptor = |code: &str, side| {
+            let mut sample = event(ShotEventKind::ShotOnGoal);
+            sample.situation_code = Some(code.to_string());
+            sample.event_owner_side = side;
+            strength_state_descriptor(code, sample.owner_strength_state())
+        };
+        assert_eq!(
+            descriptor("1551", Some(TeamSide::Away))
                 .map(|split| split.label)
                 .as_deref(),
             Some("even strength 5v5 (1551)")
         );
         assert_eq!(
-            strength_state_descriptor("1451", Some(TeamSide::Away))
+            descriptor("1451", Some(TeamSide::Away))
                 .map(|split| split.label)
                 .as_deref(),
             Some("penalty kill 4v5 (1451)")
         );
         assert_eq!(
-            strength_state_descriptor("1541", Some(TeamSide::Away))
+            descriptor("1541", Some(TeamSide::Away))
                 .map(|split| split.label)
                 .as_deref(),
             Some("power play 5v4 (1541)")
         );
         assert_eq!(
-            strength_state_descriptor("1541", Some(TeamSide::Home))
+            descriptor("1541", Some(TeamSide::Home))
                 .map(|split| split.label)
                 .as_deref(),
             Some("penalty kill 5v4 (1541)")
         );
         assert_eq!(
-            strength_state_descriptor("1551", None)
-                .map(|split| split.label)
-                .as_deref(),
+            descriptor("1551", None).map(|split| split.label).as_deref(),
             Some("5v5 (1551)")
         );
-        assert_eq!(
-            strength_state_descriptor("invalid", Some(TeamSide::Away)),
-            None
-        );
+        assert_eq!(descriptor("invalid", Some(TeamSide::Away)), None);
     }
 
     #[test]
@@ -1017,6 +1279,27 @@ mod tests {
         event.situation_code = Some("bad".to_string());
         assert_eq!(event.skater_state(), None);
         assert_eq!(event.owner_strength_state(), None);
+    }
+
+    #[test]
+    fn l0_scoring_empty_nets_keep_raw_counts_without_inventing_penalty_state() {
+        let mut goal = event(ShotEventKind::Goal);
+        for (code, counts, side) in [
+            ("1560", "5v6", TeamSide::Away),
+            ("0651", "6v5", TeamSide::Home),
+            ("1460", "4v6", TeamSide::Home),
+        ] {
+            goal.situation_code = Some(code.to_string());
+            goal.event_owner_side = Some(side);
+            assert_eq!(goal.skater_state().as_deref(), Some(counts));
+            assert_eq!(goal.owner_strength_state(), Some(StrengthState::EmptyNet));
+            let split = situation_label(&goal);
+            assert_eq!(split.situation_code.as_deref(), Some(code));
+            assert_eq!(split.owner_strength_state, Some(StrengthState::EmptyNet));
+        }
+        goal.period_type = "SO".to_string();
+        assert_eq!(goal.owner_strength_state(), None);
+        assert_eq!(situation_label(&goal).owner_strength_state, None);
     }
 
     #[test]

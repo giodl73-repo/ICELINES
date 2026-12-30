@@ -266,14 +266,30 @@ read/product views.
 
 ## Finding waiver wire pickups
 
-Use `poach` for fantasy-specific pickup recommendations:
+To find available players for hits, blocks, or shots, open **Waiver Wire**
+in the local dashboard. Set **Categories** to `hits,blocks,shots` and
+**Availability** to **imported available**. Review **Category Fit** and
+**Why** for each candidate. The board uses the imported league roster as
+its availability reference, so refresh that import when league rosters
+change. See [Yahoo league setup](07-yahoo-fantasy-hockey-league-setup.md)
+for the import workflow.
+
+The equivalent commands are:
 
 ```bash
-icelines poach --availability imported-available --category hits,blocks --top 15
+icelines poach --availability imported-available --category hits,blocks,shots --top 15
 icelines report weekly --availability imported-available --category shots
 ```
 
-You can still use `query leaders` for raw player searches:
+For a stats-only shortlist, use `query leaders`. It can filter NHL
+player statistics without a fantasy roster import. Results from that
+query carry no league availability information:
+
+```bash
+icelines query leaders --filter "hits>=100 OR blocks>=100 OR shots>=150"
+```
+
+You can also use `query leaders` for these player searches:
 
 ```bash
 # High-pace players with limited GP (just returned from injury / recent callup)

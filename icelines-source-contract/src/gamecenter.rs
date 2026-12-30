@@ -88,6 +88,10 @@ pub struct PlayByPlay {
     pub home_abbrev: String,
     pub goals: Vec<PlayByPlayGoal>,
     pub penalties: Vec<PlayByPlayPenalty>,
+    /// One count per penalty event, available only from a completed feed.
+    pub high_sticking_calls: Option<usize>,
+    /// Official final away and home scores for a completed regulation feed.
+    pub regulation_final_score: Option<(u8, u8)>,
     pub scoring_events: Vec<ScoringEventInput>,
 }
 
@@ -299,6 +303,8 @@ pub fn parse_play_by_play(raw: &serde_json::Value, fallback_game_id: u64) -> Pla
     let mut goals = Vec::new();
     let mut penalties = Vec::new();
     let mut scoring_events = Vec::new();
+    let mut game_ended = false;
+    let mut regulation_ended = [false; 3];
 
     if let Some(plays) = raw["plays"].as_array() {
         for play in plays {
@@ -355,10 +361,51 @@ pub fn parse_play_by_play(raw: &serde_json::Value, fallback_game_id: u64) -> Pla
                     },
                 )),
                 Some("penalty") => penalties.push(parse_play_by_play_penalty(play)),
+                Some("period-end") => {
+                    if let Some(number @ 1..=3) = play["periodDescriptor"]["number"].as_u64() {
+                        regulation_ended[number as usize - 1] = true;
+                    }
+                }
+                Some("game-end") => game_ended = true,
                 _ => {}
             }
         }
     }
+
+    let completed = game_ended
+        && regulation_ended.iter().all(|ended| *ended)
+        && matches!(raw["gameState"].as_str(), Some("OFF" | "FINAL"));
+    let regulation_final_score =
+        if completed && raw["gameOutcome"]["lastPeriodType"].as_str() == Some("REG") {
+            raw["awayTeam"]["score"]
+                .as_u64()
+                .and_then(|score| u8::try_from(score).ok())
+                .zip(
+                    raw["homeTeam"]["score"]
+                        .as_u64()
+                        .and_then(|score| u8::try_from(score).ok()),
+                )
+        } else {
+            None
+        };
+    let high_sticking_calls = (completed
+        && penalties.iter().all(|penalty| {
+            penalty
+                .desc_key
+                .as_deref()
+                .is_some_and(|key| !key.trim().is_empty())
+        }))
+    .then(|| {
+        penalties
+            .iter()
+            .filter(|penalty| {
+                matches!(
+                    penalty.desc_key.as_deref(),
+                    Some("high-sticking" | "high-sticking-double-minor")
+                )
+            })
+            .count()
+    });
 
     PlayByPlay {
         game_id,
@@ -369,6 +416,8 @@ pub fn parse_play_by_play(raw: &serde_json::Value, fallback_game_id: u64) -> Pla
         home_abbrev,
         goals,
         penalties,
+        high_sticking_calls,
+        regulation_final_score,
         scoring_events,
     }
 }
@@ -525,6 +574,44 @@ fn goal_player_id(g: &serde_json::Value) -> Option<u32> {
     .filter(|id| *id != 0)
 }
 
+/// Whether a final boxscore can answer per-skater goals-and-shots queries.
+/// The ordinary parser is forgiving, but defaulted counts cannot establish coverage.
+pub fn boxscore_has_skater_scoring(raw: &serde_json::Value) -> bool {
+    if !matches!(raw["gameState"].as_str(), Some("OFF" | "FINAL"))
+        || raw["limitedScoring"].as_bool() == Some(true)
+    {
+        return false;
+    }
+    ["awayTeam", "homeTeam"].into_iter().all(|side| {
+        raw[side]["abbrev"]
+            .as_str()
+            .is_some_and(|code| !code.is_empty())
+            && ["forwards", "defense"].into_iter().all(|group| {
+                raw["playerByGameStats"][side][group]
+                    .as_array()
+                    .is_some_and(|rows| {
+                        !rows.is_empty() && rows.iter().all(has_skater_scoring_fields)
+                    })
+            })
+    })
+}
+
+fn has_skater_scoring_fields(row: &serde_json::Value) -> bool {
+    let id = row["playerId"]
+        .as_u64()
+        .and_then(|id| u32::try_from(id).ok());
+    let name = row["name"]["default"]
+        .as_str()
+        .or_else(|| row["name"].as_str());
+    id.is_some_and(|id| id > 0)
+        && name.is_some_and(|name| !name.trim().is_empty())
+        && ["goals", "sog"].into_iter().all(|stat| {
+            row[stat]
+                .as_u64()
+                .is_some_and(|count| u32::try_from(count).is_ok())
+        })
+}
+
 /// Pull all forwards + defense out of one team's `playerByGameStats`
 /// block. Goalies are intentionally excluded — they're handled by the
 /// dedicated `goalies` parsing path above. Returns an empty Vec when
@@ -584,8 +671,66 @@ fn parse_mmss(s: &str) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_boxscore, parse_play_by_play, ShotEventKind, TeamSide};
+    use super::{
+        boxscore_has_skater_scoring, parse_boxscore, parse_play_by_play, ShotEventKind, TeamSide,
+    };
     use serde_json::json;
+
+    #[test]
+    fn high_sticking_counts_calls_only_from_completed_classifiable_feeds() {
+        let completed = [
+            json!({"typeDescKey": "period-end", "periodDescriptor": {"number": 1}}),
+            json!({"typeDescKey": "period-end", "periodDescriptor": {"number": 2}}),
+            json!({"typeDescKey": "period-end", "periodDescriptor": {"number": 3}}),
+            json!({"typeDescKey": "game-end"}),
+        ];
+        let mut plays = vec![
+            json!({"typeDescKey": "penalty", "details": {"descKey": "high-sticking", "duration": 4}}),
+            json!({"typeDescKey": "penalty", "details": {"descKey": "high-sticking-double-minor", "duration": 4}}),
+            json!({"typeDescKey": "penalty", "details": {"descKey": "tripping", "duration": 2}}),
+        ];
+        plays.extend(completed.clone());
+        let mut raw = json!({"gameState": "OFF", "plays": plays});
+        assert_eq!(parse_play_by_play(&raw, 1).high_sticking_calls, Some(2));
+        raw["gameState"] = json!("LIVE");
+        assert_eq!(parse_play_by_play(&raw, 1).high_sticking_calls, None);
+        raw["gameState"] = json!("FINAL");
+        raw["plays"][0]["details"]["descKey"] = serde_json::Value::Null;
+        assert_eq!(parse_play_by_play(&raw, 1).high_sticking_calls, None);
+        raw["plays"] = json!(completed);
+        assert_eq!(parse_play_by_play(&raw, 1).high_sticking_calls, Some(0));
+        raw["awayTeam"] = json!({"score": 3});
+        raw["homeTeam"] = json!({"score": 2});
+        raw["gameOutcome"] = json!({"lastPeriodType": "REG"});
+        assert_eq!(
+            parse_play_by_play(&raw, 1).regulation_final_score,
+            Some((3, 2))
+        );
+        raw["gameOutcome"]["lastPeriodType"] = json!("OT");
+        assert_eq!(parse_play_by_play(&raw, 1).regulation_final_score, None);
+        raw["plays"] = json!([{"typeDescKey": "game-end"}]);
+        assert_eq!(parse_play_by_play(&raw, 1).high_sticking_calls, None);
+    }
+
+    #[test]
+    fn final_skater_scoring_requires_goals_and_shots_for_both_teams() {
+        let skater =
+            json!({"playerId": 11, "name": {"default": "Sample Skater"}, "goals": 3, "sog": 3});
+        let team = json!({"forwards": [skater], "defense": [skater]});
+        let mut raw = json!({
+            "gameState": "OFF", "awayTeam": {"abbrev": "SJS"}, "homeTeam": {"abbrev": "NYR"},
+            "playerByGameStats": {"awayTeam": team, "homeTeam": team}
+        });
+        assert!(boxscore_has_skater_scoring(&raw));
+        raw["gameState"] = json!("LIVE");
+        assert!(!boxscore_has_skater_scoring(&raw));
+        raw["gameState"] = json!("OFF");
+        raw["limitedScoring"] = json!(true);
+        assert!(!boxscore_has_skater_scoring(&raw));
+        raw["limitedScoring"] = json!(false);
+        raw["playerByGameStats"]["awayTeam"]["defense"][0]["sog"] = serde_json::Value::Null;
+        assert!(!boxscore_has_skater_scoring(&raw));
+    }
 
     #[test]
     fn parses_boxscore_goal_and_skater_lines() {

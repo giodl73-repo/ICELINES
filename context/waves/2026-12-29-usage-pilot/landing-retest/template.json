@@ -1,0 +1,242 @@
+{
+  "schema": "charter.usage.v1",
+  "seed": 42,
+  "profiles": {
+    "newcomer-phone": {
+      "cohort": "newcomer",
+      "goal": "settle a scoring debate",
+      "familiarity": "first visit",
+      "context": "390px wide Chromium",
+      "vocabulary": [
+        "who scored faster"
+      ]
+    },
+    "historian-desktop": {
+      "cohort": "historical-reader",
+      "goal": "verify a season comparison",
+      "familiarity": "comfortable with stats",
+      "context": "1440px wide Chromium",
+      "vocabulary": [
+        "regular-season P/GP"
+      ]
+    },
+    "fantasy-phone": {
+      "cohort": "fantasy-manager",
+      "goal": "compare production rates",
+      "familiarity": "familiar with current rankings",
+      "context": "430px wide Chromium",
+      "vocabulary": [
+        "points pace"
+      ]
+    },
+    "keyboard-desktop": {
+      "cohort": "keyboard-reader",
+      "goal": "find a historic scoring result",
+      "familiarity": "new to the workbench",
+      "context": "1280px wide Chromium",
+      "vocabulary": [
+        "points per game"
+      ]
+    }
+  },
+  "recommendation": {
+    "target": "sampled ICELINES task",
+    "question": "How likely are you to recommend this workflow to a fan with the same question?"
+  },
+  "rating_model": "Fixed task rubric: 9 for observed pass, 5 for observed failure, no rating for blocked. Ratings and comments are synthetic.",
+  "tasks": {
+    "discover": {
+      "question": "Where can I open the tool to compare two hockey players?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "The initially visible landing-page links include a direct workbench entry point."
+    },
+    "verify": {
+      "question": "How did Gretzky and Lemieux score in the 1988–89 regular season?",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "success": "The selected 1988–89 season shows correct points and games for both players, sufficient to calculate raw points per game."
+    }
+  },
+  "plan": [
+    {
+      "id": "newcomer-phone-discover",
+      "profile": "newcomer-phone",
+      "cohort": "newcomer",
+      "task": "discover",
+      "variant": "390px; public landing"
+    },
+    {
+      "id": "newcomer-phone-verify",
+      "profile": "newcomer-phone",
+      "cohort": "newcomer",
+      "task": "verify",
+      "variant": "390px; guided workbench"
+    },
+    {
+      "id": "historian-desktop-discover",
+      "profile": "historian-desktop",
+      "cohort": "historical-reader",
+      "task": "discover",
+      "variant": "1440px; public landing"
+    },
+    {
+      "id": "historian-desktop-verify",
+      "profile": "historian-desktop",
+      "cohort": "historical-reader",
+      "task": "verify",
+      "variant": "1440px; guided workbench"
+    },
+    {
+      "id": "fantasy-phone-discover",
+      "profile": "fantasy-phone",
+      "cohort": "fantasy-manager",
+      "task": "discover",
+      "variant": "430px; public landing"
+    },
+    {
+      "id": "fantasy-phone-verify",
+      "profile": "fantasy-phone",
+      "cohort": "fantasy-manager",
+      "task": "verify",
+      "variant": "430px; guided workbench"
+    },
+    {
+      "id": "keyboard-desktop-discover",
+      "profile": "keyboard-desktop",
+      "cohort": "keyboard-reader",
+      "task": "discover",
+      "variant": "1280px; public landing"
+    },
+    {
+      "id": "keyboard-desktop-verify",
+      "profile": "keyboard-desktop",
+      "cohort": "keyboard-reader",
+      "task": "verify",
+      "variant": "1280px; guided workbench"
+    }
+  ],
+  "baseline": {
+    "revision": "75e6ba9709e31e2cdeed633958f923f0ae36c01d / shell e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36 / landing 83e77bbb606d5375e57dd1eeb893b6db7e2245e21e83e2293148440ad0334c23 / season a8d9a7eb4c717d93d05b7a3dc0a667c5642f64d0328d57bc21d1f99266ae84d3",
+    "command": "python run.py run",
+    "environment": "Playwright Chromium, fresh context per assignment",
+    "rows": [
+      {
+        "id": "newcomer-phone-discover",
+        "outcome": "fail",
+        "evidence": "observations.json#newcomer-phone-discover",
+        "friction": "No initially visible direct workbench link.",
+        "rating": 5,
+        "rating_comment": {
+          "reason": "No initially visible direct workbench link.",
+          "drivers": [
+            "discover",
+            "fail"
+          ]
+        }
+      },
+      {
+        "id": "newcomer-phone-verify",
+        "outcome": "pass",
+        "evidence": "observations.json#newcomer-phone-verify",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Points and games match the expected 1988–89 rows.",
+          "drivers": [
+            "verify",
+            "pass"
+          ]
+        }
+      },
+      {
+        "id": "historian-desktop-discover",
+        "outcome": "fail",
+        "evidence": "observations.json#historian-desktop-discover",
+        "friction": "No initially visible direct workbench link.",
+        "rating": 5,
+        "rating_comment": {
+          "reason": "No initially visible direct workbench link.",
+          "drivers": [
+            "discover",
+            "fail"
+          ]
+        }
+      },
+      {
+        "id": "historian-desktop-verify",
+        "outcome": "pass",
+        "evidence": "observations.json#historian-desktop-verify",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Points and games match the expected 1988–89 rows.",
+          "drivers": [
+            "verify",
+            "pass"
+          ]
+        }
+      },
+      {
+        "id": "fantasy-phone-discover",
+        "outcome": "fail",
+        "evidence": "observations.json#fantasy-phone-discover",
+        "friction": "No initially visible direct workbench link.",
+        "rating": 5,
+        "rating_comment": {
+          "reason": "No initially visible direct workbench link.",
+          "drivers": [
+            "discover",
+            "fail"
+          ]
+        }
+      },
+      {
+        "id": "fantasy-phone-verify",
+        "outcome": "pass",
+        "evidence": "observations.json#fantasy-phone-verify",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Points and games match the expected 1988–89 rows.",
+          "drivers": [
+            "verify",
+            "pass"
+          ]
+        }
+      },
+      {
+        "id": "keyboard-desktop-discover",
+        "outcome": "fail",
+        "evidence": "observations.json#keyboard-desktop-discover",
+        "friction": "No initially visible direct workbench link.",
+        "rating": 5,
+        "rating_comment": {
+          "reason": "No initially visible direct workbench link.",
+          "drivers": [
+            "discover",
+            "fail"
+          ]
+        }
+      },
+      {
+        "id": "keyboard-desktop-verify",
+        "outcome": "pass",
+        "evidence": "observations.json#keyboard-desktop-verify",
+        "friction": null,
+        "rating": 9,
+        "rating_comment": {
+          "reason": "Points and games match the expected 1988–89 rows.",
+          "drivers": [
+            "verify",
+            "pass"
+          ]
+        }
+      }
+    ]
+  },
+  "retest": {
+    "revision": "local MkDocs landing 7a0e77b12432bc3bf5ef55a360891afd841ebed9115633d0fc61f71f288fa2ae / live workbench e575ec099d635615476610b46ec106b97e83d28b66fc3980bbdcbbf4292c1a36",
+    "command": "python -B replay.py run BUILT_INDEX",
+    "environment": "Playwright Chromium, rebuilt landing response and deployed workbench",
+    "rows": []
+  }
+}

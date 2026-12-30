@@ -1,0 +1,3989 @@
+{
+  "chromium": "145.0.7632.6",
+  "verdict_counts": {
+    "partial": 27,
+    "not_demonstrated": 20,
+    "answered": 23,
+    "outside_scope": 30
+  },
+  "first_obstacles": {
+    "answer_missing_from_top_five": 42,
+    "answer_detail": 7,
+    "data_or_required_scope": 14,
+    "outside_scope": 30,
+    "none": 7
+  },
+  "workbench_probes": {
+    "390": {
+      "peak-coverage": {
+        "outcome": "fail",
+        "reason": "The catalog omits a required season.",
+        "missing": [
+          "19831984-regular"
+        ]
+      },
+      "source-trace": {
+        "outcome": "pass",
+        "reason": "Source footprint is visible.",
+        "evidence": "Source: repository:20252026. Observed: unknown. Fetched: unknown. Minimum GP: 0. Pace requires 10 GP; values below that are unavailable. Missing: realtime, MoneyPuck, contracts, time on ice reports. Pace is descriptive; historical comparisons are not era adjusted.",
+        "data_state": "In memory · repository:20252026"
+      },
+      "plus-minus": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+      },
+      "goalie-accounting": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+      },
+      "pdo": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+      },
+      "fantasy-categories": {
+        "outcome": "fail",
+        "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist.",
+        "filter": "hits>=100 AND blocks>=100 AND shots>=100",
+        "status": "Season loaded in memory. Save locally to keep it.",
+        "summary": "0 skaters · Minimum GP 0 · Observed unknown · 4 source families unavailable",
+        "headers": [
+          "#",
+          "player",
+          "team",
+          "gp",
+          "g",
+          "a",
+          "pts",
+          "pace / 82"
+        ],
+        "sample_rows": []
+      }
+    },
+    "1440": {
+      "peak-coverage": {
+        "outcome": "fail",
+        "reason": "The catalog omits a required season.",
+        "missing": [
+          "19831984-regular"
+        ]
+      },
+      "source-trace": {
+        "outcome": "pass",
+        "reason": "Source footprint is visible.",
+        "evidence": "Source: repository:20252026. Observed: unknown. Fetched: unknown. Minimum GP: 0. Pace requires 10 GP; values below that are unavailable. Missing: realtime, MoneyPuck, contracts, time on ice reports. Pace is descriptive; historical comparisons are not era adjusted.",
+        "data_state": "In memory · repository:20252026"
+      },
+      "plus-minus": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide lacked one or more required elements of the plus/minus definition."
+      },
+      "goalie-accounting": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not explain penalty-shot accounting for both goalie metrics."
+      },
+      "pdo": {
+        "outcome": "fail",
+        "reason": "The visible workbench guide did not show the PDO definition and interpretation caveat together."
+      },
+      "fantasy-categories": {
+        "outcome": "fail",
+        "reason": "The workbench did not expose a checkable hits, blocks and shots shortlist.",
+        "filter": "hits>=100 AND blocks>=100 AND shots>=100",
+        "status": "Season loaded in memory. Save locally to keep it.",
+        "summary": "0 skaters · Minimum GP 0 · Observed unknown · 4 source families unavailable",
+        "headers": [
+          "#",
+          "player",
+          "team",
+          "gp",
+          "g",
+          "a",
+          "pts",
+          "pace / 82"
+        ],
+        "sample_rows": []
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "HK-001",
+      "question": "How did Gretzky and Lemieux compare at their scoring peaks?",
+      "topic": "stats",
+      "source_url": "https://www.reddit.com/r/nhl/comments/1s47d6s/",
+      "required_answer": "Both players’ peak points per game, explicit seasons and games cutoff",
+      "published_verdict": "partial",
+      "verdict": "partial",
+      "reason": "Historical comparison is explained. Both requested peak seasons and the games cutoff were not verified.",
+      "evidence_route": "guides/05-comps-history/#historical-comps-with-data-install",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#compare-scoring-by-strength",
+            "title": "Compare scoring by strength"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#compare-shots-on-goal-by-team",
+            "title": "Compare shots on goal by team"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          }
+        ]
+      },
+      "workbench_probe": "peak-coverage"
+    },
+    {
+      "id": "HK-002",
+      "question": "Which less widely rostered players are reliable sources of hits, blocks, or shots?",
+      "topic": "fantasy",
+      "source_url": "https://www.reddit.com/r/fantasyhockey/comments/zz0i7y/",
+      "required_answer": "A hits, blocks or shots shortlist joined to availability from the viewer’s fantasy league",
+      "published_verdict": "partial",
+      "verdict": "partial",
+      "reason": "The guide explains category filters and importing a league roster. The replay has no viewer-specific availability data.",
+      "evidence_route": "guides/03-fantasy/#finding-waiver-wire-pickups",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          },
+          {
+            "route": "guides/04-data/#can-a-line-change-wave-off-icing",
+            "title": "Can a line change wave off icing?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          }
+        ]
+      },
+      "workbench_probe": "fantasy-categories"
+    },
+    {
+      "id": "HK-003",
+      "question": "Which is more likely to result in a goal: a penalty shot or a power play?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/2635/which-is-more-likely-to-result-in-a-goal-a-penalty-shot-or-a-power-play",
+      "required_answer": "Comparable goal conversion denominators for penalty shots and power plays",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "The report lacks the two matched opportunity denominators.",
+      "evidence_route": "guides/04-data/#compare-scoring-by-strength",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-004",
+      "question": "In ice hockey, how is plus/minus calculated?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/2215/in-ice-hockey-how-is-plus-minus-calculated",
+      "required_answer": "On-ice even-strength and shorthanded plus/minus scoring with power-play exceptions",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains even-strength and shorthanded goal attribution and the power-play exception.",
+      "evidence_route": "guides/01-query/#how-plusminus-is-calculated",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          }
+        ]
+      },
+      "workbench_probe": "plus-minus"
+    },
+    {
+      "id": "HK-005",
+      "question": "Are penalty shots counted in goalie's saves percentage and goal against average?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/3758/are-penalty-shots-counted-in-goalies-saves-percentage-and-goal-against-average",
+      "required_answer": "Penalty-shot handling for both save percentage and goals-against average",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "No complete goalie accounting answer was verified for both save percentage and goals-against average.",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-view-001-viewmodel-envelope",
+            "title": "IF-VIEW-001: ViewModel envelope"
+          }
+        ]
+      },
+      "workbench_probe": "goalie-accounting"
+    },
+    {
+      "id": "HK-006",
+      "question": "Which player was named the first star in most NHL matches?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/9097/which-player-was-named-the-first-star-in-most-nhl-matches",
+      "required_answer": "Historical game-by-game first star selections grouped by player",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical game-by-game first star selections grouped by player",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/00-getting-started/",
+            "title": "Getting Started with IceLines"
+          },
+          {
+            "route": "guides/00-getting-started/#install",
+            "title": "Install"
+          },
+          {
+            "route": "guides/00-getting-started/#the-interactive-tui",
+            "title": "The interactive TUI"
+          },
+          {
+            "route": "guides/00-getting-started/#your-first-query-30-seconds",
+            "title": "Your first query (30 seconds)"
+          },
+          {
+            "route": "guides/00-getting-started/#historical-data",
+            "title": "Historical data"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-007",
+      "question": "Double Minor Penalty Kill Counts as 1 or 2 Kills?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/798/double-minor-penalty-kill-counts-as-1-or-2-kills",
+      "required_answer": "NHL accounting for the two parts of a double-minor penalty kill",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide explains segment expiration. It does not explain statistical accounting for both segments.",
+      "evidence_route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/CHANGE_CONTROL/",
+            "title": "Change Control"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-120-authenticated-gzip-browser-catalog-delivery-2026-10-13",
+            "title": "CHG-120: Authenticated gzip browser catalog delivery (2026-10-13)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-124-opt-in-prepared-browser-sparse-ownership-2026-10-18",
+            "title": "CHG-124: Opt-in prepared browser sparse ownership (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-122-add-borrowed-season-stat-reads-without-changing-owners-2026-10-18",
+            "title": "CHG-122: Add borrowed season-stat reads without changing owners (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-123-borrowed-player-constraint-evaluation-2026-10-18",
+            "title": "CHG-123: Borrowed player constraint evaluation (2026-10-18)"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-008",
+      "question": "Why have the number of power play opportunities steadily decreased since the 2005-2006 NHL season?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/8605/why-have-the-number-of-power-play-opportunities-steadily-decreased-since-the-200",
+      "required_answer": "Season-level opportunity totals and an evidenced explanation of the trend since 2005–06",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Season-level opportunity totals and an evidenced explanation of the trend since 2005–06",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+            "title": "NHL scoring rules and data sources"
+          },
+          {
+            "route": "guides/04-data/#nhl-stats-fetch-stats",
+            "title": "NHL stats (fetch stats)"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-009",
+      "question": "In which part of ice hockey game most goals are scored?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/13567/in-which-part-of-ice-hockey-game-most-goals-are-scored",
+      "required_answer": "Goals grouped by period or minute across the requested games",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The local fixture groups all three opening-night games by period. The broader comparison remains unmeasured.",
+      "evidence_route": "guides/04-data/#find-goals-by-period",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#follow-a-games-score-after-each-goal",
+            "title": "Follow a game's score after each goal"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-010",
+      "question": "How many times has an NHL hat trick been scored with only 3 shots?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/8774/how-many-times-has-an-nhl-hat-trick-been-scored-with-only-3-shots",
+      "required_answer": "Player game logs joining goals and shot attempts for every hat trick",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The date fixture found Raddysh in 12 box scores. The historical count remains open.",
+      "evidence_route": "guides/04-data/#find-three-goals-on-three-shots",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-011",
+      "question": "Is an NHL defender credited with a block if the puck still enters the goal?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15212/is-an-nhl-defender-credited-with-a-block-if-the-puck-still-enters-the-goal",
+      "required_answer": "Official blocked-shot credit for a shot that still becomes a goal",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "A complete explanation was not established in the sampled product guidance: Official blocked-shot credit for a shot that still becomes a goal",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/LAK/",
+            "title": "LAK — Los Angeles Kings"
+          },
+          {
+            "route": "teams/LAK/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-012",
+      "question": "Ovechkin's +/- in his recent hat trick game",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/2312/ovechkins-in-his-recent-hat-trick-game",
+      "required_answer": "The referenced Ovechkin game identified and its single-game plus/minus verified",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The Raddysh example verifies single-game plus/minus. The referenced Ovechkin game remains unverified.",
+      "evidence_route": "guides/04-data/#find-a-skaters-plusminus-for-one-game",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-browser-001-portable-engine-and-browser-data-lifecycle",
+            "title": "IF-BROWSER-001: Portable engine and browser data lifecycle"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-report-001-reportexport-envelope",
+            "title": "IF-REPORT-001: Report/export envelope"
+          },
+          {
+            "route": "show/implementer-brief/",
+            "title": "Implementer brief — IceLines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-013",
+      "question": "Penalty shot/kick conversion rates: Football versus Ice Hockey",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/8602/penalty-shot-kick-conversion-rates-football-versus-ice-hockey",
+      "required_answer": "Comparable association-football penalty and NHL penalty-shot statistics on a common definition",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Comparable association-football penalty and NHL penalty-shot statistics on a common definition",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#ir-versus-ir",
+            "title": "IR versus IR+"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#1-create-the-league",
+            "title": "1. Create the league"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#yahoo-references",
+            "title": "Yahoo references"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-014",
+      "question": "Fastest power play goal in the history of the NHL",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/18377/fastest-power-play-goal-in-the-history-of-the-nhl",
+      "required_answer": "Historical power-play goals with timing relative to the start of each advantage",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical power-play goals with timing relative to the start of each advantage",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+            "title": "Rule 69 · Interference on the goalkeeper"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-65-equipment-infractions",
+            "title": "Rule 65 · Equipment infractions"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-015",
+      "question": "In NHL hockey games decided in regulation time, in which period are the most winning goals scored?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/20610/in-nhl-hockey-games-decided-in-regulation-time-in-which-period-are-the-most-win",
+      "required_answer": "Regulation game-winning goals joined to period and eligible games",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The local October 7 sample ties across all three periods. A wider comparison needs eligible game coverage.",
+      "evidence_route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-window-003-board-history-and-scenario-documents",
+            "title": "IF-WINDOW-003 — board, history, and scenario documents"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-016",
+      "question": "How much does an NHL power play improve chances of scoring?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/21300/how-much-does-an-nhl-power-play-improve-chances-of-scoring",
+      "required_answer": "Scoring exposure and rates at even strength and with a power-play advantage",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The report shows scoring counts and shot percentage. Goals per minute still require time at strength.",
+      "evidence_route": "guides/04-data/#compare-scoring-by-strength",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/LAK/",
+            "title": "LAK — Los Angeles Kings"
+          },
+          {
+            "route": "teams/LAK/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/LAK/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "presentations/icelines-overview/",
+            "title": "IceLines — NHL Analytics Platform"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-017",
+      "question": "What percent of shots on goal hit the crossbar in hockey?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/4612/what-percent-of-shots-on-goal-hit-the-crossbar-in-hockey",
+      "required_answer": "Shot tracking that identifies crossbar contact, with a defined denominator",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Shot tracking that identifies crossbar contact, with a defined denominator",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+            "title": "Rule 69 · Interference on the goalkeeper"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-018",
+      "question": "Does the NHL provide guidelines for collecting stats?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/12450/does-the-nhl-provide-guidelines-for-collecting-stats",
+      "required_answer": "NHL’s actual statistical recording instructions or a direct link to them",
+      "published_verdict": "partial",
+      "verdict": "partial",
+      "reason": "Official glossary and rulebook links are present. A direct link to statistical recording instructions remains unverified.",
+      "evidence_route": "guides/04-data/#nhl-scoring-rules-and-data-sources",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-allocator-attribution-001-provideridentity-diagnostics",
+            "title": "VER-BROWSER-ALLOCATOR-ATTRIBUTION-001: Provider/identity diagnostics"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#evidence-ledger",
+            "title": "Evidence Ledger"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#verification-matrix",
+            "title": "Verification Matrix"
+          }
+        ]
+      },
+      "workbench_probe": "source-trace"
+    },
+    {
+      "id": "HK-019",
+      "question": "Why does NHL award assists to 2 players?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15904/why-does-nhl-award-assists-to-2-players",
+      "required_answer": "NHL scoring rule for primary and secondary assists and its rationale",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains primary and secondary credit and when the scoring sequence is broken.",
+      "evidence_route": "guides/01-query/#why-a-goal-can-have-two-assists",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "teams/TOR/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/TOR/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "",
+            "title": "NHL Fantasy Tracker — 2025–26"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-020",
+      "question": "What is the longest duration a team didn't register a shot on goal in the Stanley Cup Playoffs?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/16217/what-is-the-longest-duration-a-team-didnt-register-a-shot-on-goal-in-the-stanle",
+      "required_answer": "Complete Stanley Cup playoff shot timestamps and the longest shot-free interval",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The playoff fixture verifies regulation gaps between recorded shots. The historical maximum remains open.",
+      "evidence_route": "guides/04-data/#find-the-longest-gap-between-shots-on-goal",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-021",
+      "question": "How frequent is high sticking in Ice Hockey?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/16369/how-frequent-is-high-sticking-in-ice-hockey",
+      "required_answer": "High-sticking penalty counts over a specified game or season sample",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The report defines the count and denominator and gives a sourced sample, as required by the frozen rubric.",
+      "evidence_route": "guides/04-data/#how-frequent-is-high-sticking",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#how-frequent-is-high-sticking",
+            "title": "How frequent is high-sticking?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#refresh-cadence",
+            "title": "Refresh cadence"
+          },
+          {
+            "route": "guides/04-data/#era-guide",
+            "title": "Era guide"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-022",
+      "question": "How many NHL natural hat tricks in a single period have been scored?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/20675/how-many-nhl-natural-hat-tricks-in-a-single-period-have-been-scored",
+      "required_answer": "Complete within-period scoring sequences, including intervening opponents and teammates",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The date fixture identifies a verified single-period natural hat trick. The historical total remains open.",
+      "evidence_route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#which-period-has-the-most-game-winning-goals",
+            "title": "Which period has the most game-winning goals?"
+          },
+          {
+            "route": "guides/04-data/#find-goals-by-period",
+            "title": "Find goals by period"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-023",
+      "question": "Why is the PDO hockey statistic said to measure luck?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/29410/why-is-the-pdo-hockey-statistic-said-to-measure-luck",
+      "required_answer": "PDO calculation and a caveat about interpreting variation as luck",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide gives the calculation and cautions against interpreting every deviation as luck.",
+      "evidence_route": "guides/04-data/#what-pdo-says-about-puck-luck",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "teams/NYI/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/",
+            "title": "Fantasy Today v2 consumer contract"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/#boundary",
+            "title": "Boundary"
+          }
+        ]
+      },
+      "workbench_probe": "pdo"
+    },
+    {
+      "id": "HK-024",
+      "question": "Reason for skates sputtering along ice instead of stopping?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/12827/reason-for-skates-sputtering-along-ice-instead-of-stopping",
+      "required_answer": "Skating technique explanation for chattering blades",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Skating technique explanation for chattering blades",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#method-and-authority",
+            "title": "Method and authority"
+          },
+          {
+            "route": "show/implementer-brief/",
+            "title": "Implementer brief — IceLines"
+          },
+          {
+            "route": "show/implementer-brief/#seven-invariants-short-form",
+            "title": "Seven invariants (short form)"
+          },
+          {
+            "route": "show/implementer-brief/#cli-layout-reality",
+            "title": "CLI layout reality"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-025",
+      "question": "How is the team possession stat calculated in ice hockey?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/12460/how-is-the-team-possession-stat-calculated-in-ice-hockey",
+      "required_answer": "Published possession proxy definition and denominator",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide defines the proxy and denominator.",
+      "evidence_route": "guides/04-data/#possession-by-shot-attempts",
+      "question_search_top_five_rank": 4,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#how-possession-and-pdo-are-calculated",
+            "title": "How possession and PDO are calculated"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#nhl-stats-fetch-stats",
+            "title": "NHL stats (fetch stats)"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-026",
+      "question": "How are shorter power-plays counted in power play percentage?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/13712/how-are-shorter-power-plays-counted-in-power-play-percentage",
+      "required_answer": "NHL methodology for partial power-play opportunities",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide distinguishes opportunities from elapsed time but gives no official partial-opportunity accounting.",
+      "evidence_route": "guides/04-data/#compare-scoring-by-strength",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/CONOPS/",
+            "title": "Concept of Operations"
+          },
+          {
+            "route": "vtrace/CONOPS/#con-001-power-user-workbench-reshape-tui",
+            "title": "CON-001: Power-user workbench reshape (TUI)"
+          },
+          {
+            "route": "vtrace/CONOPS/#con-010-major-analytics-cache-for-hockey-decision-surfaces",
+            "title": "CON-010: Major analytics cache for hockey decision surfaces"
+          },
+          {
+            "route": "vtrace/CONOPS/#con-006-data-depth-acquisition-boxscore-shift",
+            "title": "CON-006: Data-depth acquisition (boxscore / shift)"
+          },
+          {
+            "route": "vtrace/CONOPS/#actors",
+            "title": "Actors"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-027",
+      "question": "For a goal while there's a change of players, who gets the +1/-1?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15814/for-a-goal-while-theres-a-change-of-players-who-gets-the-1-1",
+      "required_answer": "Plus/minus attribution for players entering or leaving the ice during a goal",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "Official on-ice records are linked. A general scoring convention for legal overlap remains unverified.",
+      "evidence_route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": []
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-028",
+      "question": "What decides if a faceoff is Won or Lost?",
+      "topic": "stats",
+      "source_url": "https://sports.stackexchange.com/questions/15866/what-decides-if-a-faceoff-is-won-or-lost",
+      "required_answer": "Official faceoff-winner scoring criteria",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "A complete explanation was not established in the sampled product guidance: Official faceoff-winner scoring criteria",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-029",
+      "question": "Has the practice of retiring numbers ever become a problem?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/1568/has-the-practice-of-retiring-numbers-ever-become-a-problem",
+      "required_answer": "League and club history of retired-number policy and conflicts",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: League and club history of retired-number policy and conflicts",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-030",
+      "question": "Do traded players get their names on the Stanley Cup if previous team wins?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/457/do-traded-players-get-their-names-on-the-stanley-cup-if-previous-team-wins",
+      "required_answer": "Stanley Cup eligibility and engraved-name rules after a trade",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Stanley Cup eligibility and engraved-name rules after a trade",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/00-getting-started/",
+            "title": "Getting Started with IceLines"
+          },
+          {
+            "route": "guides/00-getting-started/#your-first-query-30-seconds",
+            "title": "Your first query (30 seconds)"
+          },
+          {
+            "route": "guides/00-getting-started/#the-interactive-tui",
+            "title": "The interactive TUI"
+          },
+          {
+            "route": "guides/00-getting-started/#historical-data",
+            "title": "Historical data"
+          },
+          {
+            "route": "guides/00-getting-started/#next",
+            "title": "Next"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-031",
+      "question": "Which athletes were the first to break the color barriers in hockey?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/1490/which-athletes-were-the-first-to-break-the-color-barriers-in-hockey",
+      "required_answer": "Historical sources on integration and league-specific milestones",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Historical sources on integration and league-specific milestones",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-032",
+      "question": "What are wild card standings in NHL?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/3389/what-are-wild-card-standings-in-nhl",
+      "required_answer": "Current wild-card format and how to identify its berths in actual standings",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains the berths and how to identify them in NHL standings.",
+      "evidence_route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/05-comps-history/",
+            "title": "Contract Comps and Historical Research"
+          },
+          {
+            "route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+            "title": "NHL wild cards and standings tiebreakers"
+          },
+          {
+            "route": "guides/05-comps-history/#historical-comps-with-data-install",
+            "title": "Historical comps (with data install)"
+          },
+          {
+            "route": "guides/05-comps-history/#career-arc-analysis",
+            "title": "Career arc analysis"
+          },
+          {
+            "route": "guides/05-comps-history/#scouting-reports",
+            "title": "Scouting reports"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-033",
+      "question": "Do Stanley Cup Champions get a replica of the cup?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/13922/do-stanley-cup-champions-get-a-replica-of-the-cup",
+      "required_answer": "Stanley Cup replica policy",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Stanley Cup replica policy",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "guides/00-getting-started/",
+            "title": "Getting Started with IceLines"
+          },
+          {
+            "route": "guides/00-getting-started/#data-sources",
+            "title": "Data sources"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-034",
+      "question": "Did ice-hockey players actually not wear helmets until the 1970s-1980s?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/26031/did-ice-hockey-players-actually-not-wear-helmets-until-the-1970s-1980s",
+      "required_answer": "Historical equipment rules and adoption dates",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Historical equipment rules and adoption dates",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#1-create-the-league",
+            "title": "1. Create the league"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#2-enter-the-league-settings",
+            "title": "2. Enter the league settings"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#important-custom-scoring-and-yahoo-rankings",
+            "title": "Important: custom scoring and Yahoo rankings"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-035",
+      "question": "What was the first team to use the 1-3-1 Forecheck",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/1484/what-was-the-first-team-to-use-the-1-3-1-forecheck",
+      "required_answer": "Sourced origin of the 1-3-1 forecheck",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Sourced origin of the 1-3-1 forecheck",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/CHANGE_CONTROL/",
+            "title": "Change Control"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-124-opt-in-prepared-browser-sparse-ownership-2026-10-18",
+            "title": "CHG-124: Opt-in prepared browser sparse ownership (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-120-authenticated-gzip-browser-catalog-delivery-2026-10-13",
+            "title": "CHG-120: Authenticated gzip browser catalog delivery (2026-10-13)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-122-add-borrowed-season-stat-reads-without-changing-owners-2026-10-18",
+            "title": "CHG-122: Add borrowed season-stat reads without changing owners (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-123-borrowed-player-constraint-evaluation-2026-10-18",
+            "title": "CHG-123: Borrowed player constraint evaluation (2026-10-18)"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-036",
+      "question": "Has a college team ever played against a professional team?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/9035/has-a-college-team-ever-played-against-a-professional-team",
+      "required_answer": "Historical records of college versus professional exhibitions",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Historical records of college versus professional exhibitions",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-037",
+      "question": "What is tie-breaking procedure in NHL (regular season)?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/4471/what-is-tie-breaking-procedure-in-nhl-regular-season",
+      "required_answer": "Current NHL regular-season standings tiebreaker order",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide lists the official tiebreaker sequence and head-to-head adjustment.",
+      "evidence_route": "guides/05-comps-history/#nhl-wild-cards-and-standings-tiebreakers",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-038",
+      "question": "When did cross-checking become illegal in the NHL?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/14641/when-did-cross-checking-become-illegal-in-the-nhl",
+      "required_answer": "Historical introduction of cross-checking penalties",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Historical introduction of cross-checking penalties",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-59-cross-checking",
+            "title": "Rule 59 · Cross-checking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-43-checking-from-behind",
+            "title": "Rule 43 · Checking from behind"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-039",
+      "question": "Vegas NHL team and trades",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/15077/vegas-nhl-team-and-trades",
+      "required_answer": "The referenced Vegas roster transaction or expansion trade and its terms",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: The referenced Vegas roster transaction or expansion trade and its terms",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/VGK/",
+            "title": "VGK — Vegas Golden Knights"
+          },
+          {
+            "route": "teams/VGK/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "",
+            "title": "NHL Fantasy Tracker — 2025–26"
+          },
+          {
+            "route": "guides/02-team-depth/",
+            "title": "Team Depth Charts"
+          },
+          {
+            "route": "guides/02-team-depth/#fit-classification",
+            "title": "Fit classification"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-040",
+      "question": "How many times have the Stanley Cup Finals featured two Canadian teams?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/10668/how-many-times-have-the-stanley-cup-finals-featured-two-canadian-teams",
+      "required_answer": "Stanley Cup Final series records with both franchise countries and a count",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Stanley Cup Final series records with both franchise countries and a count",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-18-double-minor-penalties",
+            "title": "Rule 18 · Double-minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#examples",
+            "title": "Examples"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-041",
+      "question": "NHL Playoff Clean Sweep",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/13613/nhl-playoff-clean-sweep",
+      "required_answer": "Definition of a playoff clean sweep or the precise playoff scenario asked",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "A complete explanation was not established in the sampled product guidance: Definition of a playoff clean sweep or the precise playoff scenario asked",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "",
+            "title": "NHL Fantasy Tracker — 2025–26"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-52-slew-footing",
+            "title": "Rule 52 · Slew-footing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-84-overtime",
+            "title": "Rule 84 · Overtime"
+          },
+          {
+            "route": "guides/08-nhl-rules/#usage",
+            "title": "Usage"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-042",
+      "question": "Has any NHL team ever won a game after being down 0-5?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/26518/has-any-nhl-team-ever-won-a-game-after-being-down-0-5",
+      "required_answer": "Complete chronological game scoring and a comeback from 0–5",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The report verifies Vegas overcoming a 0–3 deficit. A qualifying 0–5 example remains open.",
+      "evidence_route": "guides/04-data/#follow-a-games-score-after-each-goal",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-043",
+      "question": "How many times has a 4 game sweep occurred during the Stanley Cup finals?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/4919/how-many-times-has-a-4-game-sweep-occurred-during-the-stanley-cup-finals",
+      "required_answer": "Historical Stanley Cup Final series scores and a count of four-game sweeps",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical Stanley Cup Final series scores and a count of four-game sweeps",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-044",
+      "question": "Stanley Cup Finals matchup where both finalists needed 7 games in conference finals",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/10409/stanley-cup-finals-matchup-where-both-finalists-needed-7-games-in-conference-fin",
+      "required_answer": "Historical conference finals and Finals bracket join",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Historical conference finals and Finals bracket join",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+            "title": "Rule 69 · Interference on the goalkeeper"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-045",
+      "question": "Why will the Knights not have any of their players picked by the Kraken?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/26119/why-will-the-knights-not-have-any-of-their-players-picked-by-the-kraken",
+      "required_answer": "Sourced Vegas expansion-draft exemption rule",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Sourced Vegas expansion-draft exemption rule",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/VGK/",
+            "title": "VGK — Vegas Golden Knights"
+          },
+          {
+            "route": "teams/VGK/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/VGK/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-046",
+      "question": "How many times Olympics gold medal winner goalies faced in the NHL playoffs?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/4721/how-many-times-olympics-gold-medal-winner-goalies-faced-in-the-nhl-playoffs",
+      "required_answer": "International medal winners joined to opposing NHL playoff goalie appearances",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: International medal winners joined to opposing NHL playoff goalie appearances",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-window-003-board-history-and-scenario-documents",
+            "title": "IF-WINDOW-003 — board, history, and scenario documents"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-047",
+      "question": "Is Tom Glavine the only hockey player who was drafted by the NHL, but went on to play another professional sport?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/5433/is-tom-glavine-the-only-hockey-player-who-was-drafted-by-the-nhl-but-went-on-to",
+      "required_answer": "Cross-sport MLB and NHL draft history",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Cross-sport MLB and NHL draft history",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "teams/NYI/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/NYI/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/WSH/",
+            "title": "WSH — Washington Capitals"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-048",
+      "question": "How many times in NHL history has a team *almost* come back from a 3-0 deficit in a playoff series?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/27985/how-many-times-in-nhl-history-has-a-team-almost-come-back-from-a-3-0-deficit-i",
+      "required_answer": "Series game order and comeback outcomes from a 3–0 deficit",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Series game order and comeback outcomes from a 3–0 deficit",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-049",
+      "question": "Who was the youngest player to play in an NHL game?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/8569/who-was-the-youngest-player-to-play-in-an-nhl-game",
+      "required_answer": "Debut dates, birth dates and NHL history outside the bundled seasons",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Debut dates, birth dates and NHL history outside the bundled seasons",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-050",
+      "question": "Have the top two teams in the NHL ever met in the Stanley Cup Finals?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/13566/have-the-top-two-teams-in-the-nhl-ever-met-in-the-stanley-cup-finals",
+      "required_answer": "End-of-season league ranks joined to both Stanley Cup finalists",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: End-of-season league ranks joined to both Stanley Cup finalists",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-signal-001-icelines-signal-metric-descriptor-and-evidence-api",
+            "title": "IF-SIGNAL-001: IceLines signal metric descriptor and evidence API"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-051",
+      "question": "Does the 2-2-1-1-1 format get used in 7-game series anymore?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/17203/does-the-2-2-1-1-1-format-get-used-in-7-game-series-anymore",
+      "required_answer": "Published home-ice sequence for applicable NHL seven-game series",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "A complete explanation was not established in the sampled product guidance: Published home-ice sequence for applicable NHL seven-game series",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "vtrace/CHANGE_CONTROL/",
+            "title": "Change Control"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-120-authenticated-gzip-browser-catalog-delivery-2026-10-13",
+            "title": "CHG-120: Authenticated gzip browser catalog delivery (2026-10-13)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-124-opt-in-prepared-browser-sparse-ownership-2026-10-18",
+            "title": "CHG-124: Opt-in prepared browser sparse ownership (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-122-add-borrowed-season-stat-reads-without-changing-owners-2026-10-18",
+            "title": "CHG-122: Add borrowed season-stat reads without changing owners (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-123-borrowed-player-constraint-evaluation-2026-10-18",
+            "title": "CHG-123: Borrowed player constraint evaluation (2026-10-18)"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-052",
+      "question": "How many times has an NHL player scored in every game of a playoff series?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/21315/how-many-times-has-an-nhl-player-scored-in-every-game-of-a-playoff-series",
+      "required_answer": "Per-player goal records for each game of every qualifying playoff series",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Per-player goal records for each game of every qualifying playoff series",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/LAK/",
+            "title": "LAK — Los Angeles Kings"
+          },
+          {
+            "route": "teams/LAK/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-053",
+      "question": "Bare minimum criteria to have name engraved on the Stanley cup",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/27981/bare-minimum-criteria-to-have-name-engraved-on-the-stanley-cup",
+      "required_answer": "Stanley Cup name-engraving eligibility criteria",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Stanley Cup name-engraving eligibility criteria",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/",
+            "title": "Fantasy Today v2 consumer contract"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/#boundary",
+            "title": "Boundary"
+          },
+          {
+            "route": "show/analyst-brief/",
+            "title": "Analyst brief — IceLines"
+          },
+          {
+            "route": "show/analyst-brief/#bad-first-questions-wrong-tool",
+            "title": "Bad first questions (wrong tool)"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-054",
+      "question": "What is the fewest number of shots for a winning team in a Stanley Cup Playoffs game?",
+      "topic": "history_and_league",
+      "source_url": "https://sports.stackexchange.com/questions/29619/what-is-the-fewest-number-of-shots-for-a-winning-team-in-a-stanley-cup-playoffs",
+      "required_answer": "Complete playoff game team shot totals and winners",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The fixture compares all three winners on one playoff date. The historical minimum remains open.",
+      "evidence_route": "guides/04-data/#compare-shots-on-goal-by-team",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 1440,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-055",
+      "question": "Roles of Captains in Ice-Hockey",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/1977/roles-of-captains-in-ice-hockey",
+      "required_answer": "Captain privileges and on-ice duties",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains captain and alternate privileges and consultation with officials.",
+      "evidence_route": "guides/08-nhl-rules/#rule-6-captain-and-alternate-captains",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#6-invite-everyone",
+            "title": "6. Invite everyone"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#2-enter-the-league-settings",
+            "title": "2. Enter the league settings"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#3-set-the-roster-positions",
+            "title": "3. Set the roster positions"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-056",
+      "question": "Why does Ice Hockey have 3 periods?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/5225/why-does-ice-hockey-have-3-periods",
+      "required_answer": "Historical explanation for the adoption of three periods",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Historical explanation for the adoption of three periods",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "teams/UTA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/UTA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#3-set-the-roster-positions",
+            "title": "3. Set the roster positions"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-057",
+      "question": "What happens when a member of the away team scores a hat trick in NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/12631/what-happens-when-a-member-of-the-away-team-scores-a-hat-trick-in-nhl",
+      "required_answer": "Arena tradition for a visiting hat trick",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Arena tradition for a visiting hat trick",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-058",
+      "question": "Why do ice hockey players get thrown out of the face off circle?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/3831/why-do-ice-hockey-players-get-thrown-out-of-the-face-off-circle",
+      "required_answer": "Faceoff violation rules and removal procedure",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide connects faceoff violations to removal and subsequent penalties.",
+      "evidence_route": "guides/08-nhl-rules/#rule-76-faceoffs",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/00-getting-started/",
+            "title": "Getting Started with IceLines"
+          },
+          {
+            "route": "guides/00-getting-started/#install",
+            "title": "Install"
+          },
+          {
+            "route": "guides/00-getting-started/#your-first-query-30-seconds",
+            "title": "Your first query (30 seconds)"
+          },
+          {
+            "route": "guides/00-getting-started/#the-interactive-tui",
+            "title": "The interactive TUI"
+          },
+          {
+            "route": "guides/00-getting-started/#historical-data",
+            "title": "Historical data"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-059",
+      "question": "Is there a rule preventing two goaltenders at once on ice for the same team during NHL game?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/2681/is-there-a-rule-preventing-two-goaltenders-at-once-on-ice-for-the-same-team-duri",
+      "required_answer": "Rule on the number and position of goaltenders on ice",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide gives the one-goalkeeper limit. The positioning detail requires the rule text.",
+      "evidence_route": "guides/08-nhl-rules/#rule-5-team",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-normal-process-attribution-001-post-sampler-process-annotation",
+            "title": "VER-BROWSER-NORMAL-PROCESS-ATTRIBUTION-001: Post-sampler process annotation"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-060",
+      "question": "How is the slashing rule enforced in hockey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/261/how-is-the-slashing-rule-enforced-in-hockey",
+      "required_answer": "Slashing rule and enforcement criteria",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains how slashing can be called, including without contact.",
+      "evidence_route": "guides/08-nhl-rules/#rule-61-slashing",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-061",
+      "question": "What is meant by a natural hat trick in hockey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/7092/what-is-meant-by-a-natural-hat-trick-in-hockey",
+      "required_answer": "Definition of a natural hat trick including consecutive scoring",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The definition requires three consecutive goals by one player.",
+      "evidence_route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#find-natural-hat-tricks-in-one-period",
+            "title": "Find natural hat tricks in one period"
+          },
+          {
+            "route": "guides/04-data/#whats-in-each-data-source",
+            "title": "What's in each data source"
+          },
+          {
+            "route": "guides/04-data/#possession-by-shot-attempts",
+            "title": "Possession by shot attempts"
+          },
+          {
+            "route": "guides/04-data/#data-architecture",
+            "title": "Data architecture"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-062",
+      "question": "Why did the NHL ban the spin-o-rama?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/8566/why-did-the-nhl-ban-the-spin-o-rama",
+      "required_answer": "Rule and rationale for banning the spin-o-rama on penalty shots",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide explains the penalty-shot procedure but does not substantiate the reason for the spin-o-rama ban.",
+      "evidence_route": "guides/08-nhl-rules/#rule-24-penalty-shot",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "",
+            "title": "NHL Fantasy Tracker — 2025–26"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#usage",
+            "title": "Usage"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-15-calling-penalties",
+            "title": "Rule 15 · Calling penalties"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-063",
+      "question": "What determines if a hand pass is legal in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/10488/what-determines-if-a-hand-pass-is-legal-in-the-nhl",
+      "required_answer": "Hand-pass zones and exceptions",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide describes the defensive-zone exception and its start and end conditions.",
+      "evidence_route": "guides/08-nhl-rules/#rule-79-hand-pass",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-064",
+      "question": "On-the-fly changes in ice hockey",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/12461/on-the-fly-changes-in-ice-hockey",
+      "required_answer": "Line-change rules, including on-the-fly substitution",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The frozen criterion covers the line-change rule. The original question's broader statistical overlap is qualified rather than inferred.",
+      "evidence_route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/PHI/",
+            "title": "PHI — Philadelphia Flyers"
+          },
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-065",
+      "question": "Illegal Stick Rule In NHL",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/13295/illegal-stick-rule-in-nhl",
+      "required_answer": "Stick dimensions and illegal equipment enforcement",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide links equipment measurements. It does not give numerical limits or the enforcement procedure in its own text.",
+      "evidence_route": "guides/08-nhl-rules/#rule-10-sticks",
+      "question_search_top_five_rank": 3,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-60-high-sticking",
+            "title": "Rule 60 · High-sticking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          },
+          {
+            "route": "guides/08-nhl-rules/#stick-infractions",
+            "title": "Stick infractions"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-80-high-sticking-the-puck",
+            "title": "Rule 80 · High-sticking the puck"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-066",
+      "question": "What happens if an own-goal is scored during a delayed penalty shot (ice hockey)?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16358/what-happens-if-an-own-goal-is-scored-during-a-delayed-penalty-shot-ice-hockey",
+      "required_answer": "Delayed penalty-shot own-goal adjudication",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "The guide does not resolve whether both the own goal and a subsequent penalty shot can stand in the specified scenario.",
+      "evidence_route": "guides/08-nhl-rules/#rule-24-penalty-shot",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/LAK/",
+            "title": "LAK — Los Angeles Kings"
+          },
+          {
+            "route": "teams/LAK/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-067",
+      "question": "Is offside called when a defender plays the puck into an attacker from a delayed offside?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/17666/is-offside-called-when-a-defender-plays-the-puck-into-an-attacker-from-a-delayed",
+      "required_answer": "Delayed offside when a defender plays the puck toward an attacker",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide directly answers the inadvertent deflection while the delayed offside remains active.",
+      "evidence_route": "guides/04-data/#what-clears-a-delayed-offside",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/LAK/",
+            "title": "LAK — Los Angeles Kings"
+          },
+          {
+            "route": "teams/LAK/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-068",
+      "question": "Cross-checking vs. Pushing in Ice Hockey",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/1545/cross-checking-vs-pushing-in-ice-hockey",
+      "required_answer": "Distinguish cross-checking from legal contact under the rulebook",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide distinguishes a forceful check delivered with the stick shaft between both hands from ordinary contact.",
+      "evidence_route": "guides/08-nhl-rules/#rule-59-cross-checking",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-59-cross-checking",
+            "title": "Rule 59 · Cross-checking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-43-checking-from-behind",
+            "title": "Rule 43 · Checking from behind"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-77-game-and-intermission-timing",
+            "title": "Rule 77 · Game and intermission timing"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-56-interference",
+            "title": "Rule 56 · Interference"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-069",
+      "question": "Linesman puts finger in the air after deking a face off",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/5881/linesman-puts-finger-in-the-air-after-deking-a-face-off",
+      "required_answer": "Official’s signal and the triggering faceoff violation",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide explains faceoff violations but cannot identify the exact signal from the described play.",
+      "evidence_route": "guides/08-nhl-rules/#rule-76-faceoffs",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-070",
+      "question": "Consequences if linesman interferes with play?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/7241/consequences-if-linesman-interferes-with-play",
+      "required_answer": "Rule for possible interference by an official",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "Official duties are covered. The question-specific interference handling is not explained.",
+      "evidence_route": "guides/08-nhl-rules/#rule-32-linespersons",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "vtrace/CHANGE_CONTROL/",
+            "title": "Change Control"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-122-add-borrowed-season-stat-reads-without-changing-owners-2026-10-18",
+            "title": "CHG-122: Add borrowed season-stat reads without changing owners (2026-10-18)"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#change-log",
+            "title": "Change Log"
+          },
+          {
+            "route": "vtrace/CHANGE_CONTROL/#chg-120-authenticated-gzip-browser-catalog-delivery-2026-10-13",
+            "title": "CHG-120: Authenticated gzip browser catalog delivery (2026-10-13)"
+          },
+          {
+            "route": "organization-window/",
+            "title": "The Window"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-071",
+      "question": "Can you kick a stick in NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/13589/can-you-kick-a-stick-in-nhl",
+      "required_answer": "Rule for kicking a loose stick and possible penalties",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide explains thrown equipment. It does not adjudicate kicking a loose stick.",
+      "evidence_route": "guides/08-nhl-rules/#rule-53-throwing-equipment",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-072",
+      "question": "Empty net, attacker in the crease: should a goal be allowed or disallowed?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15321/empty-net-attacker-in-the-crease-should-a-goal-be-allowed-or-disallowed",
+      "required_answer": "Crease and interference rule applied to the specific empty-net play",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "Goalkeeper interference criteria are explained. The guide does not decide the referenced empty-net play.",
+      "evidence_route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-073",
+      "question": "How is it decided in hockey which team wears white or colored jersey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15610/how-is-it-decided-in-hockey-which-team-wears-white-or-colored-jersey",
+      "required_answer": "Uniform allocation rules for home and away teams",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide gives the usual home and away jersey allocation and league-approved exceptions.",
+      "evidence_route": "guides/08-nhl-rules/#rule-9-uniforms",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-074",
+      "question": "Whats the rule with broken stick / Object in play for ice hockey?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16023/whats-the-rule-with-broken-stick-object-in-play-for-ice-hockey",
+      "required_answer": "Broken-stick and loose-equipment handling",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide explains equipment correction but does not resolve the broken-stick handling scenario.",
+      "evidence_route": "guides/08-nhl-rules/#rule-12-illegal-equipment",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#method-and-authority",
+            "title": "Method and authority"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#atlantic",
+            "title": "Atlantic"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#metropolitan",
+            "title": "Metropolitan"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#central",
+            "title": "Central"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-075",
+      "question": "How far out of the net can a goalie freeze the puck in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16063/how-far-out-of-the-net-can-a-goalie-freeze-the-puck-in-the-nhl",
+      "required_answer": "Goaltender puck-freezing rules by rink location",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide identifies puck-freezing as a delay-of-game question. The rink-location tests are not explained.",
+      "evidence_route": "guides/08-nhl-rules/#rule-63-delaying-the-game",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-076",
+      "question": "Who comes out of the penalty box after goal?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/20040/who-comes-out-of-the-penalty-box-after-goal",
+      "required_answer": "Penalty termination when the opposing team scores",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide answers minor, double-minor, coincidental and queued penalty cases.",
+      "evidence_route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/04-data/",
+            "title": "Data Sources and History"
+          },
+          {
+            "route": "guides/04-data/#who-comes-out-of-the-penalty-box-after-a-goal",
+            "title": "Who comes out of the penalty box after a goal?"
+          },
+          {
+            "route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+            "title": "Can a team decline an NHL penalty?"
+          },
+          {
+            "route": "guides/04-data/#what-clears-a-delayed-offside",
+            "title": "What clears a delayed offside?"
+          },
+          {
+            "route": "guides/04-data/#find-three-goals-on-three-shots",
+            "title": "Find three goals on three shots"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-077",
+      "question": "Which of these situations is a new shift?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/24198/which-of-these-situations-is-a-new-shift",
+      "required_answer": "Shift attribution applied to the specific lineup changes",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide links shift reports but does not adjudicate each lineup change in the question.",
+      "evidence_route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "teams/NYI/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-078",
+      "question": "Are you allowed unlimited challenges in a hockey game?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/6947/are-you-allowed-unlimited-challenges-in-a-hockey-game",
+      "required_answer": "Coach’s challenge limits and penalties",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains challenge grounds and escalating penalties for unsuccessful challenges.",
+      "evidence_route": "guides/08-nhl-rules/#rule-38-coachs-challenge",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-079",
+      "question": "Why does a player have to serve a Too Many Men on the Ice penalty?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/13846/why-does-a-player-have-to-serve-a-too-many-men-on-the-ice-penalty",
+      "required_answer": "Serving a bench minor for too many players",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explains the team bench minor and how a skater serves it.",
+      "evidence_route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-080",
+      "question": "Do minor league hockey teams pay their players?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/5076/do-minor-league-hockey-teams-pay-their-players",
+      "required_answer": "Minor-league payroll by league and level",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Minor-league payroll by league and level",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#2-enter-the-league-settings",
+            "title": "2. Enter the league settings"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#1-create-the-league",
+            "title": "1. Create the league"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#the-60-second-yahoo-standard-setup",
+            "title": "The 60-second Yahoo-standard setup"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#final-commissioner-checklist",
+            "title": "Final commissioner checklist"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-081",
+      "question": "Is this a subtlety in the icing rule?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15588/is-this-a-subtlety-in-the-icing-rule",
+      "required_answer": "Icing rule applied to the described play",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide applies gaining the line and the playable-puck exception to the described play.",
+      "evidence_route": "guides/04-data/#can-a-line-change-wave-off-icing",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-082",
+      "question": "Why might a defenceman not be penalised for interference, if they knock down or push opponents who are in or near the crease?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/17646/why-might-a-defenceman-not-be-penalised-for-interference-if-they-knock-down-or",
+      "required_answer": "Interference and crease contact criteria for the described play",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "The guide gives relevant interference criteria but cannot verify the specific contact described.",
+      "evidence_route": "guides/08-nhl-rules/#rule-69-interference-on-the-goalkeeper",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-083",
+      "question": "Hockey offsides: reconciling the definition of the zone with the tagging up rule",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/12883/hockey-offsides-reconciling-the-definition-of-the-zone-with-the-tagging-up-rule",
+      "required_answer": "Delayed offside and tag-up definition",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide distinguishes skate contact for the tag-up from the puck crossing the line.",
+      "evidence_route": "guides/04-data/#what-clears-a-delayed-offside",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#final-commissioner-checklist",
+            "title": "Final commissioner checklist"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#ir-versus-ir",
+            "title": "IR versus IR+"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#1-create-the-league",
+            "title": "1. Create the league"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#5-configure-the-draft",
+            "title": "5. Configure the draft"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-084",
+      "question": "Can a penalty be declined in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15936/can-a-penalty-be-declined-in-the-nhl",
+      "required_answer": "Whether a team can decline a penalty",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide answers directly and explains the delayed-call exception.",
+      "evidence_route": "guides/04-data/#can-a-team-decline-an-nhl-penalty",
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "answer_missing_from_top_five",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "vtrace/VERIFICATION/",
+            "title": "Verification Plan"
+          },
+          {
+            "route": "vtrace/VERIFICATION/#ver-browser-renderer-owner-inventory-001-alias-aware-moduleisolate-diagnostics",
+            "title": "VER-BROWSER-RENDERER-OWNER-INVENTORY-001: Alias-aware module/isolate diagnostics"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-085",
+      "question": "What is the difference between illegal substitution and too many men on ice in the NHL?",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/15948/what-is-the-difference-between-illegal-substitution-and-too-many-men-on-ice-in-t",
+      "required_answer": "Compare illegal substitution with too many players on ice",
+      "published_verdict": "not_demonstrated",
+      "verdict": "answered",
+      "reason": "The guide explicitly compares the broader illegal-substitution rule with a too-many-players call.",
+      "evidence_route": "guides/08-nhl-rules/#rule-68-illegal-substitution",
+      "question_search_top_five_rank": 4,
+      "first_observed_obstacle": "none",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/NYI/",
+            "title": "NYI — New York Islanders"
+          },
+          {
+            "route": "teams/NYI/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-68-illegal-substitution",
+            "title": "Rule 68 · Illegal substitution"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-086",
+      "question": "Puck going out of bounds 'directly' off faceoff",
+      "topic": "rules_and_officiating",
+      "source_url": "https://sports.stackexchange.com/questions/16097/puck-going-out-of-bounds-directly-off-faceoff",
+      "required_answer": "Faceoff restart rule when the puck goes directly out",
+      "published_verdict": "not_demonstrated",
+      "verdict": "partial",
+      "reason": "Out-of-bounds restarts are covered in general. The direct-from-faceoff case is not resolved.",
+      "evidence_route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+      "question_search_top_five_rank": 2,
+      "first_observed_obstacle": "answer_detail",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-85-puck-out-of-bounds",
+            "title": "Rule 85 · Puck out of bounds"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-83-offside",
+            "title": "Rule 83 · Offside"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-30-appointment-of-officials",
+            "title": "Rule 30 · Appointment of officials"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-40-physical-abuse-of-officials",
+            "title": "Rule 40 · Physical abuse of officials"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-087",
+      "question": "How do you correctly learn how to hockey stop",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/27/how-do-you-correctly-learn-how-to-hockey-stop",
+      "required_answer": "Hockey stopping technique",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Hockey stopping technique",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "teams/TOR/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/",
+            "title": "Fantasy Today v2 consumer contract"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/#boundary",
+            "title": "Boundary"
+          },
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-088",
+      "question": "Ice Hockey Skates for People With Flat Feet",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/21/ice-hockey-skates-for-people-with-flat-feet",
+      "required_answer": "Skate fitting for flat feet",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Skate fitting for flat feet",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/#method-and-authority",
+            "title": "Method and authority"
+          },
+          {
+            "route": "show/implementer-brief/",
+            "title": "Implementer brief — IceLines"
+          },
+          {
+            "route": "show/implementer-brief/#seven-invariants-short-form",
+            "title": "Seven invariants (short form)"
+          },
+          {
+            "route": "show/implementer-brief/#cli-layout-reality",
+            "title": "CLI layout reality"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-089",
+      "question": "Tell-tale signs for dull skates",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/405/tell-tale-signs-for-dull-skates",
+      "required_answer": "Sharpening diagnosis and symptoms",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Sharpening diagnosis and symptoms",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "reports/2026-08-06-preseason-division-forecast/",
+            "title": "2026-27 preseason division forecast"
+          },
+          {
+            "route": "show/implementer-brief/",
+            "title": "Implementer brief — IceLines"
+          },
+          {
+            "route": "show/implementer-brief/#seven-invariants-short-form",
+            "title": "Seven invariants (short form)"
+          },
+          {
+            "route": "show/implementer-brief/#cli-layout-reality",
+            "title": "CLI layout reality"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-090",
+      "question": "Why do some hockey players kneel as they take a shot?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/8746/why-do-some-hockey-players-kneel-as-they-take-a-shot",
+      "required_answer": "Player mechanics of kneeling during a shot",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Player mechanics of kneeling during a shot",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "teams/COL/",
+            "title": "COL — Colorado Avalanche"
+          },
+          {
+            "route": "teams/COL/#forward-lines",
+            "title": "Forward Lines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-091",
+      "question": "Consensus on the goalie 'hole' numbering in Hockey?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/10428/consensus-on-the-goalie-hole-numbering-in-hockey",
+      "required_answer": "Goalie opening nomenclature and convention",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Goalie opening nomenclature and convention",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-window-003-board-history-and-scenario-documents",
+            "title": "IF-WINDOW-003 — board, history, and scenario documents"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-092",
+      "question": "Determining Goalie Stick Length",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/19/determining-goalie-stick-length",
+      "required_answer": "Goalie stick sizing guidance",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Goalie stick sizing guidance",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-10-sticks",
+            "title": "Rule 10 · Sticks"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-80-high-sticking-the-puck",
+            "title": "Rule 80 · High-sticking the puck"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-60-high-sticking",
+            "title": "Rule 60 · High-sticking"
+          },
+          {
+            "route": "guides/08-nhl-rules/#stick-infractions",
+            "title": "Stick infractions"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-093",
+      "question": "Solo goalie drills",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/680/solo-goalie-drills",
+      "required_answer": "Solo goalie practice drills",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Solo goalie practice drills",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#goalies",
+            "title": "Goalies"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#2-enter-the-league-settings",
+            "title": "2. Enter the league settings"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#3-set-the-roster-positions",
+            "title": "3. Set the roster positions"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#who-gains-value-under-kraken-custom",
+            "title": "Who gains value under Kraken custom?"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-094",
+      "question": "How do I bake my Bauer skates?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/4629/how-do-i-bake-my-bauer-skates",
+      "required_answer": "Manufacturer’s directions for heat-molding specific skates",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Manufacturer’s directions for heat-molding specific skates",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "show/implementer-brief/",
+            "title": "Implementer brief — IceLines"
+          },
+          {
+            "route": "show/implementer-brief/#bad-first-implementer-tasks",
+            "title": "Bad first implementer tasks"
+          },
+          {
+            "route": "show/implementer-brief/#good-first-implementer-tasks",
+            "title": "Good first implementer tasks"
+          },
+          {
+            "route": "show/implementer-brief/#seven-invariants-short-form",
+            "title": "Seven invariants (short form)"
+          },
+          {
+            "route": "show/implementer-brief/#cli-layout-reality",
+            "title": "CLI layout reality"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-095",
+      "question": "Are hockey players faster today than 30 to 50 years ago?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/7262/are-hockey-players-faster-today-than-30-to-50-years-ago",
+      "required_answer": "Comparable player speed measurements across decades",
+      "published_verdict": "not_demonstrated",
+      "verdict": "not_demonstrated",
+      "reason": "Required historical data, event records or aggregation were not demonstrated: Comparable player speed measurements across decades",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "data_or_required_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/TOR/",
+            "title": "TOR — Toronto Maple Leafs"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/",
+            "title": "Fantasy Today v2 consumer contract"
+          },
+          {
+            "route": "contracts/fantasy-today-v2/#boundary",
+            "title": "Boundary"
+          },
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "show/analyst-brief/",
+            "title": "Analyst brief — IceLines"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-096",
+      "question": "Do Hockey Players Use Pine Tar or Another Tacky Substance?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/8781/do-hockey-players-use-pine-tar-or-another-tacky-substance",
+      "required_answer": "Equipment handling substances and grip",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Equipment handling substances and grip",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#3-set-the-roster-positions",
+            "title": "3. Set the roster positions"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#5-configure-the-draft",
+            "title": "5. Configure the draft"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#2-enter-the-league-settings",
+            "title": "2. Enter the league settings"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#important-custom-scoring-and-yahoo-rankings",
+            "title": "Important: custom scoring and Yahoo rankings"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-097",
+      "question": "Reason behind curved hockey stick?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/13019/reason-behind-curved-hockey-stick",
+      "required_answer": "Mechanics and history of stick curvature",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Mechanics and history of stick curvature",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/UTA/",
+            "title": "UTA — Utah Hockey Club"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/",
+            "title": "Set Up a Yahoo Fantasy Hockey League"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#1-create-the-league",
+            "title": "1. Create the league"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#yahoo-references",
+            "title": "Yahoo references"
+          },
+          {
+            "route": "guides/07-yahoo-fantasy-hockey-league-setup/#2-enter-the-league-settings",
+            "title": "2. Enter the league settings"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-098",
+      "question": "Spin in Ice Hockey Shots?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/4670/spin-in-ice-hockey-shots",
+      "required_answer": "Puck spin and shooting mechanics",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Puck spin and shooting mechanics",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "vtrace/INTERFACES/",
+            "title": "Interfaces"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-inventory",
+            "title": "Interface Inventory"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-query-001-art-ross-filterquery-intent",
+            "title": "IF-QUERY-001: Art Ross filter/query intent"
+          },
+          {
+            "route": "vtrace/INTERFACES/#interface-details",
+            "title": "Interface Details"
+          },
+          {
+            "route": "vtrace/INTERFACES/#if-signal-001-icelines-signal-metric-descriptor-and-evidence-api",
+            "title": "IF-SIGNAL-001: IceLines signal metric descriptor and evidence API"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-099",
+      "question": "How does a ice-hockey team's strategy differ playing 3-on-3 rather than 5-on-5?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/12548/how-does-a-ice-hockey-teams-strategy-differ-playing-3-on-3-rather-than-5-on-5",
+      "required_answer": "Tactical comparison of 3-on-3 and 5-on-5 play",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Tactical comparison of 3-on-3 and 5-on-5 play",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "teams/ANA/",
+            "title": "ANA — Anaheim Ducks"
+          },
+          {
+            "route": "teams/ANA/#forward-lines",
+            "title": "Forward Lines"
+          },
+          {
+            "route": "teams/ANA/#defense-pairs",
+            "title": "Defense Pairs"
+          },
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-39-abuse-of-officials",
+            "title": "Rule 39 · Abuse of officials"
+          }
+        ]
+      },
+      "workbench_probe": null
+    },
+    {
+      "id": "HK-100",
+      "question": "Why do ice hockey players tape their sticks?",
+      "topic": "equipment_and_play",
+      "source_url": "https://sports.stackexchange.com/questions/15984/why-do-ice-hockey-players-tape-their-sticks",
+      "required_answer": "Equipment practices and reasons for taping sticks",
+      "published_verdict": "outside_scope",
+      "verdict": "outside_scope",
+      "reason": "Outside the current analytics pilot scope: Equipment practices and reasons for taping sticks",
+      "evidence_route": null,
+      "question_search_top_five_rank": null,
+      "first_observed_obstacle": "outside_scope",
+      "search": {
+        "width": 390,
+        "results": [
+          {
+            "route": "guides/08-nhl-rules/",
+            "title": "NHL rules explained"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-74-too-many-players-on-the-ice",
+            "title": "Rule 74 · Too many players on the ice"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-18-double-minor-penalties",
+            "title": "Rule 18 · Double-minor penalties"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-8-injured-players",
+            "title": "Rule 8 · Injured players"
+          },
+          {
+            "route": "guides/08-nhl-rules/#rule-17-bench-minor-penalties",
+            "title": "Rule 17 · Bench minor penalties"
+          }
+        ]
+      },
+      "workbench_probe": null
+    }
+  ]
+}

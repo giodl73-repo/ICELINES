@@ -1,0 +1,213 @@
+{
+  "chromium": "145.0.7632.6",
+  "observations": [
+    {
+      "id": "newcomer-phone-discover",
+      "task": "discover",
+      "width": 390,
+      "outcome": "fail",
+      "completed": false,
+      "correct": null,
+      "links": [],
+      "reason": "No initially visible direct workbench link."
+    },
+    {
+      "id": "newcomer-phone-verify",
+      "task": "verify",
+      "width": 390,
+      "outcome": "pass",
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    },
+    {
+      "id": "historian-desktop-discover",
+      "task": "discover",
+      "width": 1440,
+      "outcome": "fail",
+      "completed": false,
+      "correct": null,
+      "links": [],
+      "reason": "No initially visible direct workbench link."
+    },
+    {
+      "id": "historian-desktop-verify",
+      "task": "verify",
+      "width": 1440,
+      "outcome": "pass",
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    },
+    {
+      "id": "fantasy-phone-discover",
+      "task": "discover",
+      "width": 430,
+      "outcome": "fail",
+      "completed": false,
+      "correct": null,
+      "links": [],
+      "reason": "No initially visible direct workbench link."
+    },
+    {
+      "id": "fantasy-phone-verify",
+      "task": "verify",
+      "width": 430,
+      "outcome": "pass",
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    },
+    {
+      "id": "keyboard-desktop-discover",
+      "task": "discover",
+      "width": 1280,
+      "outcome": "fail",
+      "completed": false,
+      "correct": null,
+      "links": [],
+      "reason": "No initially visible direct workbench link."
+    },
+    {
+      "id": "keyboard-desktop-verify",
+      "task": "verify",
+      "width": 1280,
+      "outcome": "pass",
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    }
+  ]
+}

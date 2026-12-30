@@ -15,6 +15,7 @@
     <p class="team-banner-meta">{{ page.source_authority }}</p>
 </header>
 
+{% if page.source_loaded %}
 <section>
     <h2>Summary</h2>
     <div class="stat-card-grid">
@@ -27,6 +28,7 @@
         <div class="stat-card"><strong>{{ page.summary.shot_pct }}</strong><span>Shot %</span></div>
     </div>
 </section>
+{% endif %}
 
 {% if !page.source_loaded %}
 <section class="empty-state">
@@ -48,12 +50,12 @@
 {% endif %}
 
 {% if !page.team_summaries.is_empty() %}
-<section>
-    <h2>By team</h2>
+<section aria-labelledby="by-team">
+    <h2 id="by-team">By team</h2>
     <div class="table-scroll">
     <table>
         <thead>
-            <tr><th>Split</th><th class="numeric">G</th><th class="numeric">SOG</th><th class="numeric">Attempts</th><th class="numeric">Unblocked</th><th class="numeric">Missed</th><th class="numeric">Blocked</th><th class="numeric">Shot %</th></tr>
+            <tr><th>Team</th><th class="numeric">G</th><th class="numeric">Shots on goal</th><th class="numeric">Attempts</th><th class="numeric">Unblocked</th><th class="numeric">Missed</th><th class="numeric">Blocked</th><th class="numeric">Shot %</th></tr>
         </thead>
         <tbody>
             {% for row in page.team_summaries %}
@@ -65,13 +67,35 @@
 </section>
 {% endif %}
 
+{% if page.is_game_report %}
+<section aria-labelledby="shot-gaps">
+    <h2 id="shot-gaps">Longest gaps between shots on goal</h2>
+    <p>Regulation only. Times show elapsed game time, with intermissions excluded. Each gap starts and ends with a recorded shot on goal by the same team, including goals.</p>
+    {% if page.shot_gaps.is_empty() %}
+    <p>No usable pair of regulation shots is available in the cached events.</p>
+    {% else %}
+    <div class="table-scroll">
+        <table>
+            <thead><tr><th scope="col">Team</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Gap</th></tr></thead>
+            <tbody>
+                {% for row in page.shot_gaps %}
+                <tr><th scope="row">{{ row.team }}</th><td>{{ row.start }}</td><td>{{ row.end }}</td><td>{{ row.duration }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
 {% if !page.period_summaries.is_empty() %}
-<section>
-    <h2>By period</h2>
+<section aria-labelledby="by-period">
+    <h2 id="by-period">Goals by period</h2>
+    <p>P1, P2 and P3 are regulation. Overtime and shootout events, when present, have separate rows. Counts cover the cached games in this report.</p>
     <div class="table-scroll">
     <table>
         <thead>
-            <tr><th>Split</th><th class="numeric">G</th><th class="numeric">SOG</th><th class="numeric">Attempts</th><th class="numeric">Unblocked</th><th class="numeric">Missed</th><th class="numeric">Blocked</th><th class="numeric">Shot %</th></tr>
+            <tr><th scope="col">Period</th><th scope="col" class="numeric">Goals</th><th class="numeric">SOG</th><th class="numeric">Attempts</th><th class="numeric">Unblocked</th><th class="numeric">Missed</th><th class="numeric">Blocked</th><th class="numeric">Shot %</th></tr>
         </thead>
         <tbody>
             {% for row in page.period_summaries %}
@@ -84,12 +108,13 @@
 {% endif %}
 
 {% if !page.strength_summaries.is_empty() %}
-<section>
-    <h2>By strength</h2>
+<section aria-labelledby="by-strength">
+    <h2 id="by-strength">Scoring by strength</h2>
+    <p>Power play, even strength and penalty kill are from the event-owning team's perspective. Events with a goalie absent appear under Empty net because skater counts alone cannot establish the penalty state. Shot percentage uses shots on goal. Power-play conversion requires opportunities, and goals per minute requires time in each strength state. This report shows event counts and shot percentage.</p>
     <div class="table-scroll">
     <table>
         <thead>
-            <tr><th>Split</th><th class="numeric">G</th><th class="numeric">SOG</th><th class="numeric">Attempts</th><th class="numeric">Unblocked</th><th class="numeric">Missed</th><th class="numeric">Blocked</th><th class="numeric">Shot %</th></tr>
+            <tr><th scope="col">Strength</th><th scope="col" class="numeric">Goals</th><th class="numeric">SOG</th><th class="numeric">Attempts</th><th class="numeric">Unblocked</th><th class="numeric">Missed</th><th class="numeric">Blocked</th><th class="numeric">Shot %</th></tr>
         </thead>
         <tbody>
             {% for row in page.strength_summaries %}
@@ -153,7 +178,7 @@
 
 {% if !page.events.is_empty() %}
 <section>
-    <h2>Event detail</h2>
+    <h2 id="event-detail">Event detail</h2>
     <div class="table-scroll">
     <table>
         <thead>
@@ -162,6 +187,7 @@
                 <th>Time</th>
                 <th>Event</th>
                 <th>Team</th>
+                {% if page.is_game_report %}<th>Score after goal (away–home)</th>{% endif %}
                 <th>Shooter</th>
                 <th>Goalie</th>
                 <th>Shot type</th>
@@ -175,6 +201,7 @@
                 <td>{{ event.time }}</td>
                 <td>{{ event.kind }}</td>
                 <td>{{ event.team }}</td>
+                {% if page.is_game_report %}<td>{{ event.goal_score }}</td>{% endif %}
                 <td>{{ event.shooter }}</td>
                 <td>{{ event.goalie }}</td>
                 <td>{{ event.shot_type }}</td>

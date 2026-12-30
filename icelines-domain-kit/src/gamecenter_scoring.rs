@@ -161,11 +161,10 @@ impl ScoringEventInput {
     }
 
     pub fn owner_strength_state(&self) -> Option<StrengthState> {
-        let (away_skaters, home_skaters) = self.situation_counts()?;
-        match self.event_owner_side? {
-            TeamSide::Away => strength_state_name(away_skaters, home_skaters),
-            TeamSide::Home => strength_state_name(home_skaters, away_skaters),
+        if self.period_type == "SO" {
+            return None;
         }
+        situation_strength(self.situation_code.as_deref()?, self.event_owner_side?)
     }
 
     fn situation_counts(&self) -> Option<(u32, u32)> {
@@ -179,18 +178,34 @@ pub enum StrengthState {
     EvenStrength,
     PowerPlay,
     PenaltyKill,
+    EmptyNet,
 }
 
 pub fn situation_counts(code: &str) -> Option<(u32, u32)> {
     let mut chars = code.chars();
-    let _away_goalie = chars.next()?;
+    let away_goalie = chars.next()?;
     let away_skaters = chars.next()?.to_digit(10)?;
     let home_skaters = chars.next()?.to_digit(10)?;
-    let _home_goalie = chars.next()?;
-    if chars.next().is_some() {
+    let home_goalie = chars.next()?;
+    if !matches!(away_goalie, '0' | '1')
+        || !matches!(home_goalie, '0' | '1')
+        || chars.next().is_some()
+    {
         return None;
     }
     Some((away_skaters, home_skaters))
+}
+
+pub fn situation_strength(code: &str, side: TeamSide) -> Option<StrengthState> {
+    let (away_skaters, home_skaters) = situation_counts(code)?;
+    // A missing goalie changes skater counts without establishing a penalty state.
+    if code.starts_with('0') || code.ends_with('0') {
+        return Some(StrengthState::EmptyNet);
+    }
+    match side {
+        TeamSide::Away => strength_state_name(away_skaters, home_skaters),
+        TeamSide::Home => strength_state_name(home_skaters, away_skaters),
+    }
 }
 
 pub fn strength_state_name(owner_skaters: u32, opponent_skaters: u32) -> Option<StrengthState> {

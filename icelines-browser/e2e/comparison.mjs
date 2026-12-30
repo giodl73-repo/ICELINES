@@ -42,7 +42,7 @@ try {
   await context.setOffline(true);
   await pick(rows[0].name); await pick(rows[1].name);
   await expect(page.locator('.comparison-table thead th')).toHaveCount(3);
-  await expect(page.locator('#comparison-context')).toContainText('20252026 · regular · Skaters');
+  await expect(page.locator('#comparison-context')).toContainText('2025–26 · Regular season · Skaters');
   const values = await page.locator('.comparison-table tbody tr').evaluateAll(rows => rows.map(row => Array.from(row.cells, cell => cell.textContent)));
   assert.deepEqual(values, [
     ['Games played', ...rows.slice(0, 2).map(row => String(row.gp))],

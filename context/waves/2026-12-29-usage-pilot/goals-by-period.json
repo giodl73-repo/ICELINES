@@ -1,0 +1,251 @@
+{
+  "questions": [
+    "HK-009",
+    "HK-010",
+    "HK-015",
+    "HK-016",
+    "HK-021",
+    "HK-022"
+  ],
+  "scope": "Regulation periods across the three NHL games on 2025-10-07",
+  "version": "icelines 0.26.0",
+  "executable_sha256": "f01aaf11fd21d79b57e9a21a931b9834ab4e9bde0c05f24375343767bd4c6769",
+  "observations": [
+    {
+      "game_id": 2025020001,
+      "period_goals": {
+        "P1": 3,
+        "P2": 1,
+        "P3": 1
+      },
+      "strength_goals": {
+        "even strength": 4,
+        "power play": 1
+      },
+      "source_authority": "official NHL play-by-play",
+      "coverage_state": "covered",
+      "play_by_play_sha256": "9d89ab3e9fcb50ca9be6957eb31dd0df585bb98005f0a3577a054762fecdb299",
+      "reference": "https://www.nhl.com/scores/htmlreports/20252026/GS020001.HTM"
+    },
+    {
+      "game_id": 2025020002,
+      "period_goals": {
+        "P1": 1,
+        "P2": 0,
+        "P3": 2
+      },
+      "strength_goals": {
+        "empty net": 2,
+        "even strength": 1
+      },
+      "source_authority": "official NHL play-by-play",
+      "coverage_state": "covered",
+      "play_by_play_sha256": "c356271df3b5bef256932c0fce6c927f9b7f32e9737b4985c9893d0a683ac09e",
+      "reference": "https://www.nhl.com/scores/htmlreports/20252026/GS020002.HTM"
+    },
+    {
+      "game_id": 2025020003,
+      "period_goals": {
+        "P1": 0,
+        "P2": 3,
+        "P3": 2
+      },
+      "strength_goals": {
+        "even strength": 3,
+        "power play": 2
+      },
+      "source_authority": "official NHL play-by-play",
+      "coverage_state": "covered",
+      "play_by_play_sha256": "8fce4c14bba1ffeea64336de206039fc8dae9cc715496ad3a548c1bea5ff1c12",
+      "reference": "https://www.nhl.com/scores/htmlreports/20252026/GS020003.HTM"
+    }
+  ],
+  "slate_goal_counts": {
+    "P1": 4,
+    "P2": 4,
+    "P3": 5
+  },
+  "slate_strength_goal_counts": {
+    "even strength": 8,
+    "power play": 3,
+    "empty net": 2
+  },
+  "regulation_winners": {
+    "completed_games": 3,
+    "goals_by_period": [
+      1,
+      1,
+      1
+    ]
+  },
+  "natural_hat_tricks": {
+    "date": "2026-10-13",
+    "official_reference": "https://www.nhl.com/news/florida-panthers-columbus-blue-jackets-game-recap-october-13-2026",
+    "completed_games": 13,
+    "matches": [
+      {
+        "game_id": 2026020091,
+        "player_id": 8480801,
+        "player_name": "Brady Tkachuk",
+        "team": "FLA",
+        "period": 2
+      }
+    ]
+  },
+  "high_sticking": {
+    "calls": 1,
+    "completed_games": 3
+  },
+  "three_shot_hat_trick_control": {
+    "date": "2025-10-07",
+    "completed_boxscores": 3,
+    "matches": []
+  },
+  "three_shot_hat_tricks": {
+    "date": "2025-10-23",
+    "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/ES020116.HTM",
+    "completed_boxscores": 12,
+    "matches": [
+      {
+        "game_id": 2025020116,
+        "player_id": 8479390,
+        "player_name": "T. Raddysh",
+        "team": "NYR"
+      }
+    ]
+  },
+  "updated_html_checked": true,
+  "regulation_shot_gaps": {
+    "related_question": "HK-020",
+    "date": "2026-04-18",
+    "game_id": 2025030131,
+    "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/PL030131.HTM",
+    "gaps": [
+      {
+        "team": "CAR",
+        "from_elapsed_seconds": 1852,
+        "to_elapsed_seconds": 2719
+      },
+      {
+        "team": "OTT",
+        "from_elapsed_seconds": 1421,
+        "to_elapsed_seconds": 2336
+      }
+    ]
+  },
+  "playoff_winner_shots": {
+    "related_question": "HK-054",
+    "date": "2026-04-18",
+    "games": [
+      {
+        "game_id": 2025030131,
+        "winner": "CAR",
+        "winner_shots": 29,
+        "team_shots": {
+          "CAR": 29,
+          "OTT": 22
+        },
+        "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/GS030131.HTM"
+      },
+      {
+        "game_id": 2025030141,
+        "winner": "PHI",
+        "winner_shots": 20,
+        "team_shots": {
+          "PHI": 20,
+          "PIT": 18
+        },
+        "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/GS030141.HTM"
+      },
+      {
+        "game_id": 2025030161,
+        "winner": "MIN",
+        "winner_shots": 29,
+        "team_shots": {
+          "DAL": 28,
+          "MIN": 29
+        },
+        "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/GS030161.HTM"
+      }
+    ],
+    "minimum_winner_shots": 20
+  },
+  "comeback_scoring": {
+    "related_question": "HK-042",
+    "date": "2026-05-24",
+    "game": "/game/2025030323",
+    "away_team": "COL",
+    "home_team": "VGK",
+    "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/GS030323.HTM",
+    "goals": [
+      {
+        "period": 1,
+        "time": "03:21",
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "period": 1,
+        "time": "07:03",
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "period": 1,
+        "time": "13:15",
+        "away_score": 3,
+        "home_score": 0
+      },
+      {
+        "period": 2,
+        "time": "00:19",
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "period": 2,
+        "time": "04:05",
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "period": 2,
+        "time": "12:46",
+        "away_score": 3,
+        "home_score": 3
+      },
+      {
+        "period": 3,
+        "time": "08:21",
+        "away_score": 3,
+        "home_score": 4
+      },
+      {
+        "period": 3,
+        "time": "19:01",
+        "away_score": 3,
+        "home_score": 5
+      }
+    ]
+  },
+  "single_game_plus_minus": {
+    "related_question": "HK-012",
+    "date": "2025-10-23",
+    "game": "/game/2025030161",
+    "official_reference": "https://www.nhl.com/scores/htmlreports/20252026/ES020116.HTM",
+    "player_id": 8479390,
+    "goals": 3,
+    "plus_minus": 2
+  },
+  "official_summary_rate_example": {
+    "power_play_opportunities": 18,
+    "power_play_team_seconds": 1985,
+    "even_strength_team_seconds": 17630,
+    "even_strength_goals": 10,
+    "power_play_goals": 3,
+    "power_play_conversion": 0.16666666666666666,
+    "power_play_goals_per_60_team_minutes": 5.44080604534005,
+    "even_strength_goals_per_60_team_minutes": 2.0419739081111743,
+    "source": "NHL Game Summary denominators transcribed for this fixture; the IceLines API does not supply them"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "baseline": [
+    {
+      "path": "baseline-results.json",
+      "sha256": "8aba314332552ec005697965281b5f8c569a772326ce0608d32f066813c60d1f"
+    }
+  ],
+  "plan_sha256": "44034c4862355623ec52d11ae22cbc5a50438aa571e66070769cec8e3c18d086",
+  "retest": [
+    {
+      "path": "target.json",
+      "sha256": "d5e57afd145b3afec6b65e5b5f06da68b88f303db4b14727e8ed6f7d6d5cad31"
+    },
+    {
+      "path": "review.txt",
+      "sha256": "4a62d1b4a9e4218d11f1580543e3b7fa991747b00328584709fc7c4bd7b1c8a1"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "1e17b4f3c33c2bf7fa9674e8622d40e2e0241ddef126738af02cc8c6d81f6d4f"
+    },
+    {
+      "path": "results.json",
+      "sha256": "894c9f87a3d58bf3adbe0dd1e1f4b5e4ca52a3deeeba1cd99128ad2a4539675f"
+    },
+    {
+      "path": "results.csv",
+      "sha256": "b9401f097ac2f7943dfb4d0837688d236ea020ee5b6745946c6f57891162ea25"
+    }
+  ],
+  "schema": "charter.usage.receipt.v1",
+  "study_sha256": "d66cbdc7a2fc26d4e76df8005a1e7e33962cb4146ccd307c470c43c2a1939883"
+}

@@ -38,6 +38,7 @@
 {% for d in days %}
 <section class="page-section">
     <h2 class="compact-heading">{{ d.date_pretty }}</h2>
+    <p><a href="/tonight/intel?date={{ d.date }}#winning-goals">Game-winning goals by period</a> · <a href="/tonight/intel?date={{ d.date }}#high-sticking">High-sticking counts</a> · <a href="/tonight/intel?date={{ d.date }}#three-shot-hat-tricks">Three goals on three shots</a> · <a href="/tonight/intel?date={{ d.date }}#natural-hat-tricks">Natural hat tricks</a></p>
     <table>
         <thead>
             <tr><th>Time</th><th>Away</th><th></th><th>Home</th><th></th><th>State</th></tr>

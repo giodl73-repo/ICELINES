@@ -1,0 +1,192 @@
+{
+  "chromium": "145.0.7632.6",
+  "dataset": "20252026-regular",
+  "runs": [
+    {
+      "width": 390,
+      "guide_checks": [
+        {
+          "question": "HK-004",
+          "page": "guides/01-query/",
+          "heading": "How plus/minus is calculated",
+          "confirmed_terms": [
+            "even-strength",
+            "shorthanded",
+            "power play"
+          ]
+        },
+        {
+          "question": "HK-019",
+          "page": "guides/01-query/",
+          "heading": "Why a goal can have two assists",
+          "confirmed_terms": [
+            "two teammates",
+            "primary assist",
+            "secondary assist"
+          ]
+        },
+        {
+          "question": "HK-025",
+          "page": "guides/04-data/",
+          "heading": "Possession by shot attempts",
+          "confirmed_terms": [
+            "attempts for plus attempts against",
+            "blocked",
+            "52.3%"
+          ]
+        },
+        {
+          "question": "HK-023",
+          "page": "guides/04-data/",
+          "heading": "What PDO says about puck luck",
+          "confirmed_terms": [
+            "shooting percentage",
+            "save percentage",
+            "sample"
+          ]
+        },
+        {
+          "question": "HK-018",
+          "page": "guides/04-data/",
+          "heading": "NHL scoring rules and data sources",
+          "confirmed_terms": [
+            "stat glossary",
+            "official rulebook",
+            "Sources and methodology"
+          ]
+        },
+        {
+          "question": "HK-032",
+          "page": "guides/05-comps-history/",
+          "heading": "NHL wild cards and standings tiebreakers",
+          "confirmed_terms": [
+            "two highest-ranked",
+            "wild-card view",
+            "same division"
+          ]
+        },
+        {
+          "question": "HK-037",
+          "page": "guides/05-comps-history/",
+          "heading": "NHL wild cards and standings tiebreakers",
+          "confirmed_terms": [
+            "regulation wins",
+            "head-to-head",
+            "goal differential"
+          ]
+        }
+      ],
+      "workbench": {
+        "comparison_context": "2025–26 · Regular season · Skaters · Published workbench rows",
+        "players": [
+          "Connor McDavid",
+          "Nikita Kucherov"
+        ],
+        "comparison_scope": "Local presentation component using actual rows exported by the pinned deployed workbench",
+        "methodology_links": [
+          {
+            "link": "Plus/minus and scoring definitions",
+            "heading": "How plus/minus is calculated"
+          },
+          {
+            "link": "Possession, PDO and NHL sources",
+            "heading": "How possession and PDO are calculated"
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "guide_checks": [
+        {
+          "question": "HK-004",
+          "page": "guides/01-query/",
+          "heading": "How plus/minus is calculated",
+          "confirmed_terms": [
+            "even-strength",
+            "shorthanded",
+            "power play"
+          ]
+        },
+        {
+          "question": "HK-019",
+          "page": "guides/01-query/",
+          "heading": "Why a goal can have two assists",
+          "confirmed_terms": [
+            "two teammates",
+            "primary assist",
+            "secondary assist"
+          ]
+        },
+        {
+          "question": "HK-025",
+          "page": "guides/04-data/",
+          "heading": "Possession by shot attempts",
+          "confirmed_terms": [
+            "attempts for plus attempts against",
+            "blocked",
+            "52.3%"
+          ]
+        },
+        {
+          "question": "HK-023",
+          "page": "guides/04-data/",
+          "heading": "What PDO says about puck luck",
+          "confirmed_terms": [
+            "shooting percentage",
+            "save percentage",
+            "sample"
+          ]
+        },
+        {
+          "question": "HK-018",
+          "page": "guides/04-data/",
+          "heading": "NHL scoring rules and data sources",
+          "confirmed_terms": [
+            "stat glossary",
+            "official rulebook",
+            "Sources and methodology"
+          ]
+        },
+        {
+          "question": "HK-032",
+          "page": "guides/05-comps-history/",
+          "heading": "NHL wild cards and standings tiebreakers",
+          "confirmed_terms": [
+            "two highest-ranked",
+            "wild-card view",
+            "same division"
+          ]
+        },
+        {
+          "question": "HK-037",
+          "page": "guides/05-comps-history/",
+          "heading": "NHL wild cards and standings tiebreakers",
+          "confirmed_terms": [
+            "regulation wins",
+            "head-to-head",
+            "goal differential"
+          ]
+        }
+      ],
+      "workbench": {
+        "comparison_context": "2025–26 · Regular season · Skaters · Published workbench rows",
+        "players": [
+          "Connor McDavid",
+          "Nikita Kucherov"
+        ],
+        "comparison_scope": "Local presentation component using actual rows exported by the pinned deployed workbench",
+        "methodology_links": [
+          {
+            "link": "Plus/minus and scoring definitions",
+            "heading": "How plus/minus is calculated"
+          },
+          {
+            "link": "Possession, PDO and NHL sources",
+            "heading": "How possession and PDO are calculated"
+          }
+        ]
+      }
+    }
+  ]
+}

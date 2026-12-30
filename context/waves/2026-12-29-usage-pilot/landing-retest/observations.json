@@ -1,0 +1,222 @@
+{
+  "chromium": "145.0.7632.6",
+  "rendered_landing_sha256": "7a0e77b12432bc3bf5ef55a360891afd841ebed9115633d0fc61f71f288fa2ae",
+  "observations": [
+    {
+      "id": "newcomer-phone-discover",
+      "width": 390,
+      "completed": true,
+      "correct": null,
+      "links": [
+        [
+          "Open the hockey workbench",
+          "https://giodl73-repo.github.io/ICELINES/workbench/"
+        ]
+      ],
+      "reason": "The rebuilt landing page exposes the direct workbench link; keyboard activation opened League leaders.",
+      "activated_url": "https://giodl73-repo.github.io/ICELINES/workbench/"
+    },
+    {
+      "id": "newcomer-phone-verify",
+      "width": 390,
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    },
+    {
+      "id": "historian-desktop-discover",
+      "width": 1440,
+      "completed": true,
+      "correct": null,
+      "links": [
+        [
+          "Open the hockey workbench",
+          "https://giodl73-repo.github.io/ICELINES/workbench/"
+        ]
+      ],
+      "reason": "The rebuilt landing page exposes the direct workbench link; keyboard activation opened League leaders.",
+      "activated_url": "https://giodl73-repo.github.io/ICELINES/workbench/"
+    },
+    {
+      "id": "historian-desktop-verify",
+      "width": 1440,
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    },
+    {
+      "id": "fantasy-phone-discover",
+      "width": 430,
+      "completed": true,
+      "correct": null,
+      "links": [
+        [
+          "Open the hockey workbench",
+          "https://giodl73-repo.github.io/ICELINES/workbench/"
+        ]
+      ],
+      "reason": "The rebuilt landing page exposes the direct workbench link; keyboard activation opened League leaders.",
+      "activated_url": "https://giodl73-repo.github.io/ICELINES/workbench/"
+    },
+    {
+      "id": "fantasy-phone-verify",
+      "width": 430,
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    },
+    {
+      "id": "keyboard-desktop-discover",
+      "width": 1280,
+      "completed": true,
+      "correct": null,
+      "links": [
+        [
+          "Open the hockey workbench",
+          "https://giodl73-repo.github.io/ICELINES/workbench/"
+        ]
+      ],
+      "reason": "The rebuilt landing page exposes the direct workbench link; keyboard activation opened League leaders.",
+      "activated_url": "https://giodl73-repo.github.io/ICELINES/workbench/"
+    },
+    {
+      "id": "keyboard-desktop-verify",
+      "width": 1280,
+      "completed": true,
+      "correct": true,
+      "headers": [
+        "#",
+        "player",
+        "team",
+        "gp",
+        "g",
+        "a",
+        "pts",
+        "pace / 82"
+      ],
+      "rows": {
+        "Wayne Gretzky": [
+          "2",
+          "Wayne Gretzky",
+          "LAK",
+          "78",
+          "54",
+          "114",
+          "168",
+          "176.6"
+        ],
+        "Mario Lemieux": [
+          "1",
+          "Mario Lemieux",
+          "PIT",
+          "76",
+          "85",
+          "114",
+          "199",
+          "214.7"
+        ]
+      },
+      "selected_season": "19881989-regular",
+      "reason": "Points and games match the expected 1988–89 rows."
+    }
+  ]
+}

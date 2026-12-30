@@ -665,11 +665,13 @@ pub use schedule::{
 };
 pub use scores::{scores_context, ScheduledGameInput, ScoreGameRow, ScoresDayView, ScoresView};
 pub use scoring::{
-    GameScoringReportView, InsideShotBucket, InsideShotBucketCounts, InsideShotProxy,
-    PlayerScoringProfileView, PlayerScoringTrendRow, PlayerScoringTrendWindow, ScoringEventInput,
-    ScoringEventSummary, ScoringShooterSummary, ScoringSplitSummary, ShotEventKind, ShotLocation,
-    StrengthState, TeamScoringProfileView, TeamSide, TonightFavoritePlayerScoringRow,
-    TonightFavoriteTeamScoringRow, TonightScoringIntelView,
+    regulation_winning_goal_period, GameScoringReportView, HighStickingSummary, InsideShotBucket,
+    InsideShotBucketCounts, InsideShotProxy, NaturalHatTrick, NaturalHatTrickSummary,
+    PlayerScoringProfileView, PlayerScoringTrendRow, PlayerScoringTrendWindow,
+    RegulationGoalSequence, RegulationWinningGoalSummary, ScoringEventInput, ScoringEventSummary,
+    ScoringShooterSummary, ScoringSplitSummary, ShotEventKind, ShotLocation, StrengthState,
+    TeamScoringProfileView, TeamSide, ThreeShotHatTrick, ThreeShotHatTrickSummary,
+    TonightFavoritePlayerScoringRow, TonightFavoriteTeamScoringRow, TonightScoringIntelView,
 };
 pub use scoring_outlook::{
     TeamScoringOutlookMetric, TeamScoringOutlookRecentForm, TeamScoringOutlookRow,

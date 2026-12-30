@@ -4,24 +4,24 @@ use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use chrono::{NaiveDate, Utc};
+use icelines_domain_kit::gamecenter_scoring::{ScoringEventInput, ShotEventKind, StrengthState};
 use icelines_domain_kit::identity::PlayerId;
 use icelines_domain_kit::teams::TeamAbbr;
-use icelines_query_contract::season::Season;
-use icelines_query_contract::scoring_pace::{
-    PlayerScoringPaceMetric, PlayerScoringPaceRow, PlayerScoringPaceSampleStatus,
-    PlayerScoringPaceView,
-};
-use icelines_domain_kit::gamecenter_scoring::{ScoringEventInput, ShotEventKind, StrengthState};
 use icelines_query_contract::scoring::ScoringRead;
 use icelines_query_contract::scoring_outlook::{
     TeamScoringOutlookMetric, TeamScoringOutlookRow, TeamScoringOutlookSourceStatus,
     TeamScoringOutlookView,
+};
+use icelines_query_contract::scoring_pace::{
+    PlayerScoringPaceMetric, PlayerScoringPaceRow, PlayerScoringPaceSampleStatus,
+    PlayerScoringPaceView,
 };
 use icelines_query_contract::scoring_projection::{
     GameScoringReportView, PlayerScoringProfileView, ScoringEventSummary, ScoringShooterSummary,
     ScoringSplitSummary, TeamScoringProfileView, TonightFavoritePlayerScoringRow,
     TonightFavoriteTeamScoringRow, TonightScoringIntelView,
 };
+use icelines_query_contract::season::Season;
 use icelines_query_contract::season_stats::SeasonType;
 use icelines_query_contract::view_context::{
     Completeness, SourceKind, SourceState, ViewContext, ViewWindow,
@@ -51,7 +51,17 @@ struct ScoringReportPage {
     situation_summaries: Vec<ScoringSplitTemplateRow>,
     top_shooters: Vec<ScoringShooterTemplateRow>,
     events: Vec<ScoringEventTemplateRow>,
+    is_game_report: bool,
+    shot_gaps: Vec<ShotGapTemplateRow>,
     load_form: Option<ScoringLoadForm>,
+}
+
+#[derive(Debug, Clone)]
+struct ShotGapTemplateRow {
+    team: String,
+    start: String,
+    end: String,
+    duration: String,
 }
 
 #[derive(Debug, Clone)]
@@ -84,6 +94,10 @@ struct TonightIntelPage {
     source_authority: String,
     games_loaded: usize,
     events_loaded: usize,
+    high_sticking: Option<String>,
+    regulation_winners: Option<icelines_core::view_model::RegulationWinningGoalSummary>,
+    natural_hat_tricks: Option<icelines_core::view_model::NaturalHatTrickSummary>,
+    three_shot_hat_tricks: Option<icelines_core::view_model::ThreeShotHatTrickSummary>,
     summary: ScoringSummaryTemplateRow,
     favorite_teams: Vec<TonightTeamIntelRow>,
     favorite_players: Vec<TonightPlayerIntelRow>,
@@ -176,6 +190,7 @@ struct ScoringEventTemplateRow {
     time: String,
     kind: String,
     team: String,
+    goal_score: String,
     situation_code: String,
     skater_state: String,
     owner_strength_state: String,
@@ -486,18 +501,12 @@ async fn build_team_outlook_view(
 async fn build_player_scoring_view(
     state: &WebState,
     player_id: u32,
-) -> Result<
-    (
-        String,
-        Season,
-        SeasonType,
-        PlayerScoringProfileView,
-    ),
-    Box<Response>,
-> {
+) -> Result<(String, Season, SeasonType, PlayerScoringProfileView), Box<Response>> {
     let (active_label, season, season_type) = active_window(state).await?;
     let context = ViewContext::new(ViewWindow::new(season, season_type));
-    let player_name = state.players().candidate_by_id(player_id)
+    let player_name = state
+        .players()
+        .candidate_by_id(player_id)
         .map(|candidate| candidate.full_name)
         .unwrap_or_else(|| player_id.to_string());
     let view = match read_scoring("player-scoring", |root| {
@@ -606,14 +615,12 @@ async fn build_tonight_intel_view(
                 .collect(),
             favorite_players
                 .iter()
-                .map(
-                    |(key, player_id)| TonightFavoritePlayerScoringRow {
-                        player_key: key.clone(),
-                        player_id: *player_id,
-                        events_loaded: 0,
-                        summary: ScoringEventSummary::default(),
-                    },
-                )
+                .map(|(key, player_id)| TonightFavoritePlayerScoringRow {
+                    player_key: key.clone(),
+                    player_id: *player_id,
+                    events_loaded: 0,
+                    summary: ScoringEventSummary::default(),
+                })
                 .collect(),
         ),
     };
@@ -680,6 +687,20 @@ fn game_scoring_page(view: &GameScoringReportView) -> ScoringReportPage {
         situation_summaries: split_rows(&view.situation_summaries),
         top_shooters: shooter_rows(&view.top_shooters),
         events: event_rows(&view.events),
+        is_game_report: true,
+        shot_gaps: view
+            .regulation_shot_gaps
+            .iter()
+            .map(|gap| {
+                let clock = |seconds| format!("{:02}:{:02}", seconds / 60, seconds % 60);
+                ShotGapTemplateRow {
+                    team: gap.team.clone(),
+                    start: clock(gap.from_elapsed_seconds),
+                    end: clock(gap.to_elapsed_seconds),
+                    duration: clock(gap.to_elapsed_seconds - gap.from_elapsed_seconds),
+                }
+            })
+            .collect(),
         load_form: None,
     }
 }
@@ -710,6 +731,8 @@ fn team_scoring_page(
         situation_summaries: split_rows(&view.situation_summaries),
         top_shooters: shooter_rows(&view.top_shooters),
         events: event_rows(&view.events),
+        is_game_report: false,
+        shot_gaps: Vec::new(),
         load_form: Some(ScoringLoadForm {
             season: season.0.to_string(),
             season_type: season_type.label().to_string(),
@@ -745,6 +768,8 @@ fn player_scoring_page(
         situation_summaries: split_rows(&view.situation_summaries),
         top_shooters: Vec::new(),
         events: event_rows(&view.events),
+        is_game_report: false,
+        shot_gaps: Vec::new(),
         load_form: None,
     }
 }
@@ -819,6 +844,27 @@ fn tonight_intel_page(view: &TonightScoringIntelView) -> TonightIntelPage {
         source_authority: scoring_source_authority(&view.context.source_state).label,
         games_loaded: view.games_loaded,
         events_loaded: view.events_loaded,
+        high_sticking: view
+            .high_sticking
+            .as_ref()
+            .filter(|row| row.completed_games > 0)
+            .map(|row| {
+                format!(
+                    "{} {} across {} completed cached {} ({:.2} per game)",
+                    row.calls,
+                    if row.calls == 1 { "call" } else { "calls" },
+                    row.completed_games,
+                    if row.completed_games == 1 {
+                        "game"
+                    } else {
+                        "games"
+                    },
+                    row.calls as f64 / row.completed_games as f64
+                )
+            }),
+        three_shot_hat_tricks: view.three_shot_hat_tricks.clone(),
+        regulation_winners: view.regulation_winners.clone(),
+        natural_hat_tricks: view.natural_hat_tricks.clone(),
         summary: summary_row(view.summary),
         favorite_teams: view
             .favorite_teams
@@ -1109,6 +1155,7 @@ fn split_rows(rows: &[ScoringSplitSummary]) -> Vec<ScoringSplitTemplateRow> {
                     StrengthState::EvenStrength => "even-strength",
                     StrengthState::PowerPlay => "power-play",
                     StrengthState::PenaltyKill => "penalty-kill",
+                    StrengthState::EmptyNet => "empty-net",
                 })
                 .unwrap_or("")
                 .to_string(),
@@ -1139,6 +1186,10 @@ fn event_row(event: &ScoringEventInput) -> ScoringEventTemplateRow {
         },
         time: event.time_in_period.clone(),
         kind: kind_label(event.kind).to_string(),
+        goal_score: match (event.kind, event.away_score, event.home_score) {
+            (ShotEventKind::Goal, Some(away), Some(home)) => format!("{away}–{home}"),
+            _ => "—".to_string(),
+        },
         team: event
             .event_owner_team_abbrev
             .clone()
@@ -1151,6 +1202,7 @@ fn event_row(event: &ScoringEventInput) -> ScoringEventTemplateRow {
                 StrengthState::EvenStrength => "even-strength",
                 StrengthState::PowerPlay => "power-play",
                 StrengthState::PenaltyKill => "penalty-kill",
+                StrengthState::EmptyNet => "empty-net",
             })
             .unwrap_or("")
             .to_string(),
@@ -1215,6 +1267,8 @@ fn scoring_source_authority(states: &[SourceState]) -> ScoringSourceAuthority {
     ];
     let limitations = vec![
         "does_not_include_shift_time",
+        "does_not_include_strength_state_time",
+        "does_not_include_power_play_opportunities",
         "does_not_include_expected_goals",
         "does_not_include_live_fetch_status",
         "does_not_include_uncached_games",

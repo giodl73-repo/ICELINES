@@ -73,6 +73,7 @@ const GUIDE_NAV: &[(&str, &str)] = &[
     ("Team Depth", "guides/02-team-depth.md"),
     ("Fantasy", "guides/03-fantasy.md"),
     ("Data", "guides/04-data.md"),
+    ("NHL Rules", "guides/08-nhl-rules.md"),
     ("Compare and History", "guides/05-comps-history.md"),
     ("TUI", "guides/06-tui.md"),
     ("Tutorial", "TUTORIAL.md"),
