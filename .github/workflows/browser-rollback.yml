@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - name: Compose retained browser with current documentation
         run: python scripts/stage-browser-pages.py target/pages-baseline target/rollback-browser target/pages-site > target/rollback-preservation.json
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: target/pages-site
           include-hidden-files: true
